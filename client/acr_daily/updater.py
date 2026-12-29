@@ -80,10 +80,21 @@ def setup_url(exe_url):
 
 def download_setup(exe_url, progress=None):
     """The installed app's update: the new installer downloaded to the temp folder and checked (its .sha256 beside it on
-    the release). -> its path. Raises UpdateError."""
+    the release). -> its path. Raises UpdateError.
+
+    An installer that couldn't update opens the app again and stays open with its message, its own file in use: UPDATE
+    pressed again then was told "no permission to write next to ACR-Daily.exe" (issue #224). That one is done with the app's
+    folder, so the new download only takes another name."""
     import tempfile
-    url = setup_url(exe_url)
-    dst = os.path.join(tempfile.gettempdir(), 'ACR-Daily-Setup-update.exe')
+    url, folder = setup_url(exe_url), tempfile.gettempdir()
+    dst = None
+    for n in ('', '-2', '-3', '-4'):
+        p = os.path.join(folder, 'ACR-Daily-Setup-update%s.exe' % n)
+        _remove(p)                                   # (every earlier one that isn't in use any more)
+        if dst is None and not os.path.exists(p):
+            dst = p
+    if dst is None:
+        raise UpdateError(_('an earlier update is still open: close its message, then try again'))
     return _fetch_checked(url, dst, progress)
 
 
@@ -143,7 +154,9 @@ def _fetch_checked(url, dst, progress=None):
                 done += len(chunk)
                 if progress and total:
                     progress(done / total)
-    except PermissionError:
+    except PermissionError as e:
+        if os.path.dirname(dst) != os.path.dirname(exe_path()):      # (the installer's, in the temp folder)
+            raise UpdateError(_('download failed (%s)') % e) from None
         raise UpdateError(_('no permission to write next to ACR-Daily.exe; download it from the website instead')) from None
     except Exception as e:
         _remove(dst)

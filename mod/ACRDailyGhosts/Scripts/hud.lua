@@ -171,6 +171,29 @@ end
 local PAGES = {"WB_ReplayPage_C", "WB_PhotomodePage_C", "WB_Photo_Page_C"}
 local page = {on = false, at = -1, said = nil, kept = {}, search_at = -1e9, SEARCH_S = 2.0,
               MOVING_S = 5.0, turn = 0, rc = nil, rc_at = -1e9}
+-- A page of the game's found by a search, kept: the game may delete it any time after it is closed, and at the latest as a level
+-- loads; another object can then have its memory, which IsValid() still calls valid, and asking that one crashes the game (hudkit.lua
+-- textures, appui.lua new_world, 20 Nov 2026). So all are forgotten, never asked again, once the world is another, and one is
+-- asked only while it is still the object it was found as (its full name). The setup page's were kept closed too (0.2.35):
+-- asked for up to 2 s after the game had closed one, or loaded a level, and one of the start line again as the car stopped, a whole
+-- stage later (a player's crashes in the car setup menu, issue #222: not proved to be this).
+local kept_world = nil
+local function name_of(w)
+    local ok, n = pcall(function() return w:GetFullName() end)
+    return ok and n or nil
+end
+local function found_as(w, cls) return {w = w, cls = cls, name = name_of(w)} end
+local function still(k) return k.w:IsValid() and k.name ~= nil and name_of(k.w) == k.name end
+local function another_world()
+    local ok, id = pcall(function()
+        local w = UEHelpers.GetWorld()
+        return tostring(w:GetAddress()) .. " " .. w:GetFullName()
+    end)
+    id = ok and id or "none"                             -- (none, a level on its way out or in: forgotten then as well)
+    if id == kept_world then return false end
+    kept_world = id
+    return true
+end
 local function shown(w)
     if not (w and w:IsValid()) then return false end
     local ok, v = pcall(function()
@@ -198,15 +221,17 @@ local function replaying(t, moving)
     if not (ok and type(on) == "boolean") then return nil end
     return on
 end
+local forget_pages
 local function game_page(t)
     if t - page.at < 0.5 then return page.on end
     page.at = t
+    if another_world() then forget_pages() end
     local slow = rawget(_G, "SLOW")
     local moving = slow and slow.moving
     local replay = replaying(t, moving)
     local on = replay and "replay" or nil
     for _, k in ipairs(on and {} or page.kept) do
-        if shown(k.w) then on = k.cls break end
+        if still(k) and shown(k.w) then on = k.cls break end
     end
     -- (the controller found: its word is enough while the car moves, no search then)
     if not on and not (moving and replay == false) and t - page.search_at >= (moving and page.MOVING_S or page.SEARCH_S) then
@@ -220,7 +245,7 @@ local function game_page(t)
             local ok, all = pcall(FindAllOf, cls)
             if ok and all then
                 for _, w in ipairs(all) do
-                    kept[#kept + 1] = {w = w, cls = cls}
+                    kept[#kept + 1] = found_as(w, cls)
                     if not on and shown(w) then on = cls end
                 end
             end
@@ -239,7 +264,7 @@ end
 -- wheel's pressure, camber and toe (issue #205). Its native class (FindAllOf finds what is made from it; the widget's own name isn't
 -- in our mappings), and only while the page says it is activated: a closed one the game keeps must not hide the column. Searched for
 -- only while your car stands, and never up while it moves.
-local setup = {cls = "AcrCarSetupPage", on = false, at = -1, kept = {}, search_at = -1e9, SEARCH_S = 2.0}
+local setup = {cls = "AcrCarSetupPage", on = false, at = -1, kept = nil, search_at = -1e9, SEARCH_S = 2.0}
 local function setup_open(w)
     if not shown(w) then return false end
     local ok, v = pcall(function() return w:IsActivated() end)
@@ -248,26 +273,32 @@ end
 local function setup_page(t)
     local slow = rawget(_G, "SLOW")
     if slow and slow.moving then
-        setup.on = false
+        setup.on, setup.kept = false, nil
         return false
     end
     if t - setup.at < 0.25 then return setup.on end
     setup.at = t
-    local on = false
-    for _, w in ipairs(setup.kept) do
-        if setup_open(w) then on = true break end
-    end
+    if another_world() then forget_pages() end
+    -- (only the page that is up is kept, and let go once it isn't: a closed one is the game's to delete)
+    local on = setup.kept ~= nil and still(setup.kept) and setup_open(setup.kept.w)
+    if not on then setup.kept = nil end
     if not on and t - setup.search_at >= setup.SEARCH_S then
         setup.search_at = t
         local ok, all = pcall(FindAllOf, setup.cls)
-        setup.kept = ok and all or {}
-        for _, w in ipairs(setup.kept) do
-            if setup_open(w) then on = true break end
+        for _, w in ipairs(ok and all or {}) do
+            if setup_open(w) then
+                on, setup.kept = true, found_as(w)
+                break
+            end
         end
     end
     if on ~= setup.on then print("[ACRDaily hud] car setup page: " .. tostring(on) .. "\n") end
     setup.on = on
     return on
+end
+function forget_pages()
+    page.kept, page.rc = {}, nil
+    setup.kept = nil
 end
 -- ---------------------------------------------------------------------- motion
 -- each display comes in and goes out: v eases 0 -> 1 (in) or 1 -> 0 (out), drawn as its opacity and a slide

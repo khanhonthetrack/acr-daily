@@ -88,6 +88,33 @@ class UpdaterTest(unittest.TestCase):
         with self.assertRaisesRegex(updater.UpdateError, 'checksum'):
             updater.download(self.base + 'missing.exe')
 
+    def test_an_installer_still_open_doesnt_stop_the_next_update(self):
+        # (issue #224: its message up, its own file in use: "no permission to write next to ACR-Daily.exe")
+        for x in ('', '.sha256'):
+            with open(os.path.join(self.web, 'ACR-Daily.exe' + x), 'rb') as f, open(os.path.join(self.web, 'ACR-Daily-Setup.exe' + x), 'wb') as g:
+                g.write(f.read())
+        temp = tempfile.mkdtemp()
+        name = lambda n='': os.path.join(temp, 'ACR-Daily-Setup-update%s.exe' % n)      # noqa: E731
+        with mock.patch.object(tempfile, 'gettempdir', return_value=temp):
+            self.assertEqual(updater.download_setup(self.base + 'ACR-Daily.exe'), name())
+            real = os.remove
+            held = {name()}
+
+            def remove(q):
+                if q in held:
+                    raise PermissionError(13, 'in use', q)
+                real(q)
+            with mock.patch.object(updater.os, 'remove', side_effect=remove):
+                self.assertEqual(updater.download_setup(self.base + 'ACR-Daily.exe'), name('-2'))
+                held |= {name('-2'), name('-3'), name('-4')}
+                for n in ('-3', '-4'):
+                    open(name(n), 'wb').close()
+                with self.assertRaises(updater.UpdateError) as e:
+                    updater.download_setup(self.base + 'ACR-Daily.exe')
+                self.assertIn('still open', str(e.exception))
+            self.assertEqual(updater.download_setup(self.base + 'ACR-Daily.exe'), name())
+            self.assertEqual(os.listdir(temp), [os.path.basename(name())])               # (the others cleared away)
+
     def test_failed_swap_puts_the_old_version_back(self):
         new = updater.download(self.base + 'ACR-Daily.exe')
         real = os.replace

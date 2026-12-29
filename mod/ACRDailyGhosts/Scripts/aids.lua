@@ -103,7 +103,19 @@ local function park(want, t)
     if part_of ~= pawn:GetAddress() or not (part and part:IsValid()) then
         local ps = pc.PlayerState
         local id = ps and ps:IsValid() and ps.ParticipantId:ToString() or ""
-        local p = id ~= "" and search("BC_RaceParticipant_C", function(o) return o.ID:ToString() == id end, t) or nil
+        -- (from the race event's own list: a search finds the race before's too, of the same name, for a while: drive.lua
+        -- own_participant_data. ABS and TC would be switched off there, and not in this race)
+        local okp, p = pcall(function()
+            local l = StaticFindObject("/Script/acr.Default__RaceEventUtilsFunctionLibrary")
+            local ev = l and l:IsValid() and l:GetRaceEvent(pc) or nil
+            if not (ev and ev:IsValid()) then return nil end
+            local all = ev.Participants
+            for i = 1, #all do
+                local o = all[i]
+                if o and o:IsValid() and o.ID:ToString() == id then return o end
+            end
+        end)
+        p = id ~= "" and (okp and p or search("BC_RaceParticipant_C", function(o) return o.ID:ToString() == id end, t)) or nil
         part, part_of = p and p.RaceParticipantData or nil, pawn:GetAddress()
     end
     if not (part and part:IsValid()) then return end

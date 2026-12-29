@@ -50,7 +50,8 @@ BY_RALLY = {'wales': GRAVEL, 'greece': GRAVEL, 'portugal': GRAVEL, 'chile': GRAV
             'alsace': TARMAC, 'london': TARMAC, 'monte carlo': WINTER, 'sweden': SNOW}
 NAMES = {'GravelSoft': _('Soft'), 'GravelMedium': _('Medium'), 'GravelHard': _('Hard'), 'TarmacSoft': _('Soft'),
          'TarmacMedium': _('Medium'), 'TarmacHard': _('Hard'), 'TarmacWet': _('Wet'), 'TarmacWinter': _('Winter'),
-         'TarmacSnow': _('Snow'), 'FullSnow': _('Snow')}
+         # (a name of its own: Monte Carlo's snow tyre for tarmac read as Sweden's, "only the full snow one" there, #184)
+         'TarmacSnow': _('Tarmac snow'), 'FullSnow': _('Snow')}
 OFFICIAL = {'HyundaiI20NRally2': 'Hyundaii20NRally2'}   # (the game's livery row where it isn't spelled as the car)
 GAME_CARS = {'AlfaRomeoGTA1300', 'HyundaiI20NRally2', 'MiniCooperS1275', 'CitroenXsaraWRC', 'Fiat131Abarth',
              'LanciaDeltaIntegraleEvo', 'Fiat124Abarth', 'AlpineA110', 'Peugeot208Rally4', 'LanciaStratosHF',

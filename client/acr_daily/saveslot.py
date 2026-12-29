@@ -26,9 +26,11 @@ import shutil
 import struct
 import threading
 import time
+from . import settings
 from .i18n import _
 
-SAVE = os.path.join(os.environ.get('LOCALAPPDATA') or '', 'acr', 'Saved', 'SaveGames', 'PlayerDataSaveSlot.sav')
+# (never the player's own in the unit tests: settings.TESTING)
+SAVE = os.path.join(os.path.dirname(settings.DIR) if settings.TESTING else os.environ.get('LOCALAPPDATA') or '', 'acr', 'Saved', 'SaveGames', 'PlayerDataSaveSlot.sav')
 GAME_EXE = 'acr.exe'          # acr\Binaries\Win64\acr.exe
 STEAM_APP = 3917090
 LAUNCHED_AT = None             # when the app last started the game (launch_game)

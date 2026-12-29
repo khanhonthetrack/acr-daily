@@ -331,7 +331,7 @@ class TabsUI:
             img = icons.get(l, 'home', 18, c.BG if on else c.WHITE if hover else c.SOFT)
             if img:
                 ref = self._tab_parts['events'][0]
-                edge = 2 * (int(l.cget('bd')) + int(l.cget('highlightthickness')))
+                edge = 2 * (int(str(l.cget('bd'))) + int(str(l.cget('highlightthickness'))))
                 l.configure(image=img, text='', pady=0, padx=0, height=ref.winfo_reqheight() - edge,
                             width=img.width() + round(28 * l.winfo_fpixels('1i') / 96))
             else:                                    # (no dark house without Pillow: the word, sized as a word; the

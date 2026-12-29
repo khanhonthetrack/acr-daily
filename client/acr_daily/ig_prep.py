@@ -16,6 +16,7 @@ PER_ROW = 4
 COUNT_W = 34
 ROW_H = 40                               # a tyre tab's row (its buttons' height, a little over)
 CELL_W = 230                             # a compound's cell: name, ‹ count › (AUTO + 4 of them + pads: 1130 of W)
+CELL_WIDE = 290                          # ...3 or fewer to a line: room for a longer name (Monte Carlo's "Asphalt-Schnee")
 TYRES_PER_LINE = 4                       # (AUTO + 4 cells fit the screen's width; more go on a second line)
 
 
@@ -116,6 +117,7 @@ def tyres(ig, ev):
     auto = btn(tab_id(TAB, 'tyreauto', on), _('AUTO'), bg=WHITE if not mine else '-', hov=WHITE, foc=FOCUS,
                fg=BG if not mine else SOFT, hfg=BG, sz=16, f='bold', p=[16, 6, 16, 6], r=2,
                ol=None if not mine else LINE2, va='c')
+    per = _per_line(len(rows_))
     cells = []
     for r in rows_:
         # (a cell as wide as the others: six compounds ran past the screen's edge, Snow cut off; the user, 26 Nov 2026)
@@ -124,8 +126,7 @@ def tyres(ig, ev):
                               size(txt('%d' % counts.get(r, 0), 20, 'bold', WHITE if mine else MUTED, j=1, va='c'),
                                    w=COUNT_W),
                               quiet(tab_id(TAB, 'tyre', '%s:%s:1' % (on, r)), '›', p=[12, 4, 12, 4], va='c'),
-                              va='c'), w=CELL_W, minh=ROW_H, pad=[26, 0, 0, 0]))
-    per = _per_line(len(cells))
+                              va='c'), w=CELL_W if per > 3 else CELL_WIDE, minh=ROW_H, pad=[26, 0, 0, 0]))
     lines = [row(*cells[i:i + per]) for i in range(0, len(cells), per)]
     tall = max(-(-len(gear.compounds(ev, surface=k)) // _per_line(len(gear.compounds(ev, surface=k))))
                for k in kinds)                  # (every tab as tall as the tallest: switching doesn't move the page)

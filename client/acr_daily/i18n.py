@@ -211,7 +211,9 @@ def strftime(fmt, t=None):
     for k, v in (('%-d', str(t.tm_mday)), ('%-m', str(t.tm_mon)), ('%a', _(_DAYS[t.tm_wday])),
                  ('%A', _(_DAYS_LONG[t.tm_wday])), ('%b', _(_MONTHS[t.tm_mon - 1])), ('%B', _(_MONTHS_LONG[t.tm_mon - 1]))):
         fmt = fmt.replace(k, v.replace('%', '%%'))
-    return time.strftime(fmt, t)
+    # (only the % parts go to Windows: it takes the text in the PC's own code page, and a Japanese date on a Polish PC
+    # was an error there)
+    return re.sub(r'%[a-zA-Z%]', lambda m: time.strftime(m.group(0), t), fmt)
 
 
 def font(name):

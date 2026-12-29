@@ -12,7 +12,10 @@ end
 RegisterHook = function() end
 local race = 0                                        -- the stage clock (s)
 local world = "World /Game/Maps/Stage1.Stage1"
-local function obj(name) return {IsValid = function() return true end, GetFullName = function() return name end} end
+local world_at = 1
+local function obj(name)
+    return {IsValid = function() return true end, GetFullName = function() return name end, GetAddress = function() return world_at end}
+end
 package.preload["UEHelpers"] = function()
     return {
         GetWorld = function()
@@ -46,7 +49,7 @@ check(total() - before >= 3, "a replay of the car moving is still seen")
 SLOW.moving = false
 -- a page found is kept: asked whether it is up, not searched for again
 local up = false
-local page = {IsValid = function() return true end, IsVisible = function() return up end,
+local page = {IsValid = function() return true end, GetFullName = function() return "photo" end, IsVisible = function() return up end,
               IsInViewport = function() return true end}
 FOUND = {WB_PhotomodePage_C = {page}}
 check(gp(30.0) == false, "found, not up")
@@ -98,7 +101,7 @@ FindFirstOf = nil
 -- the car setup page (issue #205): seen while it is open, not when the game only keeps it; no search while the car drives
 local sp = H._setup_page
 local open, active = true, true
-local fit = {IsValid = function() return true end, IsVisible = function() return open end,
+local fit = {IsValid = function() return true end, GetFullName = function() return "fit" end, IsVisible = function() return open end,
              IsInViewport = function() return true end, IsActivated = function() return active end}
 check(sp(200.0) == false and count("AcrCarSetupPage") == 1, "no setup page")
 check(sp(200.5) == false and count("AcrCarSetupPage") == 1, "not searched again at once")
@@ -118,7 +121,41 @@ SLOW.moving = false
 check(sp(270.0) == true, "standing again")
 fit.IsActivated = nil
 check(sp(271.0) == false, "a page that can't say it is active: the displays stay")
-FOUND = nil
+-- a page the game may have deleted is never asked again (issue #222): closed, another level, or another object in its memory
+fit.IsActivated = function() return active end
+check(sp(280.0) == true, "open again")
+active, FOUND = false, nil
+check(sp(280.5) == false, "closed")
+local touched = 0
+for _, f in ipairs({"IsValid", "IsVisible", "IsInViewport", "IsActivated", "GetFullName"}) do
+    local was = fit[f]
+    fit[f] = function() touched = touched + 1 return was() end
+end
+for i = 1, 40 do sp(281.0 + i * 0.3) end
+check(touched == 0, "closed: let go, asked nothing more: " .. touched)
+active, FOUND = true, {AcrCarSetupPage = {fit}}
+check(sp(300.0) == true, "found again by the next search")
+SLOW.moving, touched = true, 0
+sp(301.0)
+SLOW.moving, FOUND = false, nil
+check(sp(500.0) == false and touched == 0, "the start line's page, a stage later: not asked as the car stops")
+FOUND = {AcrCarSetupPage = {fit}}
+check(sp(510.0) == true, "up")
+FOUND, touched, world_at = nil, 0, 2                   -- (the same stage loaded again: its name is the same)
+check(sp(510.5) == false and touched == 0, "another level: forgotten without a question")
+FOUND = {AcrCarSetupPage = {fit}}
+check(sp(520.0) == true, "up")
+FOUND, touched = nil, 0
+fit.IsValid = function() return true end
+fit.GetFullName = function() return "something else" end
+fit.IsVisible = function() touched = touched + 1 return true end
+check(sp(520.5) == false and touched == 0, "another object in its place: not asked")
+FOUND = {WB_PhotomodePage_C = {page}}
+up = true
+check(gp(530.0) == true, "Photo Mode up")
+FOUND, touched, world_at = nil, 0, 3
+page.IsValid = function() touched = touched + 1 return true end
+check(gp(531.0) == false and touched == 0, "its page forgotten with the level too")
 
 -- drive.lua: the weather actor, not found, looked for once a second before the start, never once the clock runs
 searches = {}

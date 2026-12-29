@@ -245,7 +245,22 @@ end
 -- game offers, adding up to its total (the map can't be passed from Lua: probed 21 Nov 2026). Otherwise the game's own
 -- stays, and the answer says so.
 local function own_participant_data()
-    local want = UEHelpers.GetPlayerController().PlayerState.ParticipantId:ToString()
+    -- the race event's own list of who is in it. A search finds the race before's too (every one of the player's is called
+    -- LOCAL_PLAYER, and the game deletes the old one some moments into the menu): the tyres picked went to that one, "ok" said,
+    -- and the rally had the game's own (issue #184, winter tyres asked for in Monte Carlo; seen in the game 29 Dec 2026)
+    local pc = UEHelpers.GetPlayerController()
+    local want = pc.PlayerState.ParticipantId:ToString()
+    local okp, mine = pcall(function()
+        local ev = lib():GetRaceEvent(pc)
+        if not (ev and ev:IsValid()) then return nil end
+        local all = ev.Participants
+        for i = 1, #all do
+            local o = all[i]
+            if o and o:IsValid() and o.ID:ToString() == want then return o.RaceParticipantData end
+        end
+    end)
+    if okp and mine then return mine end
+    log("the race event doesn't say who drives it (%s): searched for", okp and "not in its list" or tostring(mine))
     for _, o in ipairs(FindAllOf("BC_RaceParticipant_C") or {}) do
         local ok, id = pcall(function() return o.ID:ToString() end)
         if ok and id == want then return o.RaceParticipantData end
@@ -279,8 +294,18 @@ local function chosen_tyres(wanted)
     for i = 1, ta.Count - given do scaled[rest[(i - 1) % #rest + 1].row] = scaled[rest[(i - 1) % #rest + 1].row] + 1 end
     m:ForEach(function(k, v) v:set(scaled[k:get().Row:ToString()] or 0) end)
     live("PlayerRaceConfigurationComponent"):ServerSetTiresAllocation(ta)
-    return nil
+    -- (read back from the race: what it really has, never "ok" for what it hasn't)
+    local now = own_participant_data()
+    local wrong = now == nil and "no participant" or nil
+    if now then
+        now.TiresAllocation.Compounds:ForEach(function(k, v)
+            local row, n = k:get().Row:ToString(), v:get()
+            if n ~= (scaled[row] or 0) then wrong = string.format("%s is %s, not %d", row, tostring(n), scaled[row] or 0) end
+        end)
+    end
+    return wrong and ("the tyres didn't take: " .. wrong) or nil
 end
+D._chosen_tyres = chosen_tyres                           -- (tests: test_mod_tyres.lua)
 
 -- The tyres picked for an event the app set up in the game's SAVE (the game closed at DRIVE: no in-game DRIVE to give
 -- them), put on as the game starts that rally (its START RALLY: the flow StartRaceEvent), as DRIVE puts them on: the

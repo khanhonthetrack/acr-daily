@@ -1,6 +1,7 @@
 """Settings and local files, in %APPDATA%\\ACR Daily."""
 import json
 import os
+import sys
 import threading
 
 # The server the app talks to: build.bat <url> writes it into _server.txt (bundled in the exe).
@@ -17,7 +18,22 @@ DEFAULT_SERVER = _default_server()
 
 # For development: ACR_DAILY_HOME = another folder for the settings (sign-in, queue, backups), ACR_DAILY_SERVER =
 # another server (e.g. a local `wrangler dev`), so a test never touches the real app's sign-in.
-DIR = os.environ.get('ACR_DAILY_HOME') or os.path.join(os.environ.get('APPDATA') or os.path.expanduser('~'), 'ACR Daily')
+# The unit tests never use the real folder, however they are started: one that forgot to point DIR elsewhere wrote over a
+# developer's own settings.json and its .bak, the sign-in with them (29 Dec 2026). (The app itself never loads unittest.)
+TESTING = 'unittest' in sys.modules and not getattr(sys, 'frozen', False)
+
+
+def _test_home():
+    import atexit
+    import shutil
+    import tempfile
+    d = tempfile.mkdtemp(prefix='acr-daily-tests-')
+    atexit.register(shutil.rmtree, d, True)
+    return d
+
+
+DIR = os.environ.get('ACR_DAILY_HOME') or os.path.join(
+    _test_home() if TESTING else os.environ.get('APPDATA') or os.path.expanduser('~'), 'ACR Daily')
 PENDING = os.path.join(DIR, 'pending.json')      # runs not sent yet (offline)
 RESULTS = os.path.join(DIR, 'results.jsonl')     # every run, kept locally
 ROUTES = os.path.join(DIR, 'routes')              # routes recorded in admin mode
