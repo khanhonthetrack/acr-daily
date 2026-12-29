@@ -2019,6 +2019,12 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       await env.DB.batch(moveOnStmts(env, ev, me.steam_id, entry.done, sts, now));
       return json(movedOn(sts, entry.done));
     }
+    // (a stage behind the entry whose time the stewards set: their word stands. The app looks once more, at its next start, for
+    // the result the game lost and sent the same DNF again 47 minutes after it was put right; event 959, 29 Dec 2026. Without
+    // their time such a DNF counts: "SS2 restarted after its finish")
+    const dno = Math.round(+b.no);
+    if (dno < entry.done && await env.DB.prepare(`SELECT 1 AS x FROM league_decisions WHERE event_id = ? AND steam_id = ?
+      AND op = 'time' AND stage_no = ? LIMIT 1`).bind(ev.id, me.steam_id, dno).first()) return json({ status: entry.status, done: entry.done });
     const reason = text(b.reason, 120) || 'retired';
     // (the car as it finished the stage, when the app read it there: kept for a DNF the stewards take back)
     const dmg = carDamage(b.damage, Math.round(+b.no));

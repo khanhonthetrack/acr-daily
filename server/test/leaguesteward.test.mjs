@@ -117,6 +117,31 @@ test('the stewards take a DNF back, retire an entry, and set a stage\'s time; ev
     ['retire', 3, 0, 'drove off the route'], ['reinstate', 3, 0, 'appeal upheld']]);
 });
 
+test("a stage's time set by the stewards: the app's old DNF of it, sent again, undoes nothing; a new stage's DNF counts", async () => {
+  const { env, id } = world();
+  const lost = { no: 1, reason: 'the game closed before saving its official result' };
+  await call(env, `/api/events/${id}/start`, BEN, { car: 'Skoda Fabia RS Rally2', at: NOW - 600000 });
+  await call(env, `/api/events/${id}/stage`, BEN, { no: 0, timeMs: 250000, penaltyMs: 0 });
+  await call(env, `/api/events/${id}/begin`, BEN, { no: 1, at: NOW - 300000 });
+  assert.equal((await call(env, `/api/events/${id}/dnf`, BEN, lost)).body.status, 'dnf');
+  await call(env, `/api/events/${id}/steward`, ANN, { steamId: BEN, op: 'time', stage: 2, timeMs: 160000, reason: 'the game lost it' });
+  assert.deepEqual((await call(env, `/api/events/${id}/dnf`, BEN, lost)).body, { status: 'running', done: 2 });
+  let e = await mine(env, id, BEN);
+  assert.deepEqual([e.status, e.done, e.totalMs, e.reason || null], ['running', 2, 410000, null]);
+  // the stage after it is the driver's own again
+  await call(env, `/api/events/${id}/begin`, BEN, { no: 2, at: NOW - 100000 });
+  assert.equal((await call(env, `/api/events/${id}/dnf`, BEN, { no: 2, reason: 'retired or left the stage' })).body.status, 'dnf');
+  e = await mine(env, id, BEN);
+  assert.deepEqual([e.status, e.done], ['dnf', 2]);
+});
+
+test('a counted stage restarted after its finish still ends the entry', async () => {
+  const { env, id } = world();
+  await call(env, `/api/events/${id}/start`, BEN, { car: 'Skoda Fabia RS Rally2', at: NOW - 600000 });
+  await call(env, `/api/events/${id}/stage`, BEN, { no: 0, timeMs: 250000, penaltyMs: 0 });
+  assert.equal((await call(env, `/api/events/${id}/dnf`, BEN, { no: 0, reason: "SS1 restarted after its finish: a restart doesn't count, the entry ends" })).body.status, 'dnf');
+});
+
 test('times go in order: a stage past the next one is refused', async () => {
   const { env, id } = world();
   await call(env, `/api/events/${id}/start`, BEN, { car: 'Skoda Fabia RS Rally2', at: NOW - 600000 });
