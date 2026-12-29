@@ -85,8 +85,9 @@ def verdict(ch, ms, resets=0):
 
 
 def LC_REMIXER(tests):
-    """The remixer version the tests are made with (the server's LC.remixer, in each test's remix)."""
-    return next((t['remix']['version'] for t in tests if t.get('remix')), '0.4.5')
+    """The remixer version the tests are made with (the server's LC.build, in each test's remix)."""
+    from . import remix
+    return next((t['remix']['version'] for t in tests if t.get('remix')), remix.INSTALLER)
 
 
 def is_lc(cid):
@@ -269,7 +270,7 @@ class Licences:
         from . import remix
         a, b = self.app, self.batch
         try:
-            cmd = remix.maker(LC_REMIXER(b['tests']), lambda f, w: b.update(f=f * 0.1, code=_('ACR Remixer')))
+            cmd = remix.fetch(LC_REMIXER(b['tests']), lambda f, w: b.update(f=f * 0.1, code=_('ACR Remixer')))
         except remix.RemixError as e:
             a.root.after(0, self._batch_end, _("ACR Remixer couldn't be fetched: %s") % e.detail)
             return
@@ -460,7 +461,7 @@ class Licences:
             self.progress = (f, what)
         try:
             self.phase = 'fetching'
-            cmd = remix.maker(rx['version'], prog)
+            cmd = remix.fetch(rx['version'], prog)
             self.phase = 'building'
             remix.build(rx, game, cmd, prog)
             pts, length = remix.route(rx['name'])

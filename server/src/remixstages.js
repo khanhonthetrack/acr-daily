@@ -2,9 +2,9 @@
 // licence test's road in (src/licences.js: a road written as pace notes, on the ground of one of these).
 //
 // Remixed stages in events, and REMIX, the daily on one, are gone (the user, 22 Dec 2026: "I want to remove its existence
-// (apart from necessary tools to build licence tests)"). An event made with some before keeps them to its end: its
-// stages stay routes (routes.remix, migration 0063), told to the app with what it makes them from (leaguesapi.js
-// eventOut, liverallies.js remixAhead). Nothing new takes one: isRemixed().
+// (apart from necessary tools to build licence tests)"; the last event with one ended on 28 Dec 2026, and the apps from 0.2.36 on
+// can't make one). Their stages stay routes (routes.remix, migration 0063) for the results and the runs driven on them.
+// Nothing new takes one: isRemixed().
 
 export const REMIX_LEVELS = [
   { level: 'WalesS4HafrenSouth', rally: 'Wales', name: 'Hafren South' },

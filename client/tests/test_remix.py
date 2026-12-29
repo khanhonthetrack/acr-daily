@@ -1,12 +1,12 @@
-"""remix.py: a stage ACR Remixer made (a licence test's, an older event's): its route in the game's coordinates, the
-remixer's program out of its window, the stage's calendar, the judge's start line."""
+"""remix.py: a stage ACR Remixer made (a licence test's): its route in the game's coordinates, the
+stages events had made taken off the PC, the stage's calendar, the judge's start line."""
 import json
 import os
 import shutil
-import struct
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
@@ -15,7 +15,7 @@ from acr_daily.judge import Judge  # noqa: E402
 from acr_daily.telemetry import Frame  # noqa: E402
 
 
-class Remix(unittest.TestCase):
+class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self._dir = settings.DIR
@@ -35,6 +35,8 @@ class Remix(unittest.TestCase):
         with open(os.path.join(d, remix.container(name) + '.stagegen.json'), 'w', encoding='utf-8') as f:
             json.dump({'display': 'Elatia · seed 418302 · 6.7 km'}, f)
 
+
+class Remix(Base):
     def test_route_in_the_games_coordinates(self):
         # (checked in the game 2 Dec 2026: the car on the start line of SG418302L6000Elatia at x 4359.5, z -3081.2,
         # 2 m from its layout's 11th point moved by the build's offset (6074.1, -261.2, 0))
@@ -54,25 +56,6 @@ class Remix(unittest.TestCase):
         self.assertEqual([float(m.group(i)) for i in (1, 2, 3)], [6074.1, -261.2, 0.0])
         self.assertEqual(remix.PROGRESS_RE.match('@progress 0.420 baking collision').groups(), ('0.420', 'baking collision'))
 
-    def test_the_backend_out_of_the_window(self):
-        # a small Windows program (one section) followed by a PyInstaller archive and its cookie, inside other bytes
-        sec_raw, sec_size = 0x200, 0x100
-        pe = bytearray(0x300)
-        pe[0:2] = b'MZ'
-        struct.pack_into('<I', pe, 0x3c, 0x80)
-        pe[0x80:0x84] = b'PE\0\0'
-        struct.pack_into('<H', pe, 0x80 + 6, 1)           # sections
-        struct.pack_into('<H', pe, 0x80 + 20, 0xe0)       # optional header
-        sec = 0x80 + 24 + 0xe0
-        struct.pack_into('<II', pe, sec + 16, sec_size, sec_raw)
-        archive = b'A' * 500
-        cookie = struct.pack('!8sIIii64s', b'MEI\x0c\x0b\x0a\x0b\x0e', len(archive) + 88, 0, 0, 312, b'python313.dll')
-        exe = bytes(pe) + archive + cookie
-        window = b'MZ' + b'\x00' * 1000 + exe + b'rust window data after it' * 10
-        self.assertEqual(remix.unpack_backend(window), exe)
-        with self.assertRaises(remix.RemixError):
-            remix.unpack_backend(b'no program here')
-
     def test_one_command_line_of_ones_own(self):
         os.environ['ACR_DAILY_REMIXER'] = 'python -m stagegen.cli'
         try:
@@ -80,48 +63,77 @@ class Remix(unittest.TestCase):
         finally:
             del os.environ['ACR_DAILY_REMIXER']
         self.assertIsNone(remix.backend('0.4.3'), "never the remixer window's own copy: its version can't be told")
-        self.assertIn('0.4.3', remix.VERSIONS)
-        self.assertEqual(len(remix.VERSIONS['0.4.3']['sha256']), 64)
+
+    def test_one_build_and_the_word_an_older_server_asks_for(self):
+        """The licences' one, which puts them in too. acrd.11 is named, never fetched: a server from before 29 Dec 2026 shows
+        three shared mods (JAnVi's, Touquet, Ouninpohja) only to an app that names it."""
+        self.assertEqual(sorted(remix._BUILT_IN), [remix.INSTALLER])
+        self.assertIn('0.4.5-acrd.11', remix.known().split(','))
+        self.assertIn(remix.INSTALLER, remix.known().split(','))
+        with self.assertRaises(remix.RemixError):
+            remix.fetch('0.4.5-acrd.11')
 
 
-class AnyEvent(Remix):
-    """An organizer's remixed stage (server src/remixstages.js), known by its stage id alone."""
+class EventsGone(Base):
+    """The stages events had ACR Remixer make, taken off the PC (drop_events); the licences' stay."""
 
-    def test_the_recipe_from_the_stage_id(self):
-        self.assertEqual(remix.spec_of('SG418302L6000ElatiaFullForward'),
-                         {'level': 'GreeceS3Elatia', 'seed': 418302, 'length': 6000, 'name': 'SG418302L6000Elatia',
-                          'version': remix.DEFAULT_VERSION})
-        self.assertEqual(remix.spec_of('SG123456L4000HafrenSouthFullForward', {'version': '0.5.0'})['version'], '0.5.0')
-        self.assertIsNone(remix.spec_of('WelesS4HafrenSouthFullForward'))
-        self.assertIsNone(remix.spec_of('SGCab12HafrenSouthFullForward'), 'a share-code stage: not one an event names')
-        self.assertIsNone(remix.spec_of(None))
+    def setUp(self):
+        super().setUp()
+        self.game = os.path.join(self.tmp, 'game')
+        os.makedirs(remix.mods(self.game))
+        for p in (mock.patch('acr_daily.saveslot.game_running', return_value=False), mock.patch.object(remix, 'save_guard'),
+                  mock.patch('acr_daily.saveslot.read_save', side_effect=OSError)):
+            self.guard = p.start()
+            self.addCleanup(p.stop)
+        for n in ('SG418302L6000Elatia', 'SGN3FBC50FHafrenSouth'):
+            self._build(n, [[0, 0, 0]] * 12, [0, 0, 0])
+            for x in ('.utoc', '.ucas', '.pak', '.stagegen.json'):
+                open(os.path.join(remix.mods(self.game), remix.container(n) + x), 'w').close()
+            remix.mark_installed(n, when=1000.0)
+        # (one made and never put in; a program only those used; somebody's own remixed stage, not the app's)
+        self._build('SG7L4000Munster', [[0, 0, 0]] * 12, [0, 0, 0])
+        for v in ('0.4.3', '0.4.5-acrd.17', '0.4.5-acrd.19'):
+            os.makedirs(os.path.join(remix.work_dir(), 'bin', v))
+        self.program = os.path.join(remix.work_dir(), 'bin', remix.INSTALLER, 'stagegen-backend.exe')
+        open(self.program, 'w').close()
+        open(os.path.join(remix.mods(self.game), remix.container('SG55L5000Elatia') + '.utoc'), 'w').close()
 
-    def test_the_judge_gets_the_route_start_and_the_games_name_once_made(self):
-        self.assertEqual(remix.judge_extras('SG418302L6000ElatiaFullForward'), {}, 'not made yet: nothing')
-        self._build('SG418302L6000Elatia', [[i * 10.0, 0.0, 0.0] for i in range(30)], [100.0, -50.0, 0.0])
-        x = remix.judge_extras('SG418302L6000ElatiaFullForward', 'Greece')
-        self.assertTrue(x['anchorStart'])
-        self.assertEqual(x['route'][0], [100.0, -50.0])
-        self.assertEqual(x['trackAlias'], 'Greece Elatia · seed 418302 · 6.')
-        self.assertEqual(remix.game_name('SG418302L6000Elatia'), 'Greece Elatia · seed 418302 · 6.', 'its rally from its stage')
-        # the judge knows it by that name, though the event's track is ACR DAILY's own
-        ch = dict(x, id='league:1:0', track='Greece Elatia · remix 418302 · 6.0 km', car='Lancia Stratos HF', penaltyMs=0)
-        j = Judge(ch, clock=lambda: 0.0)
-        j.feed(_f(100.0, -48.0, 0, 0.0))
-        self.assertEqual(j.state, 'armed', j.message)
-        self.assertEqual(j.ch['track'], 'Greece Elatia · remix 418302 · 6.0 km', 'sent back as the server named it')
+    def left(self):
+        return sorted(os.listdir(remix.mods(self.game))), sorted(os.listdir(remix.work_dir())), sorted(
+            os.listdir(os.path.join(remix.work_dir(), 'bin')))
 
-    def test_needed_until_made_and_in_the_game(self):
-        game = os.path.join(self.tmp, 'game')
-        os.makedirs(os.path.join(game, 'acr', 'Content', 'Paks', '~mods'))
-        ids = ['SG418302L6000ElatiaFullForward', 'WelesS4HafrenSouthFullForward', 'SG418302L6000ElatiaFullForward']
-        self.assertEqual([x['name'] for x in remix.needed(ids, game)], ['SG418302L6000Elatia'])
-        self._build('SG418302L6000Elatia', [[0, 0, 0]] * 12, [0, 0, 0])
-        open(os.path.join(game, 'acr', 'Content', 'Paks', '~mods', remix.container('SG418302L6000Elatia') + '.utoc'), 'w').close()
-        from unittest import mock
-        with mock.patch('acr_daily.saveslot.game_started_at', return_value=None):   # (not this PC's own game, if open)
-            self.assertEqual(remix.needed(ids, game), [], 'made and in the game (no game running)')
+    def test_off_the_pc_and_the_licences_stay(self):
+        self.assertEqual(remix.drop_events(self.game), ['SG418302L6000Elatia'])
+        mods, made, programs = self.left()
+        self.assertEqual({x.split('_')[0] for x in mods}, {'pakchunk99-SGN3FBC50FHafrenSouth', 'pakchunk99-SG55L5000Elatia'})
+        self.assertEqual([x for x in made if x.startswith('SG')], ['SGN3FBC50FHafrenSouth'])
+        self.assertEqual(programs, ['0.4.5-acrd.19'])
+        self.assertIsNone(remix.installed_at('SG418302L6000Elatia'))
+        self.assertEqual(remix.installed_at('SGN3FBC50FHafrenSouth'), 1000.0)
+        self.assertEqual(remix.drop_events(self.game), [], 'once')
 
+    def test_in_the_game_until_its_menu_can_be_written_again(self):
+        """Offline, without the program that writes the menu tables: a stage they name with its files gone crashes the game."""
+        os.remove(self.program)
+        self.assertEqual(remix.drop_events(self.game), [])
+        self.assertTrue(remix.installed(self.game, 'SG418302L6000Elatia'))
+        self.assertTrue(remix.built('SG418302L6000Elatia'))
+        self.assertFalse(os.path.isdir(os.path.join(remix.work_dir(), 'SG7L4000Munster')), 'never in the game: gone')
+        open(self.program, 'w').close()
+        self.assertEqual(remix.drop_events(self.game), ['SG418302L6000Elatia'])
+
+    def test_not_with_the_game_open_nor_in_a_rally_on_one(self):
+        before = self.left()
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True):
+            self.assertEqual(remix.drop_events(self.game), [])
+        self.assertEqual(remix.drop_events(None), [])
+        w = {'in_progress': True, 'stages': [{'stage': 'SG418302L6000ElatiaFullForward'}]}
+        with mock.patch('acr_daily.saveslot.read_save', return_value=b''), mock.patch.object(rallyweekend, 'read_weekend', return_value=w):
+            self.assertEqual(remix.drop_events(self.game), [])
+        self.assertEqual(self.left(), before)
+
+
+class Installed(Base):
     def test_the_install_time_outlives_the_apps_settings(self):
         # (3 Dec 2026, Osiek: the app's copy of the settings, loaded as it starts and saved whole on any change, wrote
         # over the install time; DRIVE then closed the game for the stage on every press)
@@ -129,19 +141,9 @@ class AnyEvent(Remix):
         remix.mark_installed('SG418302L6000Elatia', when=1000.0)
         settings.save(app_s)                             # any setting changed in the app afterwards
         self.assertEqual(remix.installed_at('SG418302L6000Elatia'), 1000.0)
-        game = os.path.join(self.tmp, 'game')
-        os.makedirs(os.path.join(game, 'acr', 'Content', 'Paks', '~mods'))
-        self._build('SG418302L6000Elatia', [[0, 0, 0]] * 12, [0, 0, 0])
-        open(os.path.join(game, 'acr', 'Content', 'Paks', '~mods', remix.container('SG418302L6000Elatia') + '.utoc'), 'w').close()
-        from unittest import mock
-        with mock.patch('acr_daily.saveslot.game_started_at', return_value=2000.0):
-            self.assertEqual(remix.needed(['SG418302L6000ElatiaFullForward'], game), [], 'a game started after it has it')
-        with mock.patch('acr_daily.saveslot.game_started_at', return_value=500.0):
-            self.assertEqual(len(remix.needed(['SG418302L6000ElatiaFullForward'], game)), 1, 'one started before: not yet')
         import time
         remix.mark_installed('SG418302L6000Elatia', when=time.time() + 80000)    # (while the PC's clock was a day ahead)
-        with mock.patch('acr_daily.saveslot.game_started_at', return_value=2000.0):
-            self.assertEqual(remix.needed(['SG418302L6000ElatiaFullForward'], game), [], 'dated tomorrow: in the game')
+        self.assertEqual(remix.installed_at('SG418302L6000Elatia'), 0.0, 'dated tomorrow: in the game before any now running')
 
     def test_the_old_record_in_settings_is_read_once(self):
         s = settings.load()

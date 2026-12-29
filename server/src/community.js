@@ -542,10 +542,9 @@ const JANVI_DEMO = {
   kind: 'track',
   // (13 Dec 2026: its packages are versioned, which ACR Remixer can't read: with it in the game every REMIX and licence
   // stage failed to build. From acrd.11 the remixer leaves them out (its stages reach the remixer's menu tables through
-  // the app's own stage list, made with Sando's tools, which read them): only to an app that has acrd.11.)
+  // the app's own stage list, made with Sando's tools, which read them): 0.2.15 is the first app with it.)
   minApp: '0.2.15',
   eventsApp: OPEN_LIST_APP,
-  minRemixer: '0.4.5-acrd.11',                  // (acrd.12 apps list acrd.11 too: remix.VERSIONS keeps every one)
   name: 'JAnVi Stages (demo)',
   subtitle: 'JAnVi Sim Tech · 12 stages of 1.5 km · Portugal, Sardinia, France, Finland · demo',
   description: 'Rally stages from real places, built from open map and terrain data: Fafe (Portugal), Bassacutena '
@@ -699,7 +698,6 @@ const balti = (id, name, subtitle, about, place, page, data, stages, zip, files)
   kind: 'track',
   minApp: MAPS22_APP,                          // (the first app that puts their data layers together: stagelist.TABLES)
   eventsApp: MAPS22_APP,
-  minRemixer: '0.4.5-acrd.11',                 // (its packages are versioned, as JAnVi's)
   name,
   subtitle: `Balti Racing · ${subtitle}`,
   description: `${about} In the game it is under World: ${place}, in Free Practice and Rally Weekend (the app adds its `
@@ -757,7 +755,6 @@ const LARI_LAUKAA = {
   kind: 'track',
   minApp: MAPS22_APP,                          // (the first app that adds its Rally Weekend)
   eventsApp: MAPS22_APP,
-  minRemixer: '0.4.5-acrd.11',
   name: 'Laukaa',
   subtitle: 'Lari Hoppula · 18.2 km · gravel · Finland',
   description: 'Rally Finland\'s Laukaa: 18 km of fast gravel through forest and fields, made from Finland\'s open laser '
@@ -1406,17 +1403,15 @@ export const COMMUNITY_MENU_NAMES = Object.fromEntries(ITEMS.flatMap((it) => (it
  *  `testOnly` goes only to a test build (test: the app asking is one, a four-part version: src/voids.js testBuild);
  *  an item with `minApp` only to a test build or an app of that version or newer (app: its version, null when
  *  unknown); `tools` (the stage makers an item's `exporter` names) go with the items that need them. An item `off`
- *  goes to no app; one with `minRemixer` only to an app that can fetch that ACR Remixer (remixers: the versions its
- *  X-ACR-Remixers header names), test builds too: an older one fails with the item in the game (JAnVi's). */
-export function catalog(siteUrl = '', { test = false, app = null, remixers = null, mine = [] } = {}) {
+ *  goes to no app. */
+export function catalog(siteUrl = '', { test = false, app = null, mine = [] } = {}) {
   const newEnough = (it) => !it.minApp || test || (app != null && !olderThan(app, it.minApp));
-  const remixerOk = (it) => !it.minRemixer || (Array.isArray(remixers) && remixers.includes(it.minRemixer));
   const out = {
     categories: COMMUNITY.map((c) => ({
       id: c.id,
       name: c.name,
-      items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it) && remixerOk(it))
-        .map(({ minApp, minRemixer, eventsApp, off, changes, carIds, ...it }) => ({ ...it,
+      items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it))
+        .map(({ minApp, eventsApp, off, changes, carIds, ...it }) => ({ ...it,
           ...(c.id === 'tracks' ? { countries: countriesOf(it) || undefined } : {}),
           image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),

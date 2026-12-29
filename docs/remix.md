@@ -6,8 +6,10 @@ PC, from the player's own copy of the game: nothing of the game's is downloaded 
 for the licence tests (see [career.md](career.md)).
 
 Remixed stages in events, REMIX (the hardcore daily on one) and the `/remixer` page of best-scored stages were removed on
-22 December 2026. Nothing new can take a remixed stage (`server/src/remixstages.js`). An event made with some before keeps
-them until it ends: the app still builds them (`client/acr_daily/remixui.py`).
+22 December 2026. Nothing new can take a remixed stage (`server/src/remixstages.js`). The last event with
+one ended on 28 December 2026, so from app 0.2.36 on the app can't make one any more, and takes the ones it had put in the
+game off the PC (`remix.drop_events`). Their results and routes stay on the website. The app has one build of the
+remixer (`remix.VERSIONS`), the one the licences are made with; the older ones were dropped on 29 December 2026.
 
 ## ACR Daily's build of the remixer
 
@@ -23,8 +25,6 @@ in [remixer/ACRDAILY.md](../remixer/ACRDAILY.md).
   `/api/remixers`, downloading each from this repository's releases and checking its size and SHA-256. A new remixer
   reaches players without an app update.
 - The server decides which version builds the licence tests (`LC.build` in `server/src/licences.js`).
-- A version that only makes the same stages faster is used in the older one's place (`remix.MADE_BY`): the stages stay
-  the older version's, so nobody builds one again. 0.4.5-acrd.17 does that for acrd.15 and acrd.16.
 - BUILD ALL makes up to three stages at once, as many as the PC's threads and free memory allow (`remix.at_once`).
 - Licence stages stay installed, all 75 if a player builds them (`remix.LC_KEEP`, about 90 GB). Their big files are only in
   the game's `~mods`; the app keeps each one's layout and offset (`remix._once`). ✕ in the launcher's DOWNLOADS takes a

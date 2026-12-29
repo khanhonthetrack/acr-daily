@@ -2046,10 +2046,9 @@ async function route(req, env, ctx, L) {
     // the app's COMMUNITY page (src/community.js): other tools' stages only to an app that installs them (minApp)
     if (path === '/api/community') {
       const app = appVersionOf(req);
-      const remixers = String(req.headers.get('X-ACR-Remixers') || '').split(',').map((x) => x.trim()).filter(Boolean);
       // (signed in: the mods I sent that aren't up yet, for me alone: I drive them first, src/mods.js)
       const me = bearerToken(req) ? await playerFrom(req, env) : null;
-      return json({ ...catalog(env.SITE_URL || '', { test: testBuild(app), app, remixers, mine: me ? await testItems(env, me) : [] }), ratings: await ratings(env, me) });
+      return json({ ...catalog(env.SITE_URL || '', { test: testBuild(app), app, mine: me ? await testItems(env, me) : [] }), ratings: await ratings(env, me) });
     }
     if (path === '/api/stats') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(qDate) || ![1, 2].includes(qSlot) || qDate > dayOf(Date.now())) return err('bad date or slot');

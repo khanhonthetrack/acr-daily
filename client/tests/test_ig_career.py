@@ -263,22 +263,6 @@ class Career(unittest.TestCase):
             lc._batch('G')
             self.assertEqual(order, [], 'stopped: none started')
 
-    def test_a_faster_remixer_that_makes_the_same_stages(self):
-        """acrd.17 makes acrd.15's stages, file for file: used for them, and they stay acrd.15's (nobody makes one again)."""
-        with mock.patch.object(remix, 'fetch', side_effect=lambda v, p=None: [v]):
-            self.assertEqual(remix.maker('0.4.5-acrd.15'), ['0.4.5-acrd.17'])
-            self.assertEqual(remix.maker('0.4.3'), ['0.4.3'], "the upstream's: another stage")
-
-        def offline(v, p=None):
-            if v == '0.4.5-acrd.17':
-                raise remix.RemixError('backend', 'no network')
-            return [v]
-        with mock.patch.object(remix, 'fetch', side_effect=offline):
-            self.assertEqual(remix.maker('0.4.5-acrd.15'), ['0.4.5-acrd.15'], 'its own, here already')
-        for old, new in remix.MADE_BY.items():
-            self.assertIn(old, remix.VERSIONS)
-            self.assertIn(new, remix.VERSIONS)
-
     def test_built_from_the_launcher_the_game_is_left_to_the_player(self):
         """Never closed on a driver, who may be on a stage: they go in once it is closed; not started after."""
         from acr_daily import saveslot
@@ -312,24 +296,19 @@ class Career(unittest.TestCase):
                 self.assertEqual(remix.at_once(), want, (cpus, free))
         self.assertGreater(remix.free_gb(), 0)
 
-    def test_licence_stages_kept_apart_from_remixs(self):
+    def test_all_licence_stages_kept_an_events_never(self):
         older = ['SGN1A', 'SG2B', 'SGN3C', 'SG4D', 'SG5E']
-        self.assertEqual(remix._gone('SG9Z', older), ['SG5E'], "REMIX's: three kept; the licences' not counted")
-        self.assertEqual(remix._gone('SGN9Z', older), [], "a licence's: all five kept, REMIX's untouched")
+        self.assertEqual(remix._gone('SGN9Z', older), ['SG2B', 'SG4D', 'SG5E'], "the licences' kept, what an event had made not")
         # (the user, 16 Dec 2026: "fix so that i can store all licence stages": 15 before)
         many = ['SGN%02d' % i for i in range(80)]
         self.assertEqual(remix._gone('SGN99', many[:74]), [])
         self.assertEqual(remix._gone('SGN99', many), many[74:], 'past 75: the oldest, of tests that are no more')
         new = ['SGNX%02d' % i for i in range(15)]
         self.assertEqual(remix._gone(new[0], many[:60], kept=new[1:]), [])
-        self.assertEqual(remix._gone('SG9Z', older, kept=['SGN7A']), ['SG5E'], "a licence's kept: REMIX's not pushed")
 
     def test_the_remixer_builds_a_road_from_notes(self):
         self.assertEqual(remix.build_args({'level': 'WalesS4HafrenSouth', 'notes': '100  R1 80 L1'}),
                          ['build', '--level', 'WalesS4HafrenSouth', '--pacenotes', '100 R1 80 L1'])
-        self.assertEqual(remix.build_args({'level': 'GreeceS3Elatia', 'seed': 418302, 'length': 6000}),
-                         ['build', '--level', 'GreeceS3Elatia', '--length', '6000', '--seed', '418302'])
-        self.assertIn('0.4.5', remix.VERSIONS)
 
     def test_the_timer_knows_a_licence_stage(self):
         from acr_daily import ttui

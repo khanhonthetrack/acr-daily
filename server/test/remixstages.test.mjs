@@ -1,5 +1,5 @@
 // Remixed stages are gone (src/remixstages.js; the user, 22 Dec 2026): nothing new takes one; an event made with some
-// before keeps them, with what the app makes them from. On a real SQLite (schema.sql) through the D1 stand-in.
+// before keeps them for its results. On a real SQLite (schema.sql) through the D1 stand-in.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { REMIX_LEVELS, isRemixed, levelOf } from '../src/remixstages.js';
@@ -50,7 +50,7 @@ test('no new event, 1V1 or cup takes one, and says so; none in the catalog or a 
   assert.deepEqual(await rallyPool(f.env, 'Greece'), []);
 });
 
-test('an event made with one before keeps it, with what the app makes it from', async () => {
+test('an event made with one before keeps it for its results; nothing more to make it from', async () => {
   const f = world();
   const id = (await call(f, '/api/rallies', BEN, form({ track: 'Wales Afon Biga' }))).body.id;
   assert.ok(id);
@@ -60,8 +60,7 @@ test('an event made with one before keeps it, with what the app makes it from', 
   const got = (await call(f, `/api/events/${id}`, BEN)).body;
   const st = (got.event || got).stages;
   assert.equal(st[1].stageId, 'SG418302L6000ElatiaFullForward');
-  assert.deepEqual(st[1].remix, SPEC);
-  assert.equal(st[0].remix, undefined);
+  assert.equal(st[1].remix, undefined);
 });
 
 test('a database without routes.remix yet (its migration not applied): the routes as before, nothing broken', async () => {

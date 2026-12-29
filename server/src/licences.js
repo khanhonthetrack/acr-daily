@@ -64,37 +64,17 @@ export const LC = {
   // 2026 (remixer/ in the repository: the upstream's synthetic-stage fixes after 0.4.5, and ours); each test's stage is
   // sent again by the first app that makes it with this one (lc_stages.remixer)
   remixer: '0.4.5-acrd.1',
-  // ...and the one an app that can fetch it makes them with (its X-ACR-Remixers): 0.4.5-acrd.3 (12 Dec 2026) puts the
-  // level's start and finish lines on the test's own first and last pieces (with acrd.1 the clock never started on
-  // Bollene, Elatia and Vargasen, and Bollene, Elatia, Saverne and Fredriksberg never finished). Its road and timed
-  // section are acrd.1's (only those lines move), so the stages kept under `remixer` stay right for both.
-  // (acrd.4: the finish on a short last piece too: Fredriksberg's ended mid-road)
-  // (acrd.5: the splits on the generated road too: some tests took no finish)
-  // (acrd.6: the generated stages' ground: no floating plants and rocks, no grass over the road)
-  // (acrd.7: a forest around the generated road, and the start and finish gantries over their lines)
-  // (acrd.8: no parked cars or marshals on the road at a moved finish, Elatia's stop control)
-  // (acrd.9: the finish arch over the line the clock stops at, Saverne's stood 60 m after it)
-  // (acrd.10: Saverne's finish arch, its gantry known by its class: no arch at its finish before)
-  // (acrd.11: a mod's versioned packages left out: with JAnVi's stages in the game every build failed)
-  // (acrd.12: a remixed stage's splits in order; the licence tests' as before)
-  // (acrd.13: a licence test's start and finish lines at the ends of its section: timed start to finish)
-  // (acrd.14: the stop control after the moved finish: Elatia's tests never ended, Bollene's ended on the line; the
-  // surrounding ground's coarse LODs kept under the road: on Elatia's start the car drove under a grid of ground)
-  // (acrd.15: room to stop after the finish on Fredriksberg: its last piece, 59 m, ended the stage 9 m after the line;
-  // the others' stages as acrd.14's. 14 Dec 2026: Club to World driven start to stop on acrd.14, Fredriksberg's on .15)
-  // (acrd.18, 16 Dec 2026, the user on Club 1: "levitating signs in the air, levitating rocks", "underworld hole bug",
-  // "a mashup of road and grass": the ground as it is drawn put right on every test; its lines as acrd.15's,
-  // so the boards go on, no time taken off. Club and National 1-5 driven start to stop, the rest not yet)
-  // (acrd.19, the same day: no net on the banks, no deep trench beside the road. All 75 built with it, 13 of them driven
-  // to the finish, the others on the builds just before it; World 15's test car left the road at 2,050 m, not explained)
+  // (only the key lc_stages keeps them under since: no app makes one with it. Its roads and sections are LC.build's)
+  // ...and the one the apps make them with, the only one they know (client remix.VERSIONS): acrd.19, 16 Dec 2026. All 75 built with
+  // it, 13 of them driven to the finish, the others on the builds just before it. What each earlier one put right:
+  // remixer/ACRDAILY.md.
   build: '0.4.5-acrd.19',
-  // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
-  // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
-  older: ['0.4.5-acrd.18', '0.4.5-acrd.15', '0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
-    '0.4.5-acrd.5'],
+  // builds before it that an app may know instead, newest first: none (29 Dec 2026: the oldest app whose runs are taken, 0.2.35, has
+  // LC.build). After a new LC.build, the one before it goes here until every app has the new one.
+  older: [],
   // the builds whose stages are timed start to finish (their lines at the section's ends): only an app making the
   // tests with one of these drives them (stageTimed), the others see them coming soon
-  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15', '0.4.5-acrd.18', '0.4.5-acrd.19'],
+  stageTimed: ['0.4.5-acrd.19'],
   launchMs: 2500,               // the standing start's cost on the model's flying-start time (an estimate)
   lineM: 20,                    // the start line 10 m before the section, the finish line 10 m after it
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open

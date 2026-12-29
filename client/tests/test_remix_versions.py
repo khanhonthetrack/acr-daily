@@ -25,14 +25,12 @@ class Versions(unittest.TestCase):
         return d
 
     def test_a_build_is_its_versions(self):
-        self.made('SG1L5000Elatia', None)                    # (before the version was kept: 0.4.3 or 0.4.5)
+        self.made('SG1L5000Elatia', None)                    # (before the version was kept: some older one's)
         self.assertTrue(remix.built('SG1L5000Elatia'))
-        self.assertTrue(remix.built('SG1L5000Elatia', '0.4.3'))
-        self.assertTrue(remix.built('SG1L5000Elatia', '0.4.5'))
         self.assertIsNone(remix.built('SG1L5000Elatia', '0.4.5-acrd.1'))
         self.made('SG1L5000Elatia', '0.4.5-acrd.1')
         self.assertTrue(remix.built('SG1L5000Elatia', '0.4.5-acrd.1'))
-        self.assertIsNone(remix.built('SG1L5000Elatia', '0.4.3'))
+        self.assertIsNone(remix.built('SG1L5000Elatia', '0.4.5-acrd.5'))
 
     def test_made_again_it_goes_into_the_game_again(self):
         game = tempfile.mkdtemp()
@@ -40,7 +38,7 @@ class Versions(unittest.TestCase):
         name = 'SG1L5000Elatia'
         open(os.path.join(remix.mods(game), remix.container(name) + '.utoc'), 'w').close()
         self.assertTrue(remix.installed(game, name))
-        self.made(name, None)
+        self.made(name, '0.4.5-acrd.5')
 
         def run(cmd, args, progress=None, **_k):
             out = args[args.index('--out') + 1]
@@ -51,9 +49,9 @@ class Versions(unittest.TestCase):
                 json.dump({'preview': [[i, 0] for i in range(20)]}, f)
             return ['placed at offset (1.0, 2.0, 3.0) m']
         with mock.patch.object(remix, '_run', side_effect=run) as r:
-            remix.build({'name': name, 'level': 'GreeceS3Elatia', 'seed': 1, 'length': 5000, 'version': '0.4.5'}, game, ['x'])
+            remix.build({'name': name, 'level': 'GreeceS3Elatia', 'notes': '100 R1', 'version': '0.4.5-acrd.5'}, game, ['x'])
             r.assert_not_called()                             # (made already by that version)
-            remix.build({'name': name, 'level': 'GreeceS3Elatia', 'seed': 1, 'length': 5000, 'version': '0.4.5-acrd.1'}, game, ['x'])
+            remix.build({'name': name, 'level': 'GreeceS3Elatia', 'notes': '100 R1', 'version': '0.4.5-acrd.1'}, game, ['x'])
             r.assert_called_once()
         self.assertTrue(remix.built(name, '0.4.5-acrd.1'))
         self.assertFalse(remix.installed(game, name), 'the game\'s copy is the older build')
@@ -267,10 +265,11 @@ class LearnedVersions(unittest.TestCase):
             '0.4.5-acrd.94': self.item('0.4.5-acrd.94', size=12),
             '0.4.5-acrd.95': self.item('0.4.5-acrd.95', bare=False),
             '9.9.9': self.item('9.9.9'),
-            '0.4.5-acrd.1': self.item('0.4.5-acrd.1', sha256='b' * 64),    # (built in: never replaced)
+            remix.INSTALLER: self.item(remix.INSTALLER, sha256='b' * 64),    # (built in: never replaced)
+            '0.4.5-acrd.18': self.item('0.4.5-acrd.18'),                  # (an older one: a server from before lists them)
         }
         self.assertEqual(remix.learn({'installer': '0.4.5-acrd.90', 'versions': bad}), [])
-        self.assertEqual(remix.VERSIONS['0.4.5-acrd.1'], self.saved[0]['0.4.5-acrd.1'])
+        self.assertEqual(remix.VERSIONS, self.saved[0])
         self.assertEqual(remix.INSTALLER, self.saved[1])
 
     def test_an_older_installer_is_not_taken_and_nothing_raises(self):

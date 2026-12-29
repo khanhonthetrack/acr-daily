@@ -40,7 +40,7 @@ test("the licences' words in the app's language, the names the app matches by as
 });
 
 test("the COMMUNITY cards' subtitle and description in the app's language; names, stages and terms as they are", async () => {
-  const body = catalog('', { test: true, remixers: ['0.4.5-acrd.12'] });
+  const body = catalog('', { test: true });
   const before = JSON.parse(JSON.stringify(body));
   const out = await (await localized(res(body), 'fr', req('/api/community', 'fr'))).json();
   const a = before.categories[0].items, b = out.categories[0].items;

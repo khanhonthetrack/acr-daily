@@ -50,13 +50,13 @@ class InstallAll(unittest.TestCase):
         remix.install_all(new, self.game, ['m'], lambda *a: said.append(a))
         self.assertEqual([a[0] for a in self.runs], ['tables'], 'the tables once, not 30 times')
         self.assertIn('--force', self.runs[0])
-        want = sorted([remix.container(n) + e for n in new + ['SG1L4000Elatia'] for e in EXTS + ('.layout.json',)] + ['someone-elses.utoc'])
+        want = sorted([remix.container(n) + e for n in new for e in EXTS + ('.layout.json',)] + ['someone-elses.utoc'])
         self.assertEqual(self.there(), want)
         self.assertEqual([said[0][:2], said[-1]], [(1, 15), (15, 15, 1.0)])
         st = remix._state()[1]
-        self.assertEqual(sorted(st['installed']), sorted(new + ['SG1L4000Elatia']))
+        self.assertEqual(sorted(st['installed']), sorted(new))
         self.assertTrue(all(remix.installed_at(n) for n in new))
-        self.assertFalse(any(os.path.isdir(os.path.join(remix.work_dir(), n)) for n in old), 'their builds too')
+        self.assertFalse(any(os.path.isdir(os.path.join(remix.work_dir(), n)) for n in old + ['SG1L4000Elatia']), 'their builds too')
 
     def test_the_ones_there_are_not_copied_again_unless_made_again(self):
         for n in ('SGNA1', 'SGNA2'):
@@ -78,19 +78,15 @@ class InstallAll(unittest.TestCase):
         """The user, 16 Dec 2026: "fix so that i can store all licence stages", "make sure that players dont get downloaded
         twice": the big files in the game alone, and nobody makes a stage again."""
         names = ['SGN%d%02d' % (lic, i) for lic in range(5) for i in range(15)]
-        self.made('SG1L4000Elatia')
-        remix.install_all(['SG1L4000Elatia'], self.game, ['m'])
         for lic in range(5):
             for n in names[lic * 15:lic * 15 + 15]:
                 self.made(n)
             remix.install_all(names[lic * 15:lic * 15 + 15], self.game, ['m'])
-        self.assertEqual(sum(f.endswith('.ucas') for f in self.there()), 76)
+        self.assertEqual(sum(f.endswith('.ucas') for f in self.there()), 75)
         for n in names:
             d = os.path.join(remix.work_dir(), n)
             self.assertEqual(sorted(os.listdir(d)), sorted([remix.IN_GAME, remix.container(n) + '.stagegen.json', 'layout.json', 'offset.json']))
             self.assertEqual(remix.built(n), d)
-        self.assertTrue(os.path.isfile(os.path.join(remix.work_dir(), 'SG1L4000Elatia', remix.container('SG1L4000Elatia') + '.ucas')),
-                        "an event's: as before")
         remix.install_all(names[:15], self.game, ['m'])                # (put in again: nothing to copy, no error)
         os.remove(os.path.join(remix.mods(self.game), remix.container(names[3]) + '.utoc'))
         self.assertIsNone(remix.built(names[3]), 'taken out of the game by hand: to be made again')
@@ -182,7 +178,6 @@ class InstallAll(unittest.TestCase):
     def test_one_download_builds_and_puts_in(self):
         # (the version the server's licences are made with, LC.build: acrd.19 since 16 Dec 2026, its own maker)
         self.assertEqual(remix.INSTALLER, '0.4.5-acrd.19')
-        self.assertNotIn(remix.INSTALLER, remix.MADE_BY)
         os.makedirs(remix.work_dir(), exist_ok=True)
         open(os.path.join(remix.mods(self.game), remix.REMIXER_TABLES + '.utoc'), 'w').close()
         remix._put({'installed': [], 'at': {}, remix.TABLES_BY: '0.4.5-acrd.16', remix.TABLES_FROM: remix.FROM_LIST})

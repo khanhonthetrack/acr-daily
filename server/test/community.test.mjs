@@ -160,10 +160,10 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
   assert.deepEqual(testIds, ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
-    'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy',
+    'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy', 'janvi-demo', 'balti-fafe', 'balti-ouninpohja', 'lari-laukaa',
     'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'acrp-czarna-gora', 'sknn-rp24-szuter',
     'contour-el-habal', 'contour-panuco', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia']);
-  assert.equal(testIds.length, 20);
+  assert.equal(testIds.length, 24);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -227,15 +227,12 @@ test('overtake.gg stages (13 Dec 2026): from their pages, credited, apps from 0.
   }
   const all = items.flatMap((it) => it.package.files.map((f) => f.name));
   assert.equal(new Set(all).size, all.length, 'no two items put a file of one name in ~mods');
-  // (JAnVi's demo: its packages versioned, which ACR Remixer reads from acrd.11 on (leaves out): only to an app that
-  // can fetch it, test builds too)
+  // (JAnVi's demo: its packages versioned, which the first ACR Remixer builds stopped on: from the first app with a newer
+  // one, 0.2.15)
   const has = (o) => catalog('', o).categories[0].items.some((x) => x.id === 'janvi-demo');
-  assert.ok(!has({ test: true }));
-  assert.ok(!has({ test: true, remixers: ['0.4.5-acrd.9', '0.4.5-acrd.10'] }), 'v0.2.14.3: remixer acrd.10 at most');
-  assert.ok(has({ test: true, remixers: ['0.4.5-acrd.10', '0.4.5-acrd.11'] }));
-  assert.ok(has({ app: '0.2.15', remixers: ['0.4.5-acrd.11'] }));
-  assert.ok(!has({ app: '0.2.14', remixers: ['0.4.5-acrd.11'] }));
-  assert.ok(!catalog('', { test: true, remixers: ['0.4.5-acrd.11'] }).categories[0].items.some((x) => 'minRemixer' in x));
+  assert.ok(has({ test: true }));
+  assert.ok(has({ app: '0.2.15' }));
+  assert.ok(!has({ app: '0.2.14' }));
   assert.equal(itemOfStage('OuninpohjaCut1').id, 'janvi-demo');
   assert.ok(items.find((x) => x.id === 'seby31-crequy').package.zip.name.endsWith('.7z'));
   assert.deepEqual(items.map((x) => x.group), ['neyte', 'crequy']);

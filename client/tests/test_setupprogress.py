@@ -8,7 +8,7 @@ import unittest
 from types import SimpleNamespace as NS
 from unittest import mock
 
-from acr_daily import installprogress, remix, remixui, restartwin, saveslot, setupprogress as sp
+from acr_daily import installprogress, restartwin, saveslot, setupprogress as sp
 
 
 class Own(unittest.TestCase):
@@ -100,49 +100,6 @@ class Jobs(Own):
         p.phase(1.0, 4)
         p.done()
         self.assertEqual(said, [0.25, 0.5, 0.625])
-
-
-class EventStages(Own):
-    """An event's remixed stages put in: the list and the menu tables made once, after the last one; each step told."""
-
-    def go(self, fail=False):
-        app = remixui.RemixUI()
-        app.root = NS(after=lambda _ms, fn, *a: fn(*a) if callable(fn) else None)
-        app._remix_busy, app._remix_line, app.sub_l = False, '', mock.Mock()
-        app.remix_rejudge = mock.Mock()
-        did = []
-        specs = [{'name': n, 'version': '1'} for n in ('SG1', 'SG2')]
-
-        def install(name, _g, _c, keep=(), relist_after=True):
-            did.append((name, relist_after, sp.current().i))
-            if fail and name == 'SG2':
-                raise remix.RemixError('install', 'no space')
-
-        def relist(_g, tell=None):
-            tell('list', 0.5)
-            did.append(('relist', sp.current().keys[sp.current().i]))
-        then = mock.Mock()
-        with mock.patch.multiple(remix, spec_of=lambda s, _r=None: dict(name=s, version='1'), needed=lambda *_a: specs,
-                                 fetch=lambda *_a: ['x'], build=lambda *_a: None, installed=lambda *_a: False,
-                                 install=install, relist=relist, mark_installed=lambda n: did.append(('mark', n))), \
-                mock.patch('acr_daily.modinstall.game_dir', return_value='X:\\game'), \
-                mock.patch.object(remixui.messagebox, 'askyesno', return_value=True), \
-                mock.patch.object(remixui.messagebox, 'showwarning'), \
-                mock.patch.object(saveslot, 'game_running', return_value=False), \
-                mock.patch.object(remixui.threading, 'Thread', lambda target, daemon=None: NS(start=target)):
-            app.remix_missing(['SG1', 'SG2'], 'An event', then)
-        return did, then
-
-    def test_the_list_made_once(self):
-        did, then = self.go()
-        self.assertEqual(did, [('SG1', False, 0), ('SG2', False, 1), ('relist', 'list'), ('mark', 'SG1'), ('mark', 'SG2')])
-        then.assert_called_once()
-        self.assertIsNone(sp.current())
-
-    def test_one_that_fails_leaves_the_others_listed(self):
-        did, then = self.go(fail=True)
-        self.assertEqual(did[-1], ('relist', 'list'))
-        then.assert_not_called()
 
 
 @unittest.skipIf(os.environ.get('DISPLAY') is None and os.name != 'nt', 'no display')

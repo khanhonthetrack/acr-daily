@@ -1,16 +1,16 @@
 """ACR Remixer (github.com/vale981/acr-remixer, GPL-3.0-or-later, by hiro98 and its contributors), for the
-licence tests and events' remixed stages: it makes a stage nobody has driven by cutting one of the game's stages into pieces and joining them in a
-new order, on this PC from this PC's own game files (nothing of the game's comes from or goes anywhere).
+licence tests alone (REMIX and events' remixed stages are gone, 29 Dec 2026; drop_events takes what they left off the PC): it
+makes a stage on this PC from this PC's own game files (nothing of the game's comes from or goes anywhere).
 
 ACR DAILY runs it as a program of its own (its command line: `build`, `install`, `uninstall`), never as part of the
 app. Which one (backend()):
   1. ACR_DAILY_REMIXER: a command line of one's own (development: 'python -m stagegen.cli', with PYTHONPATH at its
      source);
   2. else the release the day asks for (VERSIONS: its address and SHA-256 as GitHub publishes them), downloaded once
-     into the app's folder, checked, and its backend taken out of it (the window carries it whole: unpack_backend).
+     into the app's folder and checked.
 
-The day's stage is three numbers (level, seed, length) and the remixer's version: the same make the same stage, with
-the same name in the game (remixstages.js stageNames): SG<seed>L<length><stage>. Made into the app's folder (remix\\),
+A test's stage is a road written as pace notes on a level, and the remixer's version: the same make the same stage, with
+the same name in the game (licences.js): SGN<hash><stage>. Made into the app's folder (remix\\),
 then put into the game's Paks\\~mods (the remixer's install: its files and its shared menu tables), with the game
 closed: the game reads its mods as it starts. ACR DAILY's stage list for all sets (stagelist.py) is made again after,
 so the stage shows with every other set's.
@@ -27,138 +27,25 @@ import os
 import re
 import shlex
 import shutil
-import struct
 import subprocess
-import sys
 import threading
 import time
 
 from . import dlfolder, settings
 from .i18n import _
 
-# The releases the app can fetch (GitHub's own SHA-256 of each asset). A stage asks for one by version (remixstages.js
-# HC.remixer); a version not here can only be made with a backend already on the PC.
+# The one build of the remixer the app uses: it makes the licences' stages (server licences.js LC.build), puts them into the game
+# and writes its menu tables. ACR DAILY's own (remixer/ in the repository, remixer/ACRDAILY.md), the backend alone ('bare'), from
+# .github/workflows/remixer.yml, with GitHub's own SHA-256 of it. (Twenty older ones were listed here until 29 Dec 2026; every app
+# the server still takes runs has this one.) A newer one is learnt from the server (learn).
 VERSIONS = {
-    '0.4.3': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.3/acr-remixer.exe',
-              'size': 57019904, 'sha256': '9ee809c4856ff2ad91e954e271dedbcc1432e0cf19f826fc5441317cab0ace15'},
-    # (roads written as pace notes, --pacenotes: CAREER > LICENCES' tests, licences.py)
-    '0.4.5': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.5/acr-remixer.exe',
-              'size': 64620544, 'sha256': 'd97d8a1fdaf1ed4f3c35483f8b3983ea46b9d4c666164d81b98ae6024cb1d9e7'},
-    # ACR DAILY's own build (remixer/ in its repository, remixer/ACRDAILY.md: the upstream after 0.4.5 and fixes for
-    # invisible walls, props without collision, gaps at the joins, builds stuck finishing): the backend alone ('bare'),
-    # from .github/workflows/remixer.yml; the licences (licences.js LC)
-    '0.4.5-acrd.1': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.1/'
-                             'stagegen-backend.exe',
-                     'size': 58232737, 'sha256': '38aad9a95854e6b85cc69ae5bc279e2b4dcfac3cc05da617d309dd2b22237c38',
-                     'bare': True},
-    # (12 Dec 2026: the tables' rows read right, remixer/ACRDAILY.md 5; the game stopped at start with licence stages in)
-    '0.4.5-acrd.2': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.2/'
-                             'stagegen-backend.exe',
-                     'size': 58233205, 'sha256': '66356efcf905b413c6d84027c8ac726732b35c94fb76763d15fb84c20f55b8a1',
-                     'bare': True},
-    # (12 Dec 2026: a pace-note stage's start and finish lines on its own pieces, remixer/ACRDAILY.md 6; the licences)
-    '0.4.5-acrd.3': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.3/'
-                             'stagegen-backend.exe',
-                     'size': 58239277, 'sha256': '760af6938a1fccca08d24a49c0554afebf11473bd7e72ed3f5cbdaf5343886eb',
-                     'bare': True},
-    # (12 Dec 2026: the finish on a short last piece, remixer/ACRDAILY.md 7: Fredriksberg's tests ended mid-road)
-    '0.4.5-acrd.4': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.4/'
-                             'stagegen-backend.exe',
-                     'size': 58238704, 'sha256': '5e014c550f5a74e564fb49d0e5a6000206764cca4d2855e85479267542b81a3e',
-                     'bare': True},
-    # (12 Dec 2026: the splits on the generated road, remixer/ACRDAILY.md 8: some tests took no finish)
-    '0.4.5-acrd.5': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.5/'
-                             'stagegen-backend.exe',
-                     'size': 58240185, 'sha256': 'e461b4fd3994f785aa75bd74c9d4c83fd01b476f4520f27b74c2354cc3ba9f60',
-                     'bare': True},
-    # (12 Dec 2026: the generated stages' ground, remixer/ACRDAILY.md 9-12: floating plants and rocks, grass over the road)
-    '0.4.5-acrd.6': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.6/'
-                             'stagegen-backend.exe',
-                     'size': 58242775, 'sha256': '0a3acef7e48954542d320a4b81451c791fc5e8f0b701027334e6ace15e029116',
-                     'bare': True},
-    # (12 Dec 2026: a forest around generated stages, the start and finish gantries with their lines, ACRDAILY.md 13-14)
-    '0.4.5-acrd.7': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.7/'
-                             'stagegen-backend.exe',
-                     'size': 58245374, 'sha256': '9aebe3e16231b4a53c3a9e83278356726f57526618cb7b440313cd22a959587b',
-                     'bare': True},
-    # (13 Dec 2026: no parked cars and marshals at a moved finish, ACRDAILY.md 15: Elatia's stop control on the road)
-    '0.4.5-acrd.8': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.8/'
-                             'stagegen-backend.exe',
-                     'size': 58246085, 'sha256': '4eeb94055307c02d08bc874c182bb232c9fe55776bbd76553bddadc56a19f07d',
-                     'bare': True},
-    # (13 Dec 2026: the finish arch over the line the clock stops at, ACRDAILY.md 16: Saverne's stood 60 m after it)
-    '0.4.5-acrd.9': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.9/'
-                             'stagegen-backend.exe',
-                     'size': 58245971, 'sha256': 'da87778f133ebfe22186afc0642e74ca302faa473972759c7a24b81adf88043f',
-                     'bare': True},
-    # (13 Dec 2026: Saverne's finish arch, its gantry known by its class, ACRDAILY.md 17: no arch at its finish)
-    '0.4.5-acrd.10': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.10/'
-                              'stagegen-backend.exe',
-                      'size': 58247851, 'sha256': 'b05525c87875b375df3f8132f422b899bf788a96e540f160ae7a3b72813a476a',
-                      'bare': True},
-    # (13 Dec 2026: a mod's versioned packages left out, ACRDAILY.md 18: with JAnVi's stages in, every build failed)
-    '0.4.5-acrd.11': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.11/'
-                              'stagegen-backend.exe',
-                      'size': 58247772, 'sha256': 'be3d5cef35f3af377a1dd9ac441fb668b4a546dcbd70df39bf4e93b6a639b8d4',
-                      'bare': True},
-    # (13 Dec 2026: a remixed stage's splits in order, ACRDAILY.md 19: the 12 Dec REMIX day's clock ran on past its finish)
-    '0.4.5-acrd.12': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.12/'
-                              'stagegen-backend.exe',
-                      'size': 58249576, 'sha256': '8078a44fcac30e5b91e95d61197c1c9ca76057466e8266c73605e2e75ec52c59',
-                      'bare': True},
-    # (13 Dec 2026: a licence test timed from its start line to its finish line, ACRDAILY.md 20)
-    '0.4.5-acrd.13': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.13/'
-                              'stagegen-backend.exe',
-                      'size': 58250817, 'sha256': 'eac5fa50bc69f855adb0eed37b65086c9f7793517c9a3fc0f82cb6574132b73e',
-                      'bare': True},
-    # (13 Dec 2026: a licence test's stop control after its finish; no ground over the road, ACRDAILY.md 21-22)
-    '0.4.5-acrd.14': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.14/'
-                              'stagegen-backend.exe',
-                      'size': 58255868, 'sha256': 'eb02ae669d48143c39333f7a3f62bc30f38ac342cad22d608ad56d395624d503',
-                      'bare': True},
-    # (14 Dec 2026: room to stop after a licence test's finish on Fredriksberg, ACRDAILY.md 23-25: 9 m before)
-    '0.4.5-acrd.15': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.15/'
-                              'stagegen-backend.exe',
-                      'size': 58256277, 'sha256': '3fadb86388d9f783fe43f831ec0e46a1bf170e78fa7accb93cfb102ee4985903',
-                      'bare': True},
-    # (14 Dec 2026: the menu tables' pictures found by row handles only: a licence stage's DT_Tracks row was broken by
-    # a name an earlier stage added, and the game crashed as it started, issue #140; its stages are acrd.15's)
-    '0.4.5-acrd.16': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.16/'
-                              'stagegen-backend.exe',
-                      'size': 58256899, 'sha256': '22c439a04bfd0b3b58a345d5bbd61d1d6ebf2749d5691eb224bbc6221b193687',
-                      'bare': True},
-    # (15 Dec 2026: acrd.15's and .16's stages, file for file, made faster: MADE_BY)
-    '0.4.5-acrd.17': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.17/'
-                              'stagegen-backend.exe',
-                      'size': 58262546, 'sha256': 'b51e77ec189b8c6ced4c4b05317cfdc544d508505e70a94165fbcd0c0df25df3',
-                      'bare': True},
-    # (16 Dec 2026: a licence stage's ground as it is drawn: no signs or rocks in the air, no grass through the road, no
-    # holes beside corners, ACRDAILY.md 30-35; its lines as acrd.15's)
-    '0.4.5-acrd.18': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.18/'
-                              'stagegen-backend.exe',
-                      'size': 58311387, 'sha256': 'c56cc0cdf1dc9340bdc969d8314a382f9a721e10f1e9d24755b242ac0930190c',
-                      'bare': True},
-    # (16 Dec 2026: no net on the banks, no trench between the road's wall and the ground behind it, the road in its road
-    # material only, ACRDAILY.md 38-42)
     '0.4.5-acrd.19': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.19/'
                               'stagegen-backend.exe',
                       'size': 58314881, 'sha256': '8eef809644866e370b454ce6af2e51e3e78f4339b72d0b0a5071ea3f00438b7f',
                       'bare': True},
 }
-# A version whose stages a newer one makes faster, every file the same: the newer one makes them, and they stay that
-# version's (built, the server's lists and boards), so nobody makes a stage they have again.
-MADE_BY = {'0.4.5-acrd.15': '0.4.5-acrd.17', '0.4.5-acrd.16': '0.4.5-acrd.17'}
-# What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
-# tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
-# and an older version's merge read one of the game's own texture rows as two (12 Dec 2026: "DT_TracksTextures: Serial
-# size mismatch", the game stopped as it started with the fifteen Rookie stages in).
-# (acrd.11, 13 Dec 2026: acrd.7's install failed with JAnVi's stages in the game, their tables versioned: ACRDAILY.md 18;
-# one download with the licences' again; acrd.12's to acrd.15's install is acrd.11's)
-# (acrd.16, 14 Dec 2026, issue #140: its tables writer read 8 bytes of a template row's data as a picture name an
-# earlier stage had added, and broke the copied DT_Tracks row: every licence stage after the first, as the names fell;
-# the game crashed as it started after a whole licence went in)
-# (acrd.17, 16 Dec 2026: it installs as acrd.16 does, and makes the licences' stages (MADE_BY): one download for both;
-# acrd.18 and .19 too, and make them anew: the server's LC.build)
+# What makes the stages puts them into the game too, and takes them out (install / uninstall / tables: the stage's files copied, the
+# game's stage tables merged with every set's). Older ones broke those tables: the game hung or crashed as it started (issue #140).
 INSTALLER = '0.4.5-acrd.19'
 TABLES_AS = frozenset({'0.4.5-acrd.16', '0.4.5-acrd.17', '0.4.5-acrd.18'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
 
@@ -197,7 +84,7 @@ def learn(data, save=True):
     added = []
     try:
         for v, x in ((data or {}).get('versions') or {}).items():
-            if v in VERSIONS or not _learnable(v, x):
+            if v in VERSIONS or not _learnable(v, x) or _acrd(v) < _acrd(INSTALLER):    # (an older one: for nothing here)
                 continue
             VERSIONS[v] = {'url': x['url'], 'size': x['size'], 'sha256': x['sha256'], 'bare': True}
             added.append(v)
@@ -226,8 +113,9 @@ def load_learned():
 
 
 def known():
-    """The versions this app can fetch now, for X-ACR-Remixers: 'v1,v2,...'."""
-    return ','.join(sorted(VERSIONS))
+    """The versions this app can fetch now, for X-ACR-Remixers: 'v1,v2,...'. (acrd.11 is only a word, no download: a server from
+    before 29 Dec 2026 shows JAnVi's stages, Touquet and Ouninpohja to an app that names it.)"""
+    return ','.join(sorted({'0.4.5-acrd.11', *VERSIONS}))
 
 
 CREDIT ='ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
@@ -236,11 +124,9 @@ STATE = 'state.json'                      # in state_dir(): {'installed': [stage
 OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m')
 PROGRESS_RE = re.compile(r'^@progress ([\d.]+) (.*)$')
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
-KEEP = 3                                  # remixed stages kept in the game at most (plus what's being set up)
 # A licence test's stages (SGN...: roads written as pace notes, licences.py) are kept apart: all five
 # licences' (the user, 16 Dec 2026: "fix so that i can store all licence stages"; 15 before, as the game crashed as it
-# started with two licences in, 12 Dec: the tables of issue #140, put right since acrd.16), never pushing out REMIX's
-# stages, nor pushed out by them. About 1.2 GB each, 90 GB for all: kept once, in the game (_once), and REMOVE takes a
+# started with two licences in, 12 Dec: the tables of issue #140, put right since acrd.16). About 1.2 GB each, 90 GB for all: kept once, in the game (_once), and REMOVE takes a
 # licence's out (take_out).
 LC_KEEP = 75
 LC_PREFIX = 'SGN'
@@ -295,12 +181,6 @@ def installed_at(name):
     return 0.0 if at is not None and at > time.time() + 60 else at
 
 
-# Builds made before the remixer's version was kept with them (offset.json 'version'): taken for these versions. The same
-# name (its level and numbers, or its notes) is another stage with another version (ACR DAILY's fork of the remixer: a
-# road and its collision made differently), so a build of another version is made again.
-LEGACY = ('0.4.3', '0.4.5')
-
-
 IN_GAME = 'in-game.json'                   # in a build's folder: {'mods': the folder its big files are in}
 
 
@@ -343,7 +223,7 @@ def built(name, version=None):
                 have = json.load(f).get('version')
         except (OSError, ValueError, AttributeError):
             have = None
-        if have != version and not (have is None and version in LEGACY):
+        if have != version:
             return None
     return d
 
@@ -362,37 +242,6 @@ def backend(version=None):
         if os.path.isfile(exe):
             return [exe]
     return None
-
-
-def unpack_backend(data):
-    """The backend program carried whole inside the remixer's window (acr-remixer.exe embeds its PyInstaller one-file
-    build: a Windows program followed by its archive, whose last bytes say how long it is). -> its bytes. Raises
-    RemixError('backend')."""
-    magic = b'MEI\x0c\x0b\x0a\x0b\x0e'
-    at = data.rfind(magic)
-    if at < 0 or at + 88 > len(data):
-        raise RemixError('backend', "the remixer's program isn't inside it")
-    _m, length, _toc, _toc_len, _pyver, _lib = struct.unpack('!8sIIii64s', data[at:at + 88])
-    end = at + 88
-    start = end - length
-    if start <= 0:
-        raise RemixError('backend', "the remixer's program doesn't look as expected")
-    # the program before the archive: the last Windows program header whose sections end where the archive starts
-    k = start
-    while True:
-        k = data.rfind(b'MZ', 0, k)
-        if k < 0:
-            raise RemixError('backend', "the remixer's program has no start")
-        try:
-            pe = k + struct.unpack_from('<I', data, k + 0x3c)[0]
-            if data[pe:pe + 4] == b'PE\0\0':
-                n, opt = struct.unpack_from('<H', data, pe + 6)[0], struct.unpack_from('<H', data, pe + 20)[0]
-                sec = pe + 24 + opt
-                raw_end = max(sum(struct.unpack_from('<II', data, sec + 40 * i + 16)) for i in range(n))
-                if raw_end == start - k:
-                    return data[k:end]
-        except struct.error:
-            pass
 
 
 def fetch(version, progress=None):
@@ -425,7 +274,7 @@ def fetch(version, progress=None):
     if got != v['size'] or h.hexdigest() != v['sha256']:
         raise RemixError('backend', 'the ACR Remixer download is not the published one (size or SHA-256)')
     # (ACR DAILY's own build of the remixer, remixer/ in its repository: the backend alone, not inside a window)
-    exe = b''.join(parts) if v.get('bare') else unpack_backend(b''.join(parts))
+    exe = b''.join(parts)
     d = os.path.join(work_dir(), 'bin', version)
     os.makedirs(d, exist_ok=True)
     tmp = os.path.join(d, 'stagegen-backend.tmp')
@@ -433,16 +282,6 @@ def fetch(version, progress=None):
         f.write(exe)
     os.replace(tmp, os.path.join(d, 'stagegen-backend.exe'))
     return [os.path.join(d, 'stagegen-backend.exe')]
-
-
-def maker(version, progress=None):
-    """The command line that makes `version`'s stages: the faster one that makes the same (MADE_BY), else its own."""
-    if version in MADE_BY and not os.environ.get('ACR_DAILY_REMIXER'):
-        try:
-            return fetch(MADE_BY[version], progress)
-        except RemixError:
-            pass                                     # (not to be had now: its own, maybe here already)
-    return fetch(version, progress)
 
 
 def installer(cmd):
@@ -554,11 +393,8 @@ def build(remix, game, cmd, progress=None):
 
 
 def build_args(remix):
-    """The remixer's build for a stage: three numbers (level, seed, length: REMIX, an event's remixed stage) or a road
-    written as pace notes between the level's start and finish (notes: a licence test, licences.py; remixer 0.4.5 on)."""
-    if remix.get('notes'):
-        return ['build', '--level', remix['level'], '--pacenotes', ' '.join(str(remix['notes']).split())]
-    return ['build', '--level', remix['level'], '--length', str(int(remix['length'])), '--seed', str(int(remix['seed']))]
+    """The remixer's build for a licence test's stage: a road written as pace notes between the level's start and finish."""
+    return ['build', '--level', remix['level'], '--pacenotes', ' '.join(str(remix['notes']).split())]
 
 
 def display(name):
@@ -656,8 +492,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
         raise RemixError('build', 'the stage %s is not made yet' % name)
     given, cmd = cmd, installer(cmd)
     _s, st = _state()
-    # (the stages this app put in before: the newest KEEP of them stay, and the ones an event being set up needs; each
-    # is ~1 GB, and taken out its build goes too)
+    # (the stages this app put in before, past the licences' LC_KEEP: each is ~1 GB, and taken out its build goes too)
     at = st.get('at') or {}
     older = sorted((x for x in st['installed'] if x != name and x not in keep), key=lambda x: at.get(x, 0), reverse=True)
     gone = _gone(name, older, kept=[x for x in keep if x != name])
@@ -792,35 +627,63 @@ def short_of_space(n, game):
 
 
 def _gone(name, older, kept=()):
-    """The stages to take out as `name` goes in: past KEEP of REMIX's, past LC_KEEP of the licences' (each kind
-    counted on its own, `name` and `kept` (going in with it, never taken out) counted with their own kind). older:
-    newest first. (12 Dec 2026: a whole licence put in kept 14 of the last licence's as well: 29 stages, ~49 GB, and
-    the game crashed as it started)"""
-    lc = str(name).startswith(LC_PREFIX)
+    """The stages to take out as `name` goes in: past LC_KEEP of the licences' (`name` and `kept`, going in with it, never taken
+    out, counted too), and any an event had made (drop_events'). older: newest first. (12 Dec 2026: a whole licence put in
+    kept 14 of the last licence's as well: 29 stages, ~49 GB, and the game crashed as it started)"""
     lcs = [x for x in older if x.startswith(LC_PREFIX)]
-    rest = [x for x in older if not x.startswith(LC_PREFIX)]
-    k_lc = sum(1 for x in kept if str(x).startswith(LC_PREFIX))
-    lim_rest = KEEP - (0 if lc else 1) - (len(kept) - k_lc)
-    lim_lc = LC_KEEP - (1 if lc else 0) - k_lc
-    return rest[max(lim_rest, 0):] + lcs[max(lim_lc, 0):]
+    return [x for x in older if not x.startswith(LC_PREFIX)] + lcs[max(LC_KEEP - 1 - len(kept), 0):]
 
 
-def remove(game, cmd, name=None):
-    """Take this app's remixed stages (or one) out of the game."""
-    given, cmd = cmd, installer(cmd)
+EVENT_RE = re.compile(r'^SG\d{1,9}L\d{3,6}[A-Z]\w*$')      # a stage an event had made: SG<seed>L<length><stage>
+
+
+def drop_events(game):
+    """The stages ACR Remixer made for events, and for REMIX, off this PC: 1 to 2 GB each (the user, 29 Dec 2026: "can we remove
+    anything related to acr remixer apart from licences"; the last event with one ended on 28 Dec 2026). Only what the app put
+    in the game itself, with the game closed, and never one of a rally in progress in the save. The licences' stay. The programs
+    of older remixers go too. -> their
+    names (the menu tables and the list are then to be made again), [] for none. Never raises."""
+    from . import rallyweekend
+    from .saveslot import game_running, read_save, SaveError
     _s, st = _state()
-    gone = [x for x in st['installed'] if name is None or x == name]
-    for old in gone:
+    names = [x for x in st['installed'] if EVENT_RE.match(str(x))]
+    try:
+        made = [x for x in os.listdir(work_dir()) if EVENT_RE.match(x) and os.path.isdir(os.path.join(work_dir(), x))]
+    except OSError:
+        made = []
+    try:                                             # (the older remixers' programs, 58 MB each: nothing asks for them)
+        old = [os.path.join(work_dir(), 'bin', v) for v in os.listdir(os.path.join(work_dir(), 'bin')) if v not in VERSIONS]
+    except OSError:
+        old = []
+    if not (names or made or old) or not game or game_running():
+        return []
+    try:
+        w = rallyweekend.read_weekend(read_save())
+        if w['in_progress'] and any(s['stage'].startswith(x) for s in w['stages'] for x in names):
+            return []
+    except (SaveError, OSError, ValueError, KeyError):
+        pass                                         # (no rally in the save)
+    gone = []
+    # (the menu tables must be written again right after: a stage they name whose files are gone crashes the game as it is
+    # picked. So only with the program that writes them here already; else they stay until it is, refresh_tables fetches it)
+    for n in names if backend(INSTALLER) else ():
         try:
-            _run(cmd, ['uninstall', '--stage', old, '--paks', paks(game)])
-            _tables_written(st, cmd is not given, game)
-        except RemixError:
+            _take_out_files(game, n)
+            gone.append(n)
+        except OSError:                              # (held by something: the next start)
             pass
-        st['installed'].remove(old)
-        st['at'].pop(old, None)
-    _put(st)
-    save_guard(gone)
-    relist(game)
+    for d in [os.path.join(work_dir(), x) for x in made if x in gone or x not in names] + old:
+        shutil.rmtree(d, ignore_errors=True)
+    if gone:
+        st['installed'] = [x for x in st['installed'] if x not in gone]
+        st['at'] = {k: v for k, v in st['at'].items() if k not in gone}
+        st['stale'] = [x for x in st.get('stale') or [] if x not in gone]
+        try:
+            _put(st)
+        except OSError:
+            pass
+        save_guard(gone)
+    return gone
 
 
 def save_guard(gone):
@@ -871,6 +734,10 @@ def refresh_tables(game, force=False):
 # of ~mods and back. ACR Remixer's menu tables then still name a stage whose files are gone (picked in the game's menu, the
 # game crashes), or lack one that is back; nothing here noticed, its own check looks at the other sets only (25 Dec 2026).
 TABLES_LEFT = 'tablesLeft'         # state: what they differed in right after they were made again
+
+
+# the levels ACR Remixer makes stages on, as their stages' names end
+LEVELS = ('HafrenSouth', 'HafrenNorth', 'Elatia', 'Loutraki', 'Munster', 'Saverne', 'Bollene', 'Sisteron', 'Vargasen', 'Fredriksberg')
 
 
 def _tables_differ(game):
@@ -1060,87 +927,3 @@ def _hidden_by(name):
     if name and name != stagelist.NAME and not stagelist.REMIXER.match(name):
         return _("another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.") % name
     return "the stage isn't in the game's stage list (%s)" % (name or 'no list in the game')
-
-
-# ---------------------------------------------------------------------- a remixed stage anywhere (events, cups, 1V1s...)
-# An organizer's remixed stage (server src/remixstages.js) is known by its stage id alone: SG<seed>L<length><stage>
-# FullForward says all the remixer needs. Its version: the one the event names (stage 'remix'), else the app's own.
-DEFAULT_VERSION = '0.4.3'          # (an event's remixed stage without a version: made before 0.4.5)
-LEVELS = {'HafrenSouth': 'WalesS4HafrenSouth', 'HafrenNorth': 'WalesS3HafrenNorth', 'Elatia': 'GreeceS3Elatia',
-          'Loutraki': 'GreeceS4Loutraki', 'Munster': 'AlsaceS2Munster', 'Saverne': 'AlsaceS4Saverne',
-          'Bollene': 'MonteCarloS1Bollene', 'Sisteron': 'MonteCarloS2Sisteron', 'Vargasen': 'SwedenS1Vargasen',
-          'Fredriksberg': 'SwedenS3Fredriksberg'}
-LOCATIONS = {'Wales': ('HafrenSouth', 'HafrenNorth'), 'Greece': ('Elatia', 'Loutraki'), 'Alsace': ('Munster', 'Saverne'),
-             'Monte Carlo': ('Bollene', 'Sisteron'), 'Sweden': ('Vargasen', 'Fredriksberg')}
-STAGE_ID_RE = re.compile(r'^SG(\d{1,9})L(\d{3,6})(%s)FullForward$' % '|'.join(LEVELS))
-
-
-def spec_of(stage_id, remix=None):
-    """A remixed stage's recipe from its stage id (and the event's `remix`, for its version): {level, seed, length,
-    name, version}, or None for any other stage."""
-    m = STAGE_ID_RE.match(str(stage_id or ''))
-    if not m:
-        return None
-    version = (remix or {}).get('version') or DEFAULT_VERSION
-    return {'level': LEVELS[m.group(3)], 'seed': int(m.group(1)), 'length': int(m.group(2)),
-            'name': 'SG%sL%s%s' % m.groups(), 'version': version}
-
-
-def game_name(name, rally=None):
-    """The stage's name as the game's telemetry reports it: its location, then the remixer's menu name, cut at 32
-    characters ('Greece Elatia · seed 418302 · 6.'), or None before it is made."""
-    shown = display(name)
-    if not shown:
-        return None
-    short = next((k for k in LEVELS if name.endswith(k)), '')
-    loc = rally or next((loc for loc, shorts in LOCATIONS.items() if short in shorts), '')
-    return ('%s %s' % (loc, shown)).strip()[:32]
-
-
-def judge_extras(stage_id, rally=None):
-    """What the judge needs for a remixed stage made on this PC: its route (the build's), anchored at the start line,
-    and the game's name for it (the track stays the server's: the app sends that back). {} for any other stage, or one
-    not made yet."""
-    sp = spec_of(stage_id)
-    if not sp or not built(sp['name'], sp.get('version')):
-        return {}
-    try:
-        pts, length = route(sp['name'])
-    except RemixError:
-        return {}
-    out = {'route': pts, 'anchorStart': True, 'trackAlias': game_name(sp['name'], rally), 'lengthM': round(length)}
-    shown = display(sp['name'])
-    if shown:                                   # (the judge knows it by this, the location in any language: names.same_remix)
-        out['menuName'] = shown
-    return out
-
-
-def needed(stage_ids, game, remixes=None):
-    """The remixed stages among these (and their events' `remix`, by stage id) not ready to drive: not made, not in the
-    game, or in it since the running game started (the game reads its mods as it starts). -> [spec]."""
-    from .saveslot import game_started_at
-    started = game_started_at()
-    out = []
-    for sid in stage_ids:
-        sp = spec_of(sid, (remixes or {}).get(sid))
-        if not sp or any(x['name'] == sp['name'] for x in out):
-            continue
-        at = installed_at(sp['name'])
-        mounted = installed(game, sp['name']) and (started is None or (at is not None and started > at))
-        if not (built(sp['name'], sp.get('version')) and mounted):
-            out.append(sp)
-    return out
-
-
-def short_name(level):
-    """'GreeceS3Elatia' -> 'Elatia' (the remixer's stage part)."""
-    m = re.match(r'[A-Z][a-z]+(?:[A-Z][a-z]+)?S\d+(.*)$', level or '')
-    return m.group(1) if m and m.group(1) else level
-
-
-if __name__ == '__main__':                 # (python -m acr_daily.remix <level> <seed> <length> <game>: a build by hand)
-    lv, seed, length, game_dir = sys.argv[1:5]
-    nm = 'SG%sL%s%s' % (seed, length, short_name(lv))
-    c = backend()
-    print(build({'level': lv, 'seed': int(seed), 'length': int(length), 'name': nm}, game_dir, c,
-                lambda f, w: print('%3d%% %s' % (f * 100, w))))

@@ -535,8 +535,6 @@ def stage_ch(ev, k, car):
           'penaltyMs': 0, 'splits': SPLITS, 'mode': 'weekend', 'eventId': ev['id'], 'stageNo': k,
           'weatherGame': st['weatherGame'], 'startSeconds': st['startSeconds'], 'weatherLabel': st.get('weatherLabel'),
           'timeLabel': st.get('time')}
-    from . import remix                          # (a stage ACR Remixer made on this PC: its route, start and name)
-    ch.update(remix.judge_extras(st.get('stageId'), st.get('rally')))
     return ch
 
 

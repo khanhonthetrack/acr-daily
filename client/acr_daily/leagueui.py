@@ -754,15 +754,10 @@ class LeaguesUI:
                              % (ev['name'], leagues.ss_no(ev, ev['entry'].get('done', 0))))
 
     def _fill_routes(self, ev):
-        """The routes already fetched into the event's stages. -> True when every stage has one. (A stage ACR Remixer
-        makes has its route on this PC, once made: remix.py; the server has none, so it is never waited for here.)"""
-        from . import remix
+        """The routes already fetched into the event's stages. -> True when every stage has one."""
         for s in ev['stages']:
-            if remix.spec_of(s.get('stageId')):
-                s['route'] = remix.judge_extras(s.get('stageId'), s.get('rally')).get('route') or s.get('route')
-                continue
             s['route'] = s.get('route') or self._route_cache.get(s['track'])
-        return all(s['route'] or remix.spec_of(s.get('stageId')) for s in ev['stages'])
+        return all(s['route'] for s in ev['stages'])
 
     def _league_routes(self, ev, then):
         """Fetch the routes of the event's stages (to judge them like dailies), then call then() on the Tk thread."""
@@ -1050,9 +1045,6 @@ class LeaguesUI:
             self.sub_l.configure(text=_('Getting the stages of %s...') % ev['name'])
             self._league_routes(ev, lambda: self.league_drive(eid))
             return
-        if self.remix_missing([s.get('stageId') for s in ev['stages']], ev['name'], lambda: self.league_drive(eid),
-                              {s.get('stageId'): s.get('remix') for s in ev['stages']}):
-            return                                         # (its remixed stages made first: remixui.py)
         # a stage on a COMMUNITY track not in the game yet (server leagues.js COMMUNITY_EVENT_GROUPS: its `requires`):
         # asked to install it first, one track at a time, DRIVE again once it is in (communityui.py)
         needs = {}

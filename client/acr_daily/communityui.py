@@ -2654,9 +2654,13 @@ class CommunityUI:
         except OSError:
             pass
         from . import remix
+        dropped = False                                 # (the stages of events that are over: remix.drop_events)
+        if not getattr(self, '_events_dropped', False) and not community.game_running():
+            self._events_dropped = True
+            dropped = bool(remix.drop_events(game))
         tables_due = remix.tables_due(game)             # (ACR Remixer's menu tables written by an older app: remix.py)
         # (or older than a stage list under them: a set put in since, its rows not in the game; made again, forced)
-        tables_due = tables_due or remix.tables_behind(game)
+        tables_due = tables_due or dropped or remix.tables_behind(game)
         # (the school's row missing from the table the game loads, said as it was started (ig_practice._can_start): our
         # list and ACR Remixer's tables made again, whatever their notes say; the remixer's say "up to date" without
         # looking at what they hold)

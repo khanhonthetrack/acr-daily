@@ -196,8 +196,6 @@ export function eventOut(ev, routes, now) {
       // (its own location: an event may take its stages from several, checkEvent)
       rally: p.rally || null, surface: p.surface || (item && item.surface) || null,
       ...(item ? { requires: item.id } : {}),
-      // (an older event's remixed stage, src/remixstages.js: what the app makes it from, before DRIVE)
-      ...(r.remix ? { remix: safeJson(r.remix) } : {}),
       // (cancelled by the stewards, issue #117: counts for nobody; its reason)
       ...(s.cancelled ? { cancelled: { reason: s.cancelled.reason || '', at: s.cancelled.at || null } } : {}),
       weather: s.weather, weatherLabel: w.label || s.weather, weatherGame: w.game || null, time: s.time, startSeconds: hh * 3600 + mm * 60,
