@@ -5,6 +5,11 @@ if __name__ == '__main__' and '--joys' in sys.argv:    # (the controllers' own p
     from acr_daily import joys
     sys.exit(joys.serve())
 
+if __name__ == '__main__':
+    from acr_daily import keeper
+    if keeper.wanted() and keeper.run():               # (Linux: this one only waits for the app it opened, keeper.py)
+        sys.exit()
+
 from acr_daily import i18n  # noqa: E402
 
 if __name__ == '__main__':

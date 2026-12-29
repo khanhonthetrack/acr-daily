@@ -16,7 +16,7 @@ import sys
 import time
 import urllib.request
 
-from . import USER_AGENT
+from . import USER_AGENT, keeper
 from .i18n import _
 
 MIN_SIZE = 1_000_000   # a real build is ~15 MB; anything tiny is an error page
@@ -101,14 +101,26 @@ def download_setup(exe_url, progress=None):
 def run_setup(path):
     """The new installer started, silently, over this installation (it closes this app if still open and starts the new
     one: installer.iss /UPDATE=1). The caller quits the app right after."""
-    subprocess.Popen([path, '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/UPDATE=1',
-                      '/DIR=' + os.path.dirname(exe_path())],
-                     close_fds=True, creationflags=0x00000008 | 0x00000200)
+    kept = keeper.kept()                 # (Linux: the keeper has the app's files open)
+    try:
+        if kept:
+            keeper.make_way(exe_path())
+        subprocess.Popen([path, '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/UPDATE=1',
+                          '/DIR=' + os.path.dirname(exe_path())],
+                         close_fds=True, creationflags=0x00000008 | 0x00000200)
+    except OSError as e:
+        if not kept:
+            raise
+        keeper.put_back(exe_path())
+        raise UpdateError(_('could not replace the app (%s)') % e) from None
 
 
 def cleanup_old():
     """Delete the previous version left behind by an update (it may still be closing: retry a little)."""
     if not can_self_update():
+        return
+    if keeper.wine():
+        keeper.clean(exe_path())
         return
     for p in (exe_path() + '.old', exe_path() + '.new'):
         for _i in range(10):
