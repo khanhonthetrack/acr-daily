@@ -1675,7 +1675,9 @@ function tick(t)
     if ui and not (ui.w:IsValid() and ui.w:IsInViewport()) then           -- (a stage loaded: the viewport emptied)
         ui = nil
     end
-    if not fresh or paused(t) or not ui then     -- (no card drawn: a key pressed is the interview's to take, keys())
+    -- (no card drawn: a key pressed is the interview's or the ghost cars' to take, keys(). Nothing of ours in the column
+    -- is that too: put_column stops there, and the key was kept, heard by no one, until a display came up)
+    if not fresh or paused(t) or not ui or not (ui.on and ui.col.anim.shown) then
         local k = rawget(_G, "ACRDAILY_KEY")
         _G.ACRDAILY_KEY = nil
         if k then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end

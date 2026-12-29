@@ -2161,16 +2161,13 @@ function COCKPIT.ensure(cm)
         if allowed ~= nil then cockpit_now = {allowed, cid} end
         return
     end
+    -- one step a frame (eight in one frame before: the game's camera objects changed under it, a suspect in the crash of
+    -- issue #144): the next frame looks again (pending) until an allowed one is there, 8 steps at most in a row
     COCKPIT.cycling = true
-    pcall(function()
-        for _ = 1, 8 do
-            cm:CycleCamera()
-            local a2, c2 = COCKPIT.classify(cm)
-            if a2 ~= nil then cockpit_now = {a2, c2} end
-            if a2 == 1 then break end
-        end
-    end)
+    pcall(function() cm:CycleCamera() end)
     COCKPIT.cycling = false
+    COCKPIT.steps = (COCKPIT.steps or 0) + 1
+    if COCKPIT.steps < 8 then COCKPIT.pending = true else COCKPIT.steps = 0 end
 end
 
 function COCKPIT.hook()
@@ -2192,8 +2189,8 @@ function COCKPIT.tick(pc, t)
         cockpit_now = nil
         return
     end
-    if not COCKPIT.hooked then COCKPIT.hook() end
     local locked = rawget(_G, "ACRDAILY_COCKPIT_ONLY") and not watching
+    if locked and not COCKPIT.hooked then COCKPIT.hook() end    -- (only where a camera is asked for, #144)
     if locked ~= COCKPIT.lock_was then
         COCKPIT.lock_was = locked
         log("cockpit: lock %s", locked and "ON" or "OFF")
@@ -2208,6 +2205,7 @@ function COCKPIT.tick(pc, t)
         return
     end
     cockpit_now = {allowed, cid}
+    if allowed == 1 then COCKPIT.steps = 0 end
     if locked and allowed == 0 and not COCKPIT.is_replay(t) then
         if urgent or t - COCKPIT.enforce_t >= 0.2 then
             COCKPIT.enforce_t = t

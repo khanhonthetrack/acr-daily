@@ -2749,6 +2749,7 @@
  "DNF. It's over until tomorrow.": "DNF. C'est fini jusqu'à demain.",
  "Your go is on: DRIVE takes you back to the stage.": "Ton essai est lancé : ROULER te ramène à la spéciale.",
  "Asking for your go...": "Demande de ton essai...",
+ "%s: the new stages are ready. The game restarts once you are back in its main menu.": "%s : les nouvelles spéciales sont prêtes. Le jeu redémarre dès que tu es de retour dans son menu principal.",
  "Closing the game: it takes in the new stage as it starts again.": "Fermeture du jeu : il prend la nouvelle spéciale en redémarrant.",
  "One go · no ABS, TC or start assist · no respawns": "Un seul essai · sans ABS, TC ni aide au départ · sans réapparition",
  "Survived: %s": "Survivants : %s",

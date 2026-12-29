@@ -5218,5 +5218,8 @@ export default {
   "A driver in a car your game hadn't loaded yet could freeze it for up to half a second. Now it's under a tenth of a second.": "まだ読み込まれていない車のドライバーが現れると、ゲームが最大0.5秒止まることがありました。今は0.1秒未満です。",
   "If ghost cars still slow your game down, ACR Daily shows fewer of them by itself and tells you. They come back once there's room.": "それでもゴーストカーでゲームが重い場合、ACR Dailyが自動で台数を減らしてお知らせします。余裕ができると元に戻ります。",
   "SETTINGS › In-game displays › Most cars at once: choose to see the 3, 5 or 10 nearest ghost cars.": "設定 › ゲーム内表示 › 同時に表示する最大台数：近い順に3台、5台、10台から選べます。",
+  "The app never closes the game while you're on a stage any more because new stages are ready. It waits until you're in the main menu.": "新しいステージの準備ができても、ステージ走行中にアプリがゲームを終了することはなくなりました。メインメニューに戻るまで待ちます。",
+  "A comment you hadn't sent when the app closed is asked for again when you open it.": "コメントを送信する前にアプリが閉じた場合、次に開いたときにもう一度入力できます。",
+  "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "ACR Dailyの表示が画面に何も出ていないとき、コメントキー（F9）とゴーストカーを隠すキーが反応しませんでした。反応するようになりました。",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "設定 › 診断情報を送信 に、走行中のPCの負荷と、DiscordやSimHubなど一部の既知のプログラムの使用状況も含まれるようになりました。短いフリーズの原因を調べるためです。",
 };

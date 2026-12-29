@@ -1690,6 +1690,37 @@ class LeaguesUI:
         except OSError:
             self.sub_l.configure(text=(_('Your rally is back. Start the game from Steam.') + ' ') + path_txt)
 
+    CLEAR_S, CLEAR_AFTER_S = 4.0, 30.0           # the game in its menus this long before it is closed (after a stage: a next
+    MOD_GONE_S = 90.0                            # one loading looks like the menus too); the mod not heard for this long
+
+    def _close_when_off(self, what, then):
+        """_close_game_then for stages that took minutes to make: the driver may be on a stage by now, and closing the game
+        there is a DNF (issue #133). Closed once it is in its main menu: not on a stage, on its results screen or in the
+        Service Park. The game closed by the driver meanwhile: then() at once."""
+        clear, seen, said = [None], [False], [False]
+
+        def look():
+            if not saveslot.game_running():
+                then()
+                return
+            now, pulse = time.monotonic(), self._pulse()
+            busy = self._on_stage() or self._driving() or (pulse.alive() and not pulse.in_menus())
+            if busy:
+                clear[0], seen[0] = None, True
+                if not said[0]:
+                    said[0] = True
+                    waiting.note('%s: made while the game is on a stage: closed once it is in its main menu' % what)
+                self.sub_l.configure(text=_('%s: the new stages are ready. The game restarts once you are back in its '
+                                            'main menu.') % what)
+            else:
+                clear[0] = now if clear[0] is None else clear[0]
+                need = self.MOD_GONE_S if not pulse.alive() and seen[0] else self.CLEAR_AFTER_S if seen[0] else self.CLEAR_S
+                if now - clear[0] >= need:
+                    self._close_game_then(what, then)
+                    return
+            self.root.after(1000, look)
+        look()
+
     def _close_game_then(self, what, then):
         """Close the game the normal way (it saves on exit), wait for it, then call then()."""
         self._restarting = 'league'
@@ -2392,6 +2423,11 @@ class LeaguesUI:
                 t, p = self._league_send_stage(x['eventId'], k, x['result'], out[1])
                 self._league_say(_('%s · SS%d: %s + %d s (official), sent. CONTINUE on the event goes on from '
                                    'there.') % (name, leagues.ss_no(x['event'], k), fmt_ms(t), round(p / 1000)))
+                if leagues.ss_no(x['event'], k):         # (its comment, as with the app open all along; not the shakedown's)
+                    no = leagues.ss_no(x['event'], k)
+                    self.offer_comment('event:%d/%d' % (x['eventId'], k), '%s · SS%d · %s' % (name, no, fmt_ms(t + p)),
+                                       x['event'].get('kind') or 'league', 'SS%d' % no, title=_('SS%d FINISHED') % no,
+                                       mode=x['event'].get('commentsMode'))
             else:
                 dnf = {'kind': 'dnf', 'eventId': x['eventId'], 'no': k, 'reason': out[1]}
                 if isinstance((x.get('result') or {}).get('damage'), dict):

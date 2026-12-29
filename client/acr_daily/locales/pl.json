@@ -2795,6 +2795,7 @@
  "DNF. It's over until tomorrow.": "DNF. Koniec do jutra.",
  "Your go is on: DRIVE takes you back to the stage.": "Twoje podejście trwa: JEDŹ zabierze cię z powrotem na odcinek.",
  "Asking for your go...": "Proszę o twoje podejście...",
+ "%s: the new stages are ready. The game restarts once you are back in its main menu.": "%s: nowe odcinki są gotowe. Gra uruchomi się ponownie, gdy wrócisz do jej menu głównego.",
  "Closing the game: it takes in the new stage as it starts again.": "Zamykam grę: wczyta nowy odcinek przy ponownym uruchomieniu.",
  "One go · no ABS, TC or start assist · no respawns": "Jedno podejście · bez ABS, TC i asysty startu · bez powrotów na trasę",
  "Survived: %s": "Na mecie: %s",

@@ -114,8 +114,8 @@ class RemixUI:
 
         def put_in_when_closed():
             from . import saveslot
-            if saveslot.game_running():
-                self._close_game_then(what, put_in)
+            if saveslot.game_running():              # (minutes later: never while the driver is on a stage, #133)
+                self._close_when_off(what, put_in)
             else:
                 put_in()
 

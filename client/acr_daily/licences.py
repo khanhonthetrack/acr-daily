@@ -25,6 +25,7 @@ from .i18n import _
 LC_SLOT = 93                     # a licence test's stage in the app's tt (ttui.py: never shown as a time trial's)
 NAME = 'LICENCE'
 REFRESH_S = 60.0
+MADE_S = 20.0                    # a stage that took longer than this to make: DRIVE was not pressed just now
 MEDAL_NAMES = {'gold': 'GOLD', 'silver': 'SILVER', 'bronze': 'BRONZE'}
 
 
@@ -394,7 +395,7 @@ class Licences:
         if saveslot.game_running() and not b.get('drive', True):
             when_closed()
         elif saveslot.game_running():
-            a._close_game_then(NAME, put_in)
+            a._close_when_off(NAME, put_in)          # (minutes later: never while the driver is on a stage, #133)
         else:
             put_in()
 
@@ -446,7 +447,7 @@ class Licences:
             return
         self.ch, self.test = dict(ch), test
         self.board(test, force=True)                 # (its board: where the run stands as the section is left)
-        self.phase, self.msg = 'fetching', ''
+        self.phase, self.msg, self._asked_at = 'fetching', '', time.monotonic()
         threading.Thread(target=self._make, args=(game,), daemon=True).start()
 
     def _make(self, game):
@@ -541,7 +542,9 @@ class Licences:
             threading.Thread(target=go, daemon=True).start()
         if saveslot.game_running():
             self.msg = _('Closing the game: it takes in the new stage as it starts again.')
-            a._close_game_then(NAME, put_in)
+            # (made for minutes: the driver may be on a stage by now, #133; pressed just now: closed at once)
+            slow = time.monotonic() - getattr(self, '_asked_at', time.monotonic()) > MADE_S
+            (a._close_when_off if slow else a._close_game_then)(NAME, put_in)
         else:
             put_in()
 

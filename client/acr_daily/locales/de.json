@@ -2749,6 +2749,7 @@
  "DNF. It's over until tomorrow.": "DNF. Vorbei bis morgen.",
  "Your go is on: DRIVE takes you back to the stage.": "Dein Versuch läuft: FAHREN bringt dich zurück zur Prüfung.",
  "Asking for your go...": "Dein Versuch wird angefragt...",
+ "%s: the new stages are ready. The game restarts once you are back in its main menu.": "%s: Die neuen Prüfungen sind fertig. Das Spiel startet neu, sobald du wieder im Hauptmenü bist.",
  "Closing the game: it takes in the new stage as it starts again.": "Das Spiel wird geschlossen: Beim Neustart lädt es die neue Prüfung.",
  "One go · no ABS, TC or start assist · no respawns": "Ein Versuch · ohne ABS, TC und Starthilfe · kein Zurücksetzen",
  "Survived: %s": "Überlebt: %s",

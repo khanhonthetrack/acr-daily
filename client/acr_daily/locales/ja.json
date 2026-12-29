@@ -2697,6 +2697,7 @@
  "DNF. It's over until tomorrow.": "DNF。続きはまた明日。",
  "Your go is on: DRIVE takes you back to the stage.": "挑戦中です: 「ドライブ」でステージに戻れます。",
  "Asking for your go...": "挑戦権を確認中...",
+ "%s: the new stages are ready. The game restarts once you are back in its main menu.": "%s: 新しいステージの準備ができました。メインメニューに戻るとゲームが再起動します。",
  "Closing the game: it takes in the new stage as it starts again.": "ゲームを終了します: 再起動時に新しいステージを読み込みます。",
  "One go · no ABS, TC or start assist · no respawns": "一発勝負 · ABS・TC・スタート補助なし · リスポーンなし",
  "Survived: %s": "生還: %s",

@@ -821,6 +821,7 @@ class Following(TempDirs):
         st = b._league_send.call_args.args[0]
         self.assertEqual((st['kind'], st['eventId'], st['no'], st['timeMs'], st['penaltyMs']), ('stage', 2, 0, 100200, 12000))
         self.assertEqual((b._league_restored, waiting.load(), b._waiting_text()), ([], [], None))
+        self.assertEqual(b.quiz['on'], 'event:2/0')                  # (its comment asked, as if it had stayed open)
 
     def test_a_stage_the_game_never_saved_is_a_dnf_saying_why(self):
         a, run_ = self.a, self.a.league_run

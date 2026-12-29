@@ -5218,5 +5218,8 @@ export default {
   "A driver in a car your game hadn't loaded yet could freeze it for up to half a second. Now it's under a tenth of a second.": "当有车手驾驶你的游戏尚未加载的车辆出现时，游戏可能会卡住长达半秒。现在不到十分之一秒。",
   "If ghost cars still slow your game down, ACR Daily shows fewer of them by itself and tells you. They come back once there's room.": "如果幽灵车仍然拖慢游戏，ACR Daily 会自动减少显示数量并告知你。性能有余量时会恢复显示。",
   "SETTINGS › In-game displays › Most cars at once: choose to see the 3, 5 or 10 nearest ghost cars.": "设置 › 游戏内显示 › 同时显示的最多车辆数：可选择显示最近的 3、5 或 10 辆幽灵车。",
+  "The app never closes the game while you're on a stage any more because new stages are ready. It waits until you're in the main menu.": "新赛段准备好时，应用不会再在你跑赛段途中关闭游戏，而是等你回到主菜单。",
+  "A comment you hadn't sent when the app closed is asked for again when you open it.": "如果应用在你发送评论前关闭，下次打开时会再次询问。",
+  "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "当屏幕上没有任何 ACR Daily 的显示内容时，评论键（F9）和隐藏幽灵车的按键没有反应。现在可以用了。",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "设置 › 发送诊断信息 现在还会说明你驾驶时电脑的繁忙程度，以及 Discord、SimHub 等少数已知程序的占用，以便查找短暂卡顿。",
 };

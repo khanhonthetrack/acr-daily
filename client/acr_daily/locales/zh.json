@@ -2697,6 +2697,7 @@
  "DNF. It's over until tomorrow.": "DNF。今天到此为止，明天再来。",
  "Your go is on: DRIVE takes you back to the stage.": "你的机会已开始：“出发”会带你回到赛段。",
  "Asking for your go...": "正在申请你的机会...",
+ "%s: the new stages are ready. The game restarts once you are back in its main menu.": "%s：新赛段已准备好。回到游戏主菜单后，游戏会重新启动。",
  "Closing the game: it takes in the new stage as it starts again.": "正在关闭游戏：重新启动时会载入新赛段。",
  "One go · no ABS, TC or start assist · no respawns": "仅一次 · 无 ABS、TC 和起步辅助 · 无复位",
  "Survived: %s": "幸存：%s",

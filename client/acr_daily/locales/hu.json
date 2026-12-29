@@ -2697,6 +2697,7 @@
  "DNF. It's over until tomorrow.": "DNF. Holnapig ennyi volt.",
  "Your go is on: DRIVE takes you back to the stage.": "A próbád él: az INDULÁS visszavisz a szakaszra.",
  "Asking for your go...": "A próbád kérése...",
+ "%s: the new stages are ready. The game restarts once you are back in its main menu.": "%s: az új szakaszok készen vannak. A játék újraindul, amint visszatérsz a főmenüjébe.",
  "Closing the game: it takes in the new stage as it starts again.": "A játék bezárása: újraindításkor betölti az új szakaszt.",
  "One go · no ABS, TC or start assist · no respawns": "Egy próba · ABS, TC és rajtsegéd nélkül · visszahelyezés nélkül",
  "Survived: %s": "Túlélte: %s",

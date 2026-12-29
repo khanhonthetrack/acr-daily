@@ -153,7 +153,74 @@ def release(app):
     offer(app, o, title, early=bool(o.pop('_early', False)), held=True)
 
 
+# ---- kept on this PC until it is sent or put away: the app closed or gone before that, its next start asks again (a
+# player, 29 Dec 2026: "then I reopen the app and I can't put in a comment about the stage")
+KEEP_S = 12 * 3600
+KEEP_FILE = 'interviews.json'
+
+
+def _keep(app):
+    """The interview up and the held ones, as they are now (their answers too; a voice message isn't kept). Only in the
+    app itself (restore() switches it on). Never raises."""
+    if getattr(app, '_quiz_keeps', None) is not True:
+        return
+    try:
+        from . import settings
+        import time
+        now, was = time.time(), getattr(app, '_quiz_at', None) or {}
+        out, z = [], getattr(app, 'quiz', None)
+        if z and z.get('state') in ('ask', 'sending', 'failed', 'queued'):
+            out.append({'o': {k: z.get(k) for k in ('on', 'what', 'kind', 'short', 'mode')}, 'title': z.get('title'),
+                        'early': not z.get('ready', True), 'text': z.get('text') or '', 'before': z.get('before') or '',
+                        'a': z.get('a'), 'open': z.get('open')})
+        for o, title in getattr(app, 'quiz_held', None) or ():
+            out.append({'o': {k: v for k, v in o.items() if k != '_early'}, 'title': title, 'early': bool(o.get('_early'))})
+        for x in out:
+            x.update(steamId=(app.s or {}).get('steamId'), at=was.get(x['o']['on'], now))
+        app._quiz_at = {x['o']['on']: x['at'] for x in out}
+        path = os.path.join(settings.DIR, KEEP_FILE)
+        if not out and not os.path.exists(path):
+            return
+        with open(path + '.tmp', 'w', encoding='utf-8') as f:
+            json.dump(out, f)
+        os.replace(path + '.tmp', path)
+    except Exception:
+        pass
+
+
+def restore(app):
+    """At the app's start: the interviews nobody sent or put away, asked again (this driver's, KEEP_S at most)."""
+    app._quiz_keeps = True
+    try:
+        from . import settings, waiting
+        import time
+        with open(os.path.join(settings.DIR, KEEP_FILE), encoding='utf-8') as f:
+            items = json.load(f)
+        me, runs = (app.s or {}).get('steamId'), bool(waiting.load())
+        items = [x for x in items if x.get('steamId') == me and 0 <= time.time() - x['at'] < KEEP_S and x['o']['on']]
+        app._quiz_at = {x['o']['on']: x['at'] for x in items}
+        for x in items:
+            o, title = x['o'], x.get('title')
+            early = bool(x.get('early')) and runs       # (its run still waiting for the game's result: SEND waits too)
+            if pending(app) is not None:                # (one after another)
+                _held(app).append((dict(o, _early=early), title))
+                continue
+            offer(app, o, title, early=early, held=True)
+            z = pending(app)
+            if z is not None and z['on'] == o['on']:
+                z.update(text=x.get('text') or '', before=x.get('before') or '', a=x.get('a'), open=x.get('open'))
+    except Exception:                                   # (no file, or one that can't be read: nothing to ask)
+        pass
+    _keep(app)
+
+
 def offer(app, o, title=None, early=False, held=False):
+    """_offer, and what is asked now kept on this PC (_keep)."""
+    _offer(app, o, title, early, held)
+    _keep(app)
+
+
+def _offer(app, o, title=None, early=False, held=False):
     """A run that can be answered on (commentui.offer_comment's offer: {on, what, kind, short}): the post-race
     interview, on the stage after the finish (stage_panel) and on the menu's pages. early: offered at the finish line,
     before the server has the run (the user, 1 Dec 2026: "I didn't see it at the stage, only back in main menu"); its
@@ -268,6 +335,7 @@ def pick(app, i):
     q = by_id(z['q']) if z else None
     if q and 0 <= i < len(q['a']):
         z['a'] = i
+        _keep(app)
 
 
 def _to(z, t):
@@ -408,6 +476,7 @@ def toggle_open(app):
     z = pending(app)
     if may_open(z):
         z['open'] = not z.get('open')
+        _keep(app)
 
 
 def text(app, words):
@@ -416,6 +485,7 @@ def text(app, words):
     z = pending(app)
     if z is not None:
         z['text'] = ' '.join(str(words or '').split())[:MAX]
+        _keep(app)
 
 
 def later(app):
@@ -427,6 +497,7 @@ def later(app):
         app.quiz_done = getattr(app, 'quiz_done', None) or set()
         app.quiz_done.add(z['on'])
         app.quiz = None
+        _keep(app)
 
 
 def send(app, ui):
@@ -504,6 +575,7 @@ def _go(app, z):
         app.quiz_done = getattr(app, 'quiz_done', None) or set()
         app.quiz_done.add(z['on'])
         app.quiz = None
+        _keep(app)
         if line is not None:                        # (the comment as sent: the box starts from it next time)
             app._comment_said = getattr(app, '_comment_said', None) or {}
             app._comment_said[z['on']] = line

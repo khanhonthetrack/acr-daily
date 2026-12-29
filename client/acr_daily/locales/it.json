@@ -2749,6 +2749,7 @@
  "DNF. It's over until tomorrow.": "DNF. Se ne riparla domani.",
  "Your go is on: DRIVE takes you back to the stage.": "Il tuo tentativo è in corso: GUIDA ti riporta alla prova.",
  "Asking for your go...": "Richiesta del tuo tentativo...",
+ "%s: the new stages are ready. The game restarts once you are back in its main menu.": "%s: le nuove prove sono pronte. Il gioco si riavvia quando torni al menu principale.",
  "Closing the game: it takes in the new stage as it starts again.": "Chiusura del gioco: caricherà la nuova prova al riavvio.",
  "One go · no ABS, TC or start assist · no respawns": "Un solo tentativo · niente ABS, TC o aiuto in partenza · niente respawn",
  "Survived: %s": "Sopravvissuti: %s",

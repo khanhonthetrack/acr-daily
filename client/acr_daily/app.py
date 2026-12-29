@@ -5097,6 +5097,8 @@ def main():
                                          lambda p: ghostui.open_kept(p, binary=True))
     app.root.after(1200, app.ingame_app.tick)
     app.root.after(1500, app.ingame_app.nav_tick)
+    from . import questionnaire                      # (a comment not sent before the app closed: asked again)
+    questionnaire.restore(app)
     # the stream's overlay from this PC (broadcastfeed.py): open from the start when SETTINGS > Streaming overlay is on,
     # not only once WATCH runs
     from . import broadcastfeed
