@@ -457,6 +457,5 @@ class BuiltHere(test_tcstage.Tcacr):
     del _n
 
 
-del test_tcstage.Tcacr                                  # (nor a second time from this module)
 if __name__ == '__main__':
     unittest.main()
