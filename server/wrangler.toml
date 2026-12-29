@@ -59,12 +59,14 @@ LATEST_VERSION = "0.2.36"
 # 0.2.33 from the 2026-12-27 dailies (the user, 26 Dec 2026: "release 0.2.33 and make it mandatory from 27 december"), in place of 0.2.32's rule.
 # 0.2.34 from the 2026-12-29 dailies (the user, 28 Dec 2026: "make 0.2.34 mandatory from tomorrow").
 # 0.2.35 from the same 2026-12-29 dailies (the user, 28 Dec 2026: "make 0.2.35 mandatory from tomorrow"), in place of 0.2.34's rule.
-MIN_APP_VERSION = "0.2.35"
-MIN_APP_FROM = "2026-12-29"
+# 0.2.36 from the 2026-12-30 dailies (the user, 29 Dec 2026: "Yes" to making it mandatory from tomorrow's dailies): in rain and snow it
+# holds the road as set until the clock starts, so an older app starts on a wetter one.
+MIN_APP_VERSION = "0.2.36"
+MIN_APP_FROM = "2026-12-30"
 # The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
 # lift today's. Raising the minimum: the two above move down here.
-MIN_APP_BEFORE = "0.2.33"
-MIN_APP_BEFORE_FROM = "2026-12-27"
+MIN_APP_BEFORE = "0.2.35"
+MIN_APP_BEFORE_FROM = "2026-12-29"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
