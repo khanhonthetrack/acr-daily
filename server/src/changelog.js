@@ -75,6 +75,13 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.37', date: '2026-12-29', title: N_("Your wheel's buttons keep working in ACR Daily"), photo: 'greece',
+    changes: [
+      FIX(N_("Wheel buttons no longer stop working in ACR Daily after a while: 0.2.36 could lose your wheel between stages until you restarted the app.")),
+      FIX(N_("Rallies: a time the stewards set for you stays. Your app could send the old DNF again and undo it.")),
+    ],
+  },
+  {
     version: '0.2.36', date: '2026-12-29', title: N_("Ghost cars that cost you far fewer frames"), photo: 'wales',
     changes: [
       BETTER(N_("Driving with many ghost cars is much smoother: with ten of them at night, about a third more frames per second in our tests, and more on slower PCs.")),
