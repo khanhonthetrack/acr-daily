@@ -13,12 +13,13 @@ import subprocess
 import sys
 import time
 
+from . import gamewatch
+
 KEPT = 'ACR_DAILY_KEPT'              # in the environment of all a keeper waits for
 # (opened by the game's mod, or by an update or a new language of such an app; for ACR Launcher: its exit code)
 NOT_FOR = {'--with-game', '--updated', '--restarted', '--rebuild-lists'}
 POLL_S = 0.5
 PROCESS_LIST = 3                     # JobObjectBasicProcessIdList
-QUERY = 0x1000                       # PROCESS_QUERY_LIMITED_INFORMATION
 
 
 class _Pids(ctypes.Structure):
@@ -26,7 +27,7 @@ class _Pids(ctypes.Structure):
 
 
 def wine():
-    # (not proton.is_wine: proton.py loads the app's words, before i18n.first_start has set the language)
+    # (not proton.is_wine: proton.py loads much of the app, and this runs first at every start, on Windows too)
     try:
         return sys.platform == 'win32' and hasattr(ctypes.CDLL('ntdll'), 'wine_get_version')
     except OSError:
@@ -50,10 +51,7 @@ class Job:
         k.CreateJobObjectW.argtypes = (ctypes.c_void_p, ctypes.c_wchar_p)
         k.AssignProcessToJobObject.argtypes = (ctypes.c_void_p, ctypes.c_void_p)
         k.QueryInformationJobObject.argtypes = (ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p)
-        k.OpenProcess.restype = ctypes.c_void_p
-        k.OpenProcess.argtypes = (ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32)
-        k.QueryFullProcessImageNameW.argtypes = (ctypes.c_void_p, ctypes.c_uint32, ctypes.c_wchar_p, ctypes.c_void_p)
-        k.CloseHandle.argtypes = (ctypes.c_void_p,)
+        self.win = gamewatch._Win()
         self.h = k.CreateJobObjectW(None, None)
         if not self.h or not k.AssignProcessToJobObject(self.h, k.GetCurrentProcess()):
             raise OSError('no job')
@@ -66,15 +64,13 @@ class Job:
         return [p for p in map(self.path, got.pids[:got.n]) if counts(p)]
 
     def path(self, pid):
-        if pid == os.getpid():
-            return ''
-        h = self.k.OpenProcess(QUERY, 0, pid)
-        if not h:
-            return ''                    # (ended meanwhile)
-        buf, n = ctypes.create_unicode_buffer(1024), ctypes.c_uint32(1024)
-        ok = self.k.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(n))
-        self.k.CloseHandle(h)
-        return buf.value if ok else ''
+        h = pid != os.getpid() and self.win.open(pid)
+        if not h:                        # (this one, or ended meanwhile)
+            return None
+        try:
+            return self.win.image(h)
+        finally:
+            self.win.close(h)
 
 
 def counts(path):
@@ -90,10 +86,11 @@ def run(job=None, popen=subprocess.Popen, sleep=time.sleep):
     env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT='1', **{KEPT: '1'})
     try:
         job = job or Job()
-        popen([exe] + sys.argv[1:], env=env, close_fds=True)
+        app = popen([exe] + sys.argv[1:], env=env, close_fds=True)
     except (OSError, AttributeError):
         return False
-    while job.others():
+    app.wait()
+    while job.others():                  # (what outlives it: an installer, the new version)
         sleep(POLL_S)
     put_back(exe)
     return True
@@ -112,24 +109,7 @@ def make_way(exe):
 def put_back(exe):
     """The installer ended with no new version in: the old exe back in its place."""
     try:
-        if not os.path.exists(exe) and os.path.exists(exe + '.old'):
+        if not os.path.exists(exe):
             os.replace(exe + '.old', exe)
     except OSError:
         pass
-
-
-def clean(exe):
-    """What make_way put aside, and the installer couldn't delete: gone once no keeper has it open."""
-    import shutil
-    d = os.path.dirname(exe)
-    try:
-        names = os.listdir(d)
-    except OSError:
-        return
-    for n in names:
-        if n.startswith(('_internal.old', os.path.basename(exe) + '.old')):
-            p = os.path.join(d, n)
-            try:
-                shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
-            except OSError:
-                pass

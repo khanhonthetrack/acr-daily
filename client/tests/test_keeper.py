@@ -49,6 +49,7 @@ class Keeper(unittest.TestCase):
         self.assertEqual(popen.call_args[0][0], [self.exe])
         self.assertEqual(popen.call_args[1]['env'][keeper.KEPT], '1')
         self.assertEqual(len(slept), 3)
+        popen.return_value.wait.assert_called_once()
 
     def test_wines_own_programs_are_not_waited_for(self):
         with mock.patch.dict(os.environ, SystemRoot='C:\\windows'):
@@ -65,6 +66,7 @@ class Keeper(unittest.TestCase):
     def test_the_old_exe_back_when_nothing_came(self):
         def update(*a, **k):
             keeper.make_way(self.exe)
+            return mock.Mock()
         self.assertTrue(keeper.run(mock.Mock(others=lambda: []), update))
         self.assertEqual(self.read('ACR-Daily.exe'), 'old')
 
@@ -78,6 +80,7 @@ class Keeper(unittest.TestCase):
         self.assertFalse(os.path.exists(self.exe) or os.path.exists(os.path.join(self.d.name, '_internal.old')))
         self.write('ACR-Daily.exe', 'new')
         self.write('_internal/a.dll', 'new')
+        self.write('ACR-Daily.exe.new', 'half')
         updater.cleanup_old()
         self.assertEqual(sorted(os.listdir(self.d.name)), ['ACR-Daily.exe', '_internal'])
 

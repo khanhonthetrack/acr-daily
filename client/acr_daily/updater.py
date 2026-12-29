@@ -119,8 +119,13 @@ def cleanup_old():
     """Delete the previous version left behind by an update (it may still be closing: retry a little)."""
     if not can_self_update():
         return
-    if keeper.wine():
-        keeper.clean(exe_path())
+    if keeper.wine():                    # (a keeper has some open still: those go at a later start, keeper.make_way)
+        import glob
+        import shutil
+        for p in glob.glob(glob.escape(os.path.join(os.path.dirname(exe_path()), '_internal.old')) + '*'):
+            shutil.rmtree(p, True)
+        for p in glob.glob(glob.escape(exe_path()) + '.old*') + [exe_path() + '.new']:
+            _remove(p)
         return
     for p in (exe_path() + '.old', exe_path() + '.new'):
         for _i in range(10):

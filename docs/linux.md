@@ -63,9 +63,11 @@ The tools some community stages are built with, and VR.
 
 ## How it works
 
-Everything that differs is in `client/acr_daily/proton.py`, which does nothing on Windows:
+What differs is in `client/acr_daily/proton.py` and `keeper.py`, which do nothing on Windows:
 
 - the game's folder is found from the prefix (`steamapps/compatdata/3917090/pfx` is beside `steamapps/common`) and from
   Steam's `libraryfolders.vdf`, whose Linux paths become `Z:\...`;
 - a registry value for `acr.exe` makes Wine load the game folder's own `dwmapi.dll` (UE4SS);
-- the app writes where it is to `proton-start.txt`, and the mod (`appui.lua`) starts it from there with `--with-game`.
+- the app writes where it is to `proton-start.txt`, and the mod (`appui.lua`) starts it from there with `--with-game`;
+- opened with `protontricks-launch`, the first `ACR-Daily.exe` only opens the app and waits for all it started to end
+  (`keeper.py`): protontricks stops everything else then, an update's installer too.
