@@ -145,12 +145,35 @@ class Side(unittest.TestCase):
         self.assertTrue(self.j.states())
         self.t += joys.STALE_S + 0.1
         self.assertEqual(self.j.states(), {}, 'an old state is no state: a button would stay held')
-        self.t += joys.HUNG_S
-        self.j.states()
+        for _i in range(int(joys.HUNG_S) + 1):               # (somebody looks all the while)
+            self.t += 1.0
+            self.j.states()
         self.assertTrue(self.procs[0].killed)
         self.t += joys.AGAIN_S[0]
         self.j.states()
         self.assertEqual(len(self.procs), 2)
+
+    def test_nobody_looked_for_a_while_is_no_hang(self):
+        # (report #823, 29 Dec 2026: 0.2.36 ended a sound process at the first look after 30 s without one, four times in half
+        # an hour, and at the fifth read no wheel any more)
+        self.j.states()
+        for _i in range(12):
+            self.beat((1, 1, 2, 9, 0, 0, 0, 0, 0, 4, 0xFFFF))
+            self.t += joys.HUNG_S * 10
+            self.assertTrue(self.j.states(), 'read at the first look')
+        self.assertFalse(self.procs[0].killed)
+        self.assertEqual(len(self.procs), 1)
+        self.note.assert_not_called()
+
+    def test_the_pc_slept(self):
+        self.j.states()
+        self.beat((1, 1, 2, 9, 0, 0, 0, 0, 0, 4, 0xFFFF))
+        self.assertTrue(self.j.states())
+        self.t += 3600.0                                     # (its beats stood still as well)
+        self.assertEqual(self.j.states(), {}, 'an hour old: no state')
+        self.assertFalse(self.procs[0].killed)
+        self.beat((1, 1, 2, 9, 0, 0, 0, 0, 0, 4, 0xFFFF))
+        self.assertTrue(self.j.states())
 
     def test_it_cant_be_started(self):
         j = joys.Joys(mock.Mock(side_effect=OSError('no')), lambda: self.t)

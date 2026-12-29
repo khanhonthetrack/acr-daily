@@ -38,6 +38,7 @@ SETTLE_S = 1.5                        # (a wheel just plugged in is several devi
 RESCAN_S = 10.0                       # asked for: this often at most
 STALE_S = 1.0                         # no beat for this long: nothing is known of them
 HUNG_S = 30.0                         # ... for this long: hung inside a driver, ended
+PAUSE_S = 5.0                         # nobody looked for this long: the time before says nothing about a hang
 AGAIN_S = (5.0, 30.0, 120.0, 600.0)   # gone by itself: started again after these, then no more until the app starts again
 CENTRED = 0xFFFF
 
@@ -175,13 +176,22 @@ class Joys:
         self._looks = self._rescans = 0
         self._last = None                                                # (what was read last from this process)
         self._beat, self._beat_at = None, clock()
+        self._still = self._looked_at = clock()                          # (its beat seen standing still since; the last look)
         self._gone, self._again_at, self._over = 0, -1e9, False
 
     def _up(self, now):
         """The process there, started (again) when it is time. -> its memory, or None."""
         if self._proc is not None:
             code = self._proc.poll()
-            hung = code is None and now - self._beat_at > HUNG_S
+            # (its beat read before it is judged, and never by a time nobody looked: 0.2.36 took the first look after 30 s
+            # without one for a hang, ended a sound process and gave up at the fifth; report #823, 29 Dec 2026)
+            beat = _get(self._mem, AT_BEAT)
+            if beat != self._beat:
+                self._beat, self._beat_at, self._still = beat, now, now
+            elif now - self._looked_at > PAUSE_S:                        # (the PC asleep, say: its beats stood still too)
+                self._still = now
+            self._looked_at = now
+            hung = code is None and now - self._still > HUNG_S
             if code is None and not hung:
                 return self._mem
             if hung:
@@ -210,6 +220,7 @@ class Joys:
             _note('controllers: not read: %r' % (e,))
             return None
         self._mem, self._beat, self._beat_at, self._last = mem, None, now, None
+        self._still = self._looked_at = now
         self._looks = self._rescans = 0
         return mem
 
@@ -223,8 +234,6 @@ class Joys:
             self._looks += 1
             _put(mem, AT_LOOKS, self._looks)
             beat = _get(mem, AT_BEAT)
-            if beat != self._beat:
-                self._beat, self._beat_at = beat, now
             if beat == 0 or now - self._beat_at > STALE_S:
                 return None
             for _k in range(5):
