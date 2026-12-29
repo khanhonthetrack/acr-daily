@@ -1,4 +1,4 @@
-// Albert Palahí's Semetín r4 takes r3's place by itself, on 7 Jan 2027, 07:00 UTC: another road, so its files and its routes together
+// Albert Palahí's Semetín v0.8.9 (r4's road, to the centimetre) takes r3's place by itself, on 7 Jan 2027, 07:00 UTC: another road, so its files and its routes together
 // (src/community.js SEMETIN_FROM, src/routesnext.js, migration 0117). node --test test/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,13 +12,15 @@ const TAM = 'Barum Czech Rally Zlín Tam', ZPET = 'Barum Czech Rally Zlín Zpět
 const clock = (t, now) => t.mock.timers.enable({ apis: ['Date'], now });
 const sql = (f) => readFileSync(new URL(`../migrations/${f}`, import.meta.url), 'utf8');
 
-for (const [when, now, rev, m] of [['until then', SEMETIN_FROM - 1000, 'r3', 810433737], ['from then on', SEMETIN_FROM, 'r4', 810615358]]) {
-  test(`${when}: Semetín ${rev} in DOWNLOADS, once, and DRIVE wants that one`, (t) => {
+for (const [when, now, ver, name, post, m] of [['until then', SEMETIN_FROM - 1000, '0.8.1-r3', 'ACR_Semetin_Installer_v0.8.1_r3', 179189650, 810433737],
+  ['from then on', SEMETIN_FROM, '0.8.9', 'ACR_Semetin_Installer_v0.8.9', 179738051, 814052466]]) {
+  test(`${when}: Semetín ${ver} in DOWNLOADS, once, and DRIVE wants that one`, (t) => {
     clock(t, now);
     const got = items('', { app: '0.2.33' }).categories[0].items.filter((x) => x.id === 'palahi-semetin'), p = got[0].package;
     assert.equal(got.length, 1);
-    assert.deepEqual([p.version, p.roadSince, p.zip.name, p.zip.url], [`0.8.1-${rev}`, `0.8.1-${rev}`, `ACR_Semetin_Installer_v0.8.1_${rev}.zip`, `https://www.patreon.com/file?h=179189650&m=${m}`]);
-    assert.deepEqual(p.files.map((f) => [f.name, f.from]), ['pak', 'ucas', 'utoc'].map((x) => [`semetin_30_P.${x}`, `ACR_Semetin_Installer_v0.8.1_${rev}/paks/semetin_30_P.${x}`]));
+    assert.deepEqual([p.version, p.roadSince, p.zip.name, p.zip.url], [ver, ver, `${name}.zip`, `https://www.patreon.com/file?h=${post}&m=${m}`]);
+    assert.deepEqual([got[0].page, p.zip.page], Array(2).fill(`https://www.patreon.com/posts/${post}`));
+    assert.deepEqual(p.files.map((f) => [f.name, f.from]), ['pak', 'ucas', 'utoc'].map((x) => [`semetin_30_P.${x}`, `${name}/paks/semetin_30_P.${x}`]));
     assert.equal(got[0].changes, undefined, 'only the event forms say it');
     assert.equal(itemOfStage('SemetinBack').id, 'palahi-semetin');
   });

@@ -859,8 +859,8 @@ const SKNN_SZUTER = {
 // beside it (tramosmenu_41_P, one for each combination of his stages, all of one name) are his installer's: the app's own one stage
 // list does that work (client stagelist.OPEN 'albert'), with a Rally Weekend, so they are left out.
 const ALBERT_APP = '0.2.29';                   // (the first app that knows the set: stageswitch.GROUPS, stagelist.OPEN)
-const ALBERT_POST = 'https://www.patreon.com/posts/179189650';
-const albert = (it, version, zip, stem, folder, files, replaces) => ({
+const albertPost = (h) => `https://www.patreon.com/posts/${h}`;
+const albert = (it, version, post, zip, stem, folder, files, replaces) => ({
   kind: 'track',
   minApp: ALBERT_APP,
   eventsApp: ALBERT_APP,
@@ -870,10 +870,10 @@ const albert = (it, version, zip, stem, folder, files, replaces) => ({
   tool: 'ACR Daily',
   terms: 'Free from Albert Palahí, downloaded from his own Patreon, never hosted here. ' + UNOFFICIAL,
   support: { name: 'Patreon', url: 'https://www.patreon.com/cw/AlbertPalahi' },
-  page: ALBERT_POST,
+  page: albertPost(post),
   package: {
     version, acrBuild: '26756580',
-    zip: { ...zip, page: ALBERT_POST },
+    zip: { ...zip, page: albertPost(post) },
     files: files.map(([x, size, sha256]) => ({ name: `${stem}.${x}`, from: `${folder}/paks/${stem}.${x}`, size, sha256 })),
     ...(replaces ? { replaces } : {}),
     // (Sando's tools, unless on the PC already: the app makes its one stage list with them)
@@ -881,14 +881,15 @@ const albert = (it, version, zip, stem, folder, files, replaces) => ({
   },
   ...it,
 });
-/** Semetín v0.8.1 r4 takes r3's place at this moment (the user, 28 Dec 2026: "swap", once nobody is running a rally on it): the last open
- *  event on r3 closes an hour before. Another road (its two lines read from the files: Tam starts 213 m further on, both ways go round
+/** Semetín v0.8.9 takes v0.8.1 r3's place at this moment (the user, 28 Dec 2026: "swap", once nobody is running a rally on it): the last open
+ *  event on r3 closes an hour before. It was to be r4; v0.8.9 (29 Dec 2026, the user: "can you easily update semetin?") has r4's road to the
+ *  centimetre, both ways, so r4's routes are its own. Another road than r3's (its two lines read from the files: Tam starts 213 m further on, both ways go round
  *  behind the bus stop at km 6.5), so the routes change with it (src/routesnext.js, migration 0117) and whoever makes an event
  *  that is open then is told (`changes`). `roadSince` is each one's own version: DRIVE asks for the right one, of someone who has the
- *  other, put in by Albert Palahí's own installer, too (r4 on r3's route: "the clock started 211 m away from the stage start",
+ *  other, put in by Albert Palahí's own installer, too (the new road on r3's route: "the clock started 211 m away from the stage start",
  *  issue #194). docs/touquet-switch.md */
 export const SEMETIN_FROM = Date.UTC(2027, 0, 7, 7);
-const semetin = (rev, size, sha256, m, files) => { const it = albert({
+const semetin = (version, name, post, m, size, sha256, files) => { const it = albert({
   id: 'palahi-semetin',
   name: 'Semetín',
   subtitle: "Albert Palahí · 11.8 km, both ways · tarmac · Czechia · beta",
@@ -898,21 +899,24 @@ const semetin = (rev, size, sha256, m, files) => { const it = albert({
   photo: 'community',                          // (until a picture of its own)
   credits: 'By Albert Palahí (patreon.com/cw/AlbertPalahi), downloaded from his Patreon. LiDAR and orthophoto: ČÚZK, 2026 '
     + '(CC BY 4.0); buildings and side roads (c) OpenStreetMap contributors. Pace notes: Xavi; road signs: Danilo.',
-}, `0.8.1-${rev}`, { name: `ACR_Semetin_Installer_v0.8.1_${rev}.zip`, size, sha256, url: `https://www.patreon.com/file?h=179189650&m=${m}` },
-'semetin_30_P', `ACR_Semetin_Installer_v0.8.1_${rev}`, files); it.package.roadSince = `0.8.1-${rev}`; return it; };
+}, version, post, { name: `${name}.zip`, size, sha256, url: `https://www.patreon.com/file?h=${post}&m=${m}` },
+'semetin_30_P', name, files); it.package.roadSince = version; return it; };
 const SEMETIN_PAK = ['pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'];
-const SEMETIN_R3 = semetin('r3', 877986075, 'f8d8de49161b12d0bcfe4e9e5833a4203aa3560b62ead5630345827e1cb0c3fb', 810433737, [SEMETIN_PAK,
+const SEMETIN_R3 = semetin('0.8.1-r3', 'ACR_Semetin_Installer_v0.8.1_r3', 179189650, 810433737, 877986075,
+  'f8d8de49161b12d0bcfe4e9e5833a4203aa3560b62ead5630345827e1cb0c3fb', [SEMETIN_PAK,
   ['ucas', 812777824, '378534a7a10558eab325a56309839d9314f8a18b941b9f434990064064466f32'],
   ['utoc', 510841, '6b7a4f03fea395735322e22ca6e1cf13443b293106cd8ef98148e1f64aee6200'],
 ]);
-const SEMETIN_R4 = semetin('r4', 835418087, '7d440c445c6ee642c93eae44d13e6ba2fb8556f53f6fd489ce261ff55fea452a', 810615358, [SEMETIN_PAK,
-  ['ucas', 770213808, '76e585e5e59ba597e6753d2ae82ef243ca0a2576c430b987688013b9340c1f25'],
-  ['utoc', 504092, 'bb3b5abf4603418953db36e1434dd9973afde640559aaeff965737a6df7e722f'],
+const SEMETIN_NEW = semetin('0.8.9', 'ACR_Semetin_Installer_v0.8.9', 179738051, 814052466, 924475678,
+  '06aebdb2dc823757361026f5a51e60b5e97443f169180b6b6d023a95ae67f010', [SEMETIN_PAK,
+  ['ucas', 859186400, '29c8ac33cf33ee9729d2ae5fb85b8c70d689881ccd46917d4dec134ec0342624'],
+  ['utoc', 587801, 'f71211db5d3efa9c9dc9d4e6685309c5408c98ebf31bbce06054ef87731023ef'],
 ]);
 const PALAHI_SEMETIN = {
   ...SEMETIN_R3,
   get changes() { return SEMETIN_FROM; },
-  get package() { return (Date.now() < SEMETIN_FROM ? SEMETIN_R3 : SEMETIN_R4).package; },
+  get page() { return (Date.now() < SEMETIN_FROM ? SEMETIN_R3 : SEMETIN_NEW).page; },
+  get package() { return (Date.now() < SEMETIN_FROM ? SEMETIN_R3 : SEMETIN_NEW).package; },
 };
 
 // Contour gravel stages by generaljudas. Each ZIP has its own menu under Contour Stages.
