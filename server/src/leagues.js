@@ -506,7 +506,7 @@ export function describeSeason(s) {
   let out = (tail ? `${t.slice(0, 10).join('-')} points for P1–P10, then ${t[10]} for P11 and one less a place to ${t[t.length - 1]} for P${t.length}`
     : `${t.join('-')} points for P1–P${t.length}`) + (s.points.finisher ? `, then ${s.points.finisher} for every finisher` : '');
   if (s.power && s.power.length) out += `; Power Stage (each event's last stage): ${s.power.join('-')} bonus points`;
-  if (s.drop) out += `; each driver's ${s.drop === 1 ? 'worst round is' : `${s.drop} worst rounds are`} dropped`;
+  if (s.drop) out += `; each driver's ${s.drop === 1 ? 'worst round is' : `${s.drop} worst rounds are`} dropped${s.power && s.power.length ? ', Power Stage points included' : ''}`;
   return out + (s.points.retired === false ? '. A DNF or DSQ scores nothing.'
     : '. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.');
 }

@@ -158,6 +158,9 @@ class WPConfig:
     # with the instances. False: the earlier rule (each collision triangle
     # by itself, which left invisible walls and props without collision)
     collision_follows_actors: bool = True
+    # a prop whose collision would stand on the new road (a long wall beside the
+    # source road, at a join) is left out, shown and driven into alike
+    props_off_road: bool = True
     # foliage, each "move" (follows the piece owning its spot) or "hide" (left out, faster)
     forest: str = "move"  # PCG forest trees (PCGPartitionActor HISMs)
     grass: str = "move"  # PCG grass, branches, rocks (PCGGrassContainer)
@@ -617,6 +620,31 @@ def _component_transforms_for_mesh(pk: Package, mesh_pkg_path: str) -> list:
             continue
         out.append((loc, float(yaw), scale))
     return out
+
+
+def standing_on_road(V, tri, line_tree, line, half: float, lo: float = 0.15, hi: float = 2.0, grid: float = 0.25) -> float:
+    """How far into a road a prop's collision stands: the metres from `half` (off the road's centre line) to its nearest
+    point that is `lo` to `hi` above the road there; 0 when none is. V: its points (N, 3) m, tri: its triangles; line:
+    the centre line's points and line_tree their KD tree (xy). Looked at every `grid` m over each triangle: a long wall
+    has its corners far beside the road it crosses."""
+    T = np.asarray(V, np.float64)[np.asarray(tri, np.int64).reshape(-1, 3)]
+    if not len(T):
+        return 0.0
+    c = T.mean(1)
+    rad = np.linalg.norm(T - c[:, None], axis=2).max(1)
+    T = T[line_tree.query(c[:, :2])[0] <= rad + half]
+    best = np.inf
+    for a, b, d in T:
+        n = max(1, int(np.ceil(max(np.linalg.norm(b - a), np.linalg.norm(d - a), np.linalg.norm(d - b)) / grid)))
+        i, j = np.meshgrid(np.arange(n + 1), np.arange(n + 1))
+        k = i + j <= n
+        P = a + (i[k][:, None] * (b - a) + j[k][:, None] * (d - a)) / n
+        off, at = line_tree.query(P[:, :2])
+        up = P[:, 2] - line[at, 2]
+        hit = off[(up > lo) & (up < hi)]
+        if len(hit):
+            best = min(best, float(hit.min()))
+    return max(0.0, half - best)
 
 
 def _occupancy(xy: np.ndarray, tris: np.ndarray, cell: float = 20.0):
@@ -2307,6 +2335,28 @@ def build_wp_stage(
     vis = ActorVisuals()
     post_cams: dict = {"at": None, "others": []}  # (a generated stage's post-race cameras)
 
+    # a prop goes with the piece its pivot is nearest to, whole: a long wall beside the source road stood across the new
+    # one behind a join (Bollene, seed 420488: 60 cm of rock over the whole road at 1083 m, nobody finished event 405's
+    # SS7, ACR DAILY issue #127). One that stands on the new road, and didn't on its own, is left out.
+    prop_col: dict = {}
+    if cfg.props_off_road:
+        for s_, m in src_meshes:
+            if len(m.indices) >= 3 and not re.search(rb"Track\d{4}|Terrain\d{4}|OriginQuad", m.soft_sub):
+                prop_col.setdefault((s_, _actor_of_soft(m.soft_sub)), []).append(m)
+        road_new = resample(new_cl, 0.5)
+        road_old = resample(src.points, 0.5)
+        road_new_tree, road_old_tree = cKDTree(road_new[:, :2]), cKDTree(road_old[:, :2])
+        drive_half = max(1.5, ROAD_HALF - 1.5)  # (half a metre in from the road's edge)
+
+    def across_road(actor: str, src_: int, rec: tuple) -> bool:
+        for m in prop_col.get((src_, actor), ()):
+            U = m.vertices[:, [0, 2, 1]]
+            if standing_on_road(ActorVisuals.apply(U, rec), m.indices, road_new_tree, road_new, drive_half) > 0 and not (
+                standing_on_road(U, m.indices, road_old_tree, road_old, drive_half + 0.5) > 0
+            ):
+                return True
+        return False
+
     def process(path, pk, layer, payl):
         """Move the actors of one package for the pieces of one layer (layer 0:
         the original package; k > 0: a copy of a cell for the k-th use of its
@@ -2614,6 +2664,17 @@ def build_wp_stage(
                             park(c)  # (gates.py: the stop control's cars and marshals, off the moved finish)
                             stop_zone[3][0 if lat > 8 else 1] += 1
                             continue
+                if prop_col and across_road(owner, src_, ActorVisuals.moved(p_m, c.rot, loc, rot)):
+                    # a long one keeps what is beside its own road: cut up over the pieces as the rockfaces are
+                    cut = not layer and c.export in cov_big
+                    if cut:
+                        giant_split.append((path, c, cov_big[c.export]))
+                    park(c)
+                    if cut:
+                        vis.split.add((src_, owner))
+                    rep.moved["props left out or cut (they stood on the new road)"] += 1
+                    rep.checks.append(f"prop on the new road, {'only what is beside its own road kept' if cut else 'left out'}: {owner[:60]}")
+                    continue
                 put(c, loc, rot, kind)
 
         # PCG forest (HISM trees on PCGPartitionActors, positions relative to the

@@ -18,6 +18,7 @@ what the app itself saw (gamewatch.py: whether the game left the stage, stopped 
 Windows' own records of the game (the Application log's errors and hangs: the module that failed) and any crash report
 the game left, in a diagnostics file attached to every such report; the body sums it up and says what is attached.
 """
+import ctypes
 import datetime
 import gzip
 import os
@@ -591,6 +592,38 @@ def manual_report(text, context, save=None, events=(), crashes=(), folders=(), t
                       ['', "== The app's notes (official.log, this PC's time) ==", log_tail(DIAG_MAX // 4)])
     return ({'title': ('Sent from the app: ' + text.splitlines()[0])[:120], 'body': body[:BODY_MAX], 'area': 'app',
              'appVersion': __version__, 'eventUrl': None, 'happened': None, 'system': None}, diag[:DIAG_MAX])
+
+
+VANISHED_S = 30 * 60                # the app gone by itself this long ago at most: asked about (vanished)
+
+
+def vanished(now=None, up_s=None, game=None):
+    """Did the app go away by itself while the game ran on (issue #209: closed after a stage, "about every other stage", and
+    no word of it ever came)? Read as it starts, before it writes its own start (app.record_crashes): crash.txt's last
+    start has no close, the app was alive until not long ago (it writes ingame-app.txt each second), Windows hasn't been
+    started since, and the game is still there. -> when it was last alive (time.time()), or None. up_s: how long Windows has
+    been up; game: whether the game runs (both looked up)."""
+    now = time.time() if now is None else now
+    try:
+        with open(os.path.join(settings.DIR, 'logs', 'crash.txt'), 'rb') as f:
+            f.seek(0, os.SEEK_END)
+            f.seek(max(0, f.tell() - CRASH_MAX))
+            text = f.read().decode('utf-8', 'replace')
+        alive = os.path.getmtime(os.path.join(settings.DIR, 'ingame-app.txt'))
+    except OSError:
+        return None
+    if '\n== closed ' in text[max(0, text.rfind(' started ')):] or ' started ' not in text or not 0 <= now - alive <= VANISHED_S:
+        return None
+    try:
+        if up_s is None:
+            tick = ctypes.windll.kernel32.GetTickCount64
+            tick.restype = ctypes.c_ulonglong
+            up_s = tick() / 1000.0
+        if game is None:
+            game = saveslot.game_running()
+    except (AttributeError, OSError):                 # (not Windows)
+        return None
+    return alive if game and up_s > now - alive else None
 
 
 def send_manual(api, text, context='', save=None, on_done=None, now=time.time, exe=None):

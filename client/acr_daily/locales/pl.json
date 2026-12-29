@@ -4421,5 +4421,11 @@
  "Quick": "Szybka",
  "Complete": "Pełna",
  "Drive up to the start line and wait there for green.": "Podjedź do linii startu i czekaj tam na zielone.",
- "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Każdy odcinek ma pełną procedurę startową z gry: ACR Daily ją ustawia, a potem przywraca twoją. Przed swoją kolejką podjedź od punktu kontroli czasu do linii startu i zatrzymaj się tam; gra na ciebie poczeka. Na zielonym wciśnij gaz: gra odlicza 5 sekund i ruszasz. Powrót na trasę po drodze do linii kosztuje karę czasową z gry."
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Każdy odcinek ma pełną procedurę startową z gry: ACR Daily ją ustawia, a potem przywraca twoją. Przed swoją kolejką podjedź od punktu kontroli czasu do linii startu i zatrzymaj się tam; gra na ciebie poczeka. Na zielonym wciśnij gaz: gra odlicza 5 sekund i ruszasz. Powrót na trasę po drodze do linii kosztuje karę czasową z gry.",
+ "the game closed while it was being set up": "gra zamknęła się podczas ustawiania",
+ "Set it up and start the game again?": "Ustawić i uruchomić grę ponownie?",
+ "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "Przyczyną może być mod. W twojej grze, nie od ACR Daily: %s. Wyjmij je i spróbuj ponownie.",
+ "ACR Daily closed by itself at %s.": "ACR Daily zamknęło się samo o %s.",
+ "Send us its notes and we can find out why.": "Wyślij nam jego notatki, a znajdziemy przyczynę.",
+ "Send diagnostics now?": "Wysłać diagnostykę teraz?"
 }

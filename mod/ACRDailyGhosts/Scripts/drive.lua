@@ -1377,9 +1377,32 @@ end
 -- the time of day kept as set, until the stage clock starts, and the sequence's keyframes are moved so the weather it
 -- turns to comes `arrive` seconds into the run (the app's, from the stage's length): everyone gets it at the same time
 -- into their run. (Writes taken by the game: probed 29 Nov 2026.)
+--
+-- The road too, in any rain or snow (issue #128: "practically dry" on one run, "nearly 60% wet from the beginning" on
+-- another): the game soaks it for as long as the stage is loaded, and as START STAGE is pressed for the 120 s of the car
+-- started before as well. Light rain took it from its 20 % to 100 % in 77 s (measured 29 Dec 2026). So its wetness and
+-- its snow are kept as the event set them until the stage clock starts; from there it rains on everybody alike.
 local WEATHER_LEAD = 120.0          -- seconds into the run the weather starts to change
 local WEATHER_LOOK_S = 1.0          -- the weather actor not found: looked for again this often (before the start only)
 local wh = {}
+local function road_hold(wa)
+    -- (written only when the game has moved them: the player's own weather, what its tyres and the road's look go by)
+    local ip = wa.WeatherSequenceEvolution.InitParams
+    local e = wa.MainWeatherEvolution
+    if not (e and e:IsValid()) then return end
+    for _, w in ipairs({e.CurrentWeatherData.AmbientCondition, e.TargetWeatherData.AmbientCondition}) do
+        for k, v in pairs({Wetness = ip.InitialWetness, AccumulatedSnow = ip.InitialAccumulatedSnow}) do
+            if math.abs(w[k] - v) > 1e-4 then
+                if not wh.road then
+                    wh.road = true
+                    log("weather: the road held as set (wetness %.2f, snow %.2f) until the stage clock starts",
+                        ip.InitialWetness, ip.InitialAccumulatedSnow)
+                end
+                w[k] = v
+            end
+        end
+    end
+end
 local function race_time()
     -- the stage clock (s; 0: not running): the player's RaceStateData, not the drive to the start line nor a Service Park
     local okr, rt = pcall(function()
@@ -1394,7 +1417,17 @@ local function weather_hold(t)
     local name = okw and w and w:IsValid() and w:GetFullName() or ""
     if name == "" or name:find("MainMenu", 1, true) then wh = {} return end
     if wh.world ~= name then wh = {world = name} end
-    if wh.done or rawget(_G, "ACRDAILY_OURS") ~= true then return end
+    if rawget(_G, "ACRDAILY_OURS") ~= true then return end
+    if wh.done then
+        -- (the stage from its start again: a restart, the weather going on where the run left it, or the rally's next one
+        -- on this road. The clock at 0 for WEATHER_LOOK_S on end: a misread of a moment never touches a run)
+        if t - (wh.look or -1e9) < WEATHER_LOOK_S / 4 then return end
+        wh.look = t
+        if race_time() > 0 then wh.zero = nil return end
+        wh.zero = wh.zero or t
+        if t - wh.zero < WEATHER_LOOK_S then return end
+        wh = {world = name, look = t - WEATHER_LOOK_S, actor = wh.actor}
+    end
     if not (wh.actor and wh.actor:IsValid()) then
         -- (a search through every object: once a second at most, and never once the stage clock runs, the hold is over
         -- then; it ran every frame of a stage whose weather actor it didn't find, 11 Dec 2026)
@@ -1409,11 +1442,20 @@ local function weather_hold(t)
         if not wh.actor then return end
     end
     local wa = wh.actor
+    local rt = race_time()
+    if rt <= 0 then
+        local ok, e = pcall(road_hold, wa)
+        if not ok and not wh.said then wh.said = true log("weather: the road not held: %s", tostring(e)) end
+    end
+    if wh.fixed then                                        -- (weather that stays: only its road to hold)
+        wh.done = rt > 0
+        return
+    end
     if not wh.at then
         local ev = wa.WeatherSequenceEvolution
         if not (ev and ev:IsValid()) then return end
         local tl = wa.Timeline
-        if not ev.InitParams.bDynamicWeatherEnabled or tl.TimeSpeed <= 0 then wh.done = true return end
+        if not ev.InitParams.bDynamicWeatherEnabled or tl.TimeSpeed <= 0 then wh.fixed = true return end
         local keys = ev.WeatherSequence.Keyframes
         if #keys == 0 then return end                       -- (not made yet)
         -- the weather it turns to: the sequence's own last state (the game leads it to the target: Clear -> Storm went
@@ -1448,7 +1490,6 @@ local function weather_hold(t)
         log("weather: dynamic, %s -> %s at %.0f s of the sequence, moved %.0f s earlier: %.0f s into the run",
             first, target, change or -1, shift, change and (change - shift) or -1)
     end
-    local rt = race_time()
     if rt > 0 then
         wh.done = true
         log("weather: released at %.0f s of the sequence (the stage clock at %.1f s)", wa.Timeline.Time, rt)

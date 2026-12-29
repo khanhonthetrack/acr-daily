@@ -4311,5 +4311,11 @@
  "Quick": "Gyors",
  "Complete": "Teljes",
  "Drive up to the start line and wait there for green.": "Hajts a rajtvonalhoz, és ott várd meg a zöldet.",
- "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Minden szakasznál a játék teljes rajtja van: az ACR Daily beállítja, majd visszaállítja a tiédet. A sorod előtt hajts az időellenőrzőtől a rajtvonalhoz, és állj meg ott; a játék megvár. Zöldnél adj gázt: a játék 5 másodpercet számol vissza, és indulsz. Ha a vonalig vezető úton visszahelyezteted magad, az a játék időbüntetésébe kerül."
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Minden szakasznál a játék teljes rajtja van: az ACR Daily beállítja, majd visszaállítja a tiédet. A sorod előtt hajts az időellenőrzőtől a rajtvonalhoz, és állj meg ott; a játék megvár. Zöldnél adj gázt: a játék 5 másodpercet számol vissza, és indulsz. Ha a vonalig vezető úton visszahelyezteted magad, az a játék időbüntetésébe kerül.",
+ "the game closed while it was being set up": "a játék bezárult beállítás közben",
+ "Set it up and start the game again?": "Beállítsuk és újraindítsuk a játékot?",
+ "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "Ezt okozhatja egy mod. A játékodban, nem az ACR Dailytől: %s. Vedd ki őket, és próbáld újra.",
+ "ACR Daily closed by itself at %s.": "Az ACR Daily magától bezárult ekkor: %s.",
+ "Send us its notes and we can find out why.": "Küldd el a feljegyzéseit, és kideríthetjük, miért.",
+ "Send diagnostics now?": "Elküldöd most a diagnosztikát?"
 }

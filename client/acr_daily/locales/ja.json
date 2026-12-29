@@ -4311,5 +4311,11 @@
  "Quick": "クイック",
  "Complete": "コンプリート",
  "Drive up to the start line and wait there for green.": "スタートラインまで進み、そこで緑を待ってください。",
- "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "どのステージもゲームのコンプリートスタートです。ACR Dailyが設定し、終わったらあなたの設定に戻します。順番が来る前に、タイムコントロールからスタートラインまで走って停止してください。ゲームは待ってくれます。緑になったらアクセルを踏むと、ゲームが5秒カウントダウンしてスタートです。ラインへ向かう途中でリスポーンすると、ゲームのタイムペナルティが付きます。"
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "どのステージもゲームのコンプリートスタートです。ACR Dailyが設定し、終わったらあなたの設定に戻します。順番が来る前に、タイムコントロールからスタートラインまで走って停止してください。ゲームは待ってくれます。緑になったらアクセルを踏むと、ゲームが5秒カウントダウンしてスタートです。ラインへ向かう途中でリスポーンすると、ゲームのタイムペナルティが付きます。",
+ "the game closed while it was being set up": "セットアップ中にゲームが終了しました",
+ "Set it up and start the game again?": "セットアップしてゲームを再起動しますか？",
+ "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "MODが原因の可能性があります。ACR Daily以外のMOD：%s。外してからもう一度お試しください。",
+ "ACR Daily closed by itself at %s.": "ACR Dailyが%sにひとりでに終了しました。",
+ "Send us its notes and we can find out why.": "記録を送っていただければ、原因を調べられます。",
+ "Send diagnostics now?": "今すぐ診断情報を送信しますか？"
 }

@@ -5222,5 +5222,10 @@ export default {
   "A comment you hadn't sent when the app closed is asked for again when you open it.": "如果应用在你发送评论前关闭，下次打开时会再次询问。",
   "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "当屏幕上没有任何 ACR Daily 的显示内容时，评论键（F9）和隐藏幽灵车的按键没有反应。现在可以用了。",
   "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "游戏内的 ACR Daily 页面（如每日赛段）在收到新成绩或直播人数变化时不再卡顿。",
+  "In rain or snow, the road now stays as the event set it until your clock starts. Before, it got wetter the longer you waited.": "下雨或下雪时，路面会保持赛事设定的状态，直到你的计时开始。以前等得越久路面越湿。",
+  "If the game crashes while a stage is being set up, the app says so at once and names other mods that could be the cause.": "如果设置赛段时游戏崩溃，应用会立即提示，并列出可能造成问题的其他模组。",
+  "REMIX: a wall from the original stage could stand right across the new road. New stages are made without it.": "REMIX：原赛段的墙可能横挡在新道路上。新生成的赛段不再出现这种情况。",
+  "{0} + {1} PS": "{0} + {1} PS",
+  ", Power Stage points included": "，包括 Power Stage 积分",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "设置 › 发送诊断信息 现在还会说明你驾驶时电脑的繁忙程度，以及 Discord、SimHub 等少数已知程序的占用，以便查找短暂卡顿。",
 };

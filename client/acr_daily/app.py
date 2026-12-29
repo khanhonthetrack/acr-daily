@@ -2337,8 +2337,15 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.drive_why = why                  # (why the running game couldn't: licences.start_again)
             words = _('Not set up in the game: %s.') % ingamedrive.why_words(why)
             waiting.note('in-game DRIVE %s failed: %s' % (what, why))
+            gone = why.startswith(ingamedrive.GONE)
+            if gone:
+                words += self._other_mods_words()
             self.sub_l.configure(text=words)
-            if not offer_restart:                  # (CONTINUE: its old way is the game's own RESUME, no restart)
+            if gone:                               # (no game to ask in; CONTINUE's old way is in the game: pressed again)
+                if offer_restart:
+                    self.root.after(0, lambda: messagebox.askyesno(
+                        'ACR Daily', words + '\n\n' + _('Set it up and start the game again?')) and old_way())
+            elif not offer_restart:                # (CONTINUE: its old way is the game's own RESUME, no restart)
                 old_way()
             elif from_game:
                 ig.ask(what, [words, _('ACR Daily can close the game, set it up and start it again instead.')],
@@ -2353,6 +2360,21 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                         old_way()
                 self.root.after(0, ask)
         ig.drive(setup, ok, fail)
+
+    def _other_mods_words(self):
+        """The game crashed as a rally was set up in it: the mods in it that aren't from the app, a likely cause (issue #182:
+        a Continental test crashed each time until the player emptied ~mods) -> ' A mod...', or '' (none)."""
+        try:
+            from . import modhealth, modinstall
+            game = modinstall.game_dir()
+            names = sorted({n for _d, n in modhealth.containers(game)}, key=str.lower) if game else []
+        except Exception:
+            return ''
+        if not names:
+            return ''
+        waiting.note('other mods in the game: %s' % ', '.join(names))
+        return ' ' + _('A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.') % (
+            ', '.join(names[:6]) + (' …' if len(names) > 6 else ''))
 
     def _restart_into(self, slot):
         """Close the game (WM_CLOSE, like its X button), wait for it to exit and save, then set up + start.
@@ -3428,6 +3450,36 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             ui(self.root, self._diagnostics_sent, rid, error)
         if gamelog.send_manual(self.api, text, self._game_log_context(), save, done) is not None:
             self.sub_l.configure(text=_('Sending the diagnostics...'))
+
+    def tell_vanished(self, at, tries=180):
+        """The app went away by itself while the game ran on (gamelog.vanished): asked, in the game's menus or the window, to
+        send the diagnostics now, while they still say why (issue #209). Never over a stage: again every 10 s until then."""
+        clock = time.strftime('%H:%M', time.localtime(at))
+        if tries == 180:
+            waiting.note('the app had closed by itself at %s, the game still running' % clock)
+        if not self.s.get('token'):
+            return
+        running, ig = saveslot.game_running(), getattr(self, 'ingame_app', None)
+        if running and not (ig is not None and ig._in_menus() and ig.dialog is None):
+            if tries > 0:
+                self.root.after(10000, self.tell_vanished, at, tries - 1)
+            return
+        lines = [_('ACR Daily closed by itself at %s.') % clock, _('Send us its notes and we can find out why.')]
+
+        def send():
+            try:
+                save = saveslot.read_save_idle()
+            except OSError:
+                save = None
+            gamelog.send_manual(self.api, 'The app closed by itself at %s, the game running (asked at its next start).' % clock,
+                                self._game_log_context(), save, lambda rid, e: ui(self.root, self.sub_l.configure, {
+                                    'text': _('Diagnostics sent: report #%d.') % rid if rid else
+                                    _('The diagnostics could not be sent: %s') % e}))
+        if running:
+            ig.ask('ACR DAILY', lines, _('SEND'), send, safe=True, expires_s=600)
+            ig.ask_open = True
+        elif messagebox.askyesno('ACR Daily', ' '.join(lines) + '\n\n' + _('Send diagnostics now?')):
+            send()
 
     def _diagnostics_sent(self, rid, error):
         if rid:
@@ -5060,6 +5112,7 @@ def main():
     from . import rebuild
     if rebuild.FLAG in sys.argv:                     # (ACR Launcher, before it starts the game: no window, an exit code)
         sys.exit(rebuild.main())
+    gone_at = gamelog.vanished()                     # (before this start is written there)
     record_crashes()
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(1)   # sharp text on high-DPI screens
@@ -5099,6 +5152,8 @@ def main():
     app.root.after(1500, app.ingame_app.nav_tick)
     from . import questionnaire                      # (a comment not sent before the app closed: asked again)
     questionnaire.restore(app)
+    if gone_at:
+        app.root.after(8000, app.tell_vanished, gone_at)
     # the stream's overlay from this PC (broadcastfeed.py): open from the start when SETTINGS > Streaming overlay is on,
     # not only once WATCH runs
     from . import broadcastfeed

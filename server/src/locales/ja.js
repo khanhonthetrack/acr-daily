@@ -5222,5 +5222,10 @@ export default {
   "A comment you hadn't sent when the app closed is asked for again when you open it.": "コメントを送信する前にアプリが閉じた場合、次に開いたときにもう一度入力できます。",
   "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "ACR Dailyの表示が画面に何も出ていないとき、コメントキー（F9）とゴーストカーを隠すキーが反応しませんでした。反応するようになりました。",
   "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "デイリーなど、ゲーム内のACR Dailyのページで、新しいタイムやライブ人数が届くたびに起きていたカクつきがなくなりました。",
+  "In rain or snow, the road now stays as the event set it until your clock starts. Before, it got wetter the longer you waited.": "雨や雪のとき、計時が始まるまで路面はイベントの設定どおりに保たれます。以前は待つほど濡れていきました。",
+  "If the game crashes while a stage is being set up, the app says so at once and names other mods that could be the cause.": "ステージの準備中にゲームがクラッシュすると、アプリがすぐに知らせ、原因かもしれない他のMODを表示します。",
+  "REMIX: a wall from the original stage could stand right across the new road. New stages are made without it.": "REMIX：元のステージの壁が新しい道を横切ってふさぐことがありました。新しいステージでは取り除かれます。",
+  "{0} + {1} PS": "{0} + {1} PS",
+  ", Power Stage points included": "（パワーステージのポイントを含む）",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "設定 › 診断情報を送信 に、走行中のPCの負荷と、DiscordやSimHubなど一部の既知のプログラムの使用状況も含まれるようになりました。短いフリーズの原因を調べるためです。",
 };

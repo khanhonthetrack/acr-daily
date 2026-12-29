@@ -10,6 +10,20 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
   `stagegen-backend.exe` and publishes it as release `remixer-v<version>`; the app fetches it by its SHA-256
   (remix.VERSIONS). A published version is never rebuilt: change VERSION for any change here.
 
+## 0.4.5-acrd.20 (29 Dec 2026): no wall across the road behind a join
+
+Event 405's SS7 (Bollene, seed 420488, 4300 m; ACR DAILY issue #127): "a wall appears on the road", a DNF for everyone. Built
+again with acrd.19 it was still there: 60 cm of rock over the whole width at 1083 m, 11 m behind a join. The build's own check
+said so ("STEPS in the road ... 1083 m (+0.8 m: +62 cm)") and nothing acted on it.
+
+43. **A prop that would stand on the new road is cut or left out** (`standing_on_road`, `props_off_road` in build/wp.py): a prop goes whole
+    with the piece its pivot is nearest to, so the end of a long wall beside the source road reached over the road that the join
+    leads to. Its collision, where it goes, is looked at every 25 cm: anything 15 cm to 2 m over the road, up to half a metre from
+    its edge, that did not stand on the source road. One over 10 m long is cut up over the pieces, as the long rockfaces are, and keeps what
+    is beside its own road; a shorter one goes. The check says which.
+
+Only stages with such a prop differ from acrd.19's.
+
 ## 0.4.5-acrd.18 (16 Dec 2026): a pace-notes stage's ground as the player sees it
 
 The user, driving the first Club test: "levitating signs in the air, levitating rocks", an "underworld hole bug", "some

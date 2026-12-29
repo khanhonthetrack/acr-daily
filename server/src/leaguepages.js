@@ -307,6 +307,7 @@ function seasonAbout(s){if(!s||!s.points)return (s&&s.about)||'';var t=s.points.
   if(s.points.finisher)o+=F(${tq(', then {0} for every finisher')},s.points.finisher);
   if(s.power&&s.power.length)o+=F(${tq("; Power Stage (each event's last stage): {0} bonus points")},s.power.join('-'));
   if(s.drop)o+=P(${tqp("; each driver's worst round is dropped", "; each driver's {0} worst rounds are dropped")},s.drop);
+  if(s.drop&&s.power&&s.power.length)o+=${tq(', Power Stage points included')};
   return o+(s.points.retired===false?${tq('. A DNF or DSQ scores nothing.')}:${tq('. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.')})}
 var COIN=${JSON.stringify(coinSvg())};   // an amount of credits (the credits pages): the coin by it
 ${BONUS_JS()}function cr(n,cls){var s=el('span','cr'+(cls?' '+cls:''),String(n));s.insertAdjacentHTML('beforeend',COIN);return s}
@@ -807,7 +808,7 @@ export function leaguePage(id, env, meta = {}) {
     if(!rows.length){var tr=el('tr'),td=el('td','empty',s.events.length?${tq('No results yet.')}:${tq('No events in this season yet.')});td.colSpan=4+evs.length;tr.appendChild(td);t.appendChild(tr)}
     rows.forEach(function(p){var tr=el('tr',p.rank===1?'p1':'');var d=el('td','drv');flag(d,p.country);teamTag(d,p);driverName(d,p);
       var rs=evs.map(function(e){var c=p.cells[e.id],td=el('td','r'+(c&&c.dropped?' dropped':''));
-        if(!c||c.absent)td.textContent='·';else if(c.pos){td.textContent=c.pts;if(c.power)td.appendChild(el('small','ps','PS +'+c.power))}
+        if(!c||c.absent)td.textContent='·';else if(c.pos){td.textContent=c.pts;if(c.power)td.appendChild(el('small','ps',F(${tq('{0} + {1} PS')},c.pts-c.power,c.power)))}
         else if(c.dsq)td.appendChild(el('span','dnf',${tq('DSQ')}));else if(c.dnf)td.appendChild(el('span','dnf',${tq('DNF')}));else td.appendChild(el('span','run','…'));
         td.title=e.name+(c&&c.pos?': P'+c.pos+(c.classified?' ('+${tq('DNF')}+')':'')+(c.power?', '+F(${tq('Power Stage +{0}')},c.power):''):'')+(c&&c.dropped?' '+${tq('(dropped)')}:'');return td});
       row(tr,{pos:el('td','pos',String(p.rank)),drv:d,wins:el('td','r',String(p.wins)),pts:el('td','r tot',String(p.points)),rs:rs});t.appendChild(tr)});

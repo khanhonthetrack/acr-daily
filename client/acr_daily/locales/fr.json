@@ -4369,5 +4369,11 @@
  "Quick": "Rapide",
  "Complete": "Complète",
  "Drive up to the start line and wait there for green.": "Avance jusqu'à la ligne de départ et attends-y le vert.",
- "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Chaque spéciale a le départ complet du jeu : ACR Daily le règle, puis remet le tien. Avant ton tour, roule du contrôle horaire jusqu'à la ligne de départ et arrête-toi là ; le jeu t'attend. Au vert, accélère : le jeu décompte 5 secondes et tu pars. Une remise en piste en allant vers la ligne coûte la pénalité de temps du jeu."
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Chaque spéciale a le départ complet du jeu : ACR Daily le règle, puis remet le tien. Avant ton tour, roule du contrôle horaire jusqu'à la ligne de départ et arrête-toi là ; le jeu t'attend. Au vert, accélère : le jeu décompte 5 secondes et tu pars. Une remise en piste en allant vers la ligne coûte la pénalité de temps du jeu.",
+ "the game closed while it was being set up": "le jeu s'est fermé pendant la préparation",
+ "Set it up and start the game again?": "Le préparer et relancer le jeu ?",
+ "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "Un mod peut en être la cause. Dans ton jeu, hors ACR Daily : %s. Retire-les et réessaie.",
+ "ACR Daily closed by itself at %s.": "ACR Daily s'est fermé tout seul à %s.",
+ "Send us its notes and we can find out why.": "Envoie-nous ses notes et nous pourrons trouver pourquoi.",
+ "Send diagnostics now?": "Envoyer le diagnostic maintenant ?"
 }

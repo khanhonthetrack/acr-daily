@@ -4369,5 +4369,11 @@
  "Quick": "Schnell",
  "Complete": "Vollständig",
  "Drive up to the start line and wait there for green.": "Fahr bis zur Startlinie vor und warte dort auf Grün.",
- "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Jede Etappe hat den vollständigen Start des Spiels: ACR Daily stellt ihn ein und danach deinen wieder her. Fahr vor deinem Zug von der Zeitkontrolle bis zur Startlinie und halte dort an; das Spiel wartet auf dich. Gib bei Grün Gas: Das Spiel zählt 5 Sekunden herunter, dann geht es los. Ein Zurücksetzen auf dem Weg zur Linie kostet die Zeitstrafe des Spiels."
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Jede Etappe hat den vollständigen Start des Spiels: ACR Daily stellt ihn ein und danach deinen wieder her. Fahr vor deinem Zug von der Zeitkontrolle bis zur Startlinie und halte dort an; das Spiel wartet auf dich. Gib bei Grün Gas: Das Spiel zählt 5 Sekunden herunter, dann geht es los. Ein Zurücksetzen auf dem Weg zur Linie kostet die Zeitstrafe des Spiels.",
+ "the game closed while it was being set up": "das Spiel hat sich beim Einrichten geschlossen",
+ "Set it up and start the game again?": "Einrichten und das Spiel wieder starten?",
+ "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "Ein Mod kann der Grund sein. In deinem Spiel, nicht von ACR Daily: %s. Nimm sie heraus und versuche es noch einmal.",
+ "ACR Daily closed by itself at %s.": "ACR Daily hat sich um %s von selbst geschlossen.",
+ "Send us its notes and we can find out why.": "Schick uns seine Notizen, dann können wir den Grund finden.",
+ "Send diagnostics now?": "Diagnose jetzt senden?"
 }

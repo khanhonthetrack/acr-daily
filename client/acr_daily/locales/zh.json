@@ -4311,5 +4311,11 @@
  "Quick": "快速",
  "Complete": "完整",
  "Drive up to the start line and wait there for green.": "请开到起点线，在那里等绿灯。",
- "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "每个赛段都使用游戏的完整发车流程：ACR Daily 会设置好，之后恢复你自己的设置。轮到你之前，请从计时站开到起点线并停下；游戏会等你。绿灯时踩油门：游戏倒数 5 秒，然后出发。去起点线途中重置车辆会受到游戏自带的罚时。"
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "每个赛段都使用游戏的完整发车流程：ACR Daily 会设置好，之后恢复你自己的设置。轮到你之前，请从计时站开到起点线并停下；游戏会等你。绿灯时踩油门：游戏倒数 5 秒，然后出发。去起点线途中重置车辆会受到游戏自带的罚时。",
+ "the game closed while it was being set up": "设置过程中游戏关闭了",
+ "Set it up and start the game again?": "设置好并重新启动游戏？",
+ "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "可能是模组造成的。你游戏中非 ACR Daily 的模组：%s。请移除后重试。",
+ "ACR Daily closed by itself at %s.": "ACR Daily 在 %s 自行关闭了。",
+ "Send us its notes and we can find out why.": "把它的记录发给我们，我们就能找出原因。",
+ "Send diagnostics now?": "现在发送诊断信息？"
 }

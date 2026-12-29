@@ -5258,5 +5258,10 @@ export default {
   "A comment you hadn't sent when the app closed is asked for again when you open it.": "Ein Kommentar, den du vor dem Schließen der App nicht gesendet hast, wird beim nächsten Öffnen wieder abgefragt.",
   "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "Deine Kommentartaste (F9) und die Taste, die die Geisterautos ausblendet, taten nichts, solange keine unserer Anzeigen zu sehen war. Jetzt funktionieren sie.",
   "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "Die Seiten von ACR Daily im Spiel ruckeln nicht mehr, wenn eine neue Zeit oder Live-Zahl eintrifft, zum Beispiel bei den TAGESPRÜFUNGEN.",
+  "In rain or snow, the road now stays as the event set it until your clock starts. Before, it got wetter the longer you waited.": "Bei Regen oder Schnee bleibt die Straße jetzt so, wie das Event sie vorgibt, bis deine Uhr startet. Vorher wurde sie nasser, je länger du gewartet hast.",
+  "If the game crashes while a stage is being set up, the app says so at once and names other mods that could be the cause.": "Stürzt das Spiel ab, während eine Prüfung eingerichtet wird, sagt die App es sofort und nennt andere Mods, die der Grund sein könnten.",
+  "REMIX: a wall from the original stage could stand right across the new road. New stages are made without it.": "REMIX: Eine Mauer der Originalprüfung konnte quer über der neuen Straße stehen. Neue Prüfungen werden ohne sie gebaut.",
+  "{0} + {1} PS": "{0} + {1} PS",
+  ", Power Stage points included": ", Power-Stage-Punkte eingeschlossen",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "EINSTELLUNGEN › Diagnose senden sagt jetzt auch, wie ausgelastet dein PC beim Fahren war, mit ein paar bekannten Programmen wie Discord oder SimHub, um kurze Ruckler zu finden.",
 };

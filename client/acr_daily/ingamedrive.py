@@ -17,6 +17,7 @@ import time
 from . import rallyweekend, saveslot
 from .i18n import _
 
+GONE_LOOK_S = 2.0      # no word for this long: is the game still there?
 ANSWER_S = 30.0        # the mod's last word on a DRIVE at most this long after the one before
 
 
@@ -445,11 +446,13 @@ def setup_changed(stage, live):
     return out
 
 
+GONE = 'game closed'                       # (it crashed on the way: issue #182, one of the player's other mods)
 WHY = {'rally in progress': _('a Rally Weekend of yours is in progress in the game'),
        "not in the game's main menu": _('the game is not in its main menu'),
        'busy': _('the game is still setting up the last one'),
        'no rally in progress': _('the game has no Rally Weekend in progress'),
        'no answer': _('the game did not answer'),
+       GONE: _('the game closed while it was being set up'),
        'no drive.lua': _('the game mod is too old'),
        'bad set-up': _('the set-up was refused'),
        'no stage row': _('the stage is missing from the stage list the game loaded')}
@@ -514,7 +517,12 @@ class Drives:
     def check(self, now=None):
         now = time.monotonic() if now is None else now
         for n, w in list(self.waiting.items()):
-            if now - w['at'] > ANSWER_S:
+            if now - max(w['at'], w.get('looked', 0)) > GONE_LOOK_S and now - w['at'] <= ANSWER_S:
+                w['looked'] = now
+                if not saveslot.game_running():
+                    del self.waiting[n]
+                    w['fail']('%s (%s)' % (GONE, w['step'] or 'no step'))
+            elif now - w['at'] > ANSWER_S:
                 del self.waiting[n]
                 w['fail']('no answer')
 

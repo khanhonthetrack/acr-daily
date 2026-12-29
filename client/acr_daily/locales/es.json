@@ -4369,5 +4369,11 @@
  "Quick": "Rápida",
  "Complete": "Completa",
  "Drive up to the start line and wait there for green.": "Avanza hasta la línea de salida y espera allí el verde.",
- "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Cada tramo tiene la salida completa del juego: ACR Daily la pone y después restablece la tuya. Antes de tu turno, conduce desde el control horario hasta la línea de salida y detente allí; el juego te espera. En verde, acelera: el juego cuenta 5 segundos y sales. Una reaparición de camino a la línea cuesta la penalización de tiempo del juego."
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Cada tramo tiene la salida completa del juego: ACR Daily la pone y después restablece la tuya. Antes de tu turno, conduce desde el control horario hasta la línea de salida y detente allí; el juego te espera. En verde, acelera: el juego cuenta 5 segundos y sales. Una reaparición de camino a la línea cuesta la penalización de tiempo del juego.",
+ "the game closed while it was being set up": "el juego se cerró mientras se preparaba",
+ "Set it up and start the game again?": "¿Prepararlo e iniciar el juego de nuevo?",
+ "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "Un mod puede causarlo. En tu juego, no de ACR Daily: %s. Quítalos y prueba otra vez.",
+ "ACR Daily closed by itself at %s.": "ACR Daily se cerró solo a las %s.",
+ "Send us its notes and we can find out why.": "Envíanos sus notas y podremos averiguar por qué.",
+ "Send diagnostics now?": "¿Enviar el diagnóstico ahora?"
 }

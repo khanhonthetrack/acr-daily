@@ -137,4 +137,43 @@ race = 0
 world = "World /Game/Maps/Stage2.Stage2"
 wh(200.0)
 check(count("BC_WeatherActor_C") == 3, "the next stage's")
+
+-- the road as the event set it until the stage clock starts, whatever it rained before (issue #128); a restart too
+local function road() return {AmbientCondition = {Wetness = 0.2, AccumulatedSnow = 0.0}} end
+local seq = {InitParams = {InitialWetness = 0.2, InitialAccumulatedSnow = 0.0, bDynamicWeatherEnabled = true}}
+seq.IsValid = function() return true end
+local here_now = {IsValid = function() return true end, CurrentWeatherData = road(), TargetWeatherData = road()}
+local wa = {IsValid = function() return true end, GetFullName = function() return "BC_WeatherActor_C /Game/Maps/Stage3.Stage3:PersistentLevel.BC_WeatherActor" end,
+            WeatherSequenceEvolution = seq, MainWeatherEvolution = here_now, Timeline = {TimeSpeed = 0.0, Time = 0.0}}
+FOUND = {BC_WeatherActor_C = {wa}}
+world = "World /Game/Maps/Stage3.Stage3"
+local now, amb = 300.0, here_now.CurrentWeatherData.AmbientCondition
+local function rain(s)                                -- (light rain: 20 % to 100 % in 77 s)
+    for _ = 1, math.floor(s * 20) do
+        now = now + 0.05
+        for _, w in ipairs({here_now.CurrentWeatherData, here_now.TargetWeatherData}) do
+            w.AmbientCondition.Wetness = math.min(1.0, w.AmbientCondition.Wetness + 0.0104 * 0.05)
+        end
+        wh(now)
+    end
+end
+rain(90)
+check(math.abs(amb.Wetness - 0.2) < 1e-3, "waiting at the start: the road as set, " .. amb.Wetness)
+amb.Wetness, here_now.TargetWeatherData.AmbientCondition.Wetness = 1.0, 1.0   -- (START STAGE: the car started before)
+rain(0.05)
+check(math.abs(amb.Wetness - 0.2) < 1e-3, "the 120 s START STAGE adds: taken back")
+race = 0.1
+rain(30)
+check(amb.Wetness > 0.45, "the run: it rains on, " .. amb.Wetness)
+race = 0                                              -- (a misread of a moment, in the run)
+rain(0.4)
+race = 31.0
+rain(5)
+check(amb.Wetness > 0.5, "a moment's misread never dries the road of a run")
+race = 0
+rain(3)
+check(math.abs(amb.Wetness - 0.2) < 1e-3, "a restart: as set again")
+_G.ACRDAILY_OURS = nil
+rain(20)
+check(amb.Wetness > 0.35, "a stage of the game's own: left alone")
 print("ok")
