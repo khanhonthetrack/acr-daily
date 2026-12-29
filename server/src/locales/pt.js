@@ -5267,4 +5267,6 @@ export default {
   "{0} + {1} PS": "{0} + {1} PS",
   ", Power Stage points included": ", incluindo os pontos da Power Stage",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "CONFIGURAÇÕES › Enviar diagnóstico agora também diz o quanto o seu PC estava ocupado enquanto você dirigia, com alguns programas conhecidos como Discord ou SimHub, para achar travadas curtas.",
+  "Krzysztof Dej · 5.7 km · tarmac and gravel · Poland": "Krzysztof Dej · 5,7 km · asfalto e terra · Polónia",
+  "A narrow road from Dobka to Partecznik in Poland: about two thirds asphalt and concrete, the rest gravel, with pace notes. In the game it is under Polska. 0.9 GB to download, 2.6 GB in the game.": "Uma estrada estreita de Dobka a Partecznik, na Polónia: cerca de dois terços de asfalto e betão, o resto de terra, com notas. No jogo está em Polska. 0,9 GB para baixar, 2,6 GB no jogo.",
 };

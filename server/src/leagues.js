@@ -52,13 +52,14 @@ export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
 // Balti Racing's Fafe and Ouninpohja and Lari Hoppula's Laukaa too (22 Dec 2026), under Portugal and Finland; Marcin
 // Steblej's Goworów and Spalona, under Poland (their calendars come with them: the stage builder's). generaljudas' four
 // Contour stages, under Contour Stages, and vbrdjgreg's Macinaggio - Centuri, under Giraglia 2006 (25 Dec 2026).
+// Krzysztof Dej's Dobka - Partecznik, under Poland (29 Dec 2026).
 // And the drivers' own mods (src/mods.js, /mods), stages and cars in one pool (the user, 24 Dec 2026: "The pool of modded
 // cars. Its only use for community time trials and the templates for organizers. Same do with tracks, they go to the pool
 // once approved"): what an organizer picks by hand, in the event form or in its spreadsheet template (src/eventsheet.js),
 // and the community time trials (src/timetrial.js setTtPrivate). A stage is under the place it was sent with; a car is an
 // event's one car (everyone needs the same mod, so never one of a class's cars). Nothing the site draws or
 // schedules by itself has one: siteCatalog (ranked, CAREER, official championships), rallyPool (cups' rounds), the dailies.
-export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi', 'balti', 'laukaa', 'tcacr', 'sknn', 'albert', 'contour', 'pftrack', 'acrmg'];
+export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi', 'balti', 'laukaa', 'tcacr', 'sknn', 'albert', 'contour', 'pftrack', 'acrmg', 'dobka'];
 /** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */
 export const COMMUNITY_EVENTS_APP = '0.2.8';
 /** The COMMUNITY item an event's stage needs (stage id as the game spells it), or null: a stage of the game's own. */

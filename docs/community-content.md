@@ -24,6 +24,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | PEC de Fafe (Portugal, gravel, 11.1 km), from app 0.2.31 | PF track creator | Their MEGA link: an installer kit, built on your PC |
 | Rally Poland 24: Olecko (Poland, gravel, 18.7 km), from app 0.2.33 (RP24 Szuter until its version 5) | SKNN | Their Google Drive link |
 | Macinaggio - Centuri (Giraglia 2006, Corsica, tarmac, 13.4 km), from app 0.2.31 | vbrdjgreg | Their Google Drive link; if it gives nothing, their overtake.gg page |
+| Dobka - Partecznik (Poland, tarmac and gravel, 5.7 km), from app 0.2.37 | Krzysztof Dej | Their Google Drive link |
 
 All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
 Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use

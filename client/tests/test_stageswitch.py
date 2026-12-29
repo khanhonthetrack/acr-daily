@@ -208,6 +208,12 @@ class OwnNames(unittest.TestCase):
         for f in ('zz_acrxs_lousa_registry_99_P.utoc', 'zz_acrxs_s_acrxsptlousa_P.ucas'):
             self.assertEqual(sw._group_of(f), 'lousa', f)
 
+    def test_dobka_partecznik_is_not_londons(self):
+        # (29 Dec 2026: Krzysztof Dej's, ACR Extra Stages' kit too; its stage list goes in under a name of its own)
+        for f in ('zz_acrxs_dobka_registry_P.utoc', 'zz_acrxs_rosliny_10_P.ucas', 'zz_acrxs_s_acrxspldobkatest_P.utoc'):
+            self.assertEqual(sw._group_of(f), 'dobka', f)
+        self.assertEqual(sw._group_of('zz_acrxs_registry_P.utoc'), 'acrdaily')
+
     def test_giraglia_and_other_acr_map_generator_stages_are_a_set_of_their_own(self):
         # (25 Dec 2026: vbrdjgreg's, its menu tables and scenery in containers of their own)
         for f in ('zz_acrmg_registry_2_P.utoc', 'zz_acrmg_s_acrmggiragliass1_P.ucas', 'zz_acrmg_s_perafortss4_P.utoc',

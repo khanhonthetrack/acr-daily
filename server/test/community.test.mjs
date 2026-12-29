@@ -162,8 +162,8 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(testIds, ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
     'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy', 'janvi-demo', 'balti-fafe', 'balti-ouninpohja', 'lari-laukaa',
     'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'acrp-czarna-gora', 'sknn-rp24-szuter',
-    'contour-el-habal', 'contour-panuco', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia']);
-  assert.equal(testIds.length, 24);
+    'contour-el-habal', 'contour-panuco', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia', 'dej-dobka-partecznik']);
+  assert.equal(testIds.length, 25);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -472,6 +472,23 @@ test('every track says its country, for the filter in DOWNLOADS (25 Dec 2026), n
   const res = new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } });
   const pl = await (await localized(res, 'pl', new Request('https://acrdaily.com/api/community'))).json();
   assert.deepEqual(of(pl, 'sknn-rp24-szuter'), [{ code: 'pl', name: 'Polska' }]);
+});
+
+test("Krzysztof Dej's Dobka - Partecznik (29 Dec 2026): from their own link, its stage list never over London's", () => {
+  const find = (app) => catalog('', { app }).categories[0].items.find((x) => x.id === 'dej-dobka-partecznik');
+  assert.equal(find('0.2.36'), undefined, 'an app that takes its files for ACR DAILY London');
+  const it = find('0.2.37');
+  assert.deepEqual([it.name, it.author, it.group, it.location, it.surface], ['Dobka - Partecznik', 'Krzysztof Dej', 'dobka', 'Polska', 'Tarmac']);
+  assert.ok(it.package.zip.url.startsWith('https://drive.usercontent.google.com/download?id='));
+  assert.deepEqual(it.countries, [{ code: 'pl', name: 'Poland' }]);
+  assert.equal(it.package.files.length, 9);
+  for (const f of it.package.files) {
+    assert.match(f.name, /^zz_acrxs_(dobka_registry|rosliny_10|s_acrxspldobkatest)_P\.(pak|ucas|utoc)$/);
+    assert.match(f.sha256, /^[0-9a-f]{64}$/);
+  }
+  assert.deepEqual(it.package.files.filter((f) => f.renamed).map((f) => f.name), ['zz_acrxs_dobka_registry_P.utoc']);
+  assert.equal(itemOfStage('AcrXsPlDobkaTestFullForward').id, it.id);
+  assert.ok(COMMUNITY_EVENT_GROUPS.includes('dobka'));
 });
 
 test("vbrdjgreg's Macinaggio - Centuri (25 Dec 2026): from their own link, their overtake.gg page behind it, everyone credited", () => {

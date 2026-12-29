@@ -69,7 +69,7 @@ rally) or imported from a spreadsheet.
 - **Stages from outside the game.** Community tracks that set up a Rally Weekend can be used (London, Lousã,
   Thiérache, Tossa de Mar, Semetín, the Côte d'Opale and Créquy stages, JAnVi's demo, Fafe, Ouninpohja, Laukaa,
   Goworów, Spalona, the Contour stages, PEC de Fafe,
-  Macinaggio - Centuri). DRIVE offers to install a missing one.
+  Macinaggio - Centuri, Dobka - Partecznik). DRIVE offers to install a missing one.
 - **Cars.** One car for everyone, a class (each driver picks a car of it), a hand-picked list of cars, several
   classes, or the maker's own classes (2 to 8, any cars together), each with its own standings or all in one table. Community cars
   can be the one car, in a hand-picked list or in one's own classes, never in one of the game's classes. In a spreadsheet, own classes are

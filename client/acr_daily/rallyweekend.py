@@ -123,7 +123,8 @@ WRCG_LOCATIONS = {'Es': 'WrcgSpain', 'Fr': 'WrcgFrance', 'Gr': 'WrcgGreece', 'It
 ACRXS_RE = re.compile(r'^AcrXs([A-Z][a-z]{1,2})(?=[A-Z0-9])[A-Za-z0-9]*$')
 # (PF track creator's Fafe has Lousã's code, Pt, but a location of its own, PortugalFafe, whose calendars the one stage
 # list makes: stagelist.OPEN and LOCATIONS below, 25 Dec 2026)
-OWN_PLACE = ('AcrXsPtFafe',)
+# (Krzysztof Dej's Dobka - Partecznik: Polska, not AcrXsPl, 29 Dec 2026)
+OWN_PLACE = ('AcrXsPtFafe', 'AcrXsPlDobka')
 
 
 # A stage ACR Remixer made (SG418302L6000ElatiaFullForward, remix.py) is listed under the

@@ -1111,6 +1111,57 @@ const GIRAGLIA = {
   },
 };
 
+// Krzysztof Dej's Dobka - Partecznik (29 Dec 2026, the user: "Add this to the community track mods"; its maker sent it for that), tarmac in
+// Poland, made in Blender and built with ACR Extra Stages, from its maker's own Google Drive, never hosted here. Its stage list has the name
+// ACR DAILY London's has, so it goes in under one of its own (`renamed`); the app's one stage list opens it to the Rally Weekend.
+// Build 57: 56 carried the game's own PM_SurfaceCobblestones and PM_SurfaceSpecial, so the game's stages had another road with it in the game
+// (never offered). 57 replaces none of the game's packages but the stage lists' tables, seen in its containers' tables of contents: look there
+// again before a newer build goes in. Its route: tools/gamefiles/community_routes.py --gates, migration 0121.
+const DOBKA_PAGE = 'https://drive.google.com/file/d/1tcJlQVhqItZQjp8AMi-4V4lVNYKUNT-B/view';
+const DOBKA_DIR = 'Dobka-Partecznik_ACR_build57/pliki/paki';
+const DOBKA_APP = '0.2.37';                    // (the first app that knows the set: stageswitch.GROUPS, stagelist.OPEN)
+const DOBKA = {
+  id: 'dej-dobka-partecznik',
+  kind: 'track',
+  minApp: DOBKA_APP,
+  eventsApp: DOBKA_APP,
+  name: 'Dobka - Partecznik',
+  subtitle: 'Krzysztof Dej · 5.7 km · tarmac and gravel · Poland',
+  description: 'A narrow road from Dobka to Partecznik in Poland: about two thirds asphalt and concrete, the rest gravel, with pace '
+    + 'notes. In the game it is under Polska. '
+    + '0.9 GB to download, 2.6 GB in the game.',
+  author: 'Krzysztof Dej',
+  location: 'Polska',
+  surface: 'Tarmac',                           // (most of it, by its pace notes' own calls: gravel off the start and in two stretches more)
+  stages: [{ stageId: 'AcrXsPlDobkaTestFullForward', name: 'Dobka - Partecznik' }],
+  photo: 'community',                          // (until a picture of its own)
+  group: 'dobka',
+  tool: 'ACR Daily',
+  terms: 'By Krzysztof Dej, downloaded from their own Google Drive, never hosted here. ' + UNOFFICIAL,
+  credits: 'By Krzysztof Dej (Tea3k), downloaded from their Google Drive. Built with ACR Extra Stages (cherrymcgerry). The host level is the '
+    + 'game\'s own.',
+  support: { name: 'Google Drive', url: DOBKA_PAGE },
+  page: DOBKA_PAGE,
+  package: {
+    version: '57', acrBuild: '26756580',
+    zip: { name: 'Dobka-Partecznik_ACR_build57.zip', size: 913032618, sha256: '55097fcf6a91703556cabf36fce20fcc7446f064795245aba7bda38672a21cae',
+      url: 'https://drive.usercontent.google.com/download?id=1tcJlQVhqItZQjp8AMi-4V4lVNYKUNT-B&export=download&confirm=t', page: DOBKA_PAGE },
+    files: [
+      { name: 'zz_acrxs_dobka_registry_P.pak', from: `${DOBKA_DIR}/zz_acrxs_registry_P.pak`, size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+      { name: 'zz_acrxs_dobka_registry_P.ucas', from: `${DOBKA_DIR}/zz_acrxs_registry_P.ucas`, size: 686665, sha256: '283dc321915a2b1fb27f77241b2debec352123c53e91e835060a2c811ad3449b' },
+      { name: 'zz_acrxs_dobka_registry_P.utoc', from: `${DOBKA_DIR}/zz_acrxs_registry_P.utoc`, size: 1447, sha256: '13faf4e4267ce51308a92e8abc1911ae50648b599844e2011b70e7d18425f715', renamed: true },
+      { name: 'zz_acrxs_rosliny_10_P.pak', from: `${DOBKA_DIR}/zz_acrxs_rosliny_10_P.pak`, size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+      { name: 'zz_acrxs_rosliny_10_P.ucas', from: `${DOBKA_DIR}/zz_acrxs_rosliny_10_P.ucas`, size: 824283594, sha256: '183dad78992706c48b4a11ad2ca28153feeb66811d982e0339c8f1d06e2b8a68' },
+      { name: 'zz_acrxs_rosliny_10_P.utoc', from: `${DOBKA_DIR}/zz_acrxs_rosliny_10_P.utoc`, size: 151737, sha256: 'a191be7ddb02c31a0acf570fca43308d6771ece3d9f07bfe2f0842841196f398' },
+      { name: 'zz_acrxs_s_acrxspldobkatest_P.pak', from: `${DOBKA_DIR}/zz_acrxs_s_acrxspldobkatest_P.pak`, size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+      { name: 'zz_acrxs_s_acrxspldobkatest_P.ucas', from: `${DOBKA_DIR}/zz_acrxs_s_acrxspldobkatest_P.ucas`, size: 1804708666, sha256: '14df712d49ee121315979baafd9efbd46a0abe631130dc6175ddaf4a9298b0f1' },
+      { name: 'zz_acrxs_s_acrxspldobkatest_P.utoc', from: `${DOBKA_DIR}/zz_acrxs_s_acrxspldobkatest_P.utoc`, size: 372634, sha256: 'f7bb6c4c25a45822337a4840582f0e5e462bf44c6a8563517f12f6669e022c3a' },
+    ],
+    // (Sando's tools, unless on the PC already: the app makes its one stage list with them)
+    tools: STAGE_EXPORTER.base.download,
+  },
+};
+
 // Marcin Steblej's stages in Poland (22 Dec 2026, the user: "add them to the installer ... with pictures and credit"), shared
 // as .tcacr files (TreCorsa's, a zip with the stage in the open acrxs/stage-ir format) in a .rar on MEGA. MEGA downloads in
 // the browser only: INSTALL opens the page, the app finds the .rar, and makes the stage on the player's PC from it and their
@@ -1327,6 +1378,7 @@ export const COMMUNITY = [
       ...CONTOUR_ITEMS,
       PF_FAFE,
       GIRAGLIA,
+      DOBKA,
       SANDO_CHILE_BIOBIO,
       ...WRCG_ITEMS,
     ],
@@ -1354,7 +1406,7 @@ const COUNTRY_AT = {
   London: ['gb'], Portugal: ['pt'], 'Thiérache': ['fr'], 'Costa Brava Rally': ['es'], 'Costa Brava': ['es'],
   'Barum Czech Rally Zlín': ['cz'], "Côte d'Opale": ['fr'], 'Rallye du Touquet': ['fr'], Finland: ['fi'], Poland: ['pl'],
   'RALLY POLAND 24': ['pl'], Chile: ['cl'], Spain: ['es'], Corsica: ['fr'], Greece: ['gr'], Italy: ['it'], Kenya: ['ke'],
-  'Giraglia 2006': ['fr'], Mexico: ['mx'], Germany: ['de'], Sweden: ['se'],
+  'Giraglia 2006': ['fr'], Polska: ['pl'], Mexico: ['mx'], Germany: ['de'], Sweden: ['se'],
 };
 const COUNTRY_OF = {
   'janvi-demo': ['pt', 'it', 'fr', 'fi'],

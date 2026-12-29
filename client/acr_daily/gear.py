@@ -47,6 +47,7 @@ SNOW = ('FullSnow',)
 BY_RALLY = {'wales': GRAVEL, 'greece': GRAVEL, 'portugal': GRAVEL, 'chile': GRAVEL, 'kenya': GRAVEL, 'finland': GRAVEL,
             'goworów gravel': GRAVEL, 'goworów snow': SNOW, 'goworów': TARMAC, 'spalona 1983': TARMAC, 'spalona': GRAVEL,      # (the longer name first)
             'rallye du touquet': TARMAC,                                       # (Neyte's six and Seby31's Créquy)
+            'polska': TARMAC,                                                  # (Krzysztof Dej's Dobka - Partecznik)
             'alsace': TARMAC, 'london': TARMAC, 'monte carlo': WINTER, 'sweden': SNOW}
 NAMES = {'GravelSoft': _('Soft'), 'GravelMedium': _('Medium'), 'GravelHard': _('Hard'), 'TarmacSoft': _('Soft'),
          'TarmacMedium': _('Medium'), 'TarmacHard': _('Hard'), 'TarmacWet': _('Wet'), 'TarmacWinter': _('Winter'),

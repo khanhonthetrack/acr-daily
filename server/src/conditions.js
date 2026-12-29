@@ -78,7 +78,7 @@ const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Costa Brava', 'Cos
   ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages'], ['Contour Stages', 'Contour Stages'], ['Giraglia 2006', 'Giraglia 2006'],
   ['World: Portugal', 'Portugal', 'Fafe'], ['Portugal - PEC de Fafe', 'Portugal', 'PEC de'], ['World: Finland', 'Finland', 'Ouninpohja'],
   ['Goworów Gravel', 'Poland'], ['Goworów Snow', 'Poland'], ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland'],
-  ['RP24 Szuter', 'Poland'], ['RALLY POLAND 24', 'Poland']];
+  ['RP24 Szuter', 'Poland'], ['RALLY POLAND 24', 'Poland'], ['Polska', 'Poland']];
 // (the same letters either way: "Côte d’Opale" with the typographic apostrophe; case as it comes)
 const placeKey = (s) => s.replace(/[’‘`´]/g, '\'').toLowerCase();
 

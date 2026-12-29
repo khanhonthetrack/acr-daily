@@ -643,6 +643,18 @@ class Built(unittest.TestCase):
         cal = {r['Name'] for r in sl._rows(self.written['DT_RallyWeekendCalendarPreset.uasset'])}
         self.assertTrue({'ContourCommunityStagesWeekendLong', 'PortugalFafeWeekendShort'} <= cal)
 
+    def test_dobka_gets_calendars_of_its_place(self):
+        # (29 Dec 2026: Krzysztof Dej's, its place called Polska; its id's code, Pl, is no place)
+        from acr_daily import rallyweekend as rw
+        run = self._only([('zz_acrxs_dobka_registry_P', [TRACKS],
+                           [track('AcrXsPlDobkaTest', 'Polska', 'AcrXsPlDobkaTestFullForward', ('FreePractice',))])])
+        self.assertIsNone(rw.location_preset('AcrXsPlDobkaTestFullForward'))
+        self.assertEqual(list(sl.sets(self.game)), ['dobka'])
+        sl.build(self.game, self.tool, run=run)
+        rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertEqual(types(rows['AcrXsPlDobkaTest']), ['FreePractice', 'Rally'])
+        self.assertEqual(rw.location_preset('AcrXsPlDobkaTestFullForward'), 'PolskaWeekendShort')
+
     def test_two_stages_of_one_maker_bring_their_data_layers_both(self):
         # (22 Dec 2026, Balti Racing's Fafe and Ouninpohja: a stage's start, finish and marshals are in the data layers its
         # variants name; the game loads one copy of the table)

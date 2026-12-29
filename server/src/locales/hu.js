@@ -5231,4 +5231,6 @@ export default {
   "{0} + {1} PS": "{0} + {1} PS",
   ", Power Stage points included": ", a Power Stage pontjaival együtt",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "A BEÁLLÍTÁSOK › Diagnosztika küldése most azt is megmondja, mennyire volt terhelt a PC-d vezetés közben, néhány ismert programmal (pl. Discord, SimHub), hogy megtaláljuk a rövid akadásokat.",
+  "Krzysztof Dej · 5.7 km · tarmac and gravel · Poland": "Krzysztof Dej · 5,7 km · aszfalt és murva · Lengyelország",
+  "A narrow road from Dobka to Partecznik in Poland: about two thirds asphalt and concrete, the rest gravel, with pace notes. In the game it is under Polska. 0.9 GB to download, 2.6 GB in the game.": "Keskeny út Dobkától Partecznikig, Lengyelországban: nagyjából kétharmada aszfalt és beton, a többi murva, itinerrel. A játékban a Polska alatt van. 0,9 GB letöltés, 2,6 GB a játékban.",
 };

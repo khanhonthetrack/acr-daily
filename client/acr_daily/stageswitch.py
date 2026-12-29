@@ -66,6 +66,8 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           # (25 Dec 2026: ACR Map Generator's stages, any maker's: its own names; and vbrdjgreg's Giraglia, which adds a container of
           # menu tables, the loading screens among them, and one of scenery)
           'acrmg': (('', '~mods'), ('zz_acrmg_', 'pakchunk99-giragliamenu', 'pakchunk99-publiccorse')),
+          # (29 Dec 2026: Krzysztof Dej's Dobka - Partecznik, ACR Extra Stages' kit as London's; its scenery in a container of its own)
+          'dobka': (('~mods',), ('zz_acrxs_dobka_', 'zz_acrxs_s_acrxspldobka', 'zz_acrxs_rosliny_')),
           'wrcg': (('', '~mods'), ('pakchunk99-wrcg',)), 'sando': None}
 MOD = 'mod-'                                             # (a driver's mod's set: 'mod-12', its item's id)
 _mods = {'key': None, 'of': {}, 'by': {}}                # learn()'s: {container's name, lower case: its set}, {set: its author}

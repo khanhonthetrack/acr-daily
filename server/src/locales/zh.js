@@ -5231,4 +5231,6 @@ export default {
   "{0} + {1} PS": "{0} + {1} PS",
   ", Power Stage points included": "，包括 Power Stage 积分",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "设置 › 发送诊断信息 现在还会说明你驾驶时电脑的繁忙程度，以及 Discord、SimHub 等少数已知程序的占用，以便查找短暂卡顿。",
+  "Krzysztof Dej · 5.7 km · tarmac and gravel · Poland": "Krzysztof Dej · 5.7 km · 柏油与砂石 · 波兰",
+  "A narrow road from Dobka to Partecznik in Poland: about two thirds asphalt and concrete, the rest gravel, with pace notes. In the game it is under Polska. 0.9 GB to download, 2.6 GB in the game.": "波兰从 Dobka 到 Partecznik 的狭窄道路：约三分之二为柏油和水泥路面，其余为砂石路，配有路书。在游戏中位于 Polska 下。下载 0.9 GB，游戏内占 2.6 GB。",
 };

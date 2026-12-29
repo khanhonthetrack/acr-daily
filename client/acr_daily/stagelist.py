@@ -120,7 +120,9 @@ OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (o
         # (25 Dec 2026: PF track creator's Fafe, a place of its own beside Lousã's: rallyweekend.OWN_PLACE)
         'pftrack': 'Stage by PF track creator (ko-fi.com/pftrackcreator).',
         # (25 Dec 2026: ACR Map Generator's stages, vbrdjgreg's Giraglia the first: none brings a calendar)
-        'acrmg': 'Made with ACR Map Generator (github.com/icq4ever/ACRMapGenerator).'}
+        'acrmg': 'Made with ACR Map Generator (github.com/icq4ever/ACRMapGenerator).',
+        # (29 Dec 2026: Krzysztof Dej's Dobka - Partecznik, its place called Polska: rallyweekend.OWN_PLACE)
+        'dobka': 'Stage by Krzysztof Dej.'}
 
 
 def is_open(group):

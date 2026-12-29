@@ -102,7 +102,7 @@ SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPtLousa', 'AcrXsPtWeekend
              'janvi': ('Fafe', 'Bassacutena', 'Bessenay', 'Ouninpohja', 'JAnVi'), 'crequy': ('Crequy', 'Touquet'),
              'balti': ('RSFafeFade', 'RSOuninpohjaFade', 'BaltiRacing'), 'laukaa': ('RsgLaukaa', 'Finland'),
              'contour': ('ContourLidar', 'ContourCommunityStages'), 'pftrack': ('AcrXsPtFafe', 'PortugalFafe'),
-             'acrmg': ('AcrMg',)}
+             'acrmg': ('AcrMg',), 'dobka': ('AcrXsPlDobka', 'Polska')}
 # settings: the game build each set's stage list was made for, and the sets hidden since an update (_check_stale)
 STALE_BUILDS, STALE_SETS = 'stageSetBuilds', 'stageSetStale'
 PAGE_HINT_S = 90                  # a browser's download waited for this long: how to hand the file over, said
