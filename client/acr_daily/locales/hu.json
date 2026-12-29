@@ -4324,5 +4324,11 @@
  "SS%d isn't saved yet. Leave the results screen with its own button before you close the game.": "Az SS%d még nincs mentve. Lépj ki az eredményekből a játék saját gombjával, mielőtt bezárod a játékot.",
  "Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.": "Sérült az autód. Javítsd meg a CAR SERVICE menüben, mielőtt megnyomod a START STAGE gombot.",
  "This is the last service park.": "Ez az utolsó szervizpark.",
- "Next service park: before SS%d.": "Következő szervizpark: SS%d előtt."
+ "Next service park: before SS%d.": "Következő szervizpark: SS%d előtt.",
+ "MY CHAMPIONSHIPS": "BAJNOKSÁGAIM",
+ "closes in %s": "zárásig %s",
+ "Next round %s": "Következő forduló: %s",
+ "No round open": "Nincs nyitott forduló",
+ "OPEN ROUND  ›": "NYITOTT FORDULÓ  ›",
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "A szakaszlisták előkészítése. Az ACR Daily mindjárt magától megnyílik."
 }

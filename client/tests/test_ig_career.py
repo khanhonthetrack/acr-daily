@@ -141,12 +141,20 @@ class Career(unittest.TestCase):
 
     def test_drive_is_asked_first(self):
         ig = Ig()
+        ig.app.licences.at_once = lambda t: False
         with mock.patch('acr_daily.ingamedrive.ready', return_value=False):
             ig_career.click(ig, 'drive', 'rookie-01')
         self.assertEqual(ig.asked[0], 'R1')
         with mock.patch.object(ig.app.licences, 'drive') as d:
             ig.asked[3]()
         d.assert_called_once_with('rookie-01')
+        # (nothing at stake: no question, issue #228)
+        ig.asked = None
+        ig.app.licences.at_once = lambda t: True
+        with mock.patch.object(ig.app.licences, 'drive') as d:
+            ig_career.click(ig, 'drive', 'rookie-01')
+        d.assert_called_once_with('rookie-01')
+        self.assertIsNone(ig.asked)
 
     def test_where_on_the_stage(self):
         ch = {'section': [400, 780], 'lengthM': 1500}

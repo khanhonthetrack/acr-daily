@@ -995,8 +995,10 @@ class Api:
         except ApiError:
             return None
 
-    def league_dnf(self, event_id, no, reason, damage=None, car_state=None, wreck=None):
+    def league_dnf(self, event_id, no, reason, damage=None, car_state=None, wreck=None, started_at=None):
         body = {'no': no, 'reason': reason}
+        if isinstance(started_at, (int, float)):     # (how long ago the run started, by this PC's clock alone: a run from before
+            body['ago'] = max(0, round(time.time() - started_at))    # the stewards took its DNF back ends nothing, #229)
         if isinstance(wreck, dict):                  # (a CAREER car's worst on the stage: server careerhooks.js careerDnf)
             body['wreck'] = wreck
         if isinstance(damage, dict):                 # (the car where it ended: kept for a DNF the stewards take back)

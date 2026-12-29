@@ -4324,5 +4324,11 @@
  "SS%d isn't saved yet. Leave the results screen with its own button before you close the game.": "SS%dはまだ保存されていません。ゲームを閉じる前に、結果画面をゲームのボタンで閉じてください。",
  "Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.": "車が損傷しています。START STAGEを押す前にCAR SERVICEで修理してください。",
  "This is the last service park.": "これが最後のサービスパークです。",
- "Next service park: before SS%d.": "次のサービスパーク：SS%dの前。"
+ "Next service park: before SS%d.": "次のサービスパーク：SS%dの前。",
+ "MY CHAMPIONSHIPS": "参加中の選手権",
+ "closes in %s": "終了まで %s",
+ "Next round %s": "次のラウンド %s",
+ "No round open": "開催中のラウンドなし",
+ "OPEN ROUND  ›": "開催中のラウンド  ›",
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "ステージリストを準備しています。ACR Dailyはまもなく自動で開きます。"
 }

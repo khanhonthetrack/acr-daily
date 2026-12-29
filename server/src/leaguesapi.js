@@ -2025,6 +2025,13 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const dno = Math.round(+b.no);
     if (dno < entry.done && await env.DB.prepare(`SELECT 1 AS x FROM league_decisions WHERE event_id = ? AND steam_id = ?
       AND op = 'time' AND stage_no = ? LIMIT 1`).bind(ev.id, me.steam_id, dno).first()) return json({ status: entry.status, done: entry.done });
+    // (a run from before the stewards took a DNF back, sent once more by its app: `ago`, the seconds since that run started, by
+    // the app's own clock. The driver drives the stage again, so it looks like the new run's; issue #229)
+    const ago = typeof b.ago === 'number' && b.ago >= 0 ? b.ago : null;
+    if (ago != null && await env.DB.prepare(`SELECT 1 AS x FROM league_decisions WHERE event_id = ? AND steam_id = ?
+      AND op = 'reinstate' AND created > ? LIMIT 1`).bind(ev.id, me.steam_id, now - ago * 1000).first()) {
+      return json({ status: entry.status, done: entry.done });
+    }
     const reason = text(b.reason, 120) || 'retired';
     // (the car as it finished the stage, when the app read it there: kept for a DNF the stewards take back)
     const dmg = carDamage(b.damage, Math.round(+b.no));

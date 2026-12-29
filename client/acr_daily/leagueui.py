@@ -676,6 +676,7 @@ class LeaguesUI:
                 _c().ui(self.root, self._set_league_events, None, _('Leagues: %s') % e)
             try:                                 # RALLIES: the championships I'm not in, and mine to run (browserui.py)
                 lg = self.api.leagues() or {}
+                self.my_champs = leagues.my_champs(lg)     # (the ones I'm in: over the list in the game, ig_comp.py)
                 _c().ui(self.root, self._set_champ_rows, leagues.champ_rows(lg, time.time() * 1000))
             except (ApiError, AttributeError, TypeError):
                 pass                             # (the ones known stay)
@@ -2450,6 +2451,8 @@ class LeaguesUI:
                                        mode=x['event'].get('commentsMode'))
             else:
                 dnf = {'kind': 'dnf', 'eventId': x['eventId'], 'no': k, 'reason': out[1]}
+                if isinstance((x.get('result') or {}).get('startedAt'), (int, float)):
+                    dnf['startedAt'] = x['result']['startedAt']   # (a run from before the stewards took its DNF back: #229)
                 if isinstance((x.get('result') or {}).get('damage'), dict):
                     dnf['damage'] = x['result']['damage']   # (kept for a DNF the stewards take back)
                 if isinstance((x.get('result') or {}).get('carState'), str):
@@ -2601,6 +2604,8 @@ class LeaguesUI:
             self._league_shaken(run, run['no'], (run.get('wait') or {}).get('result') or run['judge'].result or {}, text)
             return
         res = (run.get('wait') or {}).get('result') or {}
+        if (run.get('wait') or {}).get('id'):       # (its DNF is sent here: not once more at the app's next start, #229)
+            waiting.remove(run['wait']['id'])
         self._league_dnf_entry(run['ev'], reason, run['no'], damage=res.get('damage'), car_state=res.get('carState'),
                                wreck=run.get('wreck'))
         no = leagues.ss_no(run['ev'], run['no'])
@@ -2789,7 +2794,8 @@ class LeaguesUI:
                             _c().ui(self.root, self._budget_now, it['eventId'], r['budget'], r.get('charged') or 0)
                     else:
                         r = self.api.league_dnf(it['eventId'], it['no'], it['reason'], damage=it.get('damage'),
-                                                car_state=it.get('carState'), wreck=it.get('wreck'))
+                                                car_state=it.get('carState'), wreck=it.get('wreck'),
+                                                started_at=it.get('startedAt'))
                     if it['kind'] in ('stage', 'dnf'):
                         _c().ui(self.root, self._career_after, it['eventId'])
                     # the team can't pay the entry, or a career rally's SS1 can't be started

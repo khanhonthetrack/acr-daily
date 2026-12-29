@@ -5108,8 +5108,6 @@ def main():
     from . import rebuild
     if rebuild.FLAG in sys.argv:                     # (ACR Launcher, before it starts the game: no window, an exit code)
         sys.exit(rebuild.main())
-    gone_at = gamelog.vanished()                     # (before this start is written there)
-    record_crashes()
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(1)   # sharp text on high-DPI screens
     except Exception:
@@ -5125,11 +5123,20 @@ def main():
     # one copy at a time (single.py): the updater's new one waits for the old one to quit
     again = '--updated' in sys.argv or '--restarted' in sys.argv     # (--restarted: a new language, settingsui.py)
     from . import proton                                             # (Linux: the game's mod opened it, proton.py)
-    # (or the lists being made for ACR Launcher, a minute at most as a rule: started once they are)
-    if not single.acquire(wait_s=rebuild.START_WAIT_S if rebuild.being_made() else 20.0 if again else 0.0):
-        if not proton.with_game():
+    # (or the lists being made for ACR Launcher, a minute at most as a rule: started once they are, a small window saying so)
+    if rebuild.being_made():
+        from . import startwait
+        mine = startwait.wait(rebuild.START_WAIT_S)
+    else:
+        mine = single.acquire(wait_s=20.0 if again else 0.0)
+    if not mine:
+        if mine is not None and not proton.with_game():
             single.tell_running()
         return
+    # (only now, the one copy there is: a second start wrote itself down as one that never closed, and the next one asked
+    # "The app closed by itself" for nothing; issue #209, report #825)
+    gone_at = gamelog.vanished()                     # (before this start is written there)
+    record_crashes()
     rebuild.say_where()
     App.start_hidden = True                          # (seen first as the launcher: launcher.show puts it on the screen)
     app = App()

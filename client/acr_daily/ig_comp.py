@@ -662,21 +662,32 @@ def rally_part(ig, m):
     evs = sift(every_ev, m, now)
     filtered = bool(m.get('rcar') or m.get('rplace') or (m.get('racc') or 'all') != 'all')
     champs = [] if filtered else list(a.champ_rows or ())        # (a car, a place, private: rounds and rallies only)
+    # (the ones I'm in, over everything: a driver in several couldn't find them among everybody's rallies, #225)
+    own = [] if filtered or m['filter'] == 'event' else list(getattr(a, 'my_champs', None) or ())
+    champs = [x for x in champs if str(x.get('id')) not in {str(y.get('id')) for y in own}]
     every = list(evs) + [dict(x, _champ=True) for x in champs]
     counts = {'all': len(every), 'league': sum(kind_of(e) == 'league' for e in every),
               'event': sum(kind_of(e) == 'event' for e in every)}
     shown = [e for e in every if m['filter'] == 'all' or kind_of(e) == m['filter']]
     pick = m.get('pick_league')
     ids = [('c', str(x['id'])) if x.get('_champ') else ('e', x['id']) for x in shown]
-    if pick not in ids:
-        pick = m['pick_league'] = ids[0] if ids else None
+    own_ids = [('c', str(x['id'])) for x in own]
+    if pick not in ids + own_ids:
+        pick = m['pick_league'] = (ids + own_ids)[0] if ids or own_ids else None
     lines = []
-    asking = [x for x in champs if x.get('_requests')]         # (championships I run: drivers asking to join)
+    asking = [x for x in own + champs if x.get('_requests')]         # (championships I run: drivers asking to join)
     for x in asking[:3]:
         k = len(x['_requests'])
         lines.append(link(tab_id(TAB, 'pick', 'c:%s' % x['id']),
                           n_('%d request to join %s  ›', '%d requests to join %s  ›', k) % (k, x.get('name') or ''),
                           fg=GOOD, pad=[0, 6, 0, 0]))
+    if own:
+        lines.append(kicker(_('MY CHAMPIONSHIPS'), pad=[0, 10, 0, 4]))
+        for x, key in zip(own, own_ids):
+            lines.append(list_row(tab_id(TAB, 'pick', 'c:%s' % x['id']), CHAMP, x.get('name') or '', my_champ_state(a, x, now), key == pick,
+                                  sub_fg=GOOD if open_round(a, x) else MUTED))
+        if shown:
+            lines.append(kicker(_('ALL'), pad=[0, 14, 0, 4]))
     for x, key in list(zip(shown, ids))[:LISTED]:
         if key[0] == 'c':
             lines.append(list_row(tab_id(TAB, 'pick', 'c:%s' % x['id']), CHAMP, x.get('name') or '',
@@ -705,6 +716,23 @@ def rally_part(ig, m):
     return columns(left, right, 'league/%s' % ('-'.join(map(str, pick)) if pick else ''))
 
 
+def open_round(a, x):
+    """The round of one of my championships open now, the first to close, or None."""
+    evs = [e for e in _events(a, 'league') if str(e.get('leagueId')) == str(x.get('id')) and e.get('status') == 'open']
+    return min(evs, key=lambda e: e.get('closes') or 0) if evs else None
+
+
+def my_champ_state(a, x, now):
+    ev = open_round(a, x)
+    if ev is not None:
+        return '%s · %s' % (ev.get('name') or '', _('closes in %s') % _left((ev.get('closes') or 0) - now))
+    if x.get('_requests'):
+        return a._champ_state(x)
+    if x.get('nextOpens') and x['nextOpens'] > now:
+        return _('Next round %s') % i18n.strftime(_('%a %d %b'), time.localtime(x['nextOpens'] / 1000))
+    return _('No round open')
+
+
 def champ_detail(ig, m, x):
     """A championship to join (or ask to), or one I run (its requests, ADD A DRIVER): leagueui._champ_card."""
     a = ig.app
@@ -714,7 +742,7 @@ def champ_detail(ig, m, x):
     state = x.get('_state') or 'join'
     sub = [_('Official championship') if x.get('official') else _('Championship by %s') % (x.get('owner') or '?'),
            n_('%d driver', '%d drivers', x.get('members') or 0) % (x.get('members') or 0),
-           n_('%d round', '%d rounds', rounds) % rounds, a._champ_state(x)]
+           n_('%d round', '%d rounds', rounds) % rounds, my_champ_state(a, x, _now()) if state == 'member' else a._champ_state(x)]
     about = ' '.join((x.get('about') or '').split())
     if len(about) > 400:
         about = about[:397].rstrip() + '…'
@@ -737,6 +765,9 @@ def champ_detail(ig, m, x):
     button = None
     if act:
         button = (primary if state != 'asked' else quiet)(tab_id(TAB, act[1], x['id']), act[0])
+    ev = open_round(a, x) if state in ('member', 'run') else None
+    if ev is not None:                               # (its round open now: its card, to DRIVE)
+        button = primary(tab_id(TAB, 'pick', 'e:%s' % ev['id']), _('OPEN ROUND  ›'))
     info = col(txt('   ·   '.join(s for s in sub if s), 17, 'semi', SOFT, wrap=True),
                txt(about, 16, 'medium', MUTED, wrap=True, pad=[0, 8, 0, 0]) if about else None,
                txt(note, 16, 'medium', FG2, wrap=True, pad=[0, 8, 0, 0]) if note else None,
@@ -1242,7 +1273,7 @@ def _find_cup(a, cid):
 
 def _champ(a, cid):
     """A championship of the list by its id as a button carries it (words)."""
-    return next((x for x in a.champ_rows or () if str(x.get('id')) == str(cid)), None)
+    return next((x for x in list(getattr(a, 'my_champs', None) or ()) + list(a.champ_rows or ()) if str(x.get('id')) == str(cid)), None)
 
 
 def _cid(a, s):

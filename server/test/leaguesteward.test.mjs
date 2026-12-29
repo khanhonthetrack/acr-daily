@@ -359,3 +359,17 @@ test('a cockpit-only event (PR #102): an app that can\'t check the camera is kep
   assert.equal((await as('0.2.13', `/api/events/${id}/stage`, { no: 0, timeMs: 250000, penaltyMs: 0 })).status, 422);
   assert.equal((await as('0.2.13', `/api/events/${id}/stage`, { no: 0, timeMs: 250000, penaltyMs: 0, cameraChecked: true })).status, 200);
 });
+
+test("a DNF the stewards took back: the app's old one, sent again, ends nothing; the stage driven again can still end in one", async () => {
+  const { env, id } = world();
+  await call(env, `/api/events/${id}/start`, BEN, { car: 'Skoda Fabia RS Rally2', at: NOW - 600000 });
+  await call(env, `/api/events/${id}/begin`, BEN, { no: 0, at: NOW - 300000 });
+  const lost = { no: 0, reason: 'the game closed before saving its official result' };
+  assert.equal((await call(env, `/api/events/${id}/dnf`, BEN, { ...lost, ago: 300 })).body.status, 'dnf');
+  await call(env, `/api/events/${id}/steward`, ANN, { steamId: BEN, op: 'reinstate', reason: 'the game lost it' });
+  // (issue #229: its app sends it once more at its next start; the run began before the decision)
+  assert.deepEqual((await call(env, `/api/events/${id}/dnf`, BEN, { ...lost, ago: 360 })).body, { status: 'running', done: 0 });
+  assert.equal((await mine(env, id, BEN)).status, 'running');
+  // a run begun after it, and an app that doesn't say when: they count
+  assert.equal((await call(env, `/api/events/${id}/dnf`, BEN, { no: 0, reason: 'restarted', ago: 0 })).body.status, 'dnf');
+});

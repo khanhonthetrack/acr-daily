@@ -434,6 +434,24 @@ class Licences:
         return self.msg if self.phase in ('driving', 'failed') else ''
 
     # ---- DRIVE
+    def at_once(self, test):
+        """DRIVE on this test needs no question first (issue #228): the game isn't running, or runs with its stage in and
+        needn't start again. (A rally in progress is asked about as it is set up: _to_game.)"""
+        from . import ingamedrive, remix, saveslot
+        ch, game = self.test_of(test), _game()
+        try:
+            if not ch or not game:
+                return False
+            if not saveslot.game_running():
+                return True
+            name, started = ch['remix']['name'], saveslot.game_started_at()
+            put = remix.installed_at(name)
+            return bool(remix.installed(game, name) and started is not None and put is not None and started > put and
+                        ingamedrive.not_ready_why(self.app) in (None, 'rally') and
+                        remix.table_without(game, ch.get('stageId')) is None)
+        except Exception:                            # (not known: asked, as before)
+            return False
+
     def drive(self, test):
         """A test: its stage made (the first time) and put into the game, the game on it."""
         a = self.app

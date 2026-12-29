@@ -4382,5 +4382,11 @@
  "SS%d isn't saved yet. Leave the results screen with its own button before you close the game.": "SS%d non è ancora salvata. Esci dai risultati con il pulsante del gioco prima di chiuderlo.",
  "Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.": "La tua auto è danneggiata. Riparala in CAR SERVICE prima di premere START STAGE.",
  "This is the last service park.": "Questo è l'ultimo parco assistenza.",
- "Next service park: before SS%d.": "Prossimo parco assistenza: prima di SS%d."
+ "Next service park: before SS%d.": "Prossimo parco assistenza: prima di SS%d.",
+ "MY CHAMPIONSHIPS": "I MIEI CAMPIONATI",
+ "closes in %s": "chiude tra %s",
+ "Next round %s": "Prossimo round %s",
+ "No round open": "Nessun round aperto",
+ "OPEN ROUND  ›": "ROUND APERTO  ›",
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Preparazione degli elenchi delle prove. ACR Daily si apre da solo tra un attimo."
 }

@@ -119,6 +119,26 @@ def run(mem, reader, devices, wait, clock=time.monotonic):
             return
 
 
+def note_end(pid, code, folder=None):
+    """The app is gone and wrote no "closed" line: how it ended, into its crash.txt (issue #209, report #827, 29 Dec 2026: gone in
+    the middle of a stage, no crash, nothing in Windows' records). Exit code 1: ended from outside, as the Task Manager or
+    an antivirus does it; 0xC...: a crash."""
+    try:
+        if folder is None:
+            from . import settings
+            folder = os.path.join(settings.DIR, 'logs')
+        path = os.path.join(folder, 'crash.txt')
+        with open(path, encoding='utf-8', errors='replace') as f:
+            text = f.read()
+        if '(pid %d)' % pid not in text or any(s.startswith('== closed ') and s.endswith('(pid %d)' % pid) for s in text.splitlines()):
+            return False
+        with open(path, 'a', encoding='utf-8') as f:
+            f.write('== gone %s (pid %d): exit code 0x%08X\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), pid, code & 0xFFFFFFFF))
+        return True
+    except (OSError, ValueError):
+        return False
+
+
 def serve(argv=None):
     """ACR-Daily.exe --joys <name> <pid>."""
     argv = sys.argv if argv is None else argv
@@ -127,7 +147,8 @@ def serve(argv=None):
     k32.SetErrorMode(0x0001 | 0x0002)                                    # (no Windows box over the game when it ends badly)
     k32.OpenProcess.restype = wintypes.HANDLE
     k32.WaitForSingleObject.argtypes = (wintypes.HANDLE, wintypes.DWORD)
-    app = k32.OpenProcess(0x00100000, False, pid)                        # (SYNCHRONIZE)
+    k32.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+    app = k32.OpenProcess(0x00100000 | 0x1000, False, pid)               # (SYNCHRONIZE, QUERY_LIMITED_INFORMATION)
     if not app:
         return 1
     mem = mmap.mmap(-1, SIZE, tagname=name)
@@ -142,6 +163,9 @@ def serve(argv=None):
         run(mem, Reader(ctypes.WinDLL('winmm')), devices, lambda s: k32.WaitForSingleObject(app, max(1, int(s * 1000))) == 0)
     except Exception:                                                    # (a driver's error raised: no box of the exe's either)
         return 2
+    code = wintypes.DWORD(0)
+    if k32.GetExitCodeProcess(app, ctypes.byref(code)):
+        note_end(pid, code.value)
     return 0
 
 

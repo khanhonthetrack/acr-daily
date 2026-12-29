@@ -42,6 +42,25 @@ def acquire(wait_s=0.0, kernel32=None, last_error=None, sleep=time.sleep, clock=
         sleep(0.25)
 
 
+def hold(name, kernel32=None, last_error=None):
+    """A named mutex of its own, for as long as this copy keeps it (startwait.py: the one copy that waits). -> its handle,
+    or None when another copy has it. Not on Windows, or not made at all: 0 (nobody else is known of)."""
+    if kernel32 is None:
+        if sys.platform != 'win32':
+            return 0
+        kernel32, last_error = _kernel32(), ctypes.get_last_error
+    h = kernel32.CreateMutexW(None, 0, name)
+    if h and last_error() == ERROR_ALREADY_EXISTS:
+        kernel32.CloseHandle(h)
+        return None
+    return h or 0
+
+
+def let_go(handle, kernel32=None):
+    if handle:
+        (kernel32 or _kernel32()).CloseHandle(handle)
+
+
 def tell_running():
     """The second copy: say so (no window of its own yet), then it quits."""
     try:

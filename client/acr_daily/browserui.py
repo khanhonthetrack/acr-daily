@@ -160,6 +160,7 @@ class BrowserUI:
     browse_tree = None
     _browse_filter = 'all'
     _browse_sort = None                       # (column, descending) or None: the app's order (leagueui.listed_order)
+    my_champs = ()                            # the championships I'm in (leagues.my_champs: over the list in the game)
     champ_rows = ()                           # the championships I'm not in, and the ones I run (leagues.champ_rows)
     champ_sel = None                          # the one picked (its id), shown over the list instead of an event
 

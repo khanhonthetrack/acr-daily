@@ -589,6 +589,9 @@ def click(ig, action, arg):
         t = lc.test_of(arg)
         if not t:
             return
+        if lc.at_once(arg):                       # (nothing at stake: the page says it all already, #228)
+            lc.drive(arg)
+            return
         from . import ingamedrive
         words = [_('%s · %s: %s · %s · %s.') % (t.get('code'), t.get('title'), t.get('stageName'), t.get('car'), conditions(t)),
                  (_('Timed from the start line to the finish line; a respawn does not count.') if stage_timed(t) else

@@ -4324,5 +4324,11 @@
  "SS%d isn't saved yet. Leave the results screen with its own button before you close the game.": "SS%d 尚未保存。关闭游戏前，请先用游戏自己的按钮离开成绩页面。",
  "Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.": "你的车已受损。按 START STAGE 之前，请先在 CAR SERVICE 中修理。",
  "This is the last service park.": "这是最后一个维修区。",
- "Next service park: before SS%d.": "下一个维修区：SS%d 之前。"
+ "Next service park: before SS%d.": "下一个维修区：SS%d 之前。",
+ "MY CHAMPIONSHIPS": "我的锦标赛",
+ "closes in %s": "%s 后结束",
+ "Next round %s": "下一轮 %s",
+ "No round open": "没有开放的轮次",
+ "OPEN ROUND  ›": "开放的轮次  ›",
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "正在准备赛段列表。ACR Daily 马上会自动打开。"
 }

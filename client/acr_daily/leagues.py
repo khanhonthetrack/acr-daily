@@ -92,6 +92,23 @@ def champ_rows(lg, now_ms):
     return out
 
 
+def my_champs(lg):
+    """The championships I'm in, from the same answer: each a copy with '_state' 'member', or 'run' as champ_rows has it
+    ('_role', '_requests'). The ones with a round open first, then the one whose next round opens first (issue #225)."""
+    full = {x.get('id'): x for x in list(lg.get('public') or ()) + list(lg.get('private') or ())}
+    asks = lg.get('applications') or []
+    out = []
+    for m in lg.get('mine') or ():
+        x = dict(full.get(m.get('id')) or {}, **m)
+        if m.get('role') in STAFF:
+            x.update(_state='run', _role=m['role'], _requests=[r for r in asks if r.get('leagueId') == x.get('id')])
+        else:
+            x['_state'] = 'member'
+        out.append(x)
+    out.sort(key=lambda x: (not x.get('openEvents'), x.get('nextOpens') or float('inf'), (x.get('name') or '').lower()))
+    return out
+
+
 # How an event is split into legs. 'days' (from 0.1.7.1): LEG_DAYS whole days a leg, so one leg up to 3 days. 'old'
 # (0.1.5.39 to 0.1.7): also at most OLD_LEG_STAGES stages a leg, taken then for a limit of the game's, which it isn't:
 # event 71's 12 stages over 2 days were two "1 day, 6 stages" rallies in the game, numbered SS1-SS6 each, and drivers
