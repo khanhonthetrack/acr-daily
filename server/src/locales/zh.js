@@ -5221,5 +5221,6 @@ export default {
   "The app never closes the game while you're on a stage any more because new stages are ready. It waits until you're in the main menu.": "新赛段准备好时，应用不会再在你跑赛段途中关闭游戏，而是等你回到主菜单。",
   "A comment you hadn't sent when the app closed is asked for again when you open it.": "如果应用在你发送评论前关闭，下次打开时会再次询问。",
   "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "当屏幕上没有任何 ACR Daily 的显示内容时，评论键（F9）和隐藏幽灵车的按键没有反应。现在可以用了。",
+  "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "游戏内的 ACR Daily 页面（如每日赛段）在收到新成绩或直播人数变化时不再卡顿。",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "设置 › 发送诊断信息 现在还会说明你驾驶时电脑的繁忙程度，以及 Discord、SimHub 等少数已知程序的占用，以便查找短暂卡顿。",
 };

@@ -5257,5 +5257,6 @@ export default {
   "The app never closes the game while you're on a stage any more because new stages are ready. It waits until you're in the main menu.": "A app já não fecha o jogo a meio de uma especial quando há especiais novas prontas. Espera até estares no menu principal.",
   "A comment you hadn't sent when the app closed is asked for again when you open it.": "Se a app fechou antes de enviares o comentário, volta a pedi-lo quando a abrires.",
   "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "A tecla de comentário (F9) e a que esconde os carros fantasmas não faziam nada quando nenhum dos nossos indicadores estava na tela. Agora funcionam.",
+  "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "As páginas do ACR Daily no jogo não engasgam mais quando chega um tempo novo ou muda o número ao vivo, como em ESPECIAIS DO DIA.",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "CONFIGURAÇÕES › Enviar diagnóstico agora também diz o quanto o seu PC estava ocupado enquanto você dirigia, com alguns programas conhecidos como Discord ou SimHub, para achar travadas curtas.",
 };

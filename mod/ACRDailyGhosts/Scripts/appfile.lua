@@ -8,7 +8,7 @@
 --   local f = M.open(path, name, every, look)    every: ms between two reads; look: without the DLL, a file that isn't
 --                                                there is looked for each `look` frames
 --   f:head(t)   the first bytes (128 at most) of what the app wrote, when it is new since the last look; else nil
---   f:all()     all of what head() was the start of
+--   f:all(rest) all of what head() was the start of; rest: called as it goes, may wait for the next frame (appui.lua)
 --   f:text(t)   both: all of it when it's new, else nil
 local M = {}
 local HERE = (debug.getinfo(1, "S").source or ""):match("^@(.*[/\\])")
@@ -44,9 +44,12 @@ function Kept:head(t)
     return string.pack(PACK, self.N("text", self.id, 0)):sub(1, n)
 end
 
-function Kept:all()
+function Kept:all(rest)
     local N, id, out = self.N, self.id, {}
-    for at = 0, (self.n or 0) - 1, HEAD do out[#out + 1] = string.pack(PACK, N("text", id, at)) end
+    for at = 0, (self.n or 0) - 1, HEAD do
+        out[#out + 1] = string.pack(PACK, N("text", id, at))
+        if rest then rest() end                          -- (over several frames: the copy stays until the next head())
+    end
     return table.concat(out):sub(1, self.n or 0)
 end
 

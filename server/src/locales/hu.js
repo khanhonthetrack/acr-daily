@@ -5221,5 +5221,6 @@ export default {
   "The app never closes the game while you're on a stage any more because new stages are ready. It waits until you're in the main menu.": "Az app többé nem zárja be a játékot szakasz közben, ha elkészültek az új szakaszok. Megvárja, amíg a főmenüben vagy.",
   "A comment you hadn't sent when the app closed is asked for again when you open it.": "Ha az app bezárult, mielőtt elküldted a megjegyzésed, a következő megnyitáskor újra megkérdezi.",
   "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "A megjegyzés gombja (F9) és a szellemautókat elrejtő gomb nem csinált semmit, ha egyik kijelzőnk sem volt a képernyőn. Most már működnek.",
+  "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "Az ACR Daily játékbeli oldalai már nem akadnak meg, amikor új idő vagy élő létszám érkezik, például a NAPI SZAKASZOK oldalon.",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "A BEÁLLÍTÁSOK › Diagnosztika küldése most azt is megmondja, mennyire volt terhelt a PC-d vezetés közben, néhány ismert programmal (pl. Discord, SimHub), hogy megtaláljuk a rövid akadásokat.",
 };

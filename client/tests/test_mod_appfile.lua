@@ -51,9 +51,11 @@ for _, beside in ipairs({true, false}) do
     local src = io.open(here .. "/appui.lua", "rb"):read("a")
     local a = src:find("local pages_file = ", 1, true)
     local b = src:find("-- ---------------------------------------------------------------------- back to the app", a, true)
+    local s1 = src:find("local SHARE = ", 1, true)        -- (a page read a little each frame: here at once, no SHARE.stop)
+    local s2 = src:find("-- ---------------------------------------------------------------------- JSON", s1, true)
     local decoded = 0
-    local chunk = assert(load("local FILE, ALIVE_S, json_decode = ...\n" .. src:sub(a, b - 1) ..
-                              "\nreturn poll_file, app_alive, state", "appui", "t", _ENV))
+    local chunk = assert(load("local FILE, ALIVE_S, made = ...\n" .. src:sub(s1, s2 - 1) .. src:sub(a, b - 1) ..
+                              "\nprepare = made SHARE.told = 1e9\nreturn poll_file, app_alive, state", "appui", "t", _ENV))
     package.loaded["appfile"] = M
     local poll, alive, state = chunk(path, 4.0, function(j) decoded = decoded + 1 return {json = j} end)
     local function pages(seq, rev, body, tail) return string.format("ACRAPP 1 %d %s\n%s\nend %d\n", seq, rev, body, tail or seq) end

@@ -84,6 +84,7 @@ export const CHANGELOG = [
       FIX(N_("The app never closes the game while you're on a stage any more because new stages are ready. It waits until you're in the main menu.")),
       FIX(N_("A comment you hadn't sent when the app closed is asked for again when you open it.")),
       FIX(N_("Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.")),
+      FIX(N_("ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.")),
       NOTE(N_("SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.")),
     ],
   },

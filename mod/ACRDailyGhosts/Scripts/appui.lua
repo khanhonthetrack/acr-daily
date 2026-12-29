@@ -75,6 +75,18 @@ if not rawget(_G, "ACRDAILY_APP_OPENED") then
     end
 end
 
+-- ---------------------------------------------------------------------- a new page, read a little each frame
+-- The app sends its whole page again for one new number in it (DAILIES: 83 KB, who is on the stage and each new time).
+-- Read, and compared with the one drawn, in one go it held the game up for 45 ms each time (measured 29 Dec 2026; issue
+-- #131: "regular, heavy hitches" with DAILIES open). So that work is a coroutine's, SHARE.MS of each frame; at once
+-- after a click or a key (SHARE.ASKED_S): a page asked for is not kept waiting. Only Lua's own tables in it: nothing of
+-- the game's is touched between two frames.
+local SHARE = {MS = 4.0, ASKED_S = 1.0, stop = nil, n = 0, told = -1e9}
+function SHARE.rest()                                -- (called often by that work: waits for the next frame when it's time)
+    SHARE.n = SHARE.n + 1
+    if SHARE.stop and SHARE.n % 32 == 0 and os.clock() >= SHARE.stop then coroutine.yield() end
+end
+
 -- ---------------------------------------------------------------------- JSON (the app's pages)
 local json_decode
 do
@@ -89,6 +101,8 @@ do
     end
     local value
     local function str(s, i)                -- s:sub(i, i) == '"'
+        local plain, after = s:match('^"([^"\\]*)"()', i)
+        if plain then return plain, after end
         local out, j = {}, i + 1
         while true do
             local k = s:find('["\\]', j)
@@ -109,6 +123,7 @@ do
         i = ws(s, i)
         local c = s:sub(i, i)
         if c == "{" then
+            SHARE.rest()
             local t = {}
             i = ws(s, i + 1)
             if s:sub(i, i) == "}" then return t, i + 1 end
@@ -159,13 +174,32 @@ M.json_decode = json_decode            -- (tests)
 local pages_file = require("appfile").open(FILE, "pages", 40, 1)        -- (read beside the game: no frame waits for it)
 local frame = 0
 local state = {seq = nil, seq_t = nil, rev = nil, data = nil}
+local reading = nil        -- {co, rev, kb}: a new page being read (SHARE)
+local prepare              -- (json -> its data, and what redraw() compares: below, with what it uses)
 
 local function note(what, t0)                       -- (main.lua's slow-frame log: what took time in this frame)
     local slow = rawget(_G, "SLOW")
     if slow and slow.note then slow.note(what, (os.clock() - t0) * 1000) end
 end
 
+local function read_on()
+    local r = reading
+    local t0 = os.clock()
+    SHARE.stop = t0 - SHARE.told >= SHARE.ASKED_S and t0 + SHARE.MS / 1000 or nil
+    local ok, data, ready = coroutine.resume(r.co)
+    SHARE.stop = nil
+    note(string.format("pages decoded (%d KB)", r.kb), t0)
+    if ok and coroutine.status(r.co) ~= "dead" then return end          -- (the rest of it in the next frame)
+    reading = nil
+    if not ok then log("a page from the app not read: %s", tostring(data)) end
+    if ok and data then
+        state.rev, state.data, state.ready = r.rev, data, ready
+        state.changed = true
+    end
+end
+
 local function poll_file(t)
+    if reading then return end                           -- (that one first; the next is still there after it)
     local t0 = os.clock()
     local head = pages_file:head(t)                              -- (nil: nothing new)
     note("pages file read", t0)
@@ -176,15 +210,13 @@ local function poll_file(t)
         state.seq = seq
     end
     if rev ~= state.rev then
-        local json, tail = pages_file:all():match("^(.-)\r?\nend (%d+)", at)
-        if tail ~= seq then return end                      -- (read in the middle of a write: next time)
-        local t1 = os.clock()
-        local data = json_decode(json)
-        note(string.format("pages decoded (%d KB)", #json // 1024), t1)
-        if data then
-            state.rev, state.data = rev, data
-            state.changed = true
-        end
+        reading = {rev = rev, kb = (pages_file.n or 0) // 1024, co = coroutine.create(function()
+            local all = pages_file:all(SHARE.rest)
+            local stop, tail = all:match("()\r?\nend (%d+)", (all:find("\nend ", at, true) or #all + 1) - 1)
+            if tail ~= seq then return nil end           -- (read in the middle of a write: next time)
+            return prepare(all:sub(at, stop - 1))
+        end)}
+        read_on()
     end
 end
 
@@ -200,6 +232,7 @@ local ev_lines = {}
 local KEEP = 20
 local SESSION = tostring(os.time())
 local function tell(what, id)
+    SHARE.told = os.clock()                              -- (its answer is read at once)
     if not ev_f then ev_f = io.open(EVENTS, "w") end
     if not ev_f then return end
     ev_n = ev_n + 1
@@ -532,14 +565,23 @@ end
 -- What a page is made of, its words left out: two trees alike but for their words are drawn once, and the words then
 -- set in place (a clock ticking on RANKED redrew the whole page every second: the user, 20 Nov 2026). texts_of walks
 -- the tree in the order build() makes the words.
+local function by_name(a, b)
+    if type(a) == "string" and type(b) == "string" then return a < b end
+    return tostring(a) < tostring(b)
+end
 local function shape(n, out)
     if type(n) ~= "table" then
         out[#out + 1] = tostring(n)
         return out
     end
+    SHARE.rest()
     local keys = {}
-    for k in pairs(n) do keys[#keys + 1] = k end
-    table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
+    if n[1] ~= nil and next(n, #n) == nil then           -- (a list: in its order, nothing to sort)
+        for i = 1, #n do keys[i] = i end
+    else
+        for k in pairs(n) do keys[#keys + 1] = k end
+        table.sort(keys, by_name)
+    end
     local words = n.t == "txt" or (n.t == "btn" and n.s ~= nil)
     local inplace = SET_IN_PLACE[n.t]
     out[#out + 1] = "{"
@@ -564,6 +606,7 @@ SET_IN_PLACE = {box = {bg = true, a = true}, txt = {fg = true}, img = {src = tru
                 sp = {w = true, h = true}}
 local function lives_of(n, out)
     if type(n) ~= "table" then return out end
+    SHARE.rest()
     local t = n.t
     if t == "box" or t == "size" or t == "sp" or t == "txt" or t == "img" then out[#out + 1] = n end
     if t == "col" or t == "row" or t == "stack" or t == "scroll" then
@@ -574,8 +617,8 @@ local function lives_of(n, out)
     return out
 end
 
-local function set_lives(P, node)
-    local now = lives_of(node, {})
+local function set_lives(P, node, now)
+    now = now or lives_of(node, {})
     if #now ~= #P.lives then return false end
     for i, n in ipairs(now) do
         local x = P.lives[i]
@@ -613,6 +656,7 @@ end
 
 local function texts_of(n, out)
     if type(n) ~= "table" then return out end
+    SHARE.rest()
     local t = n.t
     if t == "txt" then
         out[#out + 1] = n.s or ""
@@ -627,8 +671,28 @@ local function texts_of(n, out)
 end
 
 local function shape_of(data)
-    return table.concat(shape({page = data.page, dialog = data.dialog or false}, {}))
+    -- (a list of short strings: one of all of it, 200 KB, made Lua clear its memory up in that one frame)
+    local all, out = shape({page = data.page, dialog = data.dialog or false}, {}), {}
+    for i = 1, #all, 64 do
+        out[#out + 1] = table.concat(all, "", i, math.min(i + 63, #all))
+        SHARE.rest()
+    end
+    return out
 end
+local function same_shape(a, b)
+    if not (a and b and #a == #b) then return false end
+    for i = 1, #a do if a[i] ~= b[i] then return false end end
+    return true
+end
+
+function prepare(json)
+    local data = json_decode(json)
+    if type(data) ~= "table" then return data end
+    local words = texts_of(data.page, {})
+    texts_of(data.dialog, words)
+    return data, {shape = shape_of(data), words = words, lives = lives_of(data.page, {})}
+end
+M._prepare, M._share = prepare, SHARE                    -- (tests: test_mod_pages.lua)
 
 -- Moving parts (CAREER's STORE: a pack dropping in, shaking, bursting; its cards flying out and turned over: the user,
 -- 17 Dec 2026, "Otherwise the packs look lame"). A node's an = {id, d, loop, pv, k = {{at, {x, y, s, sx, sy, a, o}, ease}...}}:
@@ -1341,11 +1405,15 @@ end
 
 local function redraw()
     -- the app's pages, made again (a new rev): where each list was scrolled to kept. Only words changed: set in place.
-    local new_shape = shape_of(state.data)
-    if page and page.shape == new_shape and page.w:IsValid() then
-        local words = texts_of(state.data.page, {})
-        texts_of(state.data.dialog, words)
-        if #words == #page.texts and set_lives(page, state.data.page) then
+    local ready = state.ready or {}
+    local new_shape = ready.shape or shape_of(state.data)
+    if page and same_shape(page.shape, new_shape) and page.w:IsValid() then
+        local words = ready.words
+        if not words then
+            words = texts_of(state.data.page, {})
+            texts_of(state.data.dialog, words)
+        end
+        if #words == #page.texts and set_lives(page, state.data.page, ready.lives) then
             for i, s in ipairs(words) do
                 local x = page.texts[i]
                 if x.s ~= s then
@@ -1357,7 +1425,7 @@ local function redraw()
         end
     end
     if page and DEV_LOG then                        -- (testing: what made a page be drawn again, app-dev.on)
-        local a, b = page.shape or "", new_shape
+        local a, b = table.concat(page.shape or {}), table.concat(new_shape)
         local i = 1
         while i <= #a and a:byte(i) == b:byte(i) do i = i + 1 end
         log("redraw: page made again; changed at %d: %s  ->  %s", i, a:sub(math.max(1, i - 80), i + 60),
@@ -1782,7 +1850,7 @@ function M.tick(t)
     pcall(keep_scrolls)
     menu.now = t
     if shown and page and page.anims then pcall(anim_tick, page, t) end
-    if frame % 6 == 0 then poll_file(t) end
+    if reading then read_on() elseif frame % 6 == 0 then poll_file(t) end
     local alive = app_alive(t)
     -- COPILOT (the app's copilot.py): a crew's stage on, the game's own co-driver off (main.lua codriver_off)
     _G.ACRDAILY_COPILOT = alive and type(state.data) == "table" and state.data.copilot == 1 or nil

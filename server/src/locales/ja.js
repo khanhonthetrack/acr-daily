@@ -5221,5 +5221,6 @@ export default {
   "The app never closes the game while you're on a stage any more because new stages are ready. It waits until you're in the main menu.": "新しいステージの準備ができても、ステージ走行中にアプリがゲームを終了することはなくなりました。メインメニューに戻るまで待ちます。",
   "A comment you hadn't sent when the app closed is asked for again when you open it.": "コメントを送信する前にアプリが閉じた場合、次に開いたときにもう一度入力できます。",
   "Your comment key (F9), and the key that hides the ghost cars, did nothing while none of our displays was on screen. Now they work.": "ACR Dailyの表示が画面に何も出ていないとき、コメントキー（F9）とゴーストカーを隠すキーが反応しませんでした。反応するようになりました。",
+  "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "デイリーなど、ゲーム内のACR Dailyのページで、新しいタイムやライブ人数が届くたびに起きていたカクつきがなくなりました。",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "設定 › 診断情報を送信 に、走行中のPCの負荷と、DiscordやSimHubなど一部の既知のプログラムの使用状況も含まれるようになりました。短いフリーズの原因を調べるためです。",
 };

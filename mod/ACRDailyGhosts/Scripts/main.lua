@@ -63,6 +63,10 @@ LOAD.s = LOAD.new()
 
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 log("loaded")
+-- Lua's own memory, cleared up a little at a time: at its usual pace (100) one page read ran nearly a whole round of it,
+-- 17 MB, in ONE frame: 20 to 30 ms (measured 29 Dec 2026 in the menus with DAILIES open, issue #131). At 4 that round
+-- takes many frames, and still goes faster than memory is used. All the mod's scripts share it.
+pcall(collectgarbage, "incremental", 0, 4, 0)
 
 -- Slow frames, in UE4SS.log (a player, 5 Dec 2026: "brief freezes every few seconds" in big events, ghost cars off too).
 -- A frame of this mod's that took MS or more is one line: its parts (ghost cars, displays, pages) and what in it took
