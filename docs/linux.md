@@ -1,8 +1,8 @@
 # Linux
 
 Assetto Corsa Rally runs on Linux through Proton, and ACR Daily runs next to it: in the game's own Proton prefix, where it
-sees the game as on Windows. This is a first version. It was tested in Proton (GE-Proton 11-20) with a stand-in for the game,
-not yet with the real game and Steam, so [tell us](https://acrdaily.com/report) how it goes.
+sees the game as on Windows. This is a first version. It was tested with the real game on one PC (Arch Linux, Proton
+Experimental), so [tell us](https://acrdaily.com/report) how it goes.
 
 ## Installing
 
@@ -69,5 +69,5 @@ What differs is in `client/acr_daily/proton.py` and `keeper.py`, which do nothin
   Steam's `libraryfolders.vdf`, whose Linux paths become `Z:\...`;
 - a registry value for `acr.exe` makes Wine load the game folder's own `dwmapi.dll` (UE4SS);
 - the app writes where it is to `proton-start.txt`, and the mod (`appui.lua`) starts it from there with `--with-game`;
-- opened with `protontricks-launch`, the first `ACR-Daily.exe` only opens the app and waits for all it started to end
-  (`keeper.py`): protontricks stops everything else then, an update's installer too.
+- opened with `protontricks-launch`, the first `ACR-Daily.exe` only opens the app and waits for it, an update's installer
+  and the new version to end (`keeper.py`): protontricks stops everything else then.

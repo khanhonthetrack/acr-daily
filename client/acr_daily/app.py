@@ -2625,6 +2625,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.ghostcars.close()
         if self.notifier is not None:
             self.notifier.close()                     # (its icon in the notification area)
+        from . import joys, proton
+        if proton.is_wine():
+            joys.close()                              # (it ends by itself, but not hung in a driver: the game would never start)
         self.root.destroy()
 
     # -------------------------------------------------------------- network

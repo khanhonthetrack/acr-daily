@@ -175,6 +175,13 @@ class Side(unittest.TestCase):
         self.beat((1, 1, 2, 9, 0, 0, 0, 0, 0, 4, 0xFFFF))
         self.assertTrue(self.j.states())
 
+    def test_ended_as_the_app_closes(self):
+        self.j.states()
+        self.j.close()
+        self.assertTrue(self.procs[0].killed)
+        self.t += 1000
+        self.assertEqual((self.j.states(), len(self.procs)), ({}, 1), 'not started again')
+
     def test_it_cant_be_started(self):
         j = joys.Joys(mock.Mock(side_effect=OSError('no')), lambda: self.t)
         self.assertEqual((j.states(), j.states()), ({}, {}))

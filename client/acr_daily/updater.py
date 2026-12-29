@@ -196,6 +196,8 @@ def install_and_restart(new):
     old = exe + '.old'
     _remove(old)
     try:
+        if keeper.kept():
+            keeper.aside(old)            # (Linux: a second update, the keeper has it open)
         os.replace(exe, old)
     except OSError as e:
         _remove(new)

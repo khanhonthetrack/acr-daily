@@ -288,6 +288,17 @@ class Joys:
                 self._rescans += 1
                 _put(self._mem, AT_RESCAN, self._rescans)
 
+    def close(self):
+        """Their process ended now, hung in a driver or not, and not started again."""
+        with self._lock:
+            self._over = True
+            if self._proc is not None:
+                try:
+                    self._proc.kill()
+                except OSError:
+                    pass
+                self._proc = self._mem = None
+
 
 _shared = None
 
@@ -298,3 +309,8 @@ def shared():
     if _shared is None:
         _shared = Joys()
     return _shared
+
+
+def close():
+    if _shared is not None:
+        _shared.close()

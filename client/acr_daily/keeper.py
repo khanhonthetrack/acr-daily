@@ -1,14 +1,15 @@
-"""Linux: what `protontricks-launch` started stays until all the app started has ended.
+"""Linux: what `protontricks-launch` started stays until the app has ended, and an update or a restart of it.
 
 protontricks-launch waits for the one program it started, then stops everything else in its container: the installer of the
 app's own update was cut off as soon as the app closed for it (seen 29 Dec 2026, 0.2.35 to 0.2.36), and a new language's
-restart goes the same way. So there the first ACR-Daily.exe only opens the app and waits, in a job with all that
-comes from it. An app the game opened needs none of it: the game's container stays.
+restart goes the same way. So there the first ACR-Daily.exe only opens the app and waits: a job says what
+came from it. An app the game opened needs none of it: the game's container stays.
 
 Run before anything else of the app is loaded (run.py). On Windows wanted() is False and nothing here does anything."""
 import ctypes
 import ntpath
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -57,7 +58,7 @@ class Job:
             raise OSError('no job')
 
     def others(self):
-        """The programs in it besides this one and Windows' own."""
+        """ACR Daily's own programs in it, besides this one."""
         got = _Pids()
         if not self.k.QueryInformationJobObject(self.h, PROCESS_LIST, ctypes.byref(got), ctypes.sizeof(got), None):
             return []
@@ -74,10 +75,9 @@ class Job:
 
 
 def counts(path):
-    """Wine starts its desktop (explorer.exe, tabtip.exe) from the first program with a window: they are in the job too, and
-    stay until all others have ended. Waited for, the keeper never ended, and the game never started."""
-    windows = ntpath.normcase(os.environ.get('SystemRoot') or r'C:\windows').rstrip('\\') + '\\'
-    return bool(path) and not ntpath.normcase(path).startswith(windows)
+    """Is it ACR Daily's own: the app, its installer (ACR-Daily-Setup-update.exe, then .tmp)? Nothing else is waited for, or the
+    game would never start: Wine's desktop (explorer.exe, tabtip.exe) ends last of all, a stage's tool when the player closes it."""
+    return ntpath.basename(path or '').lower().startswith('acr-daily')
 
 
 def run(job=None, popen=subprocess.Popen, sleep=time.sleep):
@@ -96,18 +96,25 @@ def run(job=None, popen=subprocess.Popen, sleep=time.sleep):
     return True
 
 
+def aside(p):
+    """What an earlier update left, out of the way under a name of its own: the keeper may have it open still."""
+    if os.path.exists(p):
+        os.replace(p, '%s-%d' % (p, time.time_ns()))
+
+
 def make_way(exe):
     """Before the installer runs: the keeper has the app's files open, and Wine lets those be renamed but not replaced or
-    deleted. The exe under the name the installer keeps the old one by; what an earlier update left, out of its way."""
-    d = os.path.dirname(exe)
-    for p in (os.path.join(d, '_internal.old'), exe + '.old'):
-        if os.path.exists(p):
-            os.replace(p, '%s-%d' % (p, time.time_ns()))
+    deleted. The exe under the name the installer keeps the old one by, and a copy in its place that nothing has open: an
+    app to start should the installer give up."""
+    aside(os.path.join(os.path.dirname(exe), '_internal.old'))
+    aside(exe + '.old')
+    shutil.copy2(exe, exe + '.new')
     os.replace(exe, exe + '.old')
+    os.replace(exe + '.new', exe)
 
 
 def put_back(exe):
-    """The installer ended with no new version in: the old exe back in its place."""
+    """No exe there (the installer ended half way): the old one back in its place."""
     try:
         if not os.path.exists(exe):
             os.replace(exe + '.old', exe)
