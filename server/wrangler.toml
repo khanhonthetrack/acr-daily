@@ -35,7 +35,7 @@ crons = ["*/5 * * * *"]
 [vars]
 # MODS_MAX_GB = "200"
 # The app version people get. Bump it only once GitHub has published that release (see SETUP.md).
-LATEST_VERSION = "0.2.36"
+LATEST_VERSION = "0.2.37"
 # The oldest app whose runs, live positions and routes the server takes (older ones get 426 and their UPDATE bar),
 # for the dailies from MIN_APP_FROM on: a day already under way keeps the apps it started with.
 # 0.1.6 from the 2026-11-21 dailies (the user, 20 Nov 2026): the game's 0.7 content (Sweden, the two Lancia Delta S4s)
@@ -61,7 +61,9 @@ LATEST_VERSION = "0.2.36"
 # 0.2.35 from the same 2026-12-29 dailies (the user, 28 Dec 2026: "make 0.2.35 mandatory from tomorrow"), in place of 0.2.34's rule.
 # 0.2.36 from the 2026-12-30 dailies (the user, 29 Dec 2026: "Yes" to making it mandatory from tomorrow's dailies): in rain and snow it
 # holds the road as set until the clock starts, so an older app starts on a wetter one.
-MIN_APP_VERSION = "0.2.36"
+# 0.2.37 from the same 2026-12-30 dailies (the user, 29 Dec 2026: "make 0.2.37 mandatory from tomorrow"), in place of 0.2.36's rule: 0.2.36
+# can lose the wheel's buttons between stages (#223).
+MIN_APP_VERSION = "0.2.37"
 MIN_APP_FROM = "2026-12-30"
 # The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
 # lift today's. Raising the minimum: the two above move down here.
