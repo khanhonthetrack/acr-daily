@@ -6,7 +6,9 @@ says the same in fewer words.
 ## The basics
 
 - **The game's own time.** Every result is the game's: its stage time plus its penalties (respawns, cuts, jump
-  starts), including a penalty it gives just after the finish line. ACR Daily never adds penalties of its own to a
+  starts), including a penalty it gives just after the finish line:
+  the stage goes on until the car has stopped at the marshals, so sliding off behind the line and the 15 s for it count.
+  ACR Daily never adds penalties of its own to a
   normal run.
 - **Rally Weekend only.** Dailies, the time trial, events and ranked sessions are all Rally Weekends in the game, and
   only runs in that mode count. Licence tests are the exception: they are Single Rally Stages.
