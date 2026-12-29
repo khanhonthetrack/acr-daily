@@ -4317,5 +4317,10 @@
  "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "MODが原因の可能性があります。ACR Daily以外のMOD：%s。外してからもう一度お試しください。",
  "ACR Daily closed by itself at %s.": "ACR Dailyが%sにひとりでに終了しました。",
  "Send us its notes and we can find out why.": "記録を送っていただければ、原因を調べられます。",
- "Send diagnostics now?": "今すぐ診断情報を送信しますか？"
+ "Send diagnostics now?": "今すぐ診断情報を送信しますか？",
+ "This PC's processor can't run one of the building tools. Press Send diagnostics in SETTINGS, so we can look for a way.": "このPCのプロセッサでは作成ツールの1つを実行できません。設定の「診断情報を送信」を押していただければ、対応方法を探します。",
+ "SS%d isn't saved yet. Leave the results screen with its own button before you close the game.": "SS%dはまだ保存されていません。ゲームを閉じる前に、結果画面をゲームのボタンで閉じてください。",
+ "Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.": "車が損傷しています。START STAGEを押す前にCAR SERVICEで修理してください。",
+ "This is the last service park.": "これが最後のサービスパークです。",
+ "Next service park: before SS%d.": "次のサービスパーク：SS%dの前。"
 }

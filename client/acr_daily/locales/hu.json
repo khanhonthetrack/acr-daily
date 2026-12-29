@@ -4317,5 +4317,10 @@
  "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "Ezt okozhatja egy mod. A játékodban, nem az ACR Dailytől: %s. Vedd ki őket, és próbáld újra.",
  "ACR Daily closed by itself at %s.": "Az ACR Daily magától bezárult ekkor: %s.",
  "Send us its notes and we can find out why.": "Küldd el a feljegyzéseit, és kideríthetjük, miért.",
- "Send diagnostics now?": "Elküldöd most a diagnosztikát?"
+ "Send diagnostics now?": "Elküldöd most a diagnosztikát?",
+ "This PC's processor can't run one of the building tools. Press Send diagnostics in SETTINGS, so we can look for a way.": "Ennek a PC-nek a processzora nem tudja futtatni az egyik építőeszközt. Nyomd meg a Diagnosztika küldése gombot a BEÁLLÍTÁSOKBAN, és keresünk megoldást.",
+ "SS%d isn't saved yet. Leave the results screen with its own button before you close the game.": "Az SS%d még nincs mentve. Lépj ki az eredményekből a játék saját gombjával, mielőtt bezárod a játékot.",
+ "Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.": "Sérült az autód. Javítsd meg a CAR SERVICE menüben, mielőtt megnyomod a START STAGE gombot.",
+ "This is the last service park.": "Ez az utolsó szervizpark.",
+ "Next service park: before SS%d.": "Következő szervizpark: SS%d előtt."
 }

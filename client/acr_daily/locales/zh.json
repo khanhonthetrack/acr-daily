@@ -4317,5 +4317,10 @@
  "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "可能是模组造成的。你游戏中非 ACR Daily 的模组：%s。请移除后重试。",
  "ACR Daily closed by itself at %s.": "ACR Daily 在 %s 自行关闭了。",
  "Send us its notes and we can find out why.": "把它的记录发给我们，我们就能找出原因。",
- "Send diagnostics now?": "现在发送诊断信息？"
+ "Send diagnostics now?": "现在发送诊断信息？",
+ "This PC's processor can't run one of the building tools. Press Send diagnostics in SETTINGS, so we can look for a way.": "这台电脑的处理器无法运行其中一个构建工具。请在设置中点击发送诊断信息，我们会寻找解决办法。",
+ "SS%d isn't saved yet. Leave the results screen with its own button before you close the game.": "SS%d 尚未保存。关闭游戏前，请先用游戏自己的按钮离开成绩页面。",
+ "Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.": "你的车已受损。按 START STAGE 之前，请先在 CAR SERVICE 中修理。",
+ "This is the last service park.": "这是最后一个维修区。",
+ "Next service park: before SS%d.": "下一个维修区：SS%d 之前。"
 }

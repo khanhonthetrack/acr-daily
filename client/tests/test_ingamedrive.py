@@ -50,6 +50,10 @@ class SetUp(unittest.TestCase):
 
 class Answers(unittest.TestCase):
     def test_ok_error_and_none(self):
+        from acr_daily import saveslot
+        there = mock.patch.object(saveslot, 'game_running', return_value=True)   # (gone: test_crash_noticed.py)
+        there.start()
+        self.addCleanup(there.stop)
         got = []
         ds = d.Drives()
         ds.send(5, lambda: got.append('ok'), lambda w: got.append('fail ' + w), now=0)

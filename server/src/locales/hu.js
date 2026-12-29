@@ -5224,7 +5224,7 @@ export default {
   "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "Az ACR Daily játékbeli oldalai már nem akadnak meg, amikor új idő vagy élő létszám érkezik, például a NAPI SZAKASZOK oldalon.",
   "In rain or snow, the road now stays as the event set it until your clock starts. Before, it got wetter the longer you waited.": "Esőben vagy hóban az út mostantól olyan marad, amilyennek az esemény beállította, amíg el nem indul az órád. Eddig egyre vizesebb lett, minél tovább vártál.",
   "If the game crashes while a stage is being set up, the app says so at once and names other mods that could be the cause.": "Ha a játék összeomlik egy szakasz beállítása közben, az app azonnal szól, és megnevezi a többi modot, amely okozhatta.",
-  "REMIX: a wall from the original stage could stand right across the new road. New stages are made without it.": "REMIX: az eredeti szakasz egyik fala keresztbe állhatott az új úton. Az új szakaszok már nélküle készülnek.",
+  "Wheels and controllers are now read in a process of their own: a failing driver can no longer close ACR Daily.": "A kormányokat és kontrollereket mostantól külön folyamat olvassa: egy hibás illesztőprogram már nem tudja bezárni az ACR Dailyt.",
   "{0} + {1} PS": "{0} + {1} PS",
   ", Power Stage points included": ", a Power Stage pontjaival együtt",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "A BEÁLLÍTÁSOK › Diagnosztika küldése most azt is megmondja, mennyire volt terhelt a PC-d vezetés közben, néhány ismert programmal (pl. Discord, SimHub), hogy megtaláljuk a rövid akadásokat.",

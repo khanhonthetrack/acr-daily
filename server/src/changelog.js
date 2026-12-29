@@ -87,7 +87,7 @@ export const CHANGELOG = [
       FIX(N_("ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.")),
       FIX(N_("In rain or snow, the road now stays as the event set it until your clock starts. Before, it got wetter the longer you waited.")),
       FIX(N_("If the game crashes while a stage is being set up, the app says so at once and names other mods that could be the cause.")),
-      FIX(N_("REMIX: a wall from the original stage could stand right across the new road. New stages are made without it.")),
+      FIX(N_("Wheels and controllers are now read in a process of their own: a failing driver can no longer close ACR Daily.")),
       NOTE(N_("SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.")),
     ],
   },

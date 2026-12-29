@@ -494,6 +494,11 @@ class InGameApp:
             self.text(id_, words)
         elif what == 'drive':
             self.drives.answer(rest)
+            said = (rest or '').split()
+            if said[1:2] == ['damage'] and 'park' in said[2:]:    # (at a service park, the car's damage put back on it)
+                f = getattr(self.app, 'league_park_damage', None)
+                if f:
+                    f()
         elif what == 'school':                     # (the school's card pressed, or not: school_start)
             words = rest.split(' ', 2)
             if len(words) > 1 and words[1] == 'error':

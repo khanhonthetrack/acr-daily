@@ -9,11 +9,10 @@ both none until the driver sets one). The buttons' ids: 'j:<vid>:<pid>:<n>' (a c
 'x:<bit>' (an XInput pad's button).
 """
 import ctypes
-import struct
-import threading
 import time
 
-from .ingamenav import _JOYINFOEX, _XINPUT_STATE, WINMM_LOCK
+from . import joys
+from .ingamenav import _XINPUT_STATE
 
 ACTIONS = ('comment', 'close', 'ghosts')   # (ghosts: the ghost cars hidden / shown while driving, GhostButton)
 PAD_LOOK_S = 3.0
@@ -42,12 +41,8 @@ class Buttons:
 
     def __init__(self):
         self._was = set()
-        self._ids, self._ids_at, self._busy = {}, -1e9, False
+        self.joys = joys.shared()
         self._pad_next = {}                  # an empty pad slot: when it is asked again
-        try:
-            self.winmm = ctypes.windll.winmm
-        except Exception:
-            self.winmm = None
         self.xinput = None
         for dll in ('xinput1_4', 'xinput1_3', 'xinput9_1_0'):
             try:
@@ -56,50 +51,17 @@ class Buttons:
             except OSError:
                 continue
 
-    def _find(self):
-        now = time.monotonic()
-        if now - self._ids_at < 60.0 or not self.winmm or self._busy:
-            return
-        self._ids_at, self._busy = now, True
-
-        def look():                          # (on a thread: a wheel's driver once hung inside joyGetDevCapsW)
-            found = {}
-            try:
-                caps = ctypes.create_string_buffer(728)
-                for jid in range(16):
-                    with WINMM_LOCK:                 # (ingamenav.WINMM_LOCK: one joystick call at a time)
-                        got = self.winmm.joyGetDevCapsW(jid, caps, 728)
-                    if got == 0:
-                        mid, pid = struct.unpack_from('<HH', caps.raw, 0)
-                        found[jid] = '%04x:%04x' % (mid, pid)
-                self._ids = found
-            except OSError:
-                self._ids = {}
-            finally:
-                self._busy = False
-        threading.Thread(target=look, daemon=True).start()
-
     def held(self, only=None):
         """Every button held now: {id}. only: this button's own device looked at, no other (asked while driving)."""
         dev_of, pads = (only or '').rpartition(':')[0], only is None or only.startswith('x:')
-        self._find()
         out = set()
-        if self.winmm and (only is None or not pads):
-            info = _JOYINFOEX(dwSize=ctypes.sizeof(_JOYINFOEX), dwFlags=0x80)   # JOY_RETURNBUTTONS
-            for jid, dev in list(self._ids.items()):
+        if only is None or not pads:
+            for _jid, (vid, pid, _axes, buttons, _hat) in self.joys.states().items():
+                dev = '%04x:%04x' % (vid, pid)
                 if only is not None and dev_of != 'j:' + dev:
                     continue
-                if not WINMM_LOCK.acquire(blocking=False):
-                    break                            # (a scan is in the driver: next poll)
-                try:
-                    if self.winmm.joyGetPosEx(jid, ctypes.byref(info)) != 0:
-                        continue
-                except OSError:
-                    continue
-                finally:
-                    WINMM_LOCK.release()
                 for i in range(32):
-                    if info.dwButtons >> i & 1:
+                    if buttons >> i & 1:
                         out.add('j:%s:%d' % (dev, i + 1))
         if self.xinput and pads:
             st, now = _XINPUT_STATE(), time.monotonic()
@@ -140,6 +102,7 @@ class CardButtons:
 
     def capture(self, action):
         if action in ACTIONS:
+            self.buttons.joys.rescan()       # (a wheel switched on since: found)
             self.buttons.poll()              # (what is held now: not the press)
             self.capturing = (action, time.monotonic() + CAPTURE_S)
 

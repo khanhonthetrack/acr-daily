@@ -19,21 +19,23 @@ class Hat(unittest.TestCase):
         self.assertEqual(n._pov(1, 35500), ['up'])
 
 
-class OneDriverCallAtATime(unittest.TestCase):
-    def test_poll_skips_the_wheel_while_the_scan_is_in_the_driver(self):
-        """4 Dec 2026: joyGetDevCapsW (the scan's thread) and joyGetPosEx (poll) at once crashed in a wheel's driver."""
-        from unittest import mock
-        n = ingamenav.MenuInputs(binds=[])
-        n.winmm = mock.Mock()
-        n.winmm.joyGetPosEx.return_value = 1
-        n.xinput = None
-        n._all_ids = {0: '046d:c24f'}
-        n._joy_at = 1e18                                     # (no scan started from poll)
-        with n._winmm_lock:
-            n.poll()
-        n.winmm.joyGetPosEx.assert_not_called()
-        n.poll()
-        n.winmm.joyGetPosEx.assert_called_once()
+class Wheel(unittest.TestCase):
+    def test_a_bound_button_and_the_hat(self):
+        """The wheel as joys.py says it: a press once, whatever the wheel's place among the controllers."""
+        now = {}
+        n = ingamenav.MenuInputs(binds=[('back', 0x046D, 0xC24F, 5)])
+        n.xinput, n.joys, n._note = None, type('J', (), {'states': lambda self: dict(now)})(), lambda *a: None
+        self.assertEqual(n.poll(), [])
+        now[3] = (0x046D, 0xC24F, (0,) * 6, 1 << 4, 0xFFFF)
+        self.assertEqual(n.poll(), ['back'])
+        self.assertEqual(n.poll(), [])                       # (held)
+        now[3] = (0x046D, 0xC24F, (0,) * 6, 0, 27000)
+        self.assertEqual(n.poll(), ['left'])
+        now.clear()                                          # (their process gone: nothing, no error)
+        self.assertEqual(n.poll(), [])
+
+    def test_no_wheel_looked_at_with_nothing_bound(self):
+        self.assertIsNone(ingamenav.MenuInputs(binds=[]).joys)
 
 
 class Across(unittest.TestCase):

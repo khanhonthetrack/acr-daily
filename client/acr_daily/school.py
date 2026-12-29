@@ -35,7 +35,7 @@ import threading
 import time
 import zipfile
 
-from . import dlfolder, settings
+from . import cpu, dlfolder, settings
 from .i18n import _
 
 NAME = 'SAPPORO TEINE RALLY SCHOOL'
@@ -98,6 +98,8 @@ _OFFLINE = re.compile(r'(?i)oodle|oo2core|https?:|\bdns\b|error sending request|
 def why(e):
     """A SchoolError in the player's words."""
     k = getattr(e, 'kind', '')
+    if cpu.cant_run(getattr(e, 'detail', '')):
+        return cpu.CANT_RUN
     if k in ('build_host', 'build_stage') and not _OFFLINE.search(getattr(e, 'detail', '') or ''):
         # (every failed step said "needs the internet" till 26 Dec 2026, whatever it was: the player looked at their
         # internet and nobody at the log)

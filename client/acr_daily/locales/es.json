@@ -4375,5 +4375,10 @@
  "A mod can cause this. In your game, not from ACR Daily: %s. Take them out and try again.": "Un mod puede causarlo. En tu juego, no de ACR Daily: %s. Quítalos y prueba otra vez.",
  "ACR Daily closed by itself at %s.": "ACR Daily se cerró solo a las %s.",
  "Send us its notes and we can find out why.": "Envíanos sus notas y podremos averiguar por qué.",
- "Send diagnostics now?": "¿Enviar el diagnóstico ahora?"
+ "Send diagnostics now?": "¿Enviar el diagnóstico ahora?",
+ "This PC's processor can't run one of the building tools. Press Send diagnostics in SETTINGS, so we can look for a way.": "El procesador de este PC no puede ejecutar una de las herramientas de creación. Pulsa Enviar diagnóstico en AJUSTES y buscaremos una solución.",
+ "SS%d isn't saved yet. Leave the results screen with its own button before you close the game.": "SS%d aún no está guardado. Sal de los resultados con el botón del juego antes de cerrarlo.",
+ "Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.": "Tu coche está dañado. Repáralo en CAR SERVICE antes de pulsar START STAGE.",
+ "This is the last service park.": "Este es el último parque de asistencia.",
+ "Next service park: before SS%d.": "Próximo parque de asistencia: antes de SS%d."
 }

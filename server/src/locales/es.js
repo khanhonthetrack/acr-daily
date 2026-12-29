@@ -5260,7 +5260,7 @@ export default {
   "ACR Daily's pages in the game no longer hitch each time a new time or live count comes in, like on DAILIES.": "Las páginas de ACR Daily en el juego ya no dan tirones cada vez que llega un tiempo nuevo o cambia el número en directo, como en TRAMOS DEL DÍA.",
   "In rain or snow, the road now stays as the event set it until your clock starts. Before, it got wetter the longer you waited.": "Con lluvia o nieve, la carretera se queda como la puso el evento hasta que arranca tu reloj. Antes se mojaba más cuanto más esperabas.",
   "If the game crashes while a stage is being set up, the app says so at once and names other mods that could be the cause.": "Si el juego se cierra mientras se prepara un tramo, la app lo dice enseguida y nombra otros mods que podrían ser la causa.",
-  "REMIX: a wall from the original stage could stand right across the new road. New stages are made without it.": "REMIX: un muro del tramo original podía quedar cruzado en la carretera nueva. Los tramos nuevos se hacen sin él.",
+  "Wheels and controllers are now read in a process of their own: a failing driver can no longer close ACR Daily.": "Los volantes y mandos se leen ahora en un proceso propio: un controlador que falla ya no puede cerrar ACR Daily.",
   "{0} + {1} PS": "{0} + {1} PS",
   ", Power Stage points included": ", incluidos los puntos del Power Stage",
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "AJUSTES › Enviar diagnóstico ahora también dice lo ocupado que estaba tu PC mientras conducías, con algunos programas conocidos como Discord o SimHub, para encontrar los congelamientos cortos.",

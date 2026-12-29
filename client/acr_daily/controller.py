@@ -12,7 +12,6 @@ import ctypes
 import math
 import re
 import struct
-import threading
 import time
 
 EVERY_S = 0.1
@@ -61,15 +60,11 @@ class Devices(object):
     """read() -> {(kind, device, axis): -1..1}: every controller's axes and the steering keys now."""
 
     def __init__(self):
-        from .ingamenav import _JOYINFOEX, WINMM_LOCK
-        self._info, self._lock = _JOYINFOEX, WINMM_LOCK
-        self._joys = {}                      # jid -> 'wheel' / 'gamepad'
+        from . import joys
+        self.joys = joys.shared()
+        self._kinds = {}                     # (vid, pid) -> 'wheel' / 'gamepad'
         self._pad_next, self._pad_kind = {}, {}
         dll = getattr(ctypes, 'windll', None)
-        try:
-            self.winmm = dll.winmm if dll else None
-        except (OSError, AttributeError):
-            self.winmm = None
         self.user32 = getattr(dll, 'user32', None) if dll else None
         self.xinput = None
         for name in ('xinput1_4', 'xinput1_3', 'xinput9_1_0') if dll else ():
@@ -78,22 +73,6 @@ class Devices(object):
                 break
             except (OSError, AttributeError):
                 continue
-        if self.winmm:
-            threading.Thread(target=self._find, daemon=True).start()
-
-    def _find(self):
-        """The controllers there are (on a thread: a wheel's driver can take its time, ingamenav.WINMM_LOCK)."""
-        try:
-            caps, found = ctypes.create_string_buffer(728), {}
-            for jid in range(16):
-                with self._lock:
-                    got = self.winmm.joyGetDevCapsW(jid, caps, 728)
-                if got == 0:
-                    vid, pid = struct.unpack_from('<HH', caps.raw, 0)
-                    found[jid] = kind_of(vid, pid, oem_name(vid, pid))
-            self._joys = found
-        except OSError:
-            pass
 
     def _pad(self, pad, now, out):
         if now < self._pad_next.get(pad, 0.0):
@@ -119,17 +98,12 @@ class Devices(object):
         if self.xinput:
             for pad in range(4):
                 self._pad(pad, now, out)
-        info = self._info(dwSize=ctypes.sizeof(self._info), dwFlags=0x3F)        # JOY_RETURNX ... JOY_RETURNV
-        for jid, kind in list(self._joys.items()):
-            if not self._lock.acquire(blocking=False):
-                break                                            # (another is in the driver: the next read)
-            try:
-                got = self.winmm.joyGetPosEx(jid, ctypes.byref(info))
-            finally:
-                self._lock.release()
-            if got == 0:
-                for i, v in enumerate((info.dwXpos, info.dwYpos, info.dwZpos, info.dwRpos, info.dwUpos, info.dwVpos)):
-                    out[(kind, 'j%d' % jid, i)] = v / 32767.5 - 1.0
+        for jid, (vid, pid, axes, _buttons, _hat) in self.joys.states().items():
+            kind = self._kinds.get((vid, pid))
+            if kind is None:
+                kind = self._kinds[(vid, pid)] = kind_of(vid, pid, oem_name(vid, pid))
+            for i, v in enumerate(axes):
+                out[(kind, 'j%d' % jid, i)] = v / 32767.5 - 1.0
         return out
 
 

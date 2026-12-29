@@ -150,21 +150,16 @@ class Wheel(Base):
 
     def test_only_its_own_device_is_looked_at(self):
         b = cardbuttons.Buttons.__new__(cardbuttons.Buttons)
-        b._ids, b._ids_at, b._busy, b._pad_next, b._was = {0: '046d:c24f', 1: '1234:0001'}, 0.0, True, {}, set()
-        asked = []
-
-        def pos(jid, info):
-            asked.append(jid)
-            info._obj.dwButtons = 1 << 6
-            return 0
-        b.winmm = types.SimpleNamespace(joyGetPosEx=pos)
+        b._pad_next, b._was = {}, set()
+        up = (0,) * 6
+        b.joys = types.SimpleNamespace(states=mock.Mock(return_value={
+            0: (0x046D, 0xC24F, up, 1 << 6, 0xFFFF), 1: (0x1234, 0x0001, up, 1 << 6, 0xFFFF)}))
         b.xinput = types.SimpleNamespace(XInputGetState=mock.Mock(return_value=1167))   # (no pad)
         self.assertEqual(b.held(only='j:046d:c24f:7'), {'j:046d:c24f:7'})
-        self.assertEqual(asked, [0])
         b.xinput.XInputGetState.assert_not_called()
         b.held(only='x:4096')
         b.held(only='x:4096')
-        self.assertEqual((asked, b.xinput.XInputGetState.call_count), ([0], 4), 'empty slots not asked every time')
+        self.assertEqual((b.joys.states.call_count, b.xinput.XInputGetState.call_count), (1, 4), 'empty slots not asked every time')
         self.assertEqual(len(b.held()), 2)
 
 

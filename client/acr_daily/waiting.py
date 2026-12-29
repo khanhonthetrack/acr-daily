@@ -52,6 +52,13 @@ def add(item):
     _save([x for x in load() if x['id'] != item['id']] + [item])
 
 
+def update(item_id, **fields):
+    """More known of a run kept here (the game's penalties read after its line)."""
+    items = load()
+    if any(x.get('id') == item_id for x in items):
+        _save([dict(x, **fields) if x.get('id') == item_id else x for x in items])
+
+
 def remove(item_id):
     """The wait for this run is over (sent with its result, or as a DNF)."""
     items = load()

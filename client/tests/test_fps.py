@@ -389,7 +389,7 @@ class PadSlots(unittest.TestCase):
                 asked.append(pad)
                 return 0 if pad in self.plugged else 1167            # ERROR_DEVICE_NOT_CONNECTED
         k = ghostui.CameraKeys.__new__(ghostui.CameraKeys)
-        k.keys, k.joy, k._was, k._joy_ids, k._joy_at, k.winmm = [], [], {}, {}, 0.0, None
+        k.keys, k.joy, k._was, k.joys = [], [], {}, None
         k.xinput, k._pad_next = XInput(), {}
         t = [500.0]
         with mock.patch.object(ghostui.time, 'monotonic', lambda: t[0]):

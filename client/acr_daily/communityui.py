@@ -33,7 +33,7 @@ import urllib.parse
 import webbrowser
 from tkinter import messagebox, ttk
 
-from . import (acrlauncher, carlist, community, drivermods, liveries, modprint, photos, proton, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
+from . import (acrlauncher, carlist, community, cpu, drivermods, liveries, modprint, photos, proton, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
                stageswitch, setupprogress, tcstage, tiles)
 from .i18n import N_, _, n_
 from .stars import weight
@@ -3360,7 +3360,8 @@ class CommunityUI:
                                    % (name, e.detail or _('a download page'))):
                 webbrowser.open(lv.get('go') or self.api.site + '/liveries')
         elif e.kind == 'full':
-            messagebox.showinfo('ACR Daily', _("Couldn't install %s: %s.") % (name, e.detail))
+            messagebox.showinfo('ACR Daily', _("Couldn't install %s: %s.") % (name, cpu.CANT_RUN.rstrip('.') if cpu.cant_run(e.detail)
+                                                                             else e.detail))
         elif e.kind == 'unpack':                       # (a .rar this Windows can't read: its page, by hand)
             if messagebox.askyesno('ACR Daily', _("%s comes as a .rar or .7z file, and Windows on this PC can't unpack it "
                                                   '(%s).\n\nOpen its page to download it by hand?') % (name, e.detail)):

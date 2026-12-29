@@ -3557,6 +3557,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 more = self._live_penalty()
                 if more is not None and (more[0] > a['live']['penaltyMs'] or more[1] and not a['live']['dq']):
                     a['live'].update(penaltyMs=max(more[0], a['live']['penaltyMs']), dq=bool(a['live']['dq'] or more[1]))
+                    waiting.update(a['id'], live=a['live'])
                     waiting.note('%s: the game\'s penalties after the finish: %d ms%s' % (
                         a['id'], a['live']['penaltyMs'], ', disqualified' if a['live']['dq'] else ''))
             # the time at the finish line, sent as soon as the game goes on from the stage's results (penalties given

@@ -28,7 +28,7 @@ import subprocess
 import threading
 import time
 
-from . import __version__, gamewatch, proton, rallyweekend, saveslot, settings, waiting
+from . import __version__, cpu, gamewatch, proton, rallyweekend, saveslot, settings, waiting
 from .judge import fmt_ms
 
 LOGS = os.path.join(os.environ.get('LOCALAPPDATA') or '', 'acr', 'Saved', 'Logs')
@@ -584,7 +584,7 @@ def manual_report(text, context, save=None, events=(), crashes=(), folders=(), t
         body += '\n\nThe game mod\'s frame timings: ' + timing.split('\n', 1)[0] + '.'
     diag = '\n'.join(['ACR Daily diagnostics, sent by the driver', 'App %s on %s. %s' % (__version__, platform.platform() + proton.system(),
                                                                                        context or ''),
-                       '', 'The driver: ' + text, '', "== The game's save now =="] + save_summary(save) +
+                       'Processor: ' + cpu.describe(), '', 'The driver: ' + text, '', "== The game's save now =="] + save_summary(save) +
                       ['', "== Windows' records of the game (the last hours) =="] + (list(events) or ['(none)']) +
                       ['', '== Crash reports the game left =='] + ['%s: %s' % (n, ', '.join(f)) for n, f, _c in crashes] +
                       ['', "== The game's log folders =="] + looked_in(folders) +

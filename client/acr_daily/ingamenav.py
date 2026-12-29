@@ -13,8 +13,6 @@ own navigation). Polled while the pages are on screen and the game is in front:
 import ctypes
 import os
 import re
-import struct
-import threading
 import time
 from ctypes import wintypes
 
@@ -32,12 +30,6 @@ POV_DIRS = ((0, 'up'), (9000, 'right'), (18000, 'down'), (27000, 'left'))
 LOG_KEEP = 300
 PAD_LOOK_S = 3.0
 JOY_RE = re.compile(r'GenericUSBController_Button(\d+)_([0-9A-Fa-f]{4})_([0-9A-Fa-f]{4})$')
-# winmm's joystick calls one at a time, in the whole app: the pages' wheel (here), the ghost camera's button
-# (ghostui.CameraKeys) and the cards' buttons (cardbuttons.Buttons) each scan on a thread of their own. A scan's
-# joyGetDevCapsW while another's joyGetPosEx runs crashes inside a wheel's driver (4 Dec 2026, crash.txt; 5 Dec: the
-# app gone at a ranked start, StrandedComrade). Scans wait for it; the polls on the app's thread never do (busy: skipped).
-WINMM_LOCK = threading.Lock()
-
 
 def bindings(path=None):
     """-> [(action, vendor id, product id, button)] the player bound to the game's menu actions on a wheel or another
@@ -57,35 +49,19 @@ def bindings(path=None):
     return out
 
 
-class _JOYINFOEX(ctypes.Structure):
-    _fields_ = [('dwSize', wintypes.DWORD), ('dwFlags', wintypes.DWORD), ('dwXpos', wintypes.DWORD),
-                ('dwYpos', wintypes.DWORD), ('dwZpos', wintypes.DWORD), ('dwRpos', wintypes.DWORD),
-                ('dwUpos', wintypes.DWORD), ('dwVpos', wintypes.DWORD), ('dwButtons', wintypes.DWORD),
-                ('dwButtonNumber', wintypes.DWORD), ('dwPOV', wintypes.DWORD), ('dwReserved1', wintypes.DWORD),
-                ('dwReserved2', wintypes.DWORD)]
-
-
 class _XINPUT_STATE(ctypes.Structure):
     _fields_ = [('dwPacketNumber', wintypes.DWORD), ('wButtons', wintypes.WORD), ('rest', ctypes.c_byte * 10)]
 
 
 class MenuInputs:
-    """poll() -> the menu actions pressed since the last poll, in order. As ghostui.CameraKeys: the joystick ids found on
-    a thread of their own once a minute (a wheel's driver once failed inside joyGetDevCapsW and hung the next call)."""
+    """poll() -> the menu actions pressed since the last poll, in order (the wheels by joys.py)."""
 
     def __init__(self, binds=None):
+        from . import joys
         self.binds = bindings() if binds is None else binds
         self._was = {}
         self._raw = {}                       # jid -> (buttons, hat) last read (_note)
-        self._all_ids = {}                   # every controller: jid -> 'vid:pid'
-        self._joy_ids, self._joy_at, self._joy_busy = {}, -1e9, False
-        # (winmm's joystick calls one at a time: the scan's joyGetDevCapsW on its thread while poll's joyGetPosEx ran
-        # crashed inside a wheel's driver, 4 Dec 2026, crash.txt "access violation" at look. poll never waits for it)
-        self._winmm_lock = WINMM_LOCK
-        try:
-            self.winmm = ctypes.windll.winmm
-        except Exception:
-            self.winmm = None
+        self.joys = joys.shared() if self.binds else None        # (nothing bound to the menus: no wheel looked at)
         self.xinput = None
         self._pad_next = {}
         for dll in ('xinput1_4', 'xinput1_3', 'xinput9_1_0'):
@@ -94,32 +70,6 @@ class MenuInputs:
                 break
             except OSError:
                 continue
-
-    def _find_joys(self):
-        now = time.monotonic()
-        if now - self._joy_at < 60.0 or not self.binds or not self.winmm or self._joy_busy:
-            return
-        self._joy_at, self._joy_busy = now, True
-
-        def look():
-            found, every = {}, {}
-            try:
-                caps = ctypes.create_string_buffer(728)
-                for jid in range(16):
-                    with self._winmm_lock:
-                        got = self.winmm.joyGetDevCapsW(jid, caps, 728)
-                    if got == 0:
-                        mid, pid = struct.unpack_from('<HH', caps.raw, 0)
-                        every[jid] = '%04x:%04x' % (mid, pid)
-                        for action, vid, ppid, button in self.binds:
-                            if (mid, pid) == (vid, ppid):
-                                found.setdefault(jid, []).append((action, button))
-                self._joy_ids, self._all_ids = found, every
-            except OSError:
-                self.binds, self._joy_ids = [], {}
-            finally:
-                self._joy_busy = False
-        threading.Thread(target=look, daemon=True).start()
 
     def _edge(self, key, down):
         was = self._was.get(key, False)
@@ -165,28 +115,16 @@ class MenuInputs:
 
     def poll(self):
         out = []
-        self._find_joys()
-        info = _JOYINFOEX(dwSize=ctypes.sizeof(_JOYINFOEX), dwFlags=0x80 | 0x40)   # JOY_RETURNBUTTONS | JOY_RETURNPOV
-        try:
-            for jid, name in list(getattr(self, '_all_ids', {}).items()):
-                if not self._winmm_lock.acquire(blocking=False):
-                    break                                        # (the scan is in the driver: next tick)
-                try:
-                    got = self.winmm.joyGetPosEx(jid, ctypes.byref(info))
-                finally:
-                    self._winmm_lock.release()
-                if got != 0:
-                    continue
-                self._note(jid, name, info.dwButtons, info.dwPOV)
-                for action, b in self._joy_ids.get(jid, ()):
-                    if b <= 32 and self._edge(('j', jid, b, action), bool(info.dwButtons >> (b - 1) & 1)):
-                        out.append(action)
-                # (a D-pad as a hat, on any controller: the arrows. Read on the ones with the game's menu buttons
-                # bound, and on the others too: a wheel's rim can be a device of its own)
-                if info.dwPOV != 0 or jid in self._joy_ids:       # (0 at rest: a device with no hat says so)
-                    out.extend(self._pov(jid, info.dwPOV))
-        except OSError:
-            self.binds, self._joy_ids = [], {}
+        for jid, (vid, pid, _axes, buttons, pov) in (self.joys.states() if self.joys else {}).items():
+            self._note(jid, '%04x:%04x' % (vid, pid), buttons, pov)
+            mine = [(a, b) for a, v, p, b in self.binds if (v, p) == (vid, pid)]
+            for action, b in mine:
+                if b <= 32 and self._edge(('j', jid, b, action), bool(buttons >> (b - 1) & 1)):
+                    out.append(action)
+            # (a D-pad as a hat, on any controller: the arrows. Read on the ones with the game's menu buttons
+            # bound, and on the others too: a wheel's rim can be a device of its own)
+            if pov != 0 or mine:                             # (0 at rest: a device with no hat says so)
+                out.extend(self._pov(jid, pov))
         if self.xinput:
             st, now = _XINPUT_STATE(), time.monotonic()
             for pad in range(4):

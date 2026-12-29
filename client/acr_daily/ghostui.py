@@ -13,14 +13,12 @@ import ctypes
 import math
 import os
 import struct
-import threading
 import time
 import tkinter as tk
 from ctypes import wintypes
 
 from . import ghostcars as gc, livelink, liveries_ui, widgets
 from .ingamehud import camera_groups
-from .ingamenav import WINMM_LOCK
 from .telemetry import ReplaySource, SharedMemory, _Block
 from .i18n import _
 from . import i18n
@@ -175,14 +173,6 @@ def camera_bindings(path=BINDINGS):
     return (keys or [autodrive.VK['C']]), joy
 
 
-class _JOYINFOEX(ctypes.Structure):
-    _fields_ = [('dwSize', wintypes.DWORD), ('dwFlags', wintypes.DWORD), ('dwXpos', wintypes.DWORD),
-                ('dwYpos', wintypes.DWORD), ('dwZpos', wintypes.DWORD), ('dwRpos', wintypes.DWORD),
-                ('dwUpos', wintypes.DWORD), ('dwVpos', wintypes.DWORD), ('dwButtons', wintypes.DWORD),
-                ('dwButtonNumber', wintypes.DWORD), ('dwPOV', wintypes.DWORD), ('dwReserved1', wintypes.DWORD),
-                ('dwReserved2', wintypes.DWORD)]
-
-
 class _XINPUT_STATE(ctypes.Structure):
     _fields_ = [('dwPacketNumber', wintypes.DWORD), ('wButtons', wintypes.WORD), ('rest', ctypes.c_byte * 10)]
 
@@ -193,11 +183,8 @@ class CameraKeys:
     def __init__(self):
         self.keys, self.joy = camera_bindings()
         self._was = {}
-        self._joy_ids, self._joy_at = {}, -1e9
-        try:
-            self.winmm = ctypes.windll.winmm
-        except Exception:
-            self.winmm = None
+        from . import joys
+        self.joys = joys.shared() if self.joy else None      # (no wheel's button on the game's camera: none looked at)
         self.xinput = None
         self._pad_next = {}                              # an empty pad slot: when it is asked again (PAD_LOOK_S)
         for dll in ('xinput1_4', 'xinput1_3', 'xinput9_1_0'):
@@ -206,35 +193,6 @@ class CameraKeys:
                 break
             except OSError:
                 continue
-
-    def _find_joys(self):
-        """Which joystick ids are the bound wheels (by vendor / product id): looked for on a thread of its own, once
-        a minute. A wheel's driver can fail inside Windows' joystick calls (an access violation in joyGetDevCapsW,
-        seen 2026-11-10, after which the next call hung): then the wheel's button is given up for this session, and
-        the window never waits on it."""
-        now = time.monotonic()
-        if now - self._joy_at < 60.0 or not self.joy or not self.winmm or getattr(self, '_joy_busy', False):
-            return
-        self._joy_at, self._joy_busy = now, True
-
-        def look():
-            found = {}
-            try:
-                caps = ctypes.create_string_buffer(728)
-                for jid in range(16):
-                    with WINMM_LOCK:                     # (ingamenav.WINMM_LOCK: one joystick call at a time)
-                        got = self.winmm.joyGetDevCapsW(jid, caps, 728)
-                    if got == 0:
-                        mid, pid = struct.unpack_from('<HH', caps.raw, 0)
-                        for vid, ppid, button in self.joy:
-                            if (mid, pid) == (vid, ppid):
-                                found.setdefault(jid, []).append(button)
-                self._joy_ids = found
-            except OSError:
-                self.joy, self._joy_ids = [], {}
-            finally:
-                self._joy_busy = False
-        threading.Thread(target=look, daemon=True).start()
 
     def _edge(self, key, down):
         was = self._was.get(key, False)
@@ -249,21 +207,10 @@ class CameraKeys:
         n = 0
         for vk in self.keys:
             n += self._edge(('k', vk), bool(user32.GetAsyncKeyState(vk) & 0x8000))
-        self._find_joys()
-        info = _JOYINFOEX(dwSize=ctypes.sizeof(_JOYINFOEX), dwFlags=0x80)         # JOY_RETURNBUTTONS
-        try:
-            for jid, buttons in list(self._joy_ids.items()):
-                if not WINMM_LOCK.acquire(blocking=False):
-                    break                                # (a scan is in the driver: next poll)
-                try:
-                    got = self.winmm.joyGetPosEx(jid, ctypes.byref(info))
-                finally:
-                    WINMM_LOCK.release()
-                if got == 0:
-                    for b in buttons:
-                        n += self._edge(('j', jid, b), bool(info.dwButtons >> (b - 1) & 1))
-        except OSError:                                  # (the wheel's driver failing: its button given up, _find_joys)
-            self.joy, self._joy_ids = [], {}
+        for jid, (vid, pid, _axes, buttons, _hat) in (self.joys.states() if self.joys else {}).items():
+            for v, p, b in self.joy:
+                if (v, p) == (vid, pid) and b <= 32:
+                    n += self._edge(('j', jid, b), bool(buttons >> (b - 1) & 1))
         if self.xinput:
             st, now = _XINPUT_STATE(), time.monotonic()
             for pad in range(4):

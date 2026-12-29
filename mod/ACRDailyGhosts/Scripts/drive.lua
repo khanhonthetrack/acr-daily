@@ -1538,6 +1538,28 @@ local function plan_costs(r)
     return nil, nil
 end
 
+-- Every park the app took the game to, whoever's: how long the driver was in it and what repairs they took, told as it is
+-- left ("park <s> <repairs s> <penalty s>": a driver saw no park before SS5, and the logs couldn't say, issue #216)
+local seen_park = nil             -- {at (its pawn), t, plan, pen, look}
+local function park_tick(t, tell, pc, at, at_park)
+    if at_park then
+        if not seen_park or seen_park.at ~= at then seen_park = {at = at, t = t, plan = 0, pen = 0, look = t} end
+        if t - seen_park.look >= SVC_POLL_S then
+            seen_park.look = t
+            local r = pc.PlayerCarRepairs
+            local a, b = plan_costs(r)
+            if a then seen_park.plan, seen_park.pen = a, b end
+        end
+        return
+    end
+    local p = seen_park
+    if not p then return end
+    seen_park = nil
+    if rawget(_G, "ACRDAILY_OURS") ~= true then return end
+    log("park: left after %.0f s, repairs %.0f s", t - p.t, p.plan / TICKS)
+    tell("service", string.format("park %d %d %d", math.floor(t - p.t + 0.5), math.floor(p.plan / TICKS + 0.5), math.floor(p.pen / TICKS + 0.5)))
+end
+
 function D.service_tick(t, tell)
     local want = rawget(_G, "ACRDAILY_SERVICE")
     local pc = UEHelpers.GetPlayerController()
@@ -1545,6 +1567,8 @@ function D.service_tick(t, tell)
     if not (pawn and pawn:IsValid()) then return end
     local at = pawn:GetAddress()
     local at_park = pawn:GetClass():GetFName():ToString():find("ServicePark", 1, true) ~= nil
+    local okp, ep = pcall(park_tick, t, tell, pc, at, at_park)
+    if not okp then seen_park = nil log("park: %s", tostring(ep)) end
     if not at_park then
         if svc and svc.set then                          -- the park left: what its repairs took
             local d = repairs_data(pc)

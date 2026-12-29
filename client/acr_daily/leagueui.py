@@ -2187,6 +2187,9 @@ class LeaguesUI:
         try:                                       # on disk too: closing the app loses nothing (waiting.py)
             waiting.add({'id': w['id'], 'kind': 'league', 'eventId': ev['id'], 'no': k, 'stageId': ev['stages'][k]['stageId'],
                          'carId': run['car']['id'], 'result': r, 'until': w['until'],
+                         # (the time at the finish line, for a result the game never saves: lost with the app till 0.2.36,
+                         # a finished SS2 a DNF after the app had crashed meanwhile, issue #219)
+                         **{x: w[x] for x in ('live', 'track', 'ingameChanged') if x in w},
                          'known': leagues.known_to_json(run['known']) if run['known'] is not None else None,
                          'event': {'name': ev['name'], 'rules': ev.get('rules'),
                                    'stages': [{x: s.get(x) for x in ('stageId', 'weatherGame', 'startSeconds', 'day', 'service',
@@ -2221,6 +2224,8 @@ class LeaguesUI:
         if gw is not None:
             gw.process(saveslot.game_pids)           # (gamewatch.py: for the report if the game loses this result)
         w['closed'] = 0 if saveslot.game_running() else w['closed'] + 1
+        if not w['closed']:
+            self._league_unsaved(w, ev)
         menus = self.back_in_menus(w) if hasattr(self, 'back_in_menus') else False
         if w['closed'] >= 3 or menus or time.time() > w['until']:
             last = saveslot.read_save_now()        # a last look at the save as it is now (app.py: _check_official)
@@ -2241,6 +2246,28 @@ class LeaguesUI:
             w['lost'] = not w['other']             # the game saved nothing of it: its log goes to the admin (gamelog.py)
             return 'dnf', why
         return None
+
+    UNSAVED_S = (60.0, 180.0, 600.0)     # after the finish, the game's result still not saved: said this long after it
+
+    def _league_unsaved(self, w, ev):
+        """A finished stage the game hasn't saved yet, the game still open: said over the results screen and in the app
+        before the driver closes it (issue #219: closed ten minutes after the finish, nothing saved, a DNF). Not when the
+        time at the finish line can stand in for it (app._live_result)."""
+        if w.get('live') is not None and w.get('ingameChanged') == []:
+            return
+        r = w.get('result') or {}
+        done = (r.get('startedAt') or 0) + (r.get('clockMs') or 0) / 1000.0
+        n = w.get('unsaid', 0)
+        if not r.get('startedAt') or n >= len(self.UNSAVED_S) or time.time() - done < self.UNSAVED_S[n]:
+            return
+        w['unsaid'] = max(k + 1 for k, s in enumerate(self.UNSAVED_S) if time.time() - done >= s)   # (one word for those gone by)
+        text = _("SS%d isn't saved yet. Leave the results screen with its own button before you close the game.") % leagues.ss_no(
+            ev, w['no'])
+        waiting.note('%s: not saved by the game %.0f s after the finish: said' % (w.get('id'), time.time() - done))
+        self._league_say(text)
+        ig = getattr(self, 'ingame_app', None)
+        if ig is not None:
+            ig.flash(text, 12.0)
 
     def _league_stop_wait(self, b, w, ev):
         """The stage's official result is in: is the game's own NEXT STAGE save of it still to come (the mod makes it on
@@ -2299,6 +2326,7 @@ class LeaguesUI:
             more = self._live_penalty()
             if more is not None and (more[0] > w['live']['penaltyMs'] or more[1] and not w['live']['dq']):
                 w['live'].update(penaltyMs=max(more[0], w['live']['penaltyMs']), dq=bool(w['live']['dq'] or more[1]))
+                waiting.update(w.get('id'), live=w['live'])
                 waiting.note('%s: the game\'s penalties after the finish: %d ms' % (w.get('id'), w['live']['penaltyMs']))
         # (only where the game saved none: its save, read first, has the penalties after the line in it; the user,
         # 29 Nov 2026. The stage left a moment, or the game still on it FINISH_FALLBACK_S: frozen, issue #101; a game
@@ -2656,11 +2684,34 @@ class LeaguesUI:
             waiting.note('%s: repairs %d credits, the team has %s left' % (ev['name'] if ev else eid, charged,
                                                                           budget.get('balance')))
 
+    PARK_WARN_BELOW = 70.0               # a part's life points (of 100) under this: the park's own "Heavy damage" is near
+
+    def league_park_damage(self):
+        """At a leg's service park, the car set up with the damage it had: said there, with the next park (issue #216: START
+        STAGE is what an Enter presses; three of three drivers left the Warm-Up's SS5 park with nothing repaired, free as
+        it was, parts at 2 % and rain ahead)."""
+        run = self.league_run or {}
+        ig, ev = run.get('ingame') or {}, run.get('ev')
+        parts = (ig.get('setup') or {}).get('damage') or {}
+        if not ev or not parts or min(parts.values()) >= self.PARK_WARN_BELOW:
+            return
+        first = ig.get('first', 0)
+        nxt = next((k for k in range(first + 1, len(ev['stages'])) if ev['stages'][k].get('service')), None)
+        text = _('Your car is damaged. Repair it in CAR SERVICE before you press START STAGE.') + ' ' + (
+            _('This is the last service park.') if nxt is None else _('Next service park: before SS%d.') % leagues.ss_no(ev, nxt))
+        self._league_say(text)
+        app = getattr(self, 'ingame_app', None)
+        if app is not None:
+            app.flash(text, 25.0)
+
     def league_service(self, rest):
         """(ingameapp.event 'service', the game mod's drive.lua service_tick) '<event>:<stage> set <s> <own s>': the
         team's repair time put on the park; '<event>:<stage> used <s> <penalty s> <how>': the park left, its repairs
         paid from the team's credits (sent after the entry's start when the park was SS1's: the entry is made then)."""
         parts = (rest or '').split()
+        if parts[:1] == ['park']:                    # 'park <s in it> <repairs s> <penalty s>': any park left (issue #216)
+            waiting.note('service park left after %s s, repairs taken %s s, over its time %s s' % tuple((parts[1:] + ['?'] * 3)[:3]))
+            return
         if len(parts) < 3:
             return
         try:
