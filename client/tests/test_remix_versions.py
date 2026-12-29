@@ -9,12 +9,16 @@ from unittest import mock
 from acr_daily import remix, settings
 
 
-class Versions(unittest.TestCase):
+class Own(unittest.TestCase):
+    """The app's folder one of the test's own: the real one's remix\\state.json was written by these (29 Dec 2026)."""
+
     def setUp(self):
         self.p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
         self.p.start()
         self.addCleanup(self.p.stop)
 
+
+class Versions(Own):
     def made(self, name, version):
         d = os.path.join(remix.work_dir(), name)
         os.makedirs(d, exist_ok=True)
@@ -108,7 +112,7 @@ if __name__ == '__main__':
     unittest.main()
 
 
-class Relist(unittest.TestCase):
+class Relist(Own):
     """Our list made again only when it isn't the one for the game, and ACR Remixer's tables then made again from it
     (issue #140: written by its install from the list made before, they named stages taken out since, and the game
     crashed as it started)."""
@@ -140,7 +144,7 @@ class Relist(unittest.TestCase):
         self.assertEqual(self.go(True, True, True, fail=True), ['build', 'tables'])   # (couldn't be made: out, so too)
 
 
-class RefreshTables(unittest.TestCase):
+class RefreshTables(Own):
     """ACR Remixer's menu tables made again after the app changed another set (remix.refresh_tables, 13 Dec 2026: a
     community stage just put in wasn't in the game's menu until the next remixed stage went in)."""
 

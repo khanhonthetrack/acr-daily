@@ -51,6 +51,7 @@ class Said(Base):
         self.step(w, n=50)
         self.a.ingame_app.flash.assert_called_once()
         self.assertIn('SS2', self.a.ingame_app.flash.call_args[0][0])
+        self.assertTrue(self.a.ingame_app.flash.call_args[1]['low'])
         w['result']['startedAt'] -= 3600                            # (the app away for an hour: one word, not three)
         self.step(w, n=50)
         self.assertEqual(self.a.ingame_app.flash.call_count, 2)
@@ -103,6 +104,8 @@ class Park(Base):
             ig = ingameapp.InGameApp.__new__(ingameapp.InGameApp)
             ig.app, ig.drives = self.a, mock.Mock()
             ig.event('drive', '1 damage 28 0 park 28 none')
+            if said.called:
+                self.assertTrue(said.call_args[1]['low'], "never over the park's menu, CAR SERVICE in it")
             return said.call_args[0][0] if said.called else None
         self.assertIn('SS3', at(0, Engine=35.0, Turbo=90.0))
         self.assertIn('last', at(2, Engine=35.0))

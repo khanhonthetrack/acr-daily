@@ -1064,7 +1064,8 @@ class InGameApp:
                 'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None,
                 'gone': gone_words(),
                 # (the ghost cars' key, told back as "ghosts"; what to say over the stage for a moment)
-                'ghostKey': self._ghost_key(), 'flash': self._flash_now()}
+                'ghostKey': self._ghost_key(), 'flash': self._flash_now(),
+                'flashLow': bool(getattr(self, '_flash_low', False) and self._flash_now())}
 
     def _ghost_key(self):
         try:
@@ -1073,9 +1074,9 @@ class InGameApp:
         except Exception:
             return None
 
-    def flash(self, words, secs=FLASH_S):
+    def flash(self, words, secs=FLASH_S, low=False):
         """Said over the stage for so long (appui.lua), in place of the one before."""
-        self._flash = (words, time.monotonic() + secs)
+        self._flash, self._flash_low = (words, time.monotonic() + secs), low   # (low: under the game's own page's menu)
 
     def _flash_now(self):
         words, until = getattr(self, '_flash', None) or (None, 0.0)

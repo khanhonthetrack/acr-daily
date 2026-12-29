@@ -1641,7 +1641,7 @@ local function strip_drop(S)
     S.P, S.key = nil, nil
     if P and P.w:IsValid() then P.w:RemoveFromParent() end
 end
-local function strip(S, key, node)
+local function strip(S, key, node, low)
     if S.P and S.key == key and S.P.w:IsValid() and S.P.w:IsInViewport() then return end
     strip_drop(S)
     local P = K.root(Z + 30)
@@ -1659,15 +1659,17 @@ local function strip(S, key, node)
     s:SetAutoSize(true)
     s:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
     s:SetAlignment({X = 0.5, Y = 0.0})
-    s:SetPosition({X = x + w / 2.0, Y = h * 0.14})
+    s:SetPosition({X = x + w / 2.0, Y = h * (low and 0.78 or 0.14)})
     S.P, S.key = P, key
 end
 -- the app's own few words (data.flash, there for as long as they are to be seen): the ghost cars' button pressed
 local FLASH = {}
-local function flash(words)
+-- low (data.flashLow): over the game's own page, the results or a Service Park: under their menu, which is where the others
+-- are (29 Dec 2026: "Repair it in CAR SERVICE" lay over CAR SERVICE)
+local function flash(words, low)
     if type(words) == "string" and words ~= "" then
         strip(FLASH, words, {t = "box", bg = "0A1428", a = 0.88, r = 6, p = {20, 8, 20, 9},
-                             c = {t = "txt", s = words, sz = 20, f = "bold", fg = "F4F4F5"}})
+                             c = {t = "txt", s = words, sz = 20, f = "bold", fg = "F4F4F5"}}, low)
     elseif FLASH.P then
         strip_drop(FLASH)
     end
@@ -2055,7 +2057,7 @@ function M.tick(t)
             not rawget(_G, "ACRDAILY_TYPING") then
         tell("ghosts")
     end
-    pcall(flash, on_stage and state.data.flash or nil)
+    pcall(flash, on_stage and state.data.flash or nil, state.data and state.data.flashLow)
     if quiz and fkey and fkey == quiz.key and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
         if quiz.act == "type" then
             pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""), quiz_anchor())

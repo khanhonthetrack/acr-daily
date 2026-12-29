@@ -2259,7 +2259,7 @@ class LeaguesUI:
         self._league_say(text)
         ig = getattr(self, 'ingame_app', None)
         if ig is not None:
-            ig.flash(text, 12.0)
+            ig.flash(text, 12.0, low=True)
 
     def _league_stop_wait(self, b, w, ev):
         """The stage's official result is in: is the game's own NEXT STAGE save of it still to come (the mod makes it on
@@ -2694,7 +2694,7 @@ class LeaguesUI:
         self._league_say(text)
         app = getattr(self, 'ingame_app', None)
         if app is not None:
-            app.flash(text, 25.0)
+            app.flash(text, 25.0, low=True)
 
     def league_service(self, rest):
         """(ingameapp.event 'service', the game mod's drive.lua service_tick) '<event>:<stage> set <s> <own s>': the
