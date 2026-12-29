@@ -121,8 +121,12 @@ class Side(unittest.TestCase):
         self.assertEqual(self.j.states(), {})
         self.beat((1, 1, 2, 9, 0, 0, 0, 0, 0, 4, 0xFFFF))
         self.assertEqual(self.j.states(), {0: (1, 2, (9, 0, 0, 0, 0, 0), 4, 0xFFFF)})
-        self.beat(writes=3)
-        self.assertEqual(self.j.states(), {})
+        # (Windows puts the process aside in the middle of a write: as it was a moment ago, not "no wheel", or a button held
+        # would count as pressed again)
+        self.beat((0, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7), writes=3)
+        self.assertEqual(self.j.states(), {0: (1, 2, (9, 0, 0, 0, 0, 0), 4, 0xFFFF)})
+        self.t += joys.STALE_S + 0.1
+        self.assertEqual(self.j.states(), {}, 'but not for long')
         self.assertEqual(len(self.procs), 1)
 
     def test_gone_by_itself_started_again_a_few_times(self):

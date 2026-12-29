@@ -173,6 +173,7 @@ class Joys:
         self._lock = threading.Lock()                                    # (the app's Tk thread and the judge's)
         self._mem = self._proc = None
         self._looks = self._rescans = 0
+        self._last = None                                                # (what was read last from this process)
         self._beat, self._beat_at = None, clock()
         self._gone, self._again_at, self._over = 0, -1e9, False
 
@@ -208,7 +209,7 @@ class Joys:
             self._over = True
             _note('controllers: not read: %r' % (e,))
             return None
-        self._mem, self._beat, self._beat_at = mem, None, now
+        self._mem, self._beat, self._beat_at, self._last = mem, None, now, None
         self._looks = self._rescans = 0
         return mem
 
@@ -230,8 +231,12 @@ class Joys:
                 w = _get(mem, AT_WRITES)
                 raw = bytes(mem[HEAD.size:SIZE])
                 if w and not w & 1 and _get(mem, AT_WRITES) == w:
+                    self._last = raw
                     break
-            else:
+            # (always in the middle of a write: Windows put the process aside there. As it was a moment ago, not "no wheel": a
+            # button held would let go and count as pressed again; three times in ten minutes in the game, 29 Dec 2026)
+            raw = self._last
+            if raw is None:
                 return None
         out = []
         for jid in range(SLOTS):

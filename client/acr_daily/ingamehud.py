@@ -388,6 +388,11 @@ DASH = ('abs', 'tc', 'gearbox', 'clutch')
 CAMERA = ('ok', 'cam')
 
 
+# what the car is steered with (main.lua STEERING, its T group); a wheel comes with its numbers
+STEERED = {'-': '', 'k': 'keyboard', 'p': 'gamepad', 'w': 'wheel'}
+_wheels = {}
+
+
 def camera_groups(parts):
     """The mod's camera line split (str.split) -> its groups after the camera's own numbers, {tag: [values]}: each one
     '<tag> <value>... <seq>' (H: the cars hidden while in yours, ghostui.py; M: the game's mode, main.lua race_mode).
@@ -420,6 +425,7 @@ class ModPulse:
         self._settings = self._aids = self._dash = None
         self._penalty = None
         self._camera = None
+        self._steering = None
 
     def alive(self, now=None):
         now = time.monotonic() if now is None else now
@@ -441,6 +447,7 @@ class ModPulse:
                         self._penalty = self._penalty_of(line)
                         self._codriver = self._digits(line, 'C', ('off',))
                         self._camera = self._digits(line, 'K', CAMERA)
+                        self._steering = self._steering_of(line)
             except (OSError, ValueError):
                 self.close()
             if self.fh is not None and now - self.moved_at > ALIVE_S:
@@ -478,6 +485,33 @@ class ModPulse:
         if not vals or len(vals) != 2 or not all(v.isdigit() for v in vals):
             return None
         return int(vals[0]), vals[1] == '1'
+
+    @staticmethod
+    def _steering_of(line):
+        """The camera line -> what the car is steered with (main.lua STEERING: "T <- | k | p | w<vendor><product>>"):
+        'keyboard', 'gamepad', 'wheel', '' (nothing moved yet), or None (none said: not on a stage, an older mod). A wheel
+        by the game's controls that is a pad by its maker or its name (a PlayStation pad bound as a wheel): a pad."""
+        text = line.decode('ascii', 'replace') if isinstance(line, bytes) else line
+        vals = camera_groups(text.split('\n', 1)[0].split()).get('T')
+        if not vals or len(vals) != 1:
+            return None
+        v = vals[0]
+        if v in STEERED:
+            return STEERED[v]
+        if v[0] != 'w':
+            return None
+        if v not in _wheels:
+            from . import controller
+            try:
+                vid, pid = int(v[1:5], 16), int(v[5:9], 16)
+                _wheels[v] = controller.kind_of(vid, pid, controller.oem_name(vid, pid))
+            except ValueError:                             # (no numbers in its key's name)
+                _wheels[v] = 'wheel'
+        return _wheels[v]
+
+    def steering(self, now=None):
+        """What the car is steered with now, as the game's controls say it (_steering_of)."""
+        return self._steering if self.alive(now) else None
 
     def penalty(self, now=None):
         """The game's penalties on the loaded stage so far: (ms, disqualified), or None."""

@@ -54,7 +54,7 @@ class CockpitCameraTests(unittest.TestCase):
             line = ('CAM 7 1.00 2.00 3.00 0.0000 0.0000 0.0000 60.0000 7 '
                     'M weekend 7 S 11110102 7 A 00000 7 V 0000 7 K 13 7')
             with open(p, 'w', encoding='ascii') as fh:
-                fh.write(line.ljust(239) + '\n')
+                fh.write(line.ljust(259) + '\n')
             pulse = ingamehud.ModPulse(p)
             try:
                 self.assertTrue(pulse.alive(now=100.0))
@@ -64,7 +64,7 @@ class CockpitCameraTests(unittest.TestCase):
                 line2 = ('CAM 8 1.00 2.00 3.00 0.0000 0.0000 0.0000 60.0000 8 '
                          'M weekend 8 S 11110102 8 K 05 8')
                 with open(p, 'w', encoding='ascii') as fh:
-                    fh.write(line2.ljust(239) + '\n')
+                    fh.write(line2.ljust(259) + '\n')
                 self.assertTrue(pulse.alive(now=101.0))
                 self.assertEqual(pulse.camera(now=101.0), {'ok': 0, 'cam': 5})
             finally:

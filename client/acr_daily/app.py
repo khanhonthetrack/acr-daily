@@ -1774,7 +1774,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 pass
             try:
                 if f is not None and f.speed > 5:
-                    noted.steered(f.steer)
+                    say = getattr(self._pulse(), 'steering', None)
+                    noted.steered(f.steer, said=say() if say else None)
             except Exception:
                 pass
         out = self._watch_rules(holder, j, evs, rules)

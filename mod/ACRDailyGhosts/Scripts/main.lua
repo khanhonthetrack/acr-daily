@@ -1744,6 +1744,8 @@ local function write_camera(pc)
     if codriver_now then line = line .. string.format(" C %d %d", codriver_now, cam_seq) end
     -- COCKPIT: active driving camera status (cockpit_tick): "K <ok 0/1><cam_id 0-9> <seq>"
     if cockpit_now then line = line .. string.format(" K %d%d %d", cockpit_now[1], cockpit_now[2], cam_seq) end
+    -- STEERING: what the car is steered with: "T <- | k | p | w<vendor><product>> <seq>" (STEERING.tick)
+    if steer_now then line = line .. string.format(" T %s %d", steer_now, cam_seq) end
     -- the ghost cars shown at most, while there are fewer for the frame rate's sake: "G <n> <seq>" (LOAD)
     if LOAD.s.max then line = line .. string.format(" G %d %d", LOAD.s.max, cam_seq) end
     local shot = rawget(_G, "ACRDAILY_SHOT")
@@ -1758,13 +1760,13 @@ local function write_camera(pc)
         local tail = string.format(" %d", cam_seq)
         local add = " H"
         for _, id in ipairs(hidden) do
-            if #line + #add + #id + 1 + #tail > 239 then break end   -- (the line stays 240 characters at most)
+            if #line + #add + #id + 1 + #tail > 259 then break end   -- (the line stays 260 characters at most: the app reads 280)
             add = add .. " " .. id
         end
         line = line .. add .. tail
     end
-    cam_f:seek("set", 0)                            -- (always 240 characters: a shorter line leaves nothing of the last)
-    cam_f:write(line .. string.rep(" ", math.max(0, 239 - #line)) .. "\n")
+    cam_f:seek("set", 0)                            -- (always 260 characters: a shorter line leaves nothing of the last)
+    cam_f:write(line .. string.rep(" ", math.max(0, 259 - #line)) .. "\n")
     cam_f:flush()
     -- (where the camera is: near_hide; and which way it looks: the names over the cars, hud.lua)
     return {X = l.X, Y = l.Y, Z = l.Z, P = r.Pitch, Yw = r.Yaw, R = r.Roll, fov = cm:GetFOVAngle()}
@@ -3012,6 +3014,62 @@ function watch_tick(pc, me, t)
     end
 end
 
+-- STEERING: what the car is steered with, from the game's own controls (tried with a wheel and the keyboard, 29 Dec 2026). Its
+-- action IA_SteerWheel is a wheel's axis ("GenericUSBController_Axis1_046D_C29A": which one, by its vendor and product), IA_Steer
+-- the keyboard's two keys and a pad's stick. The one in use is the last that MOVED: a wheel left alone stays where it was, not at
+-- 0 (0.11 then), and the game's forces can turn one while the car is driven with the keys, so a key or the stick held counts first
+-- and for HOLD_S after. Read only. (A global table: main.lua is near Lua's 200-local limit.)
+STEERING = {EVERY_S = 0.1, MOVED = 0.04, STICK = 0.15, HOLD_S = 1.0, MAP_S = 30.0, MAP_NONE_S = 5.0, t = -1e9, look = -1e9, at = {}}
+steer_now = nil
+
+function STEERING.map(pc)
+    local keys = {}
+    local p = pc.PlayerInput
+    if not (p and p:IsValid()) then return keys end
+    p.EnhancedActionMappings:ForEach(function(_, e)
+        pcall(function()
+            local m = e:get()
+            local action = m.Action:GetFName():ToString()
+            if action ~= "IA_Steer" and action ~= "IA_SteerWheel" then return end
+            local key = m.Key.KeyName:ToString()
+            if key == "None" then return end
+            local kind = (action == "IA_SteerWheel" or key:find("^GenericUSB")) and "w" or key:find("^Gamepad") and "p" or "k"
+            local v, id = key:match("_(%x%x%x%x)_(%x%x%x%x)$")
+            keys[#keys + 1] = {kind = kind, id = v and (v .. id) or "", key = {KeyName = FName(key)}}
+        end)
+    end)
+    return keys
+end
+
+function STEERING.tick(me, pc, t)
+    local S = STEERING
+    if watching then steer_now = nil return end
+    if t - S.t < S.EVERY_S then return end
+    S.t = t
+    local of = me:GetAddress()
+    if S.of ~= of then S.of, S.keys, S.now, S.at, S.look = of, nil, nil, {}, -1e9 end       -- (another car: another run)
+    if t - S.look >= ((S.keys and #S.keys > 0) and S.MAP_S or S.MAP_NONE_S) then             -- (a key changed in the pause menu)
+        S.look = t
+        S.keys = S.map(pc)
+    end
+    for _, k in ipairs(S.keys) do
+        local v = pc:GetInputAnalogKeyState(k.key)
+        if k.kind == "k" then
+            if v ~= 0 then S.at.k = t end
+        elseif k.kind == "p" then
+            if math.abs(v) > S.STICK then S.at.p = t end
+        else                                             -- (a wheel: so far from where it stood within the last second)
+            if not k.from or t - k.from_t >= 1.0 then k.from, k.from_t = v, t end
+            if math.abs(v - k.from) >= S.MOVED then S.at.w, S.id, k.from, k.from_t = t, k.id, v, t end
+        end
+    end
+    local function lately(x, s) return S.at[x] and t - S.at[x] < s end
+    if lately("k", 0.05) then S.now = "k"
+    elseif lately("p", 0.05) then S.now = "p"
+    elseif lately("w", 0.05) and not lately("k", S.HOLD_S) and not lately("p", S.HOLD_S) then S.now = "w" .. S.id end
+    steer_now = #S.keys > 0 and (S.now or "-") or nil
+end
+
 local function tick()
     frame = frame + 1
     spawned_this_frame = false
@@ -3033,10 +3091,12 @@ local function tick()
         SLOW.run("livery", tell_livery, me, t)
         SLOW.run("co-driver", codriver_off, t)                         -- (COPILOT: the game's co-driver kept off)
         SLOW.run("cockpit", COCKPIT.tick, pc, t)                     -- (COCKPIT: enforce interior cameras + report K tag)
+        SLOW.run("steering", STEERING.tick, me, pc, t)               -- (STEERING: wheel, pad or keys, the T tag)
     else
         penalty_now = nil
         codriver_now = nil
         cockpit_now = nil
+        steer_now = nil
     end
     SLOW.run("damage", write_damage, me, t)
     if not watching then SLOW.run("look", LOOK.write, me, t) end   -- (your own car only: WATCH moves other cars, not yours)
