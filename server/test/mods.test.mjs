@@ -110,6 +110,12 @@ test('what is in it: the stages by their pace notes, a car, a .tcacr, not a mod 
   // worldlaps: its list says WLU_4PuertasForward, its pace notes WL_WLU_4Puertas (the game reports the list's: 30 Dec 2026)
   const wl = await F.lookInside(file('4.zip', zip([['w/worldlaps_u_4puertas_P.utoc', 'DT_PacenoteWL_WLU_4Puertas.'], ['w/worldlaps_menu_999_P.utoc', listed], ['w/worldlaps_menu_999_P.ucas', '..WLU_4PuertasForwardWLU_TeldeForward..']])));
   assert.deepEqual([wl.stages[0].stageId, wl.entry], ['WLU_4PuertasForward', 'list']);
+  // ACR Map Generator: a variant's notes named by its end alone, and ...Forward where its list has ...FullForward (Goesselsberg, 30 Dec 2026)
+  const G = 'AcrMgHillSS1', ends = ['_half1', '_half1_reverse', '_reverse'];
+  const mg = (list) => F.lookInside(file('G.zip', zip([['zz_hill_registry_1_P.utoc', listed], ['zz_hill_registry_1_P.ucas', list],
+    ['zz_hill_s_P.utoc', `05KRZ9HYVFOTTKX82711CHLY5.umap\0${G}.umap\0${G}ServicePark.umap\0DT_Pacenote${G}Forward.uasset\0${ends.map((e) => `DT_Pacenote${e}.uasset\0`).join('')}`]])));
+  assert.deepEqual((await mg(`..${G}_reverse${G}FullForward${G}_half1_reverse${G}_half1..`)).stages.map((s) => s.stageId), [G + 'FullForward', ...ends.map((e) => G + e)]);
+  assert.deepEqual((await mg(`..${G}Forward${G}_reverse..`)).stages[0].stageId, G + 'Forward', 'a list that has it so: as it is');
   // Windows' own packing over 2 GB (Deflate64)
   const z = zip([['A_P.utoc', acrb], ['A_P.ucas', 'c']], { store: true }), at = z.indexOf(Buffer.from([0x50, 0x4b, 1, 2]));
   z.writeUInt16LE(9, at + 10);

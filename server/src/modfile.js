@@ -89,7 +89,12 @@ export const MODFILE_JS = String.raw`
       var todo=list.filter(function(e){return /\.utoc$/i.test(e.name)&&e.size<134217728});
       return todo.reduce(function(p,e){return p.then(function(){return zipRead(file,e)}).then(function(b){
         var re=/DT_Pacenote([A-Za-z0-9_]{3,60})/g,m,s=new TextDecoder('latin1').decode(b);
-        while((m=re.exec(s)))if(!out.stages.some(function(x){return x.stageId===m[1]}))out.stages.push({stageId:m[1],name:''});
+        // (ACR Map Generator names a variant's notes by its end alone, DT_Pacenote_half1_reverse, in the folder of its level: the level's
+        // name goes before it. Goesselsberg's six had to be typed in by its maker, 30 Dec 2026)
+        var ids=[],um=/([A-Za-z0-9_]{3,60})\.umap/g,levels=[];while((m=re.exec(s)))if(ids.indexOf(m[1])<0)ids.push(m[1]);
+        while(ids.some(function(i){return i[0]==='_'})&&(m=um.exec(s)))if(!/^[0-9A-Z]{25}$/.test(m[1])&&levels.indexOf(m[1])<0)levels.push(m[1]);
+        var level=levels.filter(function(l){return ids.some(function(i){return i.indexOf(l)===0})}).sort(function(a,b){return b.length-a.length})[0]||(levels.length===1?levels[0]:'');
+        ids.forEach(function(i){if(i[0]==='_')i=level+i;if(!out.stages.some(function(x){return x.stageId===i}))out.stages.push({stageId:i,name:''})});
         if(LIST_IDS.some(function(h){return holds(b,h)}))lists++;
         if(lists||out.stages.length)out.kind='track';else if(!out.kind&&holds(b,CARS_ID))out.kind='car'},function(){})},
         Promise.resolve()).then(function(){
@@ -99,10 +104,12 @@ export const MODFILE_JS = String.raw`
         var builder=out.stages.length&&out.stages.every(function(x){return /^Acrb[A-Z0-9]/.test(x.stageId)});if(out.stages.length)out.entry=lists?'list':builder?'app':'none';
         // (Olympus Rally Reverse: the end of its name, no direction)
         var open=function(id){return !(/^Acrb[A-Z0-9]/.test(id)?/Full(Forward|Reverse)$/:/(forward|reverse)$/i).test(id)};
-        var bare=out.stages.filter(function(x){return open(x.stageId)}),small=list.filter(function(e){return /\.ucas$/i.test(e.name)&&e.size<16777216});
+        // (its notes say ...SS1Forward, its list ...SS1FullForward: the list's, when it hasn't the other)
+        var full=function(id){var f=id.replace(/(Full)?(Forward|Reverse)$/,'Full$2');return lists&&f!==id?f:''};
+        var bare=out.stages.filter(function(x){return open(x.stageId)||full(x.stageId)}),small=list.filter(function(e){return /\.ucas$/i.test(e.name)&&e.size<16777216});
         if(!bare.length)return out;
         return small.reduce(function(p,e){return p.then(function(){return zipRead(file,e)}).then(function(b){var s=new TextDecoder('latin1').decode(b);
-          bare.forEach(function(x){if(!open(x.stageId))return;
+          bare.forEach(function(x){var f=full(x.stageId);if(f&&s.indexOf(f)>=0&&s.indexOf(x.stageId)<0){x.stageId=f;return}if(!open(x.stageId))return;
             var d=['FullForward','FullReverse','Forward','Reverse'].filter(function(w){return s.indexOf(x.stageId+w)>=0})[0];if(d){x.stageId+=d;return}
             for(var c=x.stageId.indexOf('_');c>=0;c=x.stageId.indexOf('_',c+1)){var end=x.stageId.slice(c+1);if(end.length<6)return;
               d=['FullForward','FullReverse','Forward','Reverse'].filter(function(w){return s.indexOf(end+w)>=0})[0];if(d){x.stageId=end+d;return}}})},function(){})},Promise.resolve()).then(function(){
