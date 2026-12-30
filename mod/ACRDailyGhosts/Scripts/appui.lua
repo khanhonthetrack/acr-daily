@@ -554,11 +554,11 @@ local function place(parent_kind, parent, child, n)
     if v then pcall(function() s:SetVerticalAlignment(v) end) end
 end
 
-local function text_widget(P, n)
+local function text_widget(P, n, of)              -- (of: the button whose words they are)
     local tb = K.text(P.tree, {size = n.sz or 16, face = n.f or "semi", colour = n.fg or "F4F4F5", spacing = n.sp,
                               shadow = n.sh == true, wrap = n.wrap, justify = n.j, text = n.s or ""})
     if n.max then pcall(function() tb:SetWrapTextAt(n.max + 0.0) end) end
-    P.texts[#P.texts + 1] = {w = tb, s = n.s or ""}      -- (in the order texts_of walks: words changed in place)
+    P.texts[#P.texts + 1] = {w = tb, s = n.s or "", n = of or n}      -- (in the order texts_of walks: words changed in place)
     return tb
 end
 
@@ -768,6 +768,86 @@ local function anim_tick(P, t)
     end
 end
 
+-- A long list (a scroll), the part of it under the screen: made over the next frames, LATER.MS of each (issue #232: a large page
+-- stood the game still for up to half a second; DAILIES' three boards have 380 rows, 24 of them to be seen: 65 % of the page). What is
+-- to be seen is made at once, so a click is answered sooner too. Each later row is made and put in its list, which is on the
+-- page already, within one frame: nothing of the game's is held by Lua alone between two (its garbage collector would take it).
+local LATER = {MS = 5.0, ROWS = 12, SCREEN = 1080.0}
+-- how tall a node is, about, never asked of the game (its layout isn't made yet)
+local function pads(p) return type(p) == "table" and (p[2] or p[1] or 0) + (p[4] or p[2] or p[1] or 0) or type(p) == "number" and p * 2 or 0 end
+function LATER.tall(n)
+    if type(n) ~= "table" then return 0 end
+    local t, h = n.t, pads(n.pad)
+    if t == "txt" then return h + (n.sz or 16) * 1.3 end
+    if n.h and t ~= "col" and t ~= "row" then return h + n.h end
+    if t == "col" then
+        for i, c in ipairs(n.c or {}) do h = h + LATER.tall(c) + (i > 1 and n.gap or 0) end
+        return h
+    elseif t == "row" or t == "stack" then
+        local most = 0
+        for _, c in ipairs(n.c or {}) do most = math.max(most, LATER.tall(c)) end
+        return h + most
+    elseif t == "box" or t == "btn" or t == "size" or t == "sp" then
+        return h + pads(n.p) + math.max(n.minh or 0, n.s and t == "btn" and (n.sz or 18) * 1.3 or LATER.tall(n.c))
+    end
+    return h
+end
+-- the first child of a list that can wait, or nil. room: the list's own height, when the page gives it one
+function LATER.cut(P, n, room)
+    local kids = n.c or {}
+    if not P.later or n.bottom or #kids <= LATER.ROWS then return nil end
+    local y, at = 0, (P.offsets and n.id and P.offsets[n.id] or 0) * 1.5 + (room or LATER.SCREEN) * 1.3 + 200
+    for i, c in ipairs(kids) do
+        if y > at then return #kids - i + 1 >= LATER.ROWS and i or nil end
+        y = y + LATER.tall(c)
+    end
+end
+-- all of it there: the words, the parts set in place and the buttons in the order the page's tree has them, as if made in one go
+-- (texts_of and lives_of walk it so)
+function LATER.done(P)
+    local of, out = {}, {}                    -- (one walk, no sorting: that took 20 ms in one frame)
+    for k, l in ipairs({P.texts, P.lives, P.buttons, P.edits}) do
+        of[k], out[k] = {}, {}
+        for _, e in ipairs(l) do of[k][e.n] = e end
+    end
+    local function walk(n)
+        if type(n) ~= "table" then return end
+        for k = 1, 4 do
+            local e = of[k][n]
+            if e then
+                out[k][#out[k] + 1] = e
+                if k == 4 then e.after = #out[3] end
+            end
+        end
+        local c = n.c
+        if type(c) ~= "table" then return end
+        if c.t == nil then for _, x in ipairs(c) do walk(x) end else walk(c) end
+    end
+    walk(P.of.page)
+    walk(P.of.dialog)
+    P.texts, P.lives, P.buttons, P.edits = out[1], out[2], out[3], out[4]
+    P.later = nil
+end
+-- LATER.MS of it (all: to its end)
+function LATER.go(P, all)
+    local stop = os.clock() + LATER.MS / 1000
+    while P.later and P.later[1] do
+        local l = P.later[1]
+        local b0 = #P.buttons
+        local c = l.kids[l.i]
+        local cw = build(P, c)
+        if cw then place("scroll", l.sc, cw, c) end
+        if P.asked then                                  -- (behind a question: out of the arrows' reach, as the others)
+            for i = b0 + 1, #P.buttons do pcall(function() P.buttons[i].btn:SetIsFocusable(false) end) end
+        end
+        l.i = l.i + 1
+        if l.i > #l.kids then table.remove(P.later, 1) end
+        if not all and os.clock() >= stop then break end
+    end
+    if P.later and not P.later[1] then LATER.done(P) end
+end
+M._later = LATER                                         -- (tests: test_mod_longlist.lua)
+
 local build_raw
 function build(P, n)
     -- a node -> its widget (nil: nothing); sk: slanted (degrees: WATCH's broadcast's slashes); an: moving (anim_add)
@@ -801,20 +881,20 @@ function build_raw(P, n)
                                  pad = type(n.p) == "table" and n.p or (n.p and {n.p, n.p, n.p, n.p}) or nil})
         if n.al then b:SetHorizontalAlignment(align(n.al, 0)) end
         if n.va then b:SetVerticalAlignment(align(n.va, 0)) end
-        if P.lives then P.lives[#P.lives + 1] = {t = "box", w = b, bg = n.bg, a = n.a} end
+        if P.lives then P.lives[#P.lives + 1] = {t = "box", w = b, bg = n.bg, a = n.a, n = n} end
         local cw = build(P, n.c)
         if cw then b:SetContent(cw) end
         return b
     elseif t == "txt" then
         local tb = text_widget(P, n)
-        if P.lives then P.lives[#P.lives + 1] = {t = "txt", w = tb, fg = n.fg} end
+        if P.lives then P.lives[#P.lives + 1] = {t = "txt", w = tb, fg = n.fg, n = n} end
         return tb
     elseif t == "img" then
         local pic = K.image(tree, n.w, n.h)
         -- (a game picture, "ue:...": cropped to fill the box; none in this game: the picture file instead, alt)
         local pst = {}
         local ok = K.picture(pic, pst, n.src)
-        if P.lives then P.lives[#P.lives + 1] = {t = "img", pic = pic, state = pst, src = n.src} end
+        if P.lives then P.lives[#P.lives + 1] = {t = "img", pic = pic, state = pst, src = n.src, n = n} end
         if not ok and n.alt then K.picture(pic, {}, n.alt) end
         local fill = n.fill_crop and ok
         if n.stretch or fill then pcall(function() pic.box:GetContent():SetStretch(n.stretch or 5) end) end
@@ -822,13 +902,16 @@ function build_raw(P, n)
         return pic.box
     elseif t == "size" or t == "sp" then
         local sb = K.size(tree, nil, n.w, n.h)
-        if P.lives then P.lives[#P.lives + 1] = {t = "size", w = sb, w_ = n.w, h_ = n.h} end
+        if P.lives then P.lives[#P.lives + 1] = {t = "size", w = sb, w_ = n.w, h_ = n.h, n = n} end
         if n.clip then pcall(function() sb:SetClipping(1) end) end
         if n.minw then sb:SetMinDesiredWidth(n.minw + 0.0) end
         if n.minh then sb:SetMinDesiredHeight(n.minh + 0.0) end
         if n.maxw then sb:SetMaxDesiredWidth(n.maxw + 0.0) end
         if n.c then
+            local room = P.room
+            P.room = n.h or room               -- (a list in it is no taller: LATER.cut)
             local cw = build(P, n.c)
+            P.room = room
             if cw then sb:SetContent(cw) end
         end
         return sb
@@ -858,10 +941,15 @@ function build_raw(P, n)
             end
             sc:SetWidgetBarStyle(bs)
         end)
-        for _, c in ipairs(n.c or {}) do
-            local cw = build(P, c)
-            if cw then place("scroll", sc, cw, c) end
+        local room, kids = P.room, n.c or {}
+        P.room = nil
+        local cut = LATER.cut(P, n, room)
+        for i = 1, cut and cut - 1 or #kids do
+            local cw = build(P, kids[i])
+            if cw then place("scroll", sc, cw, kids[i]) end
         end
+        P.room = room
+        if cut then P.later[#P.later + 1] = {sc = sc, kids = kids, i = cut} end
         if n.id then P.scrolls[n.id] = sc end
         if n.bottom then                                 -- (a chat: kept at its newest line, at the bottom)
             P.bottoms = P.bottoms or {}
@@ -883,7 +971,7 @@ function build_raw(P, n)
         end)
         pcall(function() et:SetText(FText(n.s or "")) end)
         if n.hint and n.hint ~= "" then pcall(function() et:SetHintText(FText(n.hint)) end) end
-        P.edits[#P.edits + 1] = {w = et, id = n.id, had = false, after = #P.buttons}
+        P.edits[#P.edits + 1] = {w = et, id = n.id, had = false, after = #P.buttons, n = n}
         if n.w or n.h then return K.size(tree, et, n.w, n.h) end
         return et
     elseif t == "btn" then
@@ -901,7 +989,7 @@ function build_raw(P, n)
         local texts = {}
         local cw
         if n.s then                          -- (a plain button: its words)
-            cw = text_widget(P, {s = n.s, sz = n.sz or 18, f = n.f or "semi", fg = n.fg or "F4F4F5", sp = n.sp})
+            cw = text_widget(P, {s = n.s, sz = n.sz or 18, f = n.f or "semi", fg = n.fg or "F4F4F5", sp = n.sp}, n)
             texts[1] = cw
         else
             cw = build(P, n.c)
@@ -917,14 +1005,14 @@ function build_raw(P, n)
         end)
         P.buttons[#P.buttons + 1] = {btn = btn, box = b, id = n.id, fid = n.fid, foc = n.foc, look = 0,
                                      bg = n.bg or "-", a = n.a, hov = n.hov or n.bg or "-",
-                                     fg = n.fg or "F4F4F5", hfg = n.hfg, texts = texts, hover = false, pressed = false}
+                                     fg = n.fg or "F4F4F5", hfg = n.hfg, texts = texts, hover = false, pressed = false, n = n}
         if n.w or n.h then return K.size(tree, btn, n.w, n.h) end
         return btn
     end
     return nil
 end
 
-local function make_page(data)
+local function make_page(data, offsets)            -- (offsets: how far each list is scrolled, by id)
     local gi = UEHelpers.GetGameInstance()
     if not (gi and gi:IsValid()) then return nil end
     local w = K.new("UserWidget", gi)
@@ -933,7 +1021,8 @@ local function make_page(data)
     local canvas = K.new("CanvasPanel", tree)
     tree.RootWidget = canvas
     w:AddToViewport(Z)
-    local P = {w = w, tree = tree, canvas = canvas, buttons = {}, scrolls = {}, edits = {}, texts = {}, lives = {}}
+    local P = {w = w, tree = tree, canvas = canvas, buttons = {}, scrolls = {}, edits = {}, texts = {}, lives = {},
+               later = {}, of = data, offsets = offsets, asked = data.dialog ~= nil}
     -- the backdrop: the game's scene behind, darkened and blurred
     local blur = K.new("BackgroundBlur", tree)
     pcall(function() blur:SetBlurStrength(8.0) end)
@@ -967,8 +1056,10 @@ local function make_page(data)
         if dw then veil:SetContent(dw) end
     end
     w:SetVisibility(K.SELF_HIT)
+    if not P.later[1] then P.later = nil end
     return P
 end
+M._make_page = make_page                                 -- (tests: test_mod_longlist.lua)
 
 -- WATCH's broadcast (0.2, the app's ig_watch.py): drawn over the stage from data.overlay, never taking a click or a key,
 -- no backdrop; its words set in place when only they change (a clock ticking), made again otherwise.
@@ -1408,6 +1499,7 @@ local function redraw()
     local ready = state.ready or {}
     local new_shape = ready.shape or shape_of(state.data)
     if page and same_shape(page.shape, new_shape) and page.w:IsValid() then
+        if page.later then pcall(LATER.go, page, true) end   -- (its last rows first: M.tick waits for them, so rarely)
         local words = ready.words
         if not words then
             words = texts_of(state.data.page, {})
@@ -1441,12 +1533,15 @@ local function redraw()
     local had = nil
     if shown then pcall(function() had = focused_id() end) end
     drop_page()
-    page = make_page(state.data)
+    page = make_page(state.data, offsets)
     if not page then return end
     page.shape = new_shape
     local dialog = state.data.dialog ~= nil
     if shown then          -- (the keyboard where it was: the same button, if still there; a question come or gone: on
         pcall(function()   -- what the app names, its button or the tab)
+            if had and page.later and dialog == menu.had_dialog and state.data.focus == menu.focus_hint and not focus_on(had) then
+                LATER.go(page, true)                    -- (on a row further down: the list whole, as before)
+            end
             if dialog ~= menu.had_dialog or state.data.focus ~= menu.focus_hint or not (had and focus_on(had)) then
                 focus_on(nil)                           -- (a question come or gone, another tab: on what the app names)
             end
@@ -1851,6 +1946,15 @@ function M.tick(t)
     if drive and drive.finish_tick then pcall(drive.finish_tick) end
     pcall(keep_scrolls)
     menu.now = t
+    if page and page.later then                          -- (a long list's rows under the screen, a few a frame)
+        local t_la = os.clock()
+        local ok, e = pcall(LATER.go, page)
+        if not ok then
+            log("the rest of a page not made: %s", tostring(e))
+            page.later = nil
+        end
+        note("page's rest", t_la)
+    end
     if shown and page and page.anims then pcall(anim_tick, page, t) end
     if reading then read_on() elseif frame % 6 == 0 then poll_file(t) end
     local alive = app_alive(t)
@@ -1912,7 +2016,9 @@ function M.tick(t)
         pcall(flash, nil)
         return
     end
-    if state.changed and not (shown and typing.on) then      -- (not while a box is typed in: drawn once it's left)
+    -- (a page still being made, and the new one the same but for its words: those set once it is all there)
+    local waits = page and page.later and state.ready and same_shape(page.shape, state.ready.shape)
+    if state.changed and not waits and not (shown and typing.on) then      -- (not while a box is typed in: drawn once it's left)
         state.changed = false
         if state.data.page == nil then
             -- (on a stage the app sends no page: none kept either, made anew in the menus: 21 Nov 2026)
@@ -1920,7 +2026,7 @@ function M.tick(t)
         elseif page or shown then
             local t_rd = os.clock()
             redraw()
-            note("page drawn", t_rd)
+            note(string.format("page drawn (%s)", tostring(state.data.focus)), t_rd)   -- (which page: #232)
         end
         if state.data.open and not shown and state.data.page ~= nil then
             if not page then redraw() end
@@ -1935,7 +2041,13 @@ function M.tick(t)
         menu.cmd_n = cmd.n
         if not first and cmd["do"] == "close" and shown then show(false) end
         if not first and cmd["do"] == "select" and not shown then menu.select_t = t end   -- (the wheel's Select: below)
-        if not first and cmd["do"] == "focus" and shown and type(cmd.id) == "string" then pcall(focus_on, cmd.id) end
+        if not first and cmd["do"] == "focus" and shown and type(cmd.id) == "string" then
+            local ok, on = pcall(focus_on, cmd.id)
+            if ok and not on and page and page.later then    -- (a row of a long list not made yet)
+                pcall(LATER.go, page, true)
+                pcall(focus_on, cmd.id)
+            end
+        end
         if not first and cmd["do"] == "press" and shown then
             pcall(focus_guard, t)                            -- (the focus back on the pages first, if the game took it)
             local ok, e = pcall(press_focused)
