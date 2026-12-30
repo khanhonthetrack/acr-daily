@@ -82,6 +82,7 @@ export const CHANGELOG = [
       BETTER(N_("In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.")),
       BETTER(N_("The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.")),
       NEW(N_("Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.")),
+      FIX(N_("Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.")),
     ],
   },
   {

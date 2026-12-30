@@ -1,8 +1,8 @@
 # Linux
 
 Assetto Corsa Rally runs on Linux through Proton, and ACR Daily runs next to it: in the game's own Proton prefix, where it
-sees the game as on Windows. This is a first version. It was tested in Proton (GE-Proton 11-20) with a stand-in for the game,
-not yet with the real game and Steam, so [tell us](https://acrdaily.com/report) how it goes.
+sees the game as on Windows. This is a first version. Testing has been limited to Arch Linux with Proton Experimental,
+so [tell us](https://acrdaily.com/report) how it goes.
 
 ## Installing
 
@@ -14,9 +14,10 @@ not yet with the real game and Steam, so [tell us](https://acrdaily.com/report) 
    protontricks-launch --appid 3917090 "/path/to/ACR-Daily-Setup.exe"
    ```
 
-4. Sign in. The sign-in page opens in your browser.
+4. The app may not open by itself after installing. Open it with the command below.
+5. Sign in. The sign-in page opens in your browser.
 
-To open the app again later:
+To open the app:
 
 ```sh
 protontricks-launch --appid 3917090 "<library>/steamapps/compatdata/3917090/pfx/drive_c/users/steamuser/AppData/Local/Programs/ACR Daily/ACR-Daily.exe"
@@ -63,9 +64,11 @@ The tools some community stages are built with, and VR.
 
 ## How it works
 
-Everything that differs is in `client/acr_daily/proton.py`, which does nothing on Windows:
+What differs is in `client/acr_daily/proton.py` and `keeper.py`, which do nothing on Windows:
 
 - the game's folder is found from the prefix (`steamapps/compatdata/3917090/pfx` is beside `steamapps/common`) and from
   Steam's `libraryfolders.vdf`, whose Linux paths become `Z:\...`;
 - a registry value for `acr.exe` makes Wine load the game folder's own `dwmapi.dll` (UE4SS);
-- the app writes where it is to `proton-start.txt`, and the mod (`appui.lua`) starts it from there with `--with-game`.
+- the app writes where it is to `proton-start.txt`, and the mod (`appui.lua`) starts it from there with `--with-game`;
+- opened with `protontricks-launch`, the first `ACR-Daily.exe` only opens the app and waits for it, an update's installer
+  and the new version to end (`keeper.py`): protontricks stops everything else then.

@@ -1,6 +1,7 @@
 """Linux: the app run in the game's own Proton prefix (Wine), as `protontricks-launch --appid 3917090 ACR-Daily-Setup.exe`
 puts it there (report #748, 23 Dec 2026: "the app doesn't find the game"; docs/linux.md). In that prefix the app and the
-game share their memory, files and windows as on Windows; four things are different, all here:
+game share their memory, files and windows as on Windows; four things are different, all here (and the app's
+updates, in keeper.py):
 
 - where the game is: Steam is a Linux program, the prefix's registry doesn't know its folders. The prefix itself says it:
   <library>/steamapps/compatdata/3917090/pfx is beside <library>/steamapps/common (steam_dirs);

@@ -5353,4 +5353,5 @@ export default {
   "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "En jeu, les pages aux longues listes de résultats coûtent beaucoup moins d'images par seconde. La page SPÉCIALES DU JOUR ne provoque plus de saccades régulières.",
   "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "La molette fait défiler environ trois lignes par cran dans le jeu, au lieu d'une, et plus loin dans la fenêtre de l'app.",
   "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "Les longs classements en jeu affichent les 100 premiers pilotes, avec TOUT AFFICHER en dessous. Ton propre temps reste visible.",
+  "Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.": "Linux : lancé avec protontricks-launch, ACR Daily se met maintenant à jour et se rouvre tout seul. Merci à woldendans.",
 };
