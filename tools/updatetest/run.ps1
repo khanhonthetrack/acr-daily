@@ -23,12 +23,21 @@ function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = 
     $s = Start-Process $New "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /UPDATE=1 `"/DIR=$app`" `"/LOG=$log`"" -PassThru
     if ($quits -and $was) { Start-Sleep -Milliseconds 700; $was | Stop-Process -Force -ErrorAction SilentlyContinue }   # (the app quits by itself then)
     & $during $held
-    $done = $s.WaitForExit(75000); Start-Sleep 12
+    # (how long the player is without the app; the installer's own message, when it couldn't, stays open)
+    $w = [Diagnostics.Stopwatch]::StartNew(); $seen = $null
+    while ($w.Elapsed.TotalSeconds -lt 87 -and -not $s.HasExited) {
+        if ($null -eq $seen -and @(Apps | Where-Object Id -ne $was.Id).Count) { $seen = $w.Elapsed.TotalSeconds }
+        if (-not $updates -and $null -ne $seen -and $w.Elapsed.TotalSeconds -gt $seen + 8) { break }
+        Start-Sleep -Milliseconds 500 }
+    $took = [int]$w.Elapsed.TotalSeconds; if ($null -ne $seen) { $took = [int]$seen }
+    $done = $s.HasExited; Start-Sleep 5
     if ($held) { $held | ForEach-Object { $_.Close() } }
     $r = Apps; $ok = $r.Count -gt 0 -and $r[0].Id -ne $was.Id
     # (by the installer's own word: the new one is made around the old one's files, so the version stays the same)
     if ($updates -and $s.ExitCode -ne 0) { 'NOT UPDATED'; $ok = $false }
     "after: installer done $done, code $($s.ExitCode), version $(Ver), $(Files) files, $($r.Count) running -> $(if ($ok) { 'OPEN' } else { 'NOT OPEN' })"
+    # (on GitHub: a note of the run, which can be read without signing in, as its log can't)
+    if ($env:GITHUB_ACTIONS) { "::$(if ($ok) { 'notice' } else { 'error' }) title=${name}::$(if ($ok) { 'open' } else { 'NOT OPEN' }) after $took s, installer done $done, code $($s.ExitCode), $($r.Count) running" }
     "left over: $(@(Get-ChildItem $app -Filter '*.old' -ErrorAction SilentlyContinue).Name -join ', ')"
     Shot ($name -replace '\W+', '-')
     if (-not $ok) { StopAll; Start-Process $exe -ErrorAction SilentlyContinue; Start-Sleep 10; $a = Apps

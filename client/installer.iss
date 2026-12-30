@@ -101,11 +101,42 @@ begin
     end;
 end;
 
+// Whether MoveAll can move them all, each tried where it is: a move given up half way leaves an app that doesn't open, if the PC or
+// this installer is ended just then (seen in tools/updatetest, 30 Dec 2026).
+function CanMoveAll(Dir: String): Boolean;
+var
+  F: TFindRec;
+  P: String;
+  I: Integer;
+begin
+  Result := True;
+  if FindFirst(Dir + '\*', F) then
+    try
+      repeat
+        if (F.Name <> '.') and (F.Name <> '..') then begin
+          P := Dir + '\' + F.Name;
+          if F.Attributes and FILE_ATTRIBUTE_DIRECTORY <> 0 then
+            Result := CanMoveAll(P)
+          else begin
+            Result := RenameFile(P, P + '.moving');
+            if Result then
+              for I := 1 to 20 do begin
+                if RenameFile(P + '.moving', P) then break;
+                Sleep(250);
+              end;
+          end;
+        end;
+      until not Result or not FindNext(F);
+    finally
+      FindClose(F);
+    end;
+end;
+
 // The version there out of the way, whole: a file it had and the new one doesn't must not linger. Windows renames a folder
 // only when nothing in it is open, so nothing has changed when this says no. OneByOne: its files then, and back if one can't.
 function PutAside(OneByOne: Boolean): Boolean;
 var
-  N: Integer;
+  N, I: Integer;
 begin
   AppDir := ExpandConstant('{app}');
   Result := True;
@@ -118,12 +149,19 @@ begin
     OldDir := AppDir + '\_internal.old' + IntToStr(N);
   end;
   Result := RenameFile(AppDir + '\_internal', OldDir);
-  if not Result and OneByOne then begin
+  if not Result and OneByOne and CanMoveAll(AppDir + '\_internal') then begin
     Result := MoveAll(AppDir + '\_internal', OldDir);
     if Result then
       DelTree(AppDir + '\_internal', True, True, True)
     else
-      MoveAll(OldDir, AppDir + '\_internal');
+      // (all of them back before anything else: only then the folder they were in goes)
+      for I := 1 to 20 do begin
+        if MoveAll(OldDir, AppDir + '\_internal') then begin
+          DelTree(OldDir, True, True, True);
+          break;
+        end;
+        Sleep(500);
+      end;
   end;
   if Result then begin
     Aside := True;
@@ -139,8 +177,9 @@ begin
   Result := '';
   if not IsUpdate then exit;
   for I := 1 to 60 do begin
-    // (one by one only once the old app has had its time to close, or was ended)
-    if PutAside(I > 22) then exit;
+    // (one by one only once the old app has had its time to close, or was ended; and three times, not each time: 1,451 files there
+    // and back at every try kept the player without the app for 53 s instead of 30, on a slow PC far longer, 30 Dec 2026)
+    if PutAside((I = 23) or (I = 40) or (I = 60)) then exit;
     // (an old app that doesn't close: it asked for this and only had to quit)
     if I = 20 then Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM ACR-Daily.exe', '', SW_HIDE, ewWaitUntilTerminated, Code);
     Sleep(500);
