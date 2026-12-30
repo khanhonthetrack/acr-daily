@@ -87,3 +87,21 @@ test('the admin page: its script reads, the Online tab is there; the counts are 
   const r = await worker.fetch(new Request('https://acrdaily.com/api/admin/online?days=7'), { ...env, ADMIN_KEY: 'k'.repeat(30) }, { waitUntil() {} });
   assert.equal(r.status, 403);
 });
+
+test('COMMUNITY\'s Stats: the page in the header above Donate, its numbers for everyone, kept a minute', async () => {
+  forgetCount();
+  const { env, db } = fakeD1(), get = (p) => worker.fetch(new Request('https://acrdaily.com' + p), env, { waitUntil() {} });
+  const now = Date.now(), at = Math.floor(now / 300000) * 300000;
+  db.prepare('INSERT INTO online_counts (at, apps, driving) VALUES (?, 12, 4)').run(at);
+  const page = await (await get('/stats')).text();
+  assert.ok(page.indexOf('data-k="stats"') > 0 && page.indexOf('data-k="stats"') < page.indexOf('data-k="donate"'));
+  assert.match(page, /onlineView/);
+  for (const [, js] of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(js));
+  const r = await get('/api/online?days=1');
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.deepEqual([j.points, j.peak.apps], [[[at, 12, 4]], [12, at]]);
+  db.prepare('UPDATE online_counts SET apps = 99').run();
+  assert.equal((await (await get('/api/online?days=1')).json()).peak.apps[0], 12);     // (the copy)
+  assert.equal((await (await get('/api/online?days=zzz')).json()).days, 7);
+});

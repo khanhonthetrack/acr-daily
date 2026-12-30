@@ -54,7 +54,7 @@ export const countOnline = (env, now) => env.DB.prepare(`INSERT OR IGNORE INTO o
 /** The ranges the tab offers, in days, and how wide a point is in each: its highest count. */
 const RANGES = { 1: COUNT_MS, 7: 30 * 60000, 30: 2 * 3600000, 365: 86400000 };
 
-/** GET /api/admin/online?days=1|7|30|365 -> {days, stepMs, points: [[at, apps, driving]] (oldest first; a point's highest),
+/** GET /api/online?days=1|7|30|365 (COMMUNITY's Stats), /api/admin/online the same -> {days, stepMs, points: [[at, apps, driving]] (oldest first; a point's highest),
  *  now (the apps open), peak: {apps: [count, at], driving: [count, at]} over the range, or null with nothing kept} */
 export async function adminOnline(env, days, now) {
   const d = Object.hasOwn(RANGES, days) ? Number(days) : 7, stepMs = RANGES[d], from = now - d * 86400000;
