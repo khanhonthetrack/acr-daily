@@ -5346,4 +5346,8 @@ export default {
   "Players, countries, stages": "Spieler, Länder, Prüfungen",
   "Before {0}: estimates.": "Vor dem {0}: Schätzwerte.",
   "All time": "Gesamt",
+  "The app no longer freezes for a while after a stage when your wheel's driver fails in the background.": "Die App friert nach einer Prüfung nicht mehr eine Weile ein, wenn der Treiber deines Lenkrads im Hintergrund ausfällt.",
+  "Community stages and the rally school can now be made on PCs with an older processor, where a tool stopped with \"illegal instruction\".": "Community-Strecken und die Rallyeschule lassen sich jetzt auch auf PCs mit älterem Prozessor erstellen, auf denen ein Werkzeug mit „illegal instruction“ abbrach.",
+  "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "Fehlt die ACR-DAILY-Kachel im Spiel, sagt das Fenster der App jetzt, warum und was zu tun ist.",
+  "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "ZUSCHAUEN sagt jetzt, wenn Fahrer in einer Rallye mit verborgenen Prüfungen unterwegs sind, statt leer auszusehen.",
 };

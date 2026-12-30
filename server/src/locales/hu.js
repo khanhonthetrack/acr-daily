@@ -5310,4 +5310,8 @@ export default {
   "Players, countries, stages": "Játékosok, országok, szakaszok",
   "Before {0}: estimates.": "{0} előtt: becslések.",
   "All time": "Összes",
+  "The app no longer freezes for a while after a stage when your wheel's driver fails in the background.": "Az app már nem fagy le egy időre egy szakasz után, ha a kormányod illesztőprogramja a háttérben leáll.",
+  "Community stages and the rally school can now be made on PCs with an older processor, where a tool stopped with \"illegal instruction\".": "A közösségi pályák és a raliiskola mostantól régebbi processzorú gépeken is elkészíthetők, ahol egy eszköz „illegal instruction” hibával leállt.",
+  "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "Ha hiányzik az ACR DAILY csempe a játékból, az app ablaka most megmondja, miért, és mit tegyél.",
+  "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "A NÉZD oldal jelzi, ha versenyzők egy olyan ralin vannak, amely elrejti a szakaszait, és nem tűnik üresnek.",
 };

@@ -78,6 +78,10 @@ export const CHANGELOG = [
     version: '0.2.39', date: '2026-12-31', title: N_("Updates that go through, and names you can hide"), photo: 'greece',
     changes: [
       FIX(N_("Updating no longer fails with \"one of its files is in use\" because the game or another program still has one of our files open.")),
+      FIX(N_("The app no longer freezes for a while after a stage when your wheel's driver fails in the background.")),
+      FIX(N_("Community stages and the rally school can now be made on PCs with an older processor, where a tool stopped with \"illegal instruction\".")),
+      BETTER(N_("If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.")),
+      BETTER(N_("WATCH says when drivers are on a rally that hides its stages, instead of looking empty.")),
       BETTER(N_("\"Saving your official time\" shows what really happens, with the seconds left, and is full only once your time is in.")),
       NEW(N_("Ghost cars: a key or wheel button of its own hides only the drivers' names while you drive. The cars stay.")),
       NEW(N_("SETTINGS › Timer: switch off the gap to the leader while driving. The timer then only says LIVE and how far you are.")),

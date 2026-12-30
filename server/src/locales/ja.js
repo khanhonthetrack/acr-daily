@@ -5310,4 +5310,8 @@ export default {
   "Players, countries, stages": "プレイヤー、国、ステージ",
   "Before {0}: estimates.": "{0}より前は推定値です。",
   "All time": "全期間",
+  "The app no longer freezes for a while after a stage when your wheel's driver fails in the background.": "ハンドルのドライバーが裏で停止しても、ステージ後にアプリがしばらく固まらなくなりました。",
+  "Community stages and the rally school can now be made on PCs with an older processor, where a tool stopped with \"illegal instruction\".": "「illegal instruction」でツールが止まっていた古いプロセッサーのPCでも、コミュニティステージとラリースクールを作成できるようになりました。",
+  "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "ゲームに ACR DAILY のタイルがない場合、アプリのウィンドウが理由と対処法を表示します。",
+  "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "ステージを非公開にしているラリーをドライバーが走行中のとき、観戦画面が空に見えるのではなく、その旨を表示します。",
 };

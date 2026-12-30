@@ -5310,4 +5310,8 @@ export default {
   "Players, countries, stages": "玩家、国家、赛段",
   "Before {0}: estimates.": "{0} 之前为估算值。",
   "All time": "全部时间",
+  "The app no longer freezes for a while after a stage when your wheel's driver fails in the background.": "方向盘驱动在后台出错时，应用不再在赛段结束后卡住一段时间。",
+  "Community stages and the rally school can now be made on PCs with an older processor, where a tool stopped with \"illegal instruction\".": "处理器较旧、工具曾因“illegal instruction”而停止的电脑，现在也能制作社区赛段和拉力学校。",
+  "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "如果游戏中没有 ACR DAILY 磁贴，应用窗口现在会说明原因和解决办法。",
+  "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "当车手正在隐藏赛段的拉力赛中行驶时，观战页面会说明这一点，而不再显得空无一人。",
 };

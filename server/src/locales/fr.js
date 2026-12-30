@@ -5346,4 +5346,8 @@ export default {
   "Players, countries, stages": "Joueurs, pays, spéciales",
   "Before {0}: estimates.": "Avant le {0} : estimations.",
   "All time": "Tout",
+  "The app no longer freezes for a while after a stage when your wheel's driver fails in the background.": "L'app ne se fige plus un moment après une spéciale quand le pilote de ton volant plante en arrière-plan.",
+  "Community stages and the rally school can now be made on PCs with an older processor, where a tool stopped with \"illegal instruction\".": "Les spéciales de la communauté et l'école de rallye peuvent maintenant être créées sur les PC au processeur plus ancien, où un outil s'arrêtait avec « illegal instruction ».",
+  "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "Si la tuile ACR DAILY manque dans le jeu, la fenêtre de l'app dit maintenant pourquoi et quoi faire.",
+  "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "REGARDER le dit quand des pilotes roulent dans un rallye qui cache ses spéciales, au lieu de paraître vide.",
 };
