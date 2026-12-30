@@ -69,6 +69,15 @@ input:focus{outline:1px solid var(--fg2)}
 .key{max-width:460px;margin:60px auto;padding:24px;border:1px solid var(--line2);background:var(--panel)}
 .key p{color:var(--fg2);font-size:14px;margin:8px 0 14px}
 [hidden]{display:none!important}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.stat{border:1px solid var(--line);background:var(--panel);padding:12px 16px;min-width:150px}
+.stat b{display:block;font:700 34px/1.1 'Barlow Condensed',sans-serif}.stat span{color:var(--fg2);font-size:13px}
+button.b.on{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.plot{position:relative;border:1px solid var(--line);background:var(--panel);padding:14px 16px 10px;margin-top:10px}
+.plot h3{font:600 18px/1.2 'Barlow Condensed',sans-serif}.plot p{color:var(--fg3);font-size:13px}
+.plot svg{display:block;width:100%;margin-top:8px;touch-action:pan-y}.plot svg text{font:12px Barlow,sans-serif;fill:var(--fg2)}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--line2);padding:6px 9px;font-size:13px;white-space:nowrap}.tip b{font-weight:600}
+table.on{border-collapse:collapse;margin-top:10px;font-size:14px}table.on th,table.on td{padding:5px 18px 5px 0;text-align:right;border-bottom:1px solid var(--line)}
+table.on th:first-child,table.on td:first-child{text-align:left}table.on th{color:var(--fg2);font-weight:500}
 @media (max-width:700px){.wrap{padding:0 16px}}
 </style>
 </head>
@@ -90,6 +99,7 @@ input:focus{outline:1px solid var(--fg2)}
     <section id="p-reports" hidden></section>
     <section id="p-comments" hidden></section>
     <section id="p-tools" hidden></section>
+    <section id="p-online" hidden></section>
     <section id="p-supporters" hidden></section>
     <section id="p-twitch" hidden></section>
     <section id="p-messages" hidden></section>
@@ -127,14 +137,14 @@ $('keyform').onsubmit=function(ev){ev.preventDefault();var k=$('key').value.trim
 $('signout').onclick=function(){forget('')};
 
 var TABS=[['dnfs','DNFs & lost times'],['runs','Reported runs'],['reports','Bug reports'],['comments','Comments'],['messages','Reported messages'],
-  ['liveries','Liveries'],['mods','Mods'],['drivers','Drivers'],['teams','Teams'],['banned','Banned'],['supporters','Supporters'],['twitch','Twitch'],['tools','Tools']],LV=null,MD=null,SP=null,TW=null;
+  ['liveries','Liveries'],['mods','Mods'],['drivers','Drivers'],['teams','Teams'],['banned','Banned'],['supporters','Supporters'],['twitch','Twitch'],['online','Online'],['tools','Tools']],LV=null,MD=null,SP=null,TW=null;
 // what is left to us of ACR Launcher (src/poolmods.js, src/launcherwatch.js): its list not read, what changed in it, new kinds of mods
 function launcherAsks(){var l=MD.pool.library||{},w=MD.pool.launcher||{};return (l.error?1:0)+(l.newer?1:0)+(l.other||[]).length+(w.other||[]).length}
 function tabs(){var n=$('tabs');n.innerHTML='';TABS.forEach(function(t){var b=el('button',t[0]===TAB?'on':null,t[1]);b.type='button';
   var c=t[0]==='runs'?R&&R.runs.length:t[0]==='messages'?R&&R.messages.length:t[0]==='liveries'?LV&&LV.pending.length+LV.flagged.length:t[0]==='mods'?MD&&MD.pending.length+MD.flagged.length+MD.claims.filter(function(c){return c.status==='new'}).length+launcherAsks():
     t[0]==='dnfs'?D&&(D.lost.length+D.appTime.length):t[0]==='reports'?RP&&RP.filter(function(r){return r.status==='new'}).length:0;var s=el('span','n',c||'');s.hidden=!c;b.appendChild(s);
   b.onclick=function(){TAB=t[0];show()};n.appendChild(b)})}
-function show(){tabs();TABS.forEach(function(t){$('p-'+t[0]).hidden=t[0]!==TAB})}
+function show(){tabs();TABS.forEach(function(t){$('p-'+t[0]).hidden=t[0]!==TAB});if(TAB==='online'&&!ON)loadOnline()}
 function start(){$('keyform').hidden=true;$('app').hidden=false;$('signout').hidden=false;drivers();tools();load()}
 function load(){return api('/api/admin/review').then(function(r){R=r;runs();messages();teams();banned();show();
   return Promise.all([loadLiveries(),loadMods(),loadDnfs(),loadReports(),loadComments(),loadSupporters(),loadTwitch()])},function(e){if(e.message!=='refused')say(e.message,true)})}
@@ -242,6 +252,51 @@ function supporters(){var p=$('p-supporters');p.innerHTML='';
     add(it,add(el('div','chips'),el('span','chip'+(s.shown?'':' flag'),s.shown?'shown in the app':'not shown now')));
     var a=el('div','acts');a.appendChild(button('Take off','bad',function(b){if(confirm('Take '+s.name+' off the list?'))
       act(b,'/api/admin/supporters/'+encodeURIComponent(s.id)+'/remove',{},s.name+' taken off.').then(loadSupporters)}));it.appendChild(a);p.appendChild(it)})}
+
+// ---- how many are online (src/presence.js countOnline: a count every 5 minutes)
+var ON=null,ODAYS=7,ORANGES=[[1,'24 hours'],[7,'7 days'],[30,'30 days'],[365,'1 year']];
+function loadOnline(){return api('/api/admin/online?days='+ODAYS).then(function(j){ON=j;online()},function(e){if(e.message!=='refused')say(e.message,true)})}
+function stamp(t){return new Date(t).toLocaleString(undefined,ODAYS===365?{weekday:'short',day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function online(){var p=$('p-online');p.innerHTML='';
+  add(p,el('h2',null,'Online'),el('p','lead','How many have ACR Daily open, and how many of them are on a stage of a daily, a time trial or an event (not practice). '+
+    'Counted every 5 minutes; a point shows the highest count of its time. Times are yours.'));
+  var r=el('div','row');ORANGES.forEach(function(o){r.appendChild(button(o[1],o[0]===ODAYS?'on':'',function(){ODAYS=o[0];loadOnline()}))});
+  r.appendChild(button('Refresh','',function(){loadOnline()}));p.appendChild(r);
+  var s=el('div','stats'),k=ON.peak;function stat(n,w){s.appendChild(add(el('div','stat'),el('b',null,n==null?'\u2013':n.toLocaleString()),el('span',null,w)))}
+  stat(ON.now,'open right now');if(k){stat(k.apps[0],'most open, '+stamp(k.apps[1]));stat(k.driving[0],'most on a stage, '+stamp(k.driving[1]))}p.appendChild(s);
+  if(!ON.points.length){p.appendChild(el('div','empty','Nothing counted yet. The first count comes within 5 minutes.'));return}
+  plot(p,1,'ACR Daily open at the same time');plot(p,2,'Drivers on a stage at the same time');
+  // (each day's highest: the same numbers to read)
+  var days=[],by={};ON.points.forEach(function(q){var d=new Date(q[0]).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+    if(!by[d]){by[d]=[d,0,0];days.push(by[d])}by[d][1]=Math.max(by[d][1],q[1]);by[d][2]=Math.max(by[d][2],q[2])});
+  var t=el('table','on');t.appendChild(add(el('tr'),el('th',null,'Day'),el('th',null,'Most open'),el('th',null,'Most on a stage')));
+  days.reverse().slice(0,60).forEach(function(d){t.appendChild(add(el('tr'),el('td',null,d[0]),el('td',null,d[1].toLocaleString()),el('td',null,d[2].toLocaleString())))});p.appendChild(t)}
+function plot(p,c,title){var box=el('div','plot');add(box,el('h3',null,title));p.appendChild(box);
+  var W=Math.max(280,box.clientWidth-32),H=220,L=40,B=24,T=10,P=ON.points,step=ON.stepMs,t1=P[P.length-1][0]+step,t0=Math.min(P[0][0],t1-6*step),hi=Math.max.apply(null,P.map(function(q){return q[c]}));
+  // (round steps, at most 5 lines)
+  var g=1;[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000].some(function(x){g=x;return hi/x<=4});var top=Math.max(g,Math.ceil(hi/g)*g);
+  function X(t){return L+(W-L-6)*(t-t0)/(t1-t0)}function Y(v){return T+(H-T-B)*(1-v/top)}
+  var s='';for(var v=0;v<=top;v+=g)s+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(v?'#26262b':'#474747')+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  // the days (or hours, months) along the bottom, where there is room for the word
+  var d=new Date(t0),hrs=ODAYS===1,last=-1e9;d.setMinutes(0,0,0);if(!hrs)d.setHours(0);if(ODAYS===365)d.setDate(1);
+  for(var i=0;i<400&&+d<=t1;i++){if(+d>=t0&&X(+d)-last>=(hrs?46:52)&&X(+d)<W-(hrs?66:44)&&(!hrs||d.getHours()%3===0)){last=X(+d);
+      s+='<line x1="'+last+'" x2="'+last+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#1f1f23"/><text x="'+(last+4)+'" y="'+(H-7)+'">'+
+        d.toLocaleString(undefined,hrs?{hour:'2-digit',minute:'2-digit'}:ODAYS===365?{month:'short'}:{day:'numeric',month:'short'}).replace(/[<&]/g,'')+'</text>'}
+    if(hrs)d.setHours(d.getHours()+1);else if(ODAYS===365)d.setMonth(d.getMonth()+1);else d.setDate(d.getDate()+1)}
+  // (a break where nothing was counted)
+  var runs=[],cur=null;P.forEach(function(q,i){if(!cur||q[0]-P[i-1][0]>2.5*step){cur=[];runs.push(cur)}cur.push([X(q[0]+step/2),Y(q[c])])});
+  runs.forEach(function(r){var l=r.map(function(z){return z[0].toFixed(1)+','+z[1].toFixed(1)}).join('L');
+    s+='<path d="M'+l+'L'+r[r.length-1][0].toFixed(1)+','+Y(0)+'L'+r[0][0].toFixed(1)+','+Y(0)+'Z" fill="#338ced" opacity=".14"/><path d="M'+l+'" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'});
+  s+='<g class="at" visibility="hidden"><line y1="'+T+'" y2="'+(H-B)+'" stroke="#9c9c9c"/><circle r="5" fill="#338ced" stroke="#111113" stroke-width="2"/></g>';
+  var h=el('div');h.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img">'+s+'</svg>';var svg=h.firstChild;svg.setAttribute('aria-label',title);box.appendChild(svg);
+  var tip=el('div','tip');tip.hidden=true;box.appendChild(tip);var at=svg.querySelector('.at');
+  svg.onpointermove=function(e){var b=svg.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width,q=P[0];
+    P.forEach(function(z){if(Math.abs(X(z[0]+step/2)-x)<Math.abs(X(q[0]+step/2)-x))q=z});var px=X(q[0]+step/2),py=Y(q[c]);
+    at.setAttribute('visibility','visible');at.firstChild.setAttribute('x1',px);at.firstChild.setAttribute('x2',px);at.lastChild.setAttribute('cx',px);at.lastChild.setAttribute('cy',py);
+    tip.textContent='';add(tip,el('b',null,q[c].toLocaleString()),'  '+stamp(q[0]));tip.hidden=false;
+    tip.style.left=Math.max(4,Math.min(px+24,box.clientWidth-tip.offsetWidth-6))+'px';tip.style.top='34px'};
+  svg.onpointerleave=function(){tip.hidden=true;at.setAttribute('visibility','hidden')}}
+var OW=0;addEventListener('resize',function(){if(TAB==='online'&&ON&&innerWidth!==OW){OW=innerWidth;online()}});
 
 // ---- Twitch (src/twitchsubs.js): the channel's sign-in (today's subscribers read, EventSub set up), and what is set up
 var TWQ=(function(){var q=new URLSearchParams(location.search);if(!q.get('twitch'))return null;history.replaceState(null,'',location.pathname);
