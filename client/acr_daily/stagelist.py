@@ -322,25 +322,37 @@ def lowered():
 
 
 def over_ours(game, found):
-    """Another program's lists among these containers (carriers') that would load over ours: [path without extension]. Two players' logs
-    had a zz_acrb_registry_9999_P, one tool's list of every mod it knew: the game took it, and the tracks and Rally Weekends only
-    ours has were missing (issue #235). Not ACR Remixer's, written from ours, nor a mod's this app keeps the files of."""
-    from . import addmod
-    high = [s for s, t in found if pak_order(s) >= pak_order(NAME) and not REMIXER.match(os.path.basename(s)) and
-            any(x in LISTING for x in t) and group_of(s).startswith('other:')]
-    mine = {n.rsplit('.', 1)[0].lower() for r in addmod.added(game).values() for n in r.get('files') or ()} if high else ()
-    return [s for s in high if os.path.basename(s).lower() not in mine]
+    """The lists among these containers (carriers') that would load over ours, or level with it (the game then takes the first by name):
+    [path without extension]. ACR Builder's zz_acrb_registry_9999_P, in two players' logs and in the Cévennes stages shared on the site,
+    and worldlaps' worldlaps_menu_999_P: the game took them, and the tracks and Rally Weekends only ours has were missing (issue #235).
+    A driver's mod's, one put in by hand or by a program nobody here knows; not ACR Remixer's, written from ours."""
+    return [s for s, t in found if pak_order(s) >= pak_order(NAME) and not REMIXER.match(os.path.basename(s)) and
+            any(x in LISTING for x in t) and (group_of(s).startswith('other:') or _drivers(group_of(s)))]
+
+
+def _owner(game, stem):
+    """The app's record that has this container's files (put in from DOWNLOADS, or from MY MODS) -> (its records, how they are saved,
+    its id), or None."""
+    from . import addmod, community
+    low = stem.lower()
+    for recs, save in ((community.installed(game), community._save_installed), (addmod.added(game), addmod._save)):
+        for k, r in recs.items():
+            if any(str(n).rsplit('.', 1)[0].lower() == low for n in r.get('files') or ()):
+                return recs, save, k
+    return None
 
 
 def lower(game, found):
     """Those lists put under ours, with a lower number in their name, nothing in them changed: ours stays _999_P, the name ACR Launcher
-    knows, and has their stages in. One made anew by its program takes the place of the one lowered before. -> {name now: before}."""
+    knows, and has their stages in. One made anew by its program takes the place of the one lowered before; two mods' of one name stay
+    two. The app's record of a mod says its new name, so REMOVE takes it out. -> {name now: before}."""
     names, done = lowered(), {}
     for stem in over_ours(game, found):
         d, was = os.path.split(stem)
         for n in range(UNDER, UNDER - 50, -1):
             now = re.sub(r'_\d+_P$', '_%d_P' % n, was)
-            if names.get(now.lower()) == was or not any(os.path.exists(os.path.join(d, now + '.' + x)) for x in EXTS):
+            if not any(os.path.exists(os.path.join(d, now + '.' + x)) for x in EXTS) or \
+                    names.get(now.lower()) == was and not _owner(game, now) and not _owner(game, was):
                 break
         else:
             continue
@@ -350,6 +362,12 @@ def lower(game, found):
                 if os.path.isfile(stem + '.' + x):
                     os.replace(stem + '.' + x, os.path.join(d, now + '.' + x))
                     moved.append(x)
+            own = _owner(game, was)
+            if own:
+                recs, save, k = own
+                files = recs[k]['files']
+                recs[k]['files'] = [now + n[len(was):] if str(n).rsplit('.', 1)[0].lower() == was.lower() else n for n in files]
+                save(game, recs)
         except OSError:                                  # (held by another program: as it was)
             for x in reversed(moved):
                 try:

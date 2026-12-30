@@ -923,7 +923,6 @@ class Built(unittest.TestCase):
         self.assertEqual(sl.lowered(), {})
 
     def test_whose_lists_are_put_under_ours(self):
-        from acr_daily import addmod
         self.only('zz_acrxs_registry_P')
         self.put(self.mods, 'pakchunk99-Tables_Stagegen_9999_P', index(TRACKS))
         self.launcher(TRACKS, n=1000)
@@ -932,9 +931,44 @@ class Built(unittest.TestCase):
         stem = self.other_tool()
         found = sl.carriers(self.game)
         self.assertEqual([os.path.basename(s) for s in sl.over_ours(self.game, found)], [stem])
-        with mock.patch.object(addmod, 'added', return_value={'x': {'name': 'X', 'files': [stem + '.utoc']}}):
-            self.assertEqual(sl.over_ours(self.game, found), [], "nor a mod's MY MODS put in")
         self.assertEqual(sl.lower(self.game, found), {'zz_acrb_registry_996_P': stem})
+
+    def test_the_lists_the_drivers_mods_bring(self):
+        # (30 Dec 2026, in the game: 4 Puertas' worldlaps_menu_999_P, level with ours, won, and Rally Poland was gone. The Cévennes stages
+        # on /mods bring ACR Builder's zz_acrb_registry_9999_P)
+        from acr_daily import addmod, community
+        self.only('zz_acrxs_registry_P')
+
+        def mod(ident, stem, stage):
+            self.put(self.mods, stem, index(TRACKS, LEVELS))
+            self.level(stage)
+            self.rows_of[ident] = [row('Wales', 'W'), {'Name': stage, 'Value': [{'Name': 'Level', 'Value': {'AssetPath': {
+                'PackageName': '/Game/Levels/' + stage, 'AssetName': stage}}}]}]
+            return {'files': [stem + '.' + x for x in ('pak', 'ucas', 'utoc')], 'version': '1', 'mod': True, 'about': {}}
+        self.rows_of = {}
+        one = {'mod-6': mod('mod-6', 'zz_acrb_registry_9999_P', 'CevennesA')}
+        community._save_installed(self.game, one)
+        self.assertTrue(sl.stale(self.game) or sl.needed(self.game))
+        self.assertEqual(sl.lower(self.game, sl.carriers(self.game)), {'zz_acrb_registry_997_P': 'zz_acrb_registry_9999_P'})
+        self.assertEqual(sorted(community.installed(self.game)['mod-6']['files']), ['zz_acrb_registry_997_P.' + x for x in ('pak', 'ucas', 'utoc')])
+        # another mod with a list of the same name: both stay, each its own mod's
+        two = dict(community.installed(self.game), **{'mod-7': mod('mod-7', 'zz_acrb_registry_9999_P', 'CevennesB'),
+                                                      'mod-8': mod('mod-8', 'worldlaps_menu_999_P', 'Puertas')})
+        community._save_installed(self.game, two)
+        sl.lower(self.game, sl.carriers(self.game))
+        got = {k: {n.rsplit('.', 1)[0] for n in r['files']} for k, r in community.installed(self.game).items()}
+        self.assertEqual(got, {'mod-6': {'zz_acrb_registry_997_P'}, 'mod-7': {'zz_acrb_registry_996_P'}, 'mod-8': {'worldlaps_menu_997_P'}})
+        self.assertEqual(sl.over_ours(self.game, sl.carriers(self.game)), [])
+        for k, r in community.installed(self.game).items():
+            self.assertTrue(all(os.path.isfile(os.path.join(self.mods, n)) for n in r['files']), k)
+        # REMOVE takes out its own, and one put in from MY MODS is known by its new name too
+        community.uninstall(self.game, 'mod-7')
+        self.assertFalse(os.path.exists(os.path.join(self.mods, 'zz_acrb_registry_996_P.utoc')))
+        self.assertTrue(os.path.exists(os.path.join(self.mods, 'zz_acrb_registry_997_P.utoc')))
+        self.put(self.mods, 'zz_acrb_registry_9999_P', index(TRACKS, LEVELS))
+        addmod._save(self.game, {'mine': {'name': 'Mine', 'files': ['zz_acrb_registry_9999_P.utoc']}})
+        sl.lower(self.game, sl.carriers(self.game))
+        self.assertEqual(addmod.added(self.game)['mine']['files'], ['zz_acrb_registry_996_P.utoc'])
 
     def test_a_sets_own_row_stays_over_acr_launchers_copy(self):
         names = ['DT_TracksLocations', 'Coast']

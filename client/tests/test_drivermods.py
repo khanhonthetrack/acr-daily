@@ -4,7 +4,9 @@ its stages in the Rally Weekend (stagelist.is_open); one no longer on the site s
 import http.server
 import json
 import os
+import shutil
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -86,6 +88,24 @@ class InAndOut(Mod):
         far = [f for _s, f in said]
         self.assertEqual((far, far[0], far[-2], far[-1]), (sorted(far), 0.0, dm.UNPACKED, 1.0))
         self.assertGreater(len(set(far)), 4)
+
+    def test_a_zip_packed_the_windows_way(self):
+        # (Windows' own packs more than 2 GB as Deflate64, which Python's doesn't read: Careggine, 30 Dec 2026)
+        from acr_daily import addmod, liveries
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        p, to, ran = os.path.join(d, 'big.zip'), os.path.join(d, 'to'), []
+        os.makedirs(to)
+        with zipfile.ZipFile(p, 'w') as z:
+            z.writestr('a_P.pak', b'x')
+        with mock.patch.object(zipfile.ZipFile, 'open', side_effect=NotImplementedError('That compression method is not supported')), \
+                mock.patch.object(liveries, 'seven_zip', return_value='7z.exe'), mock.patch.object(liveries, 'tar_exe', return_value=None):
+            with mock.patch.object(addmod, '_run', side_effect=lambda cmd, *_a: ran.append(cmd[0]) or (0, '')):
+                addmod._unpack(p, to)
+            self.assertEqual(ran, ['7z.exe'])
+            with mock.patch.object(addmod, '_run', return_value=(2, 'x')), self.assertRaises(addmod.AddError) as e:
+                addmod._unpack(p, to)
+            self.assertIn('not supported', str(e.exception))
 
     def test_cancelled_while_it_is_unpacked(self):
         """CANCEL stops it, the version in the game stays; INSTALL pressed again waits for that one to stop, then goes in."""

@@ -89,6 +89,7 @@ def _unpack(archive, dest, tell=None, stop=None):
         raise AddError(_("%s isn't a mod ACR Daily can read: drop a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files.")
                        % os.path.basename(archive))
     free = shutil.disk_usage(dest).free
+    odd = ''
     if kind == 'zip':
         try:
             with zipfile.ZipFile(archive) as z:
@@ -109,9 +110,13 @@ def _unpack(archive, dest, tell=None, stop=None):
                             out.write(b)
                             done += len(b)
                             tell(min(1.0, done / need))
-        except (zipfile.BadZipFile, RuntimeError, NotImplementedError, OSError, community.CommunityError) as e:
+            return
+        except NotImplementedError as e:                 # (packed another way, Windows' own over 2 GB: Deflate64. 7-Zip reads it)
+            odd = str(e)
+        except (zipfile.BadZipFile, RuntimeError, OSError, community.CommunityError) as e:
             raise AddError(_("Couldn't unpack %s: %s") % (os.path.basename(archive), e))
-        return
+        shutil.rmtree(dest, ignore_errors=True)          # (what it began: the next one starts from nothing)
+        os.makedirs(dest, exist_ok=True)
     if (modhealth._size(archive) or 0) * 3 > free:
         raise AddError(_('Not enough space on the drive of the game: it needs %s.') % community.size_text((modhealth._size(archive) or 0) * 3))
     seven, tar, said = liveries.seven_zip(), liveries.tar_exe(), ''
@@ -129,7 +134,7 @@ def _unpack(archive, dest, tell=None, stop=None):
         for n in os.listdir(dest):                       # (what it left: the next one starts from nothing)
             p = os.path.join(dest, n)
             shutil.rmtree(p, True) if os.path.isdir(p) else community._rm(p)
-    raise AddError(_("Couldn't unpack %s: %s") % (os.path.basename(archive), said or '?'))
+    raise AddError(_("Couldn't unpack %s: %s") % (os.path.basename(archive), odd or said or '?'))
 
 
 PERCENT = re.compile(rb'(\d{1,3})%')
