@@ -59,6 +59,7 @@ import { dataUrlBytes, directUrl, hostOf, HOSTS as LIVERY_HOSTS } from './liveri
 import { stageParts } from './conditions.js';
 import { t } from './i18n.js';
 import { checkEarth, thinLine } from './modmap.js';
+import { asNew, ENTRY_APP, needsNewApp, tidy, twinOf, verdict } from './modcheck.js';
 import { itemOfTrack, MOD_CLASS, modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
 import { cleanFiles, learn } from './modprints.js';
 import { adminClaims, claim, dropUploads, filePath, filesHere, hosted, hostedFile, NOT_YET, startUpload, UPLOAD_RE, uploadRefused, uploadStep } from './modhost.js';
@@ -167,7 +168,7 @@ export function checkMod(b) {
       if (OWN_STAGES.has(s.stageId.toLowerCase())) return { error: `${s.stageId} is a stage of the game or of a track ACR Daily has already` };
     }
     if (new Set(list.map((s) => s.stageId.toLowerCase())).size < list.length) return { error: 'two stages with the same id' };
-    v.stages = list;
+    v.stages = tidy(list, b.entry);                      // (entry: whether the game would list them, src/modcheck.js)
   }
   if (kind === 'car') {                                  // (its id and its name in the telemetry: from its sender's run)
     const c = b.car && typeof b.car === 'object' ? b.car : {};
@@ -239,7 +240,7 @@ export function itemOf(r, f = fieldsOf(r)) {
   return {
     id, kind: f.kind, name: f.title, subtitle: [f.author, f.location, f.surface && f.surface.toLowerCase()].filter(Boolean).join(' · '),
     description: f.description || '', author: f.author, location: f.location, surface: f.surface, stages: f.stages,
-    image: r.shot_v ? `/api/mods/${r.id}/shot?v=${r.shot_v}` : null, group: id, minApp: MODS_APP, ...(f.access === 'members' ? { members: true } : {}),
+    image: r.shot_v ? `/api/mods/${r.id}/shot?v=${r.shot_v}` : null, group: id, minApp: needsNewApp(f.stages) ? ENTRY_APP : MODS_APP, ...(f.access === 'members' ? { members: true } : {}),
     // (its author's own page: where it is from, and where the browser gets it, unless the file is kept here)
     support: f.link ? { name: HOSTS[host] || host, url: f.link } : null, page: f.link,
     package: { version: f.version, ...(f.build ? { acrBuild: f.build } : {}), mod: true, files: [],
@@ -650,6 +651,10 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
       // (the app tells versions apart by their number alone: another file under the same one would never reach anyone)
       if (row.sha256 !== v.sha256 && row.version === v.version && row.published) return err('a new file needs a new version number', 422);
       const up = row.status === 'published', runs = (await runsOf(env, [id]))[id] || [];
+      if (v.kind === 'track' && !b.entry) {                // (its words changed, the file not looked at again: what was known of it stays)
+        const was = [parse(row.next), fieldsOf(row)].find((x) => x && x.sha256 === v.sha256), e = was && (was.stages || []).map((s) => s.entry).find(Boolean);
+        if (e) v.stages = tidy(v.stages, e);
+      }
       const drive = toDrive(asDriven(v, runs, row.published ? parse(row.car) : null), runs), status = drive.ready ? 'pending' : 'testing';
       await env.DB.batch([
         up ? env.DB.prepare('UPDATE mods SET next = ?, next_ready = ?, note = NULL, updated = ? WHERE id = ?').bind(JSON.stringify(v), drive.ready ? 1 : 0, now, id)
@@ -771,6 +776,8 @@ async function adminMods(req, env, path, url, now, { json, err }) {
       WHERE ${where} ORDER BY m.updated ${which === 'pending' ? 'ASC' : 'DESC'} LIMIT 200`).bind(...(where.includes('?1') ? [which] : [])).all();
     const flags = await env.DB.prepare('SELECT mod_id, reason, COUNT(*) AS n FROM mod_flags GROUP BY mod_id, reason').all();
     const said = await env.DB.prepare(`SELECT f.mod_id, f.reason, f.note, f.steam_id, p.name FROM mod_flags f LEFT JOIN players p ON p.steam_id = f.steam_id WHERE f.note IS NOT NULL ORDER BY f.created DESC LIMIT 200`).all();
+    const known = catalog('', { app: '99' }).categories.filter((c) => ITEM_CATS.includes(c.id)).flatMap((c) => c.items);
+    const twin = (r, v) => twinOf(v.title, known.filter((it) => it.id !== itemId(r.id)).map((it) => it.name));
     const runs = await runsOf(env, results.map((r) => r.id)), file = (x) => (x.upload ? filePath(x.upload, x.file_name) : null);
     return json({ build: GAME_BUILD, storage: await hosted(env), mods: results.map((r) => { const n = parse(r.next), v = n || fieldsOf(r); return { ...modOut(r, url.origin),
       status: r.status, note: r.note || '', events: !!r.events, flags: r.flags,
@@ -778,7 +785,7 @@ async function adminMods(req, env, path, url, now, { json, err }) {
       said: said.results.filter((f) => f.mod_id === r.id).map((f) => ({ reason: f.reason, text: f.note, by: { steamId: f.steam_id, name: f.name } })),
       shot: `/api/admin/mods/${r.id}/shot`,
       // (its sender's runs with the version to look at: the waiting one when there is one)
-      drive: toDrive(v, runs[r.id]), runs: runsWith(v, runs[r.id]).map((x) => ({ stageId: x.stage || null, name: ((v.stages || []).find((s) => low(s.stageId) === low(x.stage)) || {}).name || null,
+      drive: toDrive(v, runs[r.id]), check: verdict(v, toDrive(v, runs[r.id]), twin(r, v)), runs: runsWith(v, runs[r.id]).map((x) => ({ stageId: x.stage || null, name: ((v.stages || []).find((s) => low(s.stageId) === low(x.stage)) || {}).name || null,
         track: x.track, car: x.car, carId: x.car_id, length: Math.round(x.length), clockMs: x.clock_ms, at: x.created })),
       // (the version waiting: what changes, field by field)
       next: n && { ...n, direct: !!(n.upload || fileUrl(n.link)), fileAt: file(n), shot: `/api/admin/mods/${r.id}/shot?waiting=1` } }; }) });
@@ -839,6 +846,7 @@ async function adminMods(req, env, path, url, now, { json, err }) {
   }
   // (somebody drove the car while a new version waited: what the game calls it stays)
   if (v.kind === 'car' && !v.car.id && (parse(row.car) || {}).id) v.car = parse(row.car);
+  if (v.kind === 'track' && to === 'published' && !row.published) v.stages = asNew(v.stages);
   // another file for what is open already: only once its sender has driven it (toDrive), admin or not
   const drive = toDrive(v, (await runsOf(env, [id]))[id]);
   if (action === 'set' && ['testing', 'pending'].includes(to)) to = drive.ready ? 'pending' : 'testing';     // (a stage taken off its list, or added)

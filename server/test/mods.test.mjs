@@ -12,6 +12,7 @@ import { clearMods, eventModCars, modCar, modOfStage, MODS_APP, stageLike } from
 import { modFileJs, TC_OWN, TC_TAKEN } from '../src/modfile.js';
 import { modsPage } from '../src/modspage.js';
 import { modSendPage } from '../src/modsendpage.js';
+import { tidy } from '../src/modcheck.js';
 import { checkEarth, placeJs, thinLine } from '../src/modmap.js';
 import { EARTH, earthJs } from '../src/earth.js';
 import { labMapPage } from '../src/labmap.js';
@@ -90,7 +91,7 @@ test('what is in it: the stages by their pace notes, a car, a .tcacr, not a mod 
   const notes = Buffer.from('xx/Game/DT_PacenoteHillRoadForward\0..DT_PacenoteHillRoadReverse\0..DT_PacenoteHillRoadForward\0');
   for (const store of [false, true]) {
     const i = await F.lookInside(file('H.zip', zip([['Mod/HillRoad_P.utoc', notes], ['Mod/HillRoad_P.ucas', 'c'], ['Mod/HillRoad_P.pak', 'p'], ['readme.txt', 'hi']], { store })));
-    assert.deepEqual(i, { read: true, game: true, stages: [{ stageId: 'HillRoadForward', name: '' }, { stageId: 'HillRoadReverse', name: '' }], kind: 'track', twice: false });
+    assert.deepEqual(i, { read: true, game: true, stages: [{ stageId: 'HillRoadForward', name: '' }, { stageId: 'HillRoadReverse', name: '' }], kind: 'track', twice: false, packed: false, entry: 'none' });
   }
   const cars = Buffer.concat([Buffer.from('....'), Buffer.from('299ea20659695f3600000001', 'hex'), Buffer.from('....')]);
   assert.equal((await F.lookInside(file('C.zip', zip([['C_P.utoc', cars], ['C_P.ucas', 'c'], ['C_P.pak', 'p']])))).kind, 'car');
@@ -98,6 +99,21 @@ test('what is in it: the stages by their pace notes, a car, a .tcacr, not a mod 
   assert.equal((await F.lookInside(file('R.zip', zip([['readme.txt', 'hi']])))).game, false);
   assert.equal((await F.lookInside(file('N.zip', Buffer.from('not a zip at all, long enough to look for one')))).game, false);
   assert.equal((await F.lookInside(file('S.7z', Buffer.from('7z')))).read, false);
+  // an ACR Builder stage: FullForward, and its entry the app's; with the tool's list in it, that list's
+  const acrb = Buffer.from('xx DT_PacenoteAcrbSanMiguelLuintra..'), listed = Buffer.concat([Buffer.from('..'), Buffer.from('98a3c36f5f19023e00000001', 'hex')]);
+  const one = await F.lookInside(file('L.zip', zip([['acrb_s_acrbsanmiguelluintra_P.utoc', acrb], ['acrb_s_acrbsanmiguelluintra_P.ucas', 'c']])));
+  assert.deepEqual([one.stages[0].stageId, one.entry, one.packed], ['AcrbSanMiguelLuintraFullForward', 'app', false]);
+  const rev = await F.lookInside(file('O.zip', zip([['acrb_s_o_P.utoc', 'DT_PacenoteAcrbOlympusRallyReverse.'], ['acrb_s_o_P.ucas', 'c']])));
+  assert.deepEqual([rev.stages[0].stageId, tidy([{ stageId: 'AcrbOlympusRallyReverse' }])[0].stageId], ['AcrbOlympusRallyReverseFullForward', 'AcrbOlympusRallyReverseFullForward'], 'its name, no direction');
+  const two = await F.lookInside(file('L.zip', zip([['acrb_s_x_P.utoc', acrb], ['zz_acrb_registry_9999_P.utoc', listed], ['zz_acrb_registry_9999_P.ucas', '..AcrbSanMiguelLuintraFullForward..']])));
+  assert.deepEqual([two.stages[0].stageId, two.entry], ['AcrbSanMiguelLuintraFullForward', 'list']);
+  // worldlaps: its list says WLU_4PuertasForward, its pace notes WL_WLU_4Puertas (the game reports the list's: 30 Dec 2026)
+  const wl = await F.lookInside(file('4.zip', zip([['w/worldlaps_u_4puertas_P.utoc', 'DT_PacenoteWL_WLU_4Puertas.'], ['w/worldlaps_menu_999_P.utoc', listed], ['w/worldlaps_menu_999_P.ucas', '..WLU_4PuertasForwardWLU_TeldeForward..']])));
+  assert.deepEqual([wl.stages[0].stageId, wl.entry], ['WLU_4PuertasForward', 'list']);
+  // Windows' own packing over 2 GB (Deflate64)
+  const z = zip([['A_P.utoc', acrb], ['A_P.ucas', 'c']], { store: true }), at = z.indexOf(Buffer.from([0x50, 0x4b, 1, 2]));
+  z.writeUInt16LE(9, at + 10);
+  assert.equal((await F.lookInside(file('D.zip', z))).packed, true);
   // the id the app gives a .tcacr's stage (client tcstage.stage_id's own answers)
   const json = '{"schema": "acrxs/stage-ir", "name": "Hill Road"}';
   const t = await F.lookInside(file('H.tcacr', zip([['stage/stage.json', json]])));
@@ -105,10 +121,10 @@ test('what is in it: the stages by their pace notes, a car, a .tcacr, not a mod 
   assert.equal(F.tcId(SHA('a')), 'AcrXsPo20xca978112');
   assert.equal(F.tcId(SHA('hello')), 'AcrXsYk41x2cf24dba');
   assert.deepEqual([TC_TAKEN, Object.keys(TC_OWN).length], [['Ln', 'Pt', 'Th', 'Uz'], 7]);
-  // pace notes named without the direction (the Cévennes, 27 Dec 2026): the id from the mod's own stage list, else as they are
+  // pace notes named without the direction (the Cévennes, 27 Dec 2026): the id from the mod's own stage list, else FullForward, ACR Builder's one way
   const bare = (list) => F.lookInside(file('C.zip', zip([['acrb_s_x_P.utoc', 'x DT_PacenoteAcrbSumene\0'], ['zz_acrb_registry_9999_P.ucas', list]])));
   assert.deepEqual((await bare('AcrbSumeneFullForwardAcrbSumene')).stages.map((s) => s.stageId), ['AcrbSumeneFullForward']);
-  assert.deepEqual((await bare('AcrbSumene')).stages.map((s) => s.stageId), ['AcrbSumene']);
+  assert.deepEqual((await bare('AcrbSumene')).stages.map((s) => s.stageId), ['AcrbSumeneFullForward']);
 });
 
 // ------------------------------------------------------------------ the API, through the router
@@ -376,6 +392,34 @@ test('up, its stages are in online events at once; DRIVE asks for the mod', asyn
     ['Hill Road', { link: null, description: null, status: 'removed' }]);
 });
 
+test('what is told of a waiting mod by itself: OK, not OK, or needs a try, and why', async () => {
+  const { call } = setup();
+  const send = async (o, me = 1) => (await call('/api/mods', { me, body: { ...TRACK, ...o } })).data.id;
+  const acrb = [{ stageId: 'AcrbSanMiguelLuintra', name: 'San Miguel' }];
+  const id = await send({ title: 'San Miguel', stages: acrb, entry: 'app' });
+  const look = async (n) => (await call('/api/admin/mods?status=all', { admin: true })).data.mods.find((m) => m.id === n);
+  let m = await look(id);
+  assert.deepEqual([m.stages[0].stageId, m.check.say], ['AcrbSanMiguelLuintraFullForward', 'try'], 'as the game has it; not driven yet');
+  // its sender's own clean run with that very file: all of it is known
+  const done = await call(`/api/mods/${id}/run`, { me: 1, body: run({ sha256: FILE.sha256, stageId: 'AcrbSanMiguelLuintraFullForward', track: 'San Miguel San Miguel' }) });
+  assert.equal(done.status, 200, JSON.stringify(done.data));
+  m = await look(id);
+  assert.deepEqual([m.check.say, m.check.why.map((w) => w.ok)], ['ok', [true, true]]);
+  assert.equal((await up(call, id)).data.status, 'published');
+  assert.deepEqual([(await inApp(call, '0.2.37')).length, (await inApp(call, '0.2.38')).length], [0, 1], 'an app that cannot make its entry is not told of it');
+  // nobody would see it in the game
+  const bad = await send({ title: 'No List', stages: [{ stageId: 'SomeRoadForward', name: 'Some Road' }], entry: 'none', file: { ...FILE, sha256: 'b'.repeat(64) } });
+  assert.deepEqual([(await look(bad)).check.say, (await look(bad)).check.why[0].ok], ['no', false]);
+  // one the site has already, by its name
+  const twin = await send({ title: 'ACRP Czarna Gora v0.5', stages: [{ stageId: 'AcrXsOo82xdfbfe1feFullForward', name: 'Czarna Gora' }], entry: 'list', file: { ...FILE, sha256: 'c'.repeat(64) } });
+  assert.match((await look(twin)).check.why.at(-1).text, /same as Czarna Góra/);
+  // sent before this: an ACR Builder stage never up before is the app's to list
+  const old = await send({ title: 'Old One', stages: [{ stageId: 'AcrbOldOne', name: 'Old One' }], file: { ...FILE, sha256: 'd'.repeat(64) } }, 2);
+  assert.equal((await look(old)).check.say, 'try');
+  assert.equal((await up(call, old)).data.status, 'published');
+  assert.deepEqual((await inApp(call, '0.2.38')).map((x) => x.stages[0].entry), ['app', 'app']);
+});
+
 test('up without a run: in DOWNLOADS, in no event; the first clean run of anybody opens a stage, everywhere', async () => {
   const { db, call } = setup();
   // (its card spells the first one without its direction)
@@ -384,7 +428,7 @@ test('up without a run: in DOWNLOADS, in no event; the first clean run of anybod
   const go = (me, o) => call('/api/routes/contribute', { me, body: run(o) });
   assert.equal((await go(3, { stageId: 'AcrbHillRoadFullForward' })).status, 422, 'not before it is up');
   assert.equal((await up(call, id)).data.status, 'published');
-  assert.deepEqual([(await inApp(call)).length, (await call('/api/mods')).data.mods[0].rally, await places()], [1, false, []]);
+  assert.deepEqual([(await inApp(call, '0.2.38')).length, (await call('/api/mods')).data.mods[0].rally, await places()], [1, false, []]);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM routes').get().n, 0);
 
   db.prepare("INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES ('Taken Name', ?, 6000, 0, 'WelesS4HafrenSouthFullForward', 'x')").run(JSON.stringify(road(9)));
@@ -396,7 +440,7 @@ test('up without a run: in DOWNLOADS, in no event; the first clean run of anybod
   const [m] = (await call('/api/mods')).data.mods;
   assert.deepEqual([m.rally, m.stages[0].stageId, m.stages[0].track, m.stages[0].line.length > 2, m.stages[1].track], [true, 'AcrbHillRoadFullForward', 'Hill Road: Full', true, undefined]);
   // (the app is told what the game calls it: the entry it makes for a stage whose package brings none says the same, client stageentry.py)
-  assert.deepEqual((await inApp(call))[0].stages.map((x) => [x.stageId, x.track]), [['AcrbHillRoadFullForward', 'Hill Road: Full'], [ID2, undefined]]);
+  assert.deepEqual((await inApp(call, '0.2.38'))[0].stages.map((x) => [x.stageId, x.track]), [['AcrbHillRoadFullForward', 'Hill Road: Full'], [ID2, undefined]]);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM pool WHERE track LIKE 'Hill Road%'").get().n, 0, 'never in the dailies');
   assert.equal((await go(2, { stageId: 'AcrbHillRoadFullForward' })).data.added, false, 'the first one is its route');
   assert.equal((await go(2, { stageId: ID2, track: 'Hill Road: Reverse', points: road(1) })).data.added, true);

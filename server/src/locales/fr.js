@@ -5298,4 +5298,7 @@ export default {
   "Back in: {0} min a stage": "Retour : {0} min par spéciale",
   "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "D'autres spéciales installées qui manquaient dans le jeu sont de retour : la liste d'un autre outil de mods ne remplace plus celle d'ACR Daily, et le jeu attend que la liste soit prête.",
   "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "La barre de progression ne reste plus à 99 % pendant des minutes. Une étape plus longue que d'habitude le dit, avec sa durée.",
+  "This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.": "Ce zip est compressé d'une façon que la plupart des programmes ne peuvent pas ouvrir. Windows le fait avec les gros fichiers. Refais-le avec 7-Zip, en .zip ou .7z, puis choisis-le ici.",
+  "Make the zip again first, as it says above.": "Refais d'abord le zip, comme indiqué ci-dessus.",
+  "Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.": "Les pilotes ne verraient pas cette spéciale dans le jeu : le fichier avec la liste des spéciales n'y est pas. Ajoute-le (souvent appelé registry ou menu) ou demande sur notre Discord.",
 };

@@ -5262,4 +5262,7 @@ export default {
   "Back in: {0} min a stage": "Visszatérés: {0} perc szakaszonként",
   "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "További telepített, de a játékból hiányzó pályák tértek vissza: egy másik modkezelő listája már nem váltja fel az ACR Dailyét, és a játék megvárja, amíg a lista elkészül.",
   "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "A folyamatjelző már nem áll percekig 99%-on. Ha egy lépés a szokásosnál tovább tart, kiírja, az idejével együtt.",
+  "This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.": "Ez a zip úgy van tömörítve, hogy a legtöbb program nem tudja megnyitni. A Windows nagy fájloknál csinál ilyet. Készítsd el újra a 7-Zippel, .zip vagy .7z formában, majd válaszd ki itt.",
+  "Make the zip again first, as it says above.": "Előbb készítsd el újra a zipet, ahogy fent olvasható.",
+  "Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.": "A versenyzők nem látnák ezt a szakaszt a játékban: hiányzik a szakaszlistát tartalmazó fájl. Add hozzá (gyakran registry vagy menu a neve), vagy kérdezz a Discordunkon.",
 };

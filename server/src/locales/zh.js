@@ -5262,4 +5262,7 @@ export default {
   "Back in: {0} min a stage": "重返：每赛段 {0} 分钟",
   "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "更多已安装却在游戏中缺失的赛道回来了：其他模组工具的列表不再取代 ACR Daily 的列表，游戏也会等到列表准备好再启动。",
   "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "进度条不再在 99% 停留数分钟。某一步比平时更久时，会显示出来并附上用时。",
+  "This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.": "这个 zip 的压缩方式大多数程序都打不开。Windows 压缩大文件时会这样。请用 7-Zip 重新打包成 .zip 或 .7z，然后在这里选择。",
+  "Make the zip again first, as it says above.": "请先按上面的说明重新打包 zip。",
+  "Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.": "车手在游戏中看不到这个赛段：缺少包含赛段列表的文件。请添加该文件（名称通常含 registry 或 menu），或在我们的 Discord 上询问。",
 };

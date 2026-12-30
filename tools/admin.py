@@ -310,6 +310,11 @@ def print_mod(m):
         ready = (m.get('drive') or {}).get('ready', True)
         print('      %s: %s, %s' % ('NEW VERSION WAITING' if ready else 'NEW VERSION, ITS SENDER STILL DRIVES IT', n['version'], here(n['fileAt']) if n.get('fileAt') else n['link']))
         print('      %s' % size({'name': n.get('file_name'), 'size': n.get('file_size'), 'sha256': n.get('sha256')}))
+    c = m.get('check') or {}
+    if c and (n or m['status'] in ('testing', 'pending')):
+        print('      %s' % {'ok': 'OK', 'no': 'NOT OK', 'try': 'NEEDS A TRY'}.get(c['say'], c['say']))
+        for w in c.get('why') or ():
+            print('        %s %s' % ({True: '+', False: 'x'}.get(w['ok'], '?'), w['text']))
     d = m.get('drive') or {}
     if d.get('total') and (n or m['status'] in ('testing', 'pending')):
         print('      driven by its sender: %d of %d%s' % (d['done'], d['total'], ', left: ' + ', '.join(d['left']) if d.get('left') else ''))

@@ -5298,4 +5298,7 @@ export default {
   "Back in: {0} min a stage": "Zurück dabei: {0} Min. pro Prüfung",
   "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "Weitere installierte Strecken, die im Spiel fehlten, sind zurück: Die Liste eines anderen Mod-Tools ersetzt die von ACR Daily nicht mehr, und das Spiel wartet, bis die Liste fertig ist.",
   "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "Der Fortschrittsbalken bleibt nicht mehr minutenlang bei 99 % stehen. Dauert ein Schritt länger als üblich, steht es da, mit seiner Zeit.",
+  "This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.": "Dieses ZIP ist so gepackt, dass die meisten Programme es nicht öffnen können. Windows macht das bei großen Dateien. Pack es mit 7-Zip neu, als .zip oder .7z, und wähle es dann hier aus.",
+  "Make the zip again first, as it says above.": "Pack das ZIP zuerst neu, wie oben beschrieben.",
+  "Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.": "Fahrer würden diese Strecke im Spiel nicht sehen: Die Datei mit der Streckenliste fehlt. Füge sie hinzu (oft heißt sie registry oder menu) oder frag in unserem Discord.",
 };

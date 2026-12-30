@@ -166,7 +166,7 @@ export function modSendPage(env) {
   function between(v,a,b){return v.length>=a&&v.length<=b}
   // what is still missing on this step, said at the field itself -> true: not on to the next one yet
   function wrong(S){
-    if(S==='file'){if(F0.busy)return err(${tq('Still reading your file, one moment.')});if(!F0.file)return err(${tq('Pick your file first.')})}
+    if(S==='file'){if(F0.busy)return err(${tq('Still reading your file, one moment.')});if(!F0.file)return err(${tq('Pick your file first.')});if(F0.packed)return err(${tq('Make the zip again first, as it says above.')})}
     if(S==='get'){var l=val('link');if(!l&&!hosted())return err(${tq('Add your download link.')},$('f-link'));if(l&&!/^https:\\/\\/[^\\s.]+\\.[^\\s]+$/i.test(l))return err(${tq("That link doesn't look right. It should start with https://")},$('f-link'))}
     if(S==='about'){if(!between(val('title'),2,${MOD.title[1]}))return err(${tq('Give it a name.')},$('f-title'));if(!between(val('author'),2,${MOD.author[1]}))return err(${tq('Who made it?')},$('f-author'));
       if(kind()==='track'){if(!between(val('location'),2,${MOD.location[1]}))return err(${tq('Which country or region is it in?')},$('f-location'));if(!val('surface'))return err(${tq('Choose the surface.')},$('f-surface'))}
@@ -186,7 +186,7 @@ export function modSendPage(env) {
     z.addEventListener('drop',function(e){e.preventDefault();var x=e.dataTransfer.files[0];if(x)f(x)})}
   function warn(s){$('f-warn').appendChild(el('p','warn',s))}
   function gotFile(sub){$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=F0.file?F0.file.name:'';$('got-s').textContent=sub}
-  function take(file){var me=++F0.pick;F0.file=F0.raw=null;F0.odd='';$('f-warn').innerHTML='';err('');$('f-is').hidden=true;
+  function take(file){var me=++F0.pick;F0.file=F0.raw=null;F0.odd='';F0.packed=false;F0.entry=null;$('f-warn').innerHTML='';err('');$('f-is').hidden=true;
     if(!/\\.(zip|7z|rar|tcacr)$/i.test(file.name)){$('dz-file').hidden=false;$('got').hidden=true;err(${tq("That kind of file won't work. It has to be a .zip, .7z, .rar or .tcacr.")});return}
     F0.busy=true;$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=file.name;$('got-s').textContent=${tq('Reading your file...')};var b=$('got-p');b.hidden=false;b.firstChild.style.width='0';
     var gone=function(){return me!==F0.pick},inside=lookInside(file);
@@ -199,6 +199,9 @@ export function modSendPage(env) {
   drop($('dz-file'),take);drop($('got'),take);
   function told(i){var n=i.stages.length;gotFile(size(F0.file.size)+(n?' · '+P(${tqp('{0} stage inside', '{0} stages inside')},n,n):''));err('');
     if(i.read&&!i.game)warn(${tq("We can't find anything for the game in there (.pak, .ucas, .utoc or .tcacr). Is it the right file?")});
+    F0.packed=!!i.packed;F0.entry=i.entry||null;
+    if(i.packed)warn(${tq("This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.")});
+    if(i.entry==='none')warn(${tq("Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.")});
     if(i.twice)warn(${tq("The same file is in there more than once. If it's several versions, please share each one on its own.")});
     if(i.kind&&!F0.edit)setKind(i.kind);$('f-is').hidden=!!F0.edit;F0.read=i.read;
     if(n){var had={};stagesNow().forEach(function(s){had[s.stageId.toLowerCase()]=s.name});
@@ -268,7 +271,7 @@ export function modSendPage(env) {
     // (here already, and still the same file: only its words change)
     var kept=hosted()&&ed&&!ed.lost&&ed.edit.upload&&ed.edit.sha256===F0.file.sha256?ed.edit.upload:null;
     if(hosted()&&!kept&&!F0.raw){ONE=true;go('file');err(${tq('Pick your file once more so we can upload it.')});return}
-    if(k==='track'){body.location=val('location');body.surface=val('surface');body.stages=stagesNow()}
+    if(k==='track'){body.location=val('location');body.surface=val('surface');body.stages=stagesNow();if(F0.entry)body.entry=F0.entry}
     if(F0.shot)body.shot=F0.shot;err('');locked(true);
     (hosted()&&!kept?sendFile(body):Promise.resolve(kept)).then(function(up){body.upload=up;return api('/api/mods'+(ed?'/'+ed.id:''),body)}).then(function(j){remember('acr-mod-author',body.author);sent(j.drive,k)},function(e){locked(false);err(e.message)})}
   function sent(d,k){F0.up=false;F0.sent=true;$('wz').hidden=$('sub').hidden=true;$('done').hidden=false;var l=$('done-l');l.innerHTML='';

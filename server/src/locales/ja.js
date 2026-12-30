@@ -5262,4 +5262,7 @@ export default {
   "Back in: {0} min a stage": "復帰：1ステージ {0} 分",
   "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "インストール済みなのにゲームに出なかったコースが、さらに表示されるようになりました。別の MOD ツールの一覧が ACR Daily の一覧を置き換えなくなり、ゲームは一覧の準備ができるまで待ちます。",
   "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "進行状況バーが 99% のまま何分も止まらなくなりました。いつもより長くかかる作業は、経過時間とともに表示されます。",
+  "This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.": "この zip は、ほとんどのプログラムで開けない方法で圧縮されています。Windows は大きなファイルでこの方法を使います。7-Zip で .zip か .7z として作り直してから、ここで選んでください。",
+  "Make the zip again first, as it says above.": "まず、上の説明のとおりに zip を作り直してください。",
+  "Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.": "このステージはゲームに表示されません。ステージ一覧のファイルが入っていないためです。追加するか（registry や menu という名前が多いです）、Discord で質問してください。",
 };

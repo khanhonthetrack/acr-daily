@@ -449,6 +449,8 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
   (m.said||[]).forEach(function(s){var l=el('div','body',(MODWHY[s.reason]||s.reason)+', says ');l.appendChild(drv(s.by));l.appendChild(document.createTextNode(': '+s.text));it.appendChild(l)});
   modBody(it,modFacts(m));if(m.note)it.appendChild(el('div','body','Said to the sender: '+m.note));
   if(next&&kind==='pending'){it.appendChild(el('h3',null,'The new version waiting'));var im2=el('img');im2.alt='';im2.style.cssText=img.style.cssText;shot(im2,m.next.shot);im2.onerror=function(){im2.remove()};it.appendChild(im2);modBody(it,next,modFacts(m))}
+  if((kind==='pending'||kind==='testing')&&m.check){var ck=el('div','chips');ck.appendChild(el('span','chip'+(m.check.say==='no'?' rep':''),{ok:'OK',no:'NOT OK',try:'NEEDS A TRY'}[m.check.say]));it.appendChild(ck);
+    m.check.why.forEach(function(w){it.appendChild(el('div','body',(w.ok===true?'✓ ':w.ok===false?'✗ ':'? ')+w.text))})}
   if(kind==='pending'||kind==='testing')modRuns(it,m,p,kind);
   var acts=el('div','acts'),why=function(q){return prompt(q+' (the sender sees it)','')};
   if(kind==='pending')add(acts,button(next?'Publish the new version':'Publish','go',function(b){var v=next||m;

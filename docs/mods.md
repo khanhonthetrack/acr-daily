@@ -27,6 +27,10 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
    loads and, for a stage, that its ids are right. The admin downloads it from its link like anyone would, tries it in
    the game, and publishes it or turns it down with a note. The sender is told in their inbox. *Check a download* on that tab (or
    `admin.py mod 12 publish --file mod.zip`) says whether the file you downloaded is the one the sender picked.
+   **Most of the check is done by itself** (30 December 2026, `server/src/modcheck.js`). Beside each one stands OK, NOT OK or NEEDS A TRY, with why:
+   the sender's browser has looked into the file (its ids as the game has them; whether the game would list the stages; a zip Windows packed as Deflate64,
+   which few programs open, isn't taken), and the sender's own clean run with that very file shows that it installs, loads, can be finished, and what its id is.
+   OK is all of that; NEEDS A TRY is mostly one its sender hasn't driven. It may also say that the site seems to have the same stage already, by its name.
 4. **In the app.** Published, it's in DOWNLOADS under TRACKS or CARS, after ACR
    Daily's own items: installed ones first, then the best rated. INSTALL ALL leaves them out: they're picked one by one.
 5. **Rating it.** 1 to 5 stars, with a click on them in DOWNLOADS or on the site, where a few words can go with them; not your own. "Report a problem" says the link

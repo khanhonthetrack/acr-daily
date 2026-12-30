@@ -5298,4 +5298,7 @@ export default {
   "Back in: {0} min a stage": "Rientro: {0} min a prova",
   "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "Tornano altre prove installate che mancavano nel gioco: la lista di un altro strumento per mod non sostituisce più quella di ACR Daily, e il gioco aspetta che la lista sia pronta.",
   "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "La barra di avanzamento non resta più ferma per minuti al 99%. Se un passaggio dura più del solito, lo dice, con il suo tempo.",
+  "This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.": "Questo zip è compresso in un modo che la maggior parte dei programmi non riesce ad aprire. Windows lo fa con i file grandi. Rifallo con 7-Zip, come .zip o .7z, poi sceglilo qui.",
+  "Make the zip again first, as it says above.": "Prima rifai lo zip, come indicato sopra.",
+  "Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.": "I piloti non vedrebbero questa prova nel gioco: manca il file con la lista delle prove. Aggiungilo (spesso si chiama registry o menu) o chiedi sul nostro Discord.",
 };

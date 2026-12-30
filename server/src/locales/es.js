@@ -5298,4 +5298,7 @@ export default {
   "Back in: {0} min a stage": "De vuelta: {0} min por tramo",
   "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "Vuelven más tramos instalados que faltaban en el juego: la lista de otra herramienta de mods ya no sustituye a la de ACR Daily, y el juego espera a que la lista esté lista.",
   "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "La barra de progreso ya no se queda minutos en el 99 %. Si un paso tarda más de lo normal, lo indica, con su tiempo.",
+  "This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.": "Este zip está comprimido de una forma que la mayoría de los programas no pueden abrir. Windows lo hace con archivos grandes. Hazlo de nuevo con 7-Zip, como .zip o .7z, y elígelo aquí.",
+  "Make the zip again first, as it says above.": "Primero vuelve a hacer el zip, como se indica arriba.",
+  "Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.": "Los pilotos no verían este tramo en el juego: falta el archivo con la lista de tramos. Añádelo (suele llamarse registry o menu) o pregunta en nuestro Discord.",
 };

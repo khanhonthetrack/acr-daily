@@ -1,6 +1,6 @@
 // What the mods form (/mods, src/modspage.js) reads of a mod's file, in the sender's own browser: nothing of it is
 // uploaded. Its size and SHA-256 (what the app checks the others' downloads against), and what is inside: that it is a
-// mod for the game at all, whether it is a stage or a car, and its stages' ids.
+// mod for the game at all, whether it is a stage or a car, its stages' ids, and whether the game would list them (src/modcheck.js).
 //
 // The SHA-256 is made here piece by piece: the browser's own (crypto.subtle) takes the whole file in memory, and a stage
 // is often 1 to 4 GB. Of a .zip only its list and its small index files (.utoc) are read; a .7z or .rar can't be looked
@@ -75,28 +75,38 @@ export const MODFILE_JS = String.raw`
       if(TC_TAKEN.indexOf(code)<0&&(!own||own===d8))return 'AcrXs'+code+('0'+Math.floor(n/676)%100).slice(-2)+'x'+d8}}
 
   // what is inside: {read (false: a .7z or .rar, not looked into), game (it holds the game's files), stages: [ids],
-  // kind: 'track' | 'car' | null, twice (the same file in it more than once: versions to choose from)}
-  function lookInside(file){var none={read:false,game:true,stages:[],kind:null,twice:false};
+  // kind: 'track' | 'car' | null, twice (the same file in it more than once: versions to choose from), packed (in a way few programs
+  // open: Windows' own over 2 GB, Deflate64), entry: 'list' | 'app' | 'none' | null (src/modcheck.js)}
+  function lookInside(file){var none={read:false,game:true,stages:[],kind:null,twice:false,packed:false,entry:null};
     if(/\.(7z|rar)$/i.test(file.name))return Promise.resolve(none);
-    return zipList(file).then(function(list){if(!list)return {read:true,game:false,stages:[],kind:null,twice:false};
-      var out={read:true,game:false,stages:[],kind:null,twice:false},seen={},json=list.filter(function(e){return e.name==='stage/stage.json'})[0];
+    return zipList(file).then(function(list){if(!list)return {read:true,game:false,stages:[],kind:null,twice:false,packed:false,entry:null};
+      var out={read:true,game:false,stages:[],kind:null,twice:false,packed:false,entry:null},lists=0,seen={},json=list.filter(function(e){return e.name==='stage/stage.json'})[0];
       if(json)return zipRead(file,json).then(function(b){var h=sha256();h.update(b);var j={};try{j=JSON.parse(new TextDecoder().decode(b))}catch(e){}
-        return {read:true,game:j.schema==='acrxs/stage-ir',stages:[{stageId:tcId(h.hex())+'FullForward',name:String(j.name||'')}],kind:'track',twice:false}});
+        return {read:true,game:j.schema==='acrxs/stage-ir',stages:[{stageId:tcId(h.hex())+'FullForward',name:String(j.name||'')}],kind:'track',twice:false,packed:false,entry:'list'}});
       list.forEach(function(e){var n=e.name.split('/').pop().toLowerCase();if(!/\.(pak|ucas|utoc|tcacr)$/.test(n))return;
-        out.game=true;if(/\.tcacr$/.test(n))out.kind='track';if(seen[n])out.twice=true;seen[n]=1});
+        out.game=true;if(e.method!==0&&e.method!==8)out.packed=true;if(/\.tcacr$/.test(n))out.kind='track';if(seen[n])out.twice=true;seen[n]=1});
+      if(out.packed)return out;
       var todo=list.filter(function(e){return /\.utoc$/i.test(e.name)&&e.size<134217728});
       return todo.reduce(function(p,e){return p.then(function(){return zipRead(file,e)}).then(function(b){
         var re=/DT_Pacenote([A-Za-z0-9_]{3,60})/g,m,s=new TextDecoder('latin1').decode(b);
         while((m=re.exec(s)))if(!out.stages.some(function(x){return x.stageId===m[1]}))out.stages.push({stageId:m[1],name:''});
-        if(LIST_IDS.some(function(h){return holds(b,h)})||out.stages.length)out.kind='track';else if(!out.kind&&holds(b,CARS_ID))out.kind='car'},function(){})},
+        if(LIST_IDS.some(function(h){return holds(b,h)}))lists++;
+        if(lists||out.stages.length)out.kind='track';else if(!out.kind&&holds(b,CARS_ID))out.kind='car'},function(){})},
         Promise.resolve()).then(function(){
         // (pace notes named without the direction: what the mod's own stage list calls the stage, FullForward as a rule. Its rows' names are plain
         // in a small container; none there: as the notes have it, some stages end otherwise, ...Full, ...Nord)
-        var bare=out.stages.filter(function(x){return !/(forward|reverse)$/i.test(x.stageId)}),lists=list.filter(function(e){return /\.ucas$/i.test(e.name)&&e.size<16777216});
+        // (worldlaps' list has WLU_4PuertasForward, its pace notes WL_WLU_4Puertas: the end of it too. ACR Builder's are FullForward, list or no list)
+        var builder=out.stages.length&&out.stages.every(function(x){return /^Acrb[A-Z0-9]/.test(x.stageId)});if(out.stages.length)out.entry=lists?'list':builder?'app':'none';
+        // (Olympus Rally Reverse: the end of its name, no direction)
+        var open=function(id){return !(/^Acrb[A-Z0-9]/.test(id)?/Full(Forward|Reverse)$/:/(forward|reverse)$/i).test(id)};
+        var bare=out.stages.filter(function(x){return open(x.stageId)}),small=list.filter(function(e){return /\.ucas$/i.test(e.name)&&e.size<16777216});
         if(!bare.length)return out;
-        return lists.reduce(function(p,e){return p.then(function(){return zipRead(file,e)}).then(function(b){var s=new TextDecoder('latin1').decode(b);
-          bare.forEach(function(x){if(/(forward|reverse)$/i.test(x.stageId))return;
-            var d=['FullForward','FullReverse','Forward','Reverse'].filter(function(w){return s.indexOf(x.stageId+w)>=0})[0];if(d)x.stageId+=d})},function(){})},Promise.resolve()).then(function(){return out})})},function(){return none})}
+        return small.reduce(function(p,e){return p.then(function(){return zipRead(file,e)}).then(function(b){var s=new TextDecoder('latin1').decode(b);
+          bare.forEach(function(x){if(!open(x.stageId))return;
+            var d=['FullForward','FullReverse','Forward','Reverse'].filter(function(w){return s.indexOf(x.stageId+w)>=0})[0];if(d){x.stageId+=d;return}
+            for(var c=x.stageId.indexOf('_');c>=0;c=x.stageId.indexOf('_',c+1)){var end=x.stageId.slice(c+1);if(end.length<6)return;
+              d=['FullForward','FullReverse','Forward','Reverse'].filter(function(w){return s.indexOf(end+w)>=0})[0];if(d){x.stageId=end+d;return}}})},function(){})},Promise.resolve()).then(function(){
+          bare.forEach(function(x){if(/^Acrb[A-Z0-9]/.test(x.stageId)&&open(x.stageId))x.stageId+='FullForward'});return out})})},function(){return none})}
 `;
 /** MODFILE_JS with what it needs before it, for a page's script. */
 export const modFileJs = () => `var LIST_IDS=${JSON.stringify(LIST_IDS)},CARS_ID='${CARS_ID}',TC_TAKEN=${JSON.stringify(TC_TAKEN)},TC_OWN=${JSON.stringify(TC_OWN)};${MODFILE_JS}`;
