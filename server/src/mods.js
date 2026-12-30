@@ -264,6 +264,9 @@ async function buildMods(env) {
   const ids = items.flatMap((it) => it.stages.map((s) => s.stageId));
   const tracks = ids.length ? (await env.DB.prepare('SELECT r.track, r.stage_id, r.contributed_by FROM json_each(?) j JOIN routes r ON r.stage_id = j.value')
     .bind(JSON.stringify(ids)).all()).results.map((r) => [r.track, r.stage_id, ...(r.contributed_by === 'game-files' ? [true] : [])]) : [];
+  // (what the game calls them, once driven: the app's own entry for a stage whose package brings none says the same, client stageentry.py)
+  const known = new Map(tracks.filter((x) => !x[2]).map(([track, id]) => [low(id), track]));
+  for (const it of own) it.stages = it.stages.map((s) => (known.has(low(s.stageId)) ? { ...s, track: known.get(low(s.stageId)) } : s));
   return { items, tracks };
 }
 /** The stages and cars the site has had all along (src/community.js: Neyte's, Oxmod's, ACR DAILY London...), as the /mods page

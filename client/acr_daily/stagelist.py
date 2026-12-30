@@ -43,7 +43,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 
-from . import dlfolder, settings
+from . import dlfolder, settings, stageentry
 from .setupprogress import Phases
 
 NAME = 'zz_acrdaily_stagelist_999_P'
@@ -701,7 +701,7 @@ def wanted(game, found=None):
     mine = _listed(found)
     names = lowered()                                    # (one put under ours may name stages gone since: ours over it)
     return len(sets(game, mine)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in mine) or \
-        any(os.path.basename(s).lower() in names for s, _t in mine) or \
+        any(os.path.basename(s).lower() in names for s, _t in mine) or bool(stageentry.stages(game)) or \
         _opens(game, found) or bool(own_db(game)) or bool(_launcher_tables(game)) or \
         remixer_above(found) and any(in_subfolder(game, s) for s, _t in mine)
 
@@ -752,6 +752,18 @@ def brings(game):
     return False
 
 
+def _known(game, stem, ident):
+    """What the site calls a driver's mod's stage in the telemetry (its card's, kept with what is put in: drivermods.fill), or None,
+    and the names its card has for its place."""
+    from . import community
+    low = os.path.basename(stem).lower() + '.utoc'
+    rec = next((r for r in community.installed(game).values() if low in {str(n).lower() for n in r.get('files') or ()}), {})
+    about = rec.get('about') or {}
+    want = community._stage_keys(ident + 'FullForward') | {ident.lower()}
+    track = next((t for i, t in (about.get('tracks') or {}).items() if want & (community._stage_keys(i) | {str(i).lower()})), None)
+    return track, [about.get('location'), about.get('name')]
+
+
 def signature(game, found=None):
     """What the list is made from (the sets' containers' and the game's own index sizes and times), or None without
     the game."""
@@ -783,6 +795,8 @@ def signature(game, found=None):
         parts.append('open:1')                           # Rally Weekend)
     # (another program's list over ours: the list made again, which puts it under; one that can't be moved stays named here)
     parts += ['under:' + os.path.basename(s).lower() for s in over_ours(game, found)]
+    # (ACR Builder's stages: their entries made here when they have none, under the names the site knows them by)
+    parts += ['built:%s=%s' % (i, _known(game, s, i)[0] or '') for s, i in stageentry.stages(game)]
     return ';'.join(parts)
 
 
@@ -1287,6 +1301,44 @@ def _swap(out, mods, work):
         raise
 
 
+def _entries(t, run, game, built, work, copies, base_of, load, left):
+    """The entries of ACR Builder's stages (built: stageentry.stages') that no list in the game has. One that can't be read is left
+    out and said (left). -> {table: [(set, its copy of the table: these rows)]}."""
+    va = TABLES.index(stageentry.VARIANTS)
+    have = {r['Name'].lower() for mine in copies.values() if va in mine for r in _rows(mine[va])}
+    want, out = [(s, i) for s, i in built if (i + 'FullForward').lower() not in have], {}
+    if not want:
+        return out
+    stock = {table: _rows(base_of(table)) for table in stageentry.TABLES}
+    packages = {p.rsplit('/', 1)[-1]: r['Name'] for r in stock[LEVELS] for p in _levels_of(r)}
+    for n, (stem, ident) in enumerate(want):
+        who = group_of(stem)
+        try:
+            with open(stem + '.utoc', 'rb') as f:
+                index = f.read()
+            at = stageentry.host(game, index, packages)
+            if at is None:
+                raise ListError('build', "%s: the game's level it was built on isn't known" % ident)
+            notes = os.path.join(work, 'n%d' % n)
+            _read(t, run, game, [stem], notes, ('/DT_Pacenote',))
+            src = next((os.path.join(d, x) for d, _dirs, files in os.walk(notes) for x in files
+                        if x.lower() == ('DT_Pacenote%s.uasset' % ident).lower()), None)
+            km = None
+            if src:
+                dst = os.path.join(work, 'json', 'notes%d.json' % n)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                run([t['uatool'], 'dumpjson', src, t['usmap'], dst], "reading %s's pace notes" % ident)
+                with open(dst, encoding='utf-8') as f:
+                    km = stageentry.length(_rows(json.load(f)))
+            track, places = _known(game, stem, ident)
+            own = stageentry.rows(stock, ident, packages[at], km or 5.0, stageentry.surface(index, ident), *stageentry.names(ident, track, places))
+            for table, rows in own.items():
+                out.setdefault(table, []).append((who, stageentry.table(base_of(table), rows)))
+        except (ListError, OSError, ValueError, KeyError, TypeError, IndexError, StopIteration, subprocess.SubprocessError) as e:
+            left[who] = "%s: no entry could be made for it in the game's stage list (%s)" % (ident, e)
+    return out
+
+
 def build(game, tool=None, run=None, tell=None):
     """The list made for the sets in the game now and put in ~mods (None: fewer than two sets, and any list of ours
     taken out). -> {set: number of rows it brought}. Raises ListError ('tools', 'build'): then no list of ours is
@@ -1395,9 +1447,10 @@ def build(game, tool=None, run=None, tell=None):
 
         # every set's tables read first: one that can't be is left out whole, the others go on
         bases, copies = {}, {}
+        built = stageentry.stages(game)
         jobs = [(root, table, 'c%d-%d-0' % (i, k)) for i, (_w, root, _r) in enumerate(legacy) for k, table in enumerate(TABLES)] \
             + [(os.path.join(work, 'stock'), table, 'stock-%d' % k) for k, table in enumerate(TABLES)
-               if any(table in have for _s, have in found + theirs_too)]
+               if any(table in have for _s, have in found + theirs_too) or built and table in stageentry.TABLES]
         ph.phase(0.7, sum(os.path.isfile(os.path.join(root, 'acr', 'Content', 'Data', *table.split('/')) + '.uasset')
                           for root, table, _k in jobs))
         ahead(jobs)
@@ -1433,6 +1486,14 @@ def build(game, tool=None, run=None, tell=None):
             copies[i] = mine
         if own and not copies or found and not own:
             raise ListError('build', ' / '.join(left.values()))
+        made = {}                                        # (ACR Builder's stages no list here has: {table: [(set, its rows)]})
+        if built:
+            def base_of(table):
+                k = TABLES.index(table)
+                if bases.get(k) is None:
+                    bases[k] = load(os.path.join(work, 'stock'), table, 'stock-%d' % k)
+                return bases[k]
+            made = _entries(t, run, game, built, work, copies, base_of, load, left)
 
         mod, counts, whole = os.path.join(work, 'mod'), {}, remixed_in_game(game)
         opened, owner, places, keys = {}, {}, None, {}
@@ -1452,7 +1513,8 @@ def build(game, tool=None, run=None, tell=None):
         # (the calendars last: the OPEN sets' tracks and locations, merged first, say what theirs hold)
         for k in sorted(range(len(TABLES)), key=lambda i: TABLES[i] == CALENDARS):
             table = TABLES[k]
-            theirs = [(legacy[i][0], mine[k], legacy[i][2]) for i, mine in copies.items() if k in mine]
+            theirs = [(legacy[i][0], mine[k], legacy[i][2]) for i, mine in copies.items() if k in mine] + \
+                [(who, a, False) for who, a in made.get(table, ())]
             # (one ACR Launcher's merged tables have and no set does: the game's own, over the rows of mods gone since)
             if not theirs and not (table == CALENDARS and opened) and table not in over:
                 continue

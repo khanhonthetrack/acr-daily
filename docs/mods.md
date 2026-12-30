@@ -118,6 +118,13 @@ What was put in is written down in `~mods\ACRDaily-community.json`, so REMOVE ta
 while it's installed gets a row in MY MODS, so it can still be removed. One made for a stated build of the game comes out when
 the game updates, until its author sends a new one; one with no build stated stays in.
 
+**A stage made with ACR Builder needs no list of its own** (app 0.2.38). ACR Builder keeps the entries of all its stages in one more package,
+`zz_acrb_registry_9999_P`, and a stage shared without it is in `~mods` and nowhere in the game (five of nine that waited on 30 December 2026). The app makes the entry itself
+(`client/acr_daily/stageentry.py`): the level it was built on, its length, surface and map are read from its files, its name is the one the game reports for it once somebody has driven it,
+else the one in its id. A stage made any other way needs its own list.
+
+**A list a mod brings goes under ours** (`stagelist.lower`): `..._9999_P` and `..._999_P` get `_997_P` in `~mods`, and REMOVE knows. Stages it names that aren't in the game are left out.
+
 Each mod is a set of its own (`stageswitch.learn`), whatever its files are called. Its stages are added to the one stage list
 with a Rally Weekend calendar (`stagelist.is_open`), and a mod never writes over the game's own rows there.
 

@@ -970,6 +970,53 @@ class Built(unittest.TestCase):
         sl.lower(self.game, sl.carriers(self.game))
         self.assertEqual(addmod.added(self.game)['mine']['files'], ['zz_acrb_registry_996_P.utoc'])
 
+    def acr_builder(self, ident='AcrbHillRoad'):
+        """A stage of ACR Builder's in ~mods, with no list of its own."""
+        from acr_daily import stageentry
+        stem = 'acrb_s_%s_P' % ident.lower()
+        self.put(self.mods, stem, b'DT_Pacenote' + ident.encode() + b'.uasset\x00MI_' + ident.encode() + b'_Goudron.uasset\x00'
+                 b'ABCDEFGHIJ0123456789KLMNO.umap\x00' + sl.package_id(stageentry.package(ident)).to_bytes(8, 'little') + b'\x00\x00\x00\x01')
+        return stem
+
+    def test_a_stage_of_acr_builders_without_an_entry_gets_one(self):
+        # (30 Dec 2026: five of the nine stages waiting on /mods were in ~mods and nowhere in the game)
+        from acr_daily import community, stageentry
+        self.only()
+        self.assertFalse(sl.needed(self.game))
+        stem = self.acr_builder()
+        self.assertEqual([(os.path.basename(s), i) for s, i in stageentry.stages(self.game)], [(stem, 'AcrbHillRoad')])
+        self.assertTrue(sl.needed(self.game), 'alone too: only our list has it')
+        asked = []
+
+        def rows(bases, ident, lv, km, surf, place, name):
+            asked.append((ident, lv, km, surf, place, name))
+            return {t: [row(ident + ('FullForward' if t == stageentry.VARIANTS else ''), 'x')] for t in stageentry.TABLES}
+        with mock.patch.object(stageentry, 'rows', rows), mock.patch.object(stageentry, 'host', return_value='W'), \
+                mock.patch.object(sl, '_levels_of', return_value={'/Game/Levels/W'}), mock.patch.object(sl, 'open_sets', return_value=({}, {})):
+            self.assertEqual(sl.build(self.game, self.tool, run=self.fake), {'other:' + stem.lower(): 5})
+            self.assertEqual(asked, [('AcrbHillRoad', 'Wales', 5.0, 'Tarmac', 'Hill Road', 'Hill Road')])
+            self.assertEqual(self.rows('DT_TracksVariants'), ['Wales', 'AcrbHillRoadFullForward'])
+            self.assertFalse(sl.stale(self.game))
+            # put in from DOWNLOADS, and the site knows by now what the game calls it: the list made again under that name
+            community._save_installed(self.game, {'mod-7': {'files': [stem + '.' + x for x in sl.EXTS], 'version': '1', 'mod': True, 'about': {
+                'name': 'Hill Road', 'location': 'Slovakia', 'tracks': {'AcrbHillRoad': 'Slovakia Hill Road'}}}})
+            self.assertTrue(sl.stale(self.game))
+            sl.build(self.game, self.tool, run=self.fake)
+            self.assertEqual(asked[-1][-2:], ('Slovakia', 'Hill Road'))
+            # one a list in the game has already (ACR Builder's own) is left to that list
+            has = 'zz_acrb_registry_5_P'
+            self.sets[has] = (self.mods, [stageentry.VARIANTS, LEVELS], [row('Wales', 'W'), row('AcrbHillRoadFullForward', 'its own')])
+            self.put(self.mods, has, index(stageentry.VARIANTS, LEVELS))
+            n = len(asked)
+            sl.build(self.game, self.tool, run=self.fake)
+            self.assertEqual(len(asked), n)
+        for x in sl.EXTS:
+            os.remove(os.path.join(self.mods, has + '.' + x))
+        # and one that can't be made is said, the others go on
+        with mock.patch.object(stageentry, 'host', return_value=None), mock.patch.object(sl, '_levels_of', return_value={'/Game/Levels/W'}):
+            sl.build(self.game, self.tool, run=self.fake)
+        self.assertIn('AcrbHillRoad', sl.notes()['left']['mod-7'])
+
     def test_a_sets_own_row_stays_over_acr_launchers_copy(self):
         names = ['DT_TracksLocations', 'Coast']
 

@@ -395,6 +395,8 @@ test('up without a run: in DOWNLOADS, in no event; the first clean run of anybod
   assert.deepEqual(await places(), ['Hill Road: Full'], 'that stage, not the other');
   const [m] = (await call('/api/mods')).data.mods;
   assert.deepEqual([m.rally, m.stages[0].stageId, m.stages[0].track, m.stages[0].line.length > 2, m.stages[1].track], [true, 'AcrbHillRoadFullForward', 'Hill Road: Full', true, undefined]);
+  // (the app is told what the game calls it: the entry it makes for a stage whose package brings none says the same, client stageentry.py)
+  assert.deepEqual((await inApp(call))[0].stages.map((x) => [x.stageId, x.track]), [['AcrbHillRoadFullForward', 'Hill Road: Full'], [ID2, undefined]]);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM pool WHERE track LIKE 'Hill Road%'").get().n, 0, 'never in the dailies');
   assert.equal((await go(2, { stageId: 'AcrbHillRoadFullForward' })).data.added, false, 'the first one is its route');
   assert.equal((await go(2, { stageId: ID2, track: 'Hill Road: Reverse', points: road(1) })).data.added, true);

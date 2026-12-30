@@ -696,8 +696,16 @@ class CommunityUI:
     def _mods_looked(self, data, mans):
         self.community_data = data
         self._community_man = dict(self._community_man or {}, **mans)
+        self._names_renewed()
         if self.community_view:
             self._render_community()
+
+    def _names_renewed(self):
+        """What the site calls the installed drivers' stages by now, kept with them: our list names a stage it made the entry of the same
+        way (stageentry.py), so it is looked at again when one changed."""
+        from . import drivermods
+        if self._community_game and drivermods.renew(self._community_game, self._community_man or {}):
+            self._lists_update()
 
     def _set_liveries(self, data, msg):
         if data is not None:
@@ -712,6 +720,8 @@ class CommunityUI:
         self._community_man = dict(self._community_man or {}, **mans)
         self.community_msg = msg
         self._community_game, self._community_build = game, build
+        if data is not None:
+            self._names_renewed()
         self._mods_stamp = acrlauncher.stamp(game)
         self._mods_had = acrlauncher.mods(game)
         if packs is not None:

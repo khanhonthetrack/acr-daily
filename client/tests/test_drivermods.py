@@ -65,7 +65,7 @@ class InAndOut(Mod):
         self.assertEqual(self.status(it), 'installed')
         rec = cm.installed(self.game)['mod-7']
         self.assertEqual((rec['version'], rec['mod'], rec['sha256'], rec['about']), ('1.0', True, cm._file_sha(one), {
-            'name': 'Hill Climb', 'author': 'Ana', 'kind': 'track', 'stages': ['HillClimbFull']}))
+            'name': 'Hill Climb', 'author': 'Ana', 'kind': 'track', 'stages': ['HillClimbFull'], 'location': 'Peneda'}))
         self.assertTrue(cm.requires_ok('mod-7', self.game, 'HillClimbFull', {}))
         self.assertEqual(mh.item(self.game, it, rec, BUILD, {}, self.notes), ('good', ''))
         # its next version, other files in it: UPDATE, and the old ones go

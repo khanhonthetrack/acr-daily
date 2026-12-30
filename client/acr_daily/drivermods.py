@@ -38,10 +38,31 @@ def fill(item, m):
     day): m, the manifest, with it."""
     m['files'] = []
     m['about'] = {'name': str(item.get('name') or item['id'])[:80], 'author': str(item.get('author') or '')[:80],
-                  'kind': item.get('kind') or 'track', 'stages': [str(s['stageId']) for s in item.get('stages') or () if s.get('stageId')]}
+                  'kind': item.get('kind') or 'track', 'stages': [str(s['stageId']) for s in item.get('stages') or () if s.get('stageId')],
+                  'location': str(item.get('location') or '')[:60]}
+    # (what the game's telemetry calls them, once somebody has driven them: an entry made here says the same, stageentry.py)
+    tracks = {str(s['stageId']): str(s['track'])[:80] for s in item.get('stages') or () if s.get('stageId') and s.get('track')}
+    if tracks:
+        m['about']['tracks'] = tracks
     if (item.get('mod') or {}).get('test'):                 # (mine, put in to be driven first)
         m['about']['test'] = True
     return m
+
+
+def renew(game, mans):
+    """What the site has learnt of the installed ones' stages since they went in (their names in the telemetry): into their record.
+    -> whether anything changed (our stage list may name them otherwise: stagelist.stale says)."""
+    d = community.installed(game) if game else {}
+    new = {k: ((mans.get(k) or {}).get('about') or {}).get('tracks') for k, r in d.items() if r.get('mod')}
+    new = {k: t for k, t in new.items() if t and t != (d[k].get('about') or {}).get('tracks')}
+    for k, t in new.items():
+        d[k]['about'] = dict(d[k].get('about') or {}, tracks=t)
+    if new:
+        try:
+            community._save_installed(game, d)
+        except OSError:
+            return False
+    return bool(new)
 
 
 def test(it):
