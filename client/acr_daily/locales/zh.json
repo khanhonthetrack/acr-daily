@@ -4330,5 +4330,6 @@
  "Next round %s": "下一轮 %s",
  "No round open": "没有开放的轮次",
  "OPEN ROUND  ›": "开放的轮次  ›",
- "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "正在准备赛段列表。ACR Daily 马上会自动打开。"
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "正在准备赛段列表。ACR Daily 马上会自动打开。",
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "你的杀毒软件删除了赛段生成器（%s）。这是误报：请在杀毒软件中允许此文件，然后重试。"
 }

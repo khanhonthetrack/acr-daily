@@ -4388,5 +4388,6 @@
  "Next round %s": "Prochaine manche %s",
  "No round open": "Aucune manche ouverte",
  "OPEN ROUND  ›": "MANCHE OUVERTE  ›",
- "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Préparation des listes de spéciales. ACR Daily s'ouvre tout seul dans un instant."
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Préparation des listes de spéciales. ACR Daily s'ouvre tout seul dans un instant.",
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Ton antivirus a supprimé le générateur de spéciales (%s). C'est une fausse alerte : autorise ce fichier dans l'antivirus, puis réessaie."
 }

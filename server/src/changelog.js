@@ -75,6 +75,20 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.38', date: '2026-12-30', title: N_("Watching a replay no longer ends your rally"), photo: 'replay',
+    changes: [
+      FIX(N_("Pausing a stage to watch the game's replay no longer ends your run as \"restarted\". It counts as a pause, in rallies, dailies and ranked.")),
+      FIX(N_("Tracks from ACR Launcher that were installed but missing in the game are back: one removed track no longer hides all the others.")),
+      BETTER(N_("Large pages in the game, like DAILIES, open with a much shorter freeze: a long list is filled in while you see its top.")),
+      NEW(N_("MULTIPLAYER: your own championships are at the top of the list, with the open round and the time left in it.")),
+      BETTER(N_("Licences: DRIVE asks first only when the game has to restart.")),
+      FIX(N_("Started while the stage lists are being made, ACR Daily says so in a small window and no longer opens several times.")),
+      FIX(N_("\"The app closed by itself\" is no longer asked when it didn't.")),
+      FIX(N_("Rallies: a DNF the stewards took back no longer returns by itself.")),
+      BETTER(N_("If your antivirus removes the licence stage builder, ACR Daily tells you so and what to do.")),
+    ],
+  },
+  {
     version: '0.2.37', date: '2026-12-29', title: N_("Your wheel's buttons keep working in ACR Daily"), photo: 'greece',
     changes: [
       FIX(N_("Wheel buttons no longer stop working in ACR Daily after a while: 0.2.36 could lose your wheel between stages until you restarted the app.")),

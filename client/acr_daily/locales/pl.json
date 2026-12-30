@@ -4440,5 +4440,6 @@
  "Next round %s": "Następna runda %s",
  "No round open": "Brak otwartej rundy",
  "OPEN ROUND  ›": "OTWARTA RUNDA  ›",
- "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Przygotowuję listy odcinków. ACR Daily za chwilę otworzy się samo."
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Przygotowuję listy odcinków. ACR Daily za chwilę otworzy się samo.",
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Twój antywirus usunął program budujący odcinki (%s). To fałszywy alarm: zezwól na ten plik w antywirusie i spróbuj ponownie."
 }

@@ -4388,5 +4388,6 @@
  "Next round %s": "Prossimo round %s",
  "No round open": "Nessun round aperto",
  "OPEN ROUND  ›": "ROUND APERTO  ›",
- "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Preparazione degli elenchi delle prove. ACR Daily si apre da solo tra un attimo."
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Preparazione degli elenchi delle prove. ACR Daily si apre da solo tra un attimo.",
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Il tuo antivirus ha rimosso il generatore di prove (%s). È un falso allarme: consenti questo file nell'antivirus, poi riprova."
 }

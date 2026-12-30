@@ -4388,5 +4388,6 @@
  "Next round %s": "Nächste Runde %s",
  "No round open": "Keine Runde offen",
  "OPEN ROUND  ›": "OFFENE RUNDE  ›",
- "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Die Prüfungslisten werden vorbereitet. ACR Daily öffnet sich gleich von selbst."
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Die Prüfungslisten werden vorbereitet. ACR Daily öffnet sich gleich von selbst.",
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Dein Virenschutz hat den Prüfungs-Baukasten entfernt (%s). Das ist ein Fehlalarm: Erlaube diese Datei im Virenschutz und versuche es noch einmal."
 }

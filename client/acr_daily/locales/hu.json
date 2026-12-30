@@ -4330,5 +4330,6 @@
  "Next round %s": "Következő forduló: %s",
  "No round open": "Nincs nyitott forduló",
  "OPEN ROUND  ›": "NYITOTT FORDULÓ  ›",
- "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "A szakaszlisták előkészítése. Az ACR Daily mindjárt magától megnyílik."
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "A szakaszlisták előkészítése. Az ACR Daily mindjárt magától megnyílik.",
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "A vírusirtód törölte a szakaszkészítőt (%s). Ez téves riasztás: engedélyezd ezt a fájlt a vírusirtóban, majd próbáld újra."
 }

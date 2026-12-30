@@ -4330,5 +4330,6 @@
  "Next round %s": "次のラウンド %s",
  "No round open": "開催中のラウンドなし",
  "OPEN ROUND  ›": "開催中のラウンド  ›",
- "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "ステージリストを準備しています。ACR Dailyはまもなく自動で開きます。"
+ "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "ステージリストを準備しています。ACR Dailyはまもなく自動で開きます。",
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "ウイルス対策ソフトがステージ作成ツール（%s）を削除しました。これは誤検出です。このファイルを許可してから、もう一度お試しください。"
 }
