@@ -6,6 +6,21 @@ import { APP_FLAG, appTimeDnf } from './apptime.js';
 export const PENALTY_MS = 60000;
 // no car averages more over a stage (real runs top out near 120 km/h): a faster time is not a real one
 export const MAX_AVG_KMH = 170;
+/** What a stage may be called in the game for events to list it. (Brackets: the WRC Generations stages' names, "[MOD] Germany Full"; the
+ *  drivers' mods name theirs as they like.) */
+export const TRACK_RE = /^[\p{L}\p{N} '’.,:&+/()_\-[\]]{3,60}$/u;
+/** Why these points are no road, or null. */
+export function badRoad(pts) {
+  if (!Array.isArray(pts) || pts.length < 10) return 'route too short';
+  if (pts.length > 60000) return 'route: too many points';
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    if (!Array.isArray(p) || p.length < 2 || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) return 'bad points';
+    if (i && Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 40) return 'the route has a jump (reset?)';
+  }
+  return null;
+}
+
 /** A stage time (ms) on a stage this long (m) faster than any car could do it? */
 export const impossiblyFast = (timeMs, lengthM) => lengthM > 0 && timeMs > 0 && (lengthM / 1000) / (timeMs / 3600000) > MAX_AVG_KMH;
 const CHECKPOINT_EVERY_M = 100;

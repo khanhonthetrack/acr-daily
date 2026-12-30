@@ -109,7 +109,7 @@ export default {
  "Do one clean run in it, on any stage.": "用它在任意赛段完成一次干净的行驶。",
  "Drive each of the {0} stages once, start to finish, without a reset.": "把 {0} 个赛段各开一遍，从起点到终点，中途不要重置。",
  "That's it. We get your runs automatically, take a look and publish it. You'll get a message in your inbox.": "就这样。你的行驶记录会自动传给我们，我们看过后就发布。你的收件箱会收到消息。",
- "What's online stays there until we've checked your changes. A new file needs a new version number, and you drive it again.": "在我们检查完改动之前，已发布的内容保持不变。新文件需要新的版本号，并且要重新开一遍。",
+  "What's online stays there until we've checked your changes. A new file needs a new version number.": "在我们检查完改动之前，已发布的内容保持不变。新文件需要新的版本号。",
  "If you pick a new file, you drive it again before we check it.": "如果换了新文件，在我们检查之前你需要重新开一遍。",
  "Change what you like": "想改什么就改什么",
  "Your file isn't here any more. Pick it again to upload it.": "你的文件已经不在这里了。请重新选择并上传。",

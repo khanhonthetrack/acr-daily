@@ -116,11 +116,11 @@ export function modsPage(env) {
     // (what waits for them first)
     j.mods.sort(function(a,b){return (b.status==='testing')-(a.status==='testing')}).forEach(function(l){var it=el('div','my'),hd=el('div','hd'),im=el('img');im.alt='';if(l.shot)im.src=l.shot;
       var d=el('div','grow');add(d,el('div','t',l.title),el('div','s',KIND[l.kind]+' · '+F(${tq('version {0}')},l.version)+' · '+F(${tq('sent {0}')},FDATE(l.created))+(l.status==='published'?' · '+votesText(l)+' · '+P(DLS,l.clicks,l.clicks):'')));
-      if(l.waiting&&l.drive.ready)d.appendChild(el('div','nt',F(${tq('Your update (version {0}) is being checked.')},l.waiting)));
+      if(l.waiting&&!l.asked)d.appendChild(el('div','nt',F(${tq('Your update (version {0}) is being checked.')},l.waiting)));
       if(l.note)d.appendChild(el('div','nt',l.note));
       if(l.lost)d.appendChild(el('div','nt',${tq("The file is gone: we delete it when a mod hasn't been available for 30 days. Press Edit to upload it again.")}));
       add(hd,im,d,el('span','st '+l.status,SAID[l.status]||l.status));it.appendChild(hd);
-      if(l.status==='testing'||l.waiting&&!l.drive.ready)it.appendChild(toDrive(l));
+      if(l.status==='testing'||l.waiting&&l.asked)it.appendChild(toDrive(l));
       else if(l.status==='pending'&&l.drive.left.length)it.appendChild(el('div','nt',l.kind==='car'?${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and do one clean run in it, on any stage. Or leave it: the first driver to do that opens it.")}:${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and drive each stage once, start to finish, without a reset. Or leave it: the first driver to do that opens it.")}));
       // (where it is on Earth, for the satellite picture: once there is a road to put there, src/modmap.js)
       var ac=el('div','ac'),lines=(l.road||[]).filter(function(s){return s.line}),put=(l.road||[]).filter(function(s){return s.earth}).length;

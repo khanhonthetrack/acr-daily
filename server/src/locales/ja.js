@@ -109,7 +109,7 @@ export default {
  "Do one clean run in it, on any stage.": "どのステージでもよいので、その車でクリーンに 1 本走ります。",
  "Drive each of the {0} stages once, start to finish, without a reset.": "{0} 個のステージを、スタートからゴールまでリセットなしで 1 回ずつ走ります。",
  "That's it. We get your runs automatically, take a look and publish it. You'll get a message in your inbox.": "これで完了です。走行データは自動で届き、確認してから公開します。受信箱にメッセージが届きます。",
- "What's online stays there until we've checked your changes. A new file needs a new version number, and you drive it again.": "変更の確認が済むまで、公開中のものはそのままです。新しいファイルには新しいバージョン番号が必要で、もう一度走る必要があります。",
+  "What's online stays there until we've checked your changes. A new file needs a new version number.": "変更の確認が済むまで、公開中のものはそのままです。新しいファイルには新しいバージョン番号が必要です。",
  "If you pick a new file, you drive it again before we check it.": "新しいファイルを選んだ場合は、確認の前にもう一度走る必要があります。",
  "Change what you like": "好きなところを変更",
  "Your file isn't here any more. Pick it again to upload it.": "ファイルはもうここにありません。もう一度選んでアップロードしてください。",

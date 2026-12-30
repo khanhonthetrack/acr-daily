@@ -115,6 +115,7 @@
                                                          drove other files (an event's organizer sees it on its page)
   python admin.py mod 12 publish|reject|redrive|hide|clear|set|delete ["note for the sender"] [--link https://...]
                          [--events on|off] [--file C:\\Downloads\\mod.zip] [--stage <its id>]
+                         [--roads roads.json] [--same]
                                                          publish one (or its new version), turn it down or take it off
                                                          (the sender is told, with the note), clear its reports, change
                                                          it (set), take its car out of the pool (community
@@ -679,6 +680,11 @@ def main(a):
                 path = rest.pop(0)
             elif x == '--stage' and rest:
                 body['stageId'] = rest.pop(0)
+            elif x == '--roads' and rest:
+                with open(rest.pop(0), encoding='utf-8') as f:
+                    body['roads'] = [{k: r[k] for k in ('stageId', 'track', 'points') if r.get(k)} for r in json.load(f)]
+            elif x == '--same':
+                body['same'] = True
             else:
                 body['note'] = x
         if path:

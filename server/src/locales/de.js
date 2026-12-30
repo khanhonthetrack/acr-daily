@@ -109,7 +109,7 @@ export default {
  "Do one clean run in it, on any stage.": "Fahr damit einen sauberen Lauf, auf einer beliebigen Prüfung.",
  "Drive each of the {0} stages once, start to finish, without a reset.": "Fahr jede der {0} Prüfungen einmal, vom Start bis ins Ziel, ohne Zurücksetzen.",
  "That's it. We get your runs automatically, take a look and publish it. You'll get a message in your inbox.": "Das war's. Deine Läufe kommen automatisch bei uns an, wir sehen sie uns an und veröffentlichen die Mod. Du bekommst eine Nachricht in dein Postfach.",
- "What's online stays there until we've checked your changes. A new file needs a new version number, and you drive it again.": "Was online ist, bleibt online, bis wir deine Änderungen geprüft haben. Eine neue Datei braucht eine neue Versionsnummer, und du fährst sie noch einmal.",
+  "What's online stays there until we've checked your changes. A new file needs a new version number.": "Was online ist, bleibt online, bis wir deine Änderungen geprüft haben. Eine neue Datei braucht eine neue Versionsnummer.",
  "If you pick a new file, you drive it again before we check it.": "Wenn du eine neue Datei wählst, fährst du sie noch einmal, bevor wir sie prüfen.",
  "Change what you like": "Ändere, was du möchtest",
  "Your file isn't here any more. Pick it again to upload it.": "Deine Datei ist nicht mehr hier. Wähl sie noch einmal aus, um sie hochzuladen.",

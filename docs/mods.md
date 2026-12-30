@@ -21,7 +21,10 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
    link like everyone will. **No run is needed before the check** (28 December 2026). A stage or a car
    opens for events with its first clean run: the sender's before it is up, or anybody's after. Then it's in the forms and in every template.
    A car's run says its id and its name in the game; anybody's does that from app 0.2.34 (`carMod` in `POST /api/pool/run`).
-   Another file for one that is open already is driven by the sender first: its road or its id may have changed.
+   Another file for one that is open already waits for the check at once too, but its road or its id may have changed. So it goes up with its
+   sender's clean run, with its road read from its files (`admin.py mod 12 publish --roads roads.json`: a list of {stageId, track, points}, see
+   `tools/gamefiles`), or with your word that nothing moved (`--same`). `set --roads` gives a stage that is up and has no road one, so it opens
+   for events without a run. The first clean run of anybody takes the place of a road read from files.
    The app sends each run by itself, and says how many are left. See below.
 3. **The check.** It waits on the admin page's Mods tab at once. One nobody has driven is marked there: only a try in the game shows that it
    loads and, for a stage, that its ids are right. The admin downloads it from its link like anyone would, tries it in
@@ -97,7 +100,7 @@ mod the other car mods have to be out for that one run: a save names the car, no
 
 Two stages of a mod driven over the same road can't both be right: the later run stays, and the earlier stage has to be driven
 again. The admin can ask for a run again too (*Again* on the Mods tab, or `admin.py mod 12 redrive`). Nobody, the admin included, can publish
-another file for open stages, or an open car, without its sender's runs.
+another file for open stages, or an open car, by a slip: it takes its sender's runs, its road from its files or `--same`.
 
 ## Installing one
 

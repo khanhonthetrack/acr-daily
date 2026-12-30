@@ -249,14 +249,14 @@ test('a new version waits while the one that is up stays; turned down or publish
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, version: '1.1' } })).status, 422, 'it stays a stage');
   const v2 = { ...TRACK, version: '1.1', file: file2, shot: undefined };
   assert.deepEqual((await call(`/api/mods/${id}`, { me: 1, body: v2 })).data, { id, status: 'published', waiting: true,
-    drive: { total: 2, done: 0, left: ['Hill Road', 'Hill Road Reverse'], ready: false } }, 'another file: driven again, all of it');
+    drive: { total: 2, done: 0, left: ['Hill Road', 'Hill Road Reverse'], ready: true } }, 'another file: with the admin at once');
   assert.equal((await inApp(call))[0].package.version, '1.0');
   assert.equal((await inApp(call, undefined, 2))[0].package.version, '1.0');
   const [mine] = await inApp(call, undefined, 1);
   assert.deepEqual([mine.id, mine.package.version, mine.package.zip.url, mine.mod.test.left.length], [itemId(id), '1.1', TRACK.link, 2], 'its sender gets the new one, from its own link');
-  assert.equal((await call('/api/admin/mods', { admin: true })).data.mods.length, 0);
-  assert.deepEqual((await call('/api/admin/mods?status=testing', { admin: true })).data.mods.map((m) => m.id), [id]);
-  assert.equal((await up(call, id)).status, 409, 'not up before it is driven');
+  assert.deepEqual((await call('/api/admin/mods', { admin: true })).data.mods.map((m) => [m.id, m.check.say]), [[id, 'try']]);
+  assert.equal((await call('/api/admin/mods?status=testing', { admin: true })).data.mods.length, 0);
+  assert.equal((await up(call, id)).status, 409, 'not up without a run, its road or the admin\'s word');
   await driveAll(call, id, v2);
   assert.equal((await call('/api/mods/mine', { me: 1 })).data.mods[0].waiting, '1.1');
   assert.equal((await call('/api/admin/mods', { admin: true })).data.mods[0].next.sha256, file2.sha256);
@@ -454,7 +454,48 @@ test('up without a run: in DOWNLOADS, in no event; the first clean run of anybod
 
   // its sender's next version: other words at once, another file only driven
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...b, stages: m.stages.map(({ stageId, name }) => ({ stageId, name })), description: 'Wider.' } })).data.drive.ready, true);
-  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...b, stages: m.stages.map(({ stageId, name }) => ({ stageId, name })), version: '2.0', file: { ...FILE, sha256: SHA('v2') } } })).data.drive.ready, false);
+  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...b, stages: m.stages.map(({ stageId, name }) => ({ stageId, name })), version: '2.0', file: { ...FILE, sha256: SHA('v2') } } })).data.drive.ready, true);
+});
+
+test('an update without its maker\'s run: its road from its files, or the word that it is the same; the first clean run takes the files\' place', async () => {
+  const { db, call } = setup();
+  const id = (await call('/api/mods', { me: 1, body: TRACK })).data.id, T1 = 'Hill Road: Full', T2 = 'Hill Road: Reverse';
+  const act = (body) => call(`/api/admin/mods/${id}`, { admin: true, body }), stored = () => db.prepare('SELECT track, stage_id, length, contributed_by AS by FROM routes ORDER BY track').all().map((r) => ({ ...r }));
+  // a new one goes up with its roads: open for events at once
+  const roads = [{ stageId: ID, track: T1, points: road(0) }, { stageId: ID2, track: T2, points: road(1) }];
+  assert.match((await act({ action: 'publish', roads: [{ stageId: 'NotItsFullForward', track: 'X Y Z', points: road(0) }] })).data.error, /no stage NotIts/);
+  assert.match((await act({ action: 'publish', roads: [{ ...roads[0], points: [[0, 0], [900, 0]] }] })).data.error, /Hill Road: route too short/);
+  assert.match((await act({ action: 'publish', roads: [{ ...roads[0], track: null }] })).data.error, /what the game calls Hill Road/);
+  assert.equal((await act({ action: 'publish', roads })).data.status, 'published');
+  assert.deepEqual(stored().map((r) => [r.track, r.stage_id, r.by]), [[T1, ID, 'game-files'], [T2, ID2, 'game-files']]);
+  assert.equal((await call('/api/mods')).data.mods[0].rally, true);
+  // the first clean run on one takes its place, only on that road; the second changes nothing
+  const go = (me, o) => call('/api/routes/contribute', { me, body: run(o) });
+  assert.match((await go(2, { stageId: ID, points: road(5) })).data.error, /not the road of/);
+  const first = await go(2, { stageId: ID, track: T1 });
+  assert.deepEqual([first.data.added, first.data.replaced], [true, 'estimated route'], JSON.stringify(first.data));
+  assert.equal(stored()[0].by, sid(2));
+  assert.equal((await go(3, { stageId: ID, track: T1 })).data.added, false);
+
+  // an update: its maker isn't asked, the admin has it at once; not up by a slip
+  const v = (n) => ({ ...TRACK, version: n, shot: undefined, file: { ...FILE, sha256: SHA('u' + n) } }), mine = async () => (await call('/api/mods/mine', { me: 1 })).data.mods[0];
+  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: v('1.1') })).data.drive.ready, true);
+  assert.deepEqual([(await mine()).waiting, (await mine()).asked], ['1.1', false]);
+  assert.match((await act({ action: 'publish' })).data.error, /still has to drive 2 of 2 .*roads.*same/);
+  assert.equal((await act({ action: 'publish', roads: [{ stageId: ID, points: road(0) }] })).status, 409, 'every open one');
+  const before = stored();
+  assert.equal((await act({ action: 'publish', same: true })).data.status, 'published');
+  assert.deepEqual(stored(), before, 'nothing moved');
+  // one that moved: the new road, whoever had driven the old one; its name stays
+  await call(`/api/mods/${id}`, { me: 1, body: v('1.2') });
+  assert.equal((await act({ action: 'publish', same: true, roads: [{ stageId: ID, points: road(0).slice(0, 300) }] })).data.status, 'published');
+  const now = stored();
+  assert.deepEqual([now[0].track, now[0].by, now[0].length < before[0].length, now[1]], [T1, 'game-files', true, before[1]]);
+  // asked for all the same: its maker's turn, and off the admin's list until then
+  await call(`/api/mods/${id}`, { me: 1, body: v('1.3') });
+  await act({ action: 'redrive', all: true });
+  assert.equal((await mine()).asked, true);
+  assert.equal((await call('/api/admin/mods', { admin: true })).data.mods.length, 0);
 });
 
 test('a car: driven once by its sender it is in the pool as it goes up, for events; the game\'s classes and the dailies never have it', async () => {
@@ -526,13 +567,15 @@ test('a car up without a run: in DOWNLOADS, in no event; the first clean run of 
   assert.deepEqual([first.status, first.data.car], [200, { name: CAR.title, listed: true }], JSON.stringify(first.data));
   assert.deepEqual(await inEvents(), [CAR.title]);
   assert.deepEqual([(await inApp(call))[0].asks, (await call('/api/mods')).data.mods[0].rally, JSON.parse(db.prepare('SELECT car FROM mods WHERE id = ?').get(id).car)], [undefined, true, { id: 'Skoda130RS', telemetry: 'Skoda 130 RS Gr2' }]);
-  // a later run changes nothing; its next file is driven by its sender, other words are not
+  // a later run changes nothing; its next file needs its sender's run or the word that its id is the same, other words don't
   await go(4, { carId: 'Something', car: 'Something Else' });
   assert.equal(modCar(CAR.title).id, 'Skoda130RS');
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, description: 'Louder.' } })).data.drive.ready, true);
   assert.equal((await up(call, id)).data.events, true);
-  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, version: '9.0', file: { ...CAR.file, sha256: SHA('car9') } } })).data.drive.ready, false);
+  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, version: '9.0', file: { ...CAR.file, sha256: SHA('car9') } } })).data.drive.ready, true);
   assert.match((await up(call, id)).data.error, /still has to drive/);
+  assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'publish', same: true } })).data.events, true);
+  assert.deepEqual([modCar(CAR.title).id, (await inApp(call))[0].package.version], ['Skoda130RS', '9.0'], 'the car events know');
 });
 
 test('the pool: community time trials and what organizers make, their spreadsheet template with them; nothing the site draws by itself', async () => {

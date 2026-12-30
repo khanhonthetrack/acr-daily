@@ -49,7 +49,7 @@
 import { routesDue } from './routesnext.js';
 import { IMAGES } from './communityimages.js';
 import { steamLoginUrl, steamProfile, verifySteam } from './steam.js';
-import { MAX_AVG_KMH, PENALTY_MS, routeInfo, validateRun } from './validate.js';
+import { badRoad, MAX_AVG_KMH, PENALTY_MS, routeInfo, TRACK_RE, validateRun } from './validate.js';
 import { reinstatedTime } from './apptime.js';
 import { sections, tempProfile, timesAt } from './realism.js';
 import { sitePage } from './site.js';
@@ -1295,23 +1295,12 @@ async function listRoutes(env) {
 
 /** Checks on a contributed route; returns an error message or null. */
 export function checkContribution(b) {
-  // (brackets: the WRC Generations stages' names, "[MOD] Germany Full"; the drivers' mods name theirs as they like)
-  if (!b || typeof b.track !== 'string' || !/^[\p{L}\p{N} '’.,:&+/()_\-[\]]{3,60}$/u.test(b.track.trim())) return 'bad stage name';
+  if (!b || typeof b.track !== 'string' || !TRACK_RE.test(b.track.trim())) return 'bad stage name';
   // (as short or as long as it is: "remove the limitation of between 1.5 and 30 km", the user, 24 Dec 2026. A point every 5 m:
   // under 10 there is no road to follow, and one of 60000, 300 km, is as much as a row of the database holds)
-  const pts = b.points;
-  if (!Array.isArray(pts) || pts.length < 10) return 'route too short';
-  if (pts.length > 60000) return 'route: too many points';
-  let len = 0;
-  for (let i = 0; i < pts.length; i++) {
-    const p = pts[i];
-    if (!Array.isArray(p) || p.length < 2 || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) return 'bad points';
-    if (i) {
-      const d = Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]);
-      if (d > 40) return 'the route has a jump (reset?)';
-      len += d;
-    }
-  }
+  const bad = badRoad(b.points);
+  if (bad) return bad;
+  const len = b.points.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - b.points[i - 1][0], p[1] - b.points[i - 1][1]) : 0), 0);
   const clock = Number(b.clockMs);
   if (!Number.isFinite(clock) || clock <= 0) return 'missing stage time';
   const kmh = len / 1000 / (clock / 3600000);
@@ -1396,9 +1385,12 @@ async function contributeRoute(req, env) {
   // Those of ACR Launcher's library and the pool's others nobody here installs have it from whoever drives them first: src/poolmods.js.)
   const outside = poolStageId(b.stageId), known = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || outside;
   const own = known ? null : ownModStage(b.stageId), stageId = known || (own && b.stageId);
+  let fromFiles = null;
   if (own) {
-    if (all.some((r) => String(r.stage_id || '').toLowerCase() === stageId.toLowerCase())) return json({ ok: true, added: false, reason: 'this stage already has a route' });
-    if (all.some((r) => r.track === track)) return err(`route refused: another stage is called ${track} in the game`, 422);
+    // (one read from its files gives way to the first driven one, below)
+    fromFiles = all.find((r) => String(r.stage_id || '').toLowerCase() === stageId.toLowerCase()) || null;
+    if (fromFiles && fromFiles.contributed_by !== 'game-files') return json({ ok: true, added: false, reason: 'this stage already has a route' });
+    if (all.some((r) => r.track === track && r !== fromFiles)) return err(`route refused: another stage is called ${track} in the game`, 422);
   }
   if (outside && roadAsked(outside)) {
     const r = await newRoad(env, player, Date.now(), b, outside, followsRoute);
@@ -1406,7 +1398,7 @@ async function contributeRoute(req, env) {
     if (r) return json({ ok: true, added: false, reason: r.drivers ? 'a new road: another driver has to drive it too' : 'this stage already has a route' });
   }
   const said = track;
-  let stored = all.find((r) => r.track === track);
+  let stored = fromFiles || all.find((r) => r.track === track);
   if (!stored && !own) {
     stored = sameStage(b, all);
     if (stored) track = stored.track;
@@ -1418,14 +1410,14 @@ async function contributeRoute(req, env) {
     const off = followsRoute(b.points, JSON.parse(stored.points));
     if (off) return err(`route refused: not the road of ${track} (${off})`, 422);
     // (an outside mod's name was read from its files: what the game calls it in a run is its name from now on)
-    if (outside && String(stored.stage_id || '').toLowerCase() === outside.toLowerCase()) track = said;
+    if (own || (outside && String(stored.stage_id || '').toLowerCase() === outside.toLowerCase())) track = said;
     const up = await env.DB.prepare(
       `UPDATE routes SET points = ?, length = ?, updated = ?, contributed_by = ?, stage_id = COALESCE(stage_id, ?), track = ?
         WHERE track = ? AND contributed_by = 'game-files'`)
       .bind(JSON.stringify(b.points), info.length, Date.now(), player.steam_id, stageId, track,
         stored.track).run();
-    if (up.meta.changes && outside) await modsChanged(env);
-    if (up.meta.changes) return json({ ok: true, added: true, replaced: 'estimated route', track, length: Math.round(info.length), ...(outside ? { pool: 'mods' } : {}) });
+    if (up.meta.changes && (outside || own)) await modsChanged(env);
+    if (up.meta.changes) return json({ ok: true, added: true, replaced: 'estimated route', track, length: Math.round(info.length), ...(outside || own ? { pool: 'mods' } : {}) });
     return json({ ok: true, added: false, reason: 'this stage already has a route' });
   }
   // a stage with no route: one of the game's own (its id from the save) that has none yet; off the pool until the admin

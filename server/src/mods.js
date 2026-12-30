@@ -8,7 +8,9 @@
 //   2. It goes to the admin at once: nobody has to drive it first ("no need to have a run", then "also do for cars for consistency", the
 //      user, 28 Dec 2026; until then all of this step was asked). Its first clean run, its sender's before it is up or anybody's after, opens it for
 //      events (5), a car too: that run says its id and its name in the game (src/poolmods.js carRun). A new file for one that is
-//      open already is driven by its sender first: its road or its id may be another. How its sender drives it: EVERY stage of it once, cleanly to the finish (24 stages: 24 runs),
+//      open already goes to the admin at once too ("allow updates without the maker's run", the user, 31 Dec 2026): its road or its id may be
+//      another, so it goes up with its sender's run, its road read from its files (`roads`) or the admin's word that it is the same (`same`).
+//      How its sender drives it: EVERY stage of it once, cleanly to the finish (24 stages: 24 runs),
 //      a car once on any stage ("The stages have to be run at least once by the submitter", the user, 24 Dec 2026). It is
 //      in their own DOWNLOADS and nobody else's (testItems), from their own link, and the app sends each run (`run`): so
 //      its link gives that file, the game loads it, and each stage's id, name in the game and route are the game's own.
@@ -42,7 +44,8 @@
 // Admin (Bearer ADMIN_KEY):
 //   GET  /api/admin/mods?status=pending|testing|published|rejected|hidden|removed|flagged|all
 //   POST /api/admin/mods/:id                {action: publish|reject|redrive (stageId, or all)|hide|clear|delete|set|unreview, note,
-//                                            ...what set changes}
+//                                            ...what set changes, roads: [{stageId, track, points}] read from its files
+//                                            (tools/gamefiles), same: true: an update's roads, or its car's id, are the old ones}
 //
 // What a driver writes is shown as text (never as markup), and a link is an https address only.
 
@@ -60,12 +63,12 @@ import { stageParts } from './conditions.js';
 import { t } from './i18n.js';
 import { checkEarth, thinLine } from './modmap.js';
 import { asNew, ENTRY_APP, needsNewApp, tidy, twinOf, verdict } from './modcheck.js';
+import { badRoad, routeInfo, TRACK_RE } from './validate.js';
 import { itemOfTrack, MOD_CLASS, modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
 import { cleanFiles, learn } from './modprints.js';
 import { adminClaims, claim, dropUploads, filePath, filesHere, hosted, hostedFile, NOT_YET, startUpload, UPLOAD_RE, uploadRefused, uploadStep } from './modhost.js';
 import { poolItems, poolRows } from './poolmods.js';
 import { ratings } from './ratings.js';
-import { routeInfo } from './validate.js';
 
 export const MOD = {
   perDay: 5,                 // new mods a driver can send in 24 hours
@@ -334,8 +337,8 @@ async function runsOf(env, ids) {
 }
 /** The ones that count for a version (its fields): with its very file; a stage mod's on a stage, a car's with none ('': any). */
 const runsWith = (v, runs = []) => runs.filter((x) => x.sha256 === v.sha256 && (v.kind === 'track') === !!x.stage);
-/** What its sender has driven of a version, and what not yet (left). ready: it can go to the admin and up: at once; only another
- *  file for stages, or a car, that are open already (runs.open) waits until those are driven with it.
+/** What its sender has driven of a version, and what not yet (left). ready: it can go up as it is; another file for stages, or a car,
+ *  that are open already (runs.open) needs those driven with it, or the admin's `roads` or `same`.
  *  -> {total, done, left: [names], ready}. */
 export function toDrive(v, runs) {
   const mine = runsWith(v, runs);
@@ -371,7 +374,7 @@ export async function testItems(env, me) {
     const v = parse(r.next) || fieldsOf(r), it = itemOf(r, v), url = v.upload ? filePath(v.upload, v.file_name) : fileUrl(v.link);
     const { url: _go, ...zip } = it.package.zip;         // (the file or its link itself: /go is for the ones that are up, and counted)
     return { ...it, image: r.status === 'published' ? it.image : null, package: { ...it.package, zip: { ...zip, ...(url ? { url } : {}) } },
-      mod: { ...it.mod, test: toDrive(v, runs[r.id]) } };
+      mod: { ...it.mod, test: { ...toDrive(v, runs[r.id]), ...(r.next ? { ready: !!r.next_ready } : {}) } } };
   });
 }
 
@@ -444,18 +447,19 @@ async function modRun(req, env, id, me, now, { json, err, check }) {
   const is = toDrive(v, runs);
   await (v === f ? env.DB.prepare("UPDATE mods SET stages = ?, car = ?, status = ?, updated = ? WHERE id = ? AND status IN ('testing', 'pending') AND sha256 = ?")
     .bind(v.stages && v.kind === 'track' ? JSON.stringify(v.stages) : null, v.car ? JSON.stringify(v.car) : null, is.ready ? 'pending' : 'testing', now, id, sha)
-    : env.DB.prepare("UPDATE mods SET next = ?, next_ready = ?, updated = ? WHERE id = ? AND json_extract(next, '$.sha256') = ?").bind(JSON.stringify(v), is.ready ? 1 : 0, now, id, sha)).run();
+    : env.DB.prepare("UPDATE mods SET next = ?, next_ready = CASE WHEN ? THEN 1 ELSE next_ready END, updated = ? WHERE id = ? AND json_extract(next, '$.sha256') = ?").bind(JSON.stringify(v), is.ready ? 1 : 0, now, id, sha)).run();
   if (row.published) await modsChanged(env, now);
   // (ready, to the app: nothing left to drive. It says "all of it is driven" then, whether the admin has it already or not)
   return json({ added: true, stage: name, again, ...is, ready: !is.left.length });
 }
 
 /** The routes of a mod's stages as it goes up: its sender's runs with that file; a new file's in place of the old one's. A stage not
- *  driven yet gets none: the first clean run on it does that (openStage).
+ *  driven yet gets none: the first clean run on it does that (openStage). given: roads the admin has from its files, for what isn't driven.
  *  -> {stmts} or {error}. Never in the dailies' pool. */
-async function routeStmts(env, id, v, me, now) {
+async function routeStmts(env, id, v, me, now, given = []) {
   if (v.kind !== 'track') return { stmts: [] };
-  const { results: runs } = await env.DB.prepare('SELECT stage, track, points, length FROM mod_runs WHERE mod_id = ? AND sha256 = ?').bind(id, v.sha256).all();
+  const { results: driven } = await env.DB.prepare('SELECT stage, track, points, length FROM mod_runs WHERE mod_id = ? AND sha256 = ?').bind(id, v.sha256).all();
+  const runs = [...driven, ...given.filter((x) => !driven.some((y) => low(y.stage) === low(x.stage)))];
   const { results: routes } = await env.DB.prepare(`SELECT track, stage_id FROM routes WHERE lower(stage_id) IN (SELECT lower(value) FROM json_each(?1))
     OR track IN (SELECT value FROM json_each(?2))`).bind(JSON.stringify(v.stages.map((s) => s.stageId)), JSON.stringify(runs.map((x) => x.track))).all();
   const stmts = [];
@@ -463,12 +467,29 @@ async function routeStmts(env, id, v, me, now) {
     const x = runs.find((y) => low(y.stage) === low(s.stageId)), had = routes.find((y) => low(y.stage_id) === low(s.stageId));
     if (!x) continue;
     const other = routes.find((y) => y.track === x.track && low(y.stage_id) !== low(s.stageId));
+    if (!had && !x.track) return { error: `status: track: what the game calls ${s.name} in the telemetry, with its road` };
     if (!had && other) return { error: `status: another stage is called ${x.track} in the game (${other.stage_id || 'one with no id'}): events could not tell them apart` };
     stmts.push(had ? env.DB.prepare('UPDATE routes SET points = ?1, length = ?2, updated = ?3, contributed_by = ?4, stage_id = ?5 WHERE track = ?6 AND points <> ?1')
-      .bind(x.points, x.length, now, me, s.stageId, had.track)
-      : env.DB.prepare('INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES (?, ?, ?, ?, ?, ?)').bind(x.track, x.points, x.length, now, s.stageId, me));
+      .bind(x.points, x.length, now, x.files ? 'game-files' : me, s.stageId, had.track)
+      : env.DB.prepare('INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES (?, ?, ?, ?, ?, ?)').bind(x.track, x.points, x.length, now, s.stageId, x.files ? 'game-files' : me));
   }
   return { stmts };
+}
+
+/** The roads an admin gives with a mod ([{stageId, track, points}], read from its files), as routeStmts takes them, or {error}. */
+function roadsGiven(list, v) {
+  if (list === undefined) return [];
+  if (!Array.isArray(list) || v.kind !== 'track') return { error: 'status: roads: a list of {stageId, track, points}, for a stage mod' };
+  const out = [];
+  for (const r of list) {
+    const s = r && stageLike(v.stages || [], String(r.stageId || '')), track = r && r.track ? String(r.track).trim() : null;
+    if (!s) return { error: `status: roads: it has no stage ${String((r && r.stageId) || '?').slice(0, 60)}` };
+    if (track && !TRACK_RE.test(track)) return { error: `status: roads: ${s.name}: not a name events can list: ${track.slice(0, 60)}` };
+    const bad = badRoad(r.points);
+    if (bad) return { error: `status: roads: ${s.name}: ${bad}` };
+    out.push({ sha256: v.sha256, stage: s.stageId, track, points: JSON.stringify(r.points.map((p) => [p[0], p[1]])), length: routeInfo(r.points).length, files: true });
+  }
+  return out;
 }
 
 /** A stage of a driver's mod that is up gets its route from a clean run of anybody's (src/index.js contributeRoute): its card says the
@@ -589,7 +610,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     // (edit: what the form starts from: the version waiting when there is one; drive: what is left to drive of it; events: how many that are open or
     // coming need it; lost: its file isn't kept here any more)
     return json({ mods: results.map((r) => { const n = parse(r.next), v = n || fieldsOf(r); return { ...modOut(r, origin), status: r.status, note: r.note || '',
-      waiting: n ? n.version : null, edit: v, drive: toDrive(v, runs[r.id]), events: events.get(r.id) || 0, ...(v.upload && !here.has(v.upload) ? { lost: true } : {}),
+      waiting: n ? n.version : null, edit: v, drive: toDrive(v, runs[r.id]), asked: !!n && !r.next_ready, events: events.get(r.id) || 0, ...(v.upload && !here.has(v.upload) ? { lost: true } : {}),
       // (its stages: the line of each one driven, where it is on Earth once they have placed it: src/modmap.js)
       road: v.kind === 'track' ? v.stages.map((s) => { const x = runsWith(v, runs[r.id]).find((y) => low(y.stage) === low(s.stageId)), at = placed(r)[low(s.stageId)];
         return { name: s.name, ...(x ? { lengthM: Math.round(x.length), line: parse(x.line, []) } : {}), ...(at ? { earth: at } : {}) }; }) : null }; }) });
@@ -659,7 +680,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
       }
       const drive = toDrive(asDriven(v, runs, row.published ? parse(row.car) : null), runs), status = drive.ready ? 'pending' : 'testing';
       await env.DB.batch([
-        up ? env.DB.prepare('UPDATE mods SET next = ?, next_ready = ?, note = NULL, updated = ? WHERE id = ?').bind(JSON.stringify(v), drive.ready ? 1 : 0, now, id)
+        up ? env.DB.prepare('UPDATE mods SET next = ?, next_ready = 1, note = NULL, updated = ? WHERE id = ?').bind(JSON.stringify(v), now, id)
           : env.DB.prepare(`UPDATE mods SET ${FIELDS.map((f) => `${f} = ?`).join(', ')}, status = ?, note = NULL, next = NULL, next_ready = 0, updated = ?
               ${shot ? ', shot_v = ?' : ''} WHERE id = ?`).bind(...stored(v), status, now, ...(shot ? [shotVersion(shot.bytes)] : []), id),
         // (the runs with another file than these no longer count)
@@ -667,7 +688,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
         ...(shot ? [shotStmt(env, id, up ? 1 : 0, shot, now)] : []),
       ]);
       if (!up) await modsChanged(env, now);              // (one taken off, sent again: off the names' list too until it is up)
-      return json({ id, status: up ? 'published' : status, waiting: true, drive });
+      return json({ id, status: up ? 'published' : status, waiting: true, drive: up ? { ...drive, ready: true } : drive });
     }
     const day = now - 86400000, drive = toDrive(v, []), status = drive.ready ? 'pending' : 'testing';
     // the limits in the insert itself: two sent at once can't both slip under them
@@ -849,12 +870,16 @@ async function adminMods(req, env, path, url, now, { json, err }) {
   // (somebody drove the car while a new version waited: what the game calls it stays)
   if (v.kind === 'car' && !v.car.id && (parse(row.car) || {}).id) v.car = parse(row.car);
   if (v.kind === 'track' && to === 'published' && !row.published) v.stages = asNew(v.stages);
-  // another file for what is open already: only once its sender has driven it (toDrive), admin or not
-  const drive = toDrive(v, (await runsOf(env, [id]))[id]);
+  // another file for what is open already: its sender has driven it (toDrive), or its road is known otherwise: from its files (roads), or the
+  // same as before by the admin's word, who tried it (same; a car: its id)
+  const given = roadsGiven(b.roads, v);
+  if (given.error) return err(given.error, 422);
+  const had = (await runsOf(env, [id]))[id] || [], drive = toDrive(v, Object.assign([...had, ...given], { open: had.open }));
+  if (b.same === true) drive.ready = true;
   if (action === 'set' && ['testing', 'pending'].includes(to)) to = drive.ready ? 'pending' : 'testing';     // (a stage taken off its list, or added)
   if (to === 'published' && v.upload && !(await filesHere(env, [v.upload])).has(v.upload)) return err('status: its file is not here any more: its sender has to upload it again', 409);
-  if (to === 'published' && !drive.ready) return err(`status: its sender still has to drive ${drive.left.length} of ${drive.total} (${drive.left.slice(0, 3).join(', ')}${drive.left.length > 3 ? '...' : ''})`, 409);
-  const roads = to === 'published' ? await routeStmts(env, id, v, row.steam_id, now) : { stmts: [] };
+  if (to === 'published' && !drive.ready) return err(`status: its sender still has to drive ${drive.left.length} of ${drive.total} (${drive.left.slice(0, 3).join(', ')}${drive.left.length > 3 ? '...' : ''}), or give their roads from its files (roads), or say that nothing moved (same)`, 409);
+  const roads = to === 'published' ? await routeStmts(env, id, v, row.steam_id, now, given) : { stmts: [] };
   if (roads.error) return err(roads.error, 409);
   // a car goes into the pool as it goes up: its sender has driven it. The admin's word otherwise
   // (events: false) stays, with a new version too

@@ -109,7 +109,7 @@ export default {
  "Do one clean run in it, on any stage.": "Menj vele egy tiszta futamot, bármelyik szakaszon.",
  "Drive each of the {0} stages once, start to finish, without a reset.": "Menj végig mind a {0} szakaszon egyszer, a rajttól a célig, visszaállítás nélkül.",
  "That's it. We get your runs automatically, take a look and publish it. You'll get a message in your inbox.": "Ennyi az egész. A futamaid maguktól megérkeznek hozzánk, megnézzük, és közzétesszük. Üzenetet kapsz róla a postaládádba.",
- "What's online stays there until we've checked your changes. A new file needs a new version number, and you drive it again.": "Ami fent van, fent is marad, amíg ellenőrizzük a módosításaidat. Új fájlhoz új verziószám kell, és újra végig kell menned vele.",
+  "What's online stays there until we've checked your changes. A new file needs a new version number.": "Ami fent van, fent is marad, amíg ellenőrizzük a módosításaidat. Új fájlhoz új verziószám kell.",
  "If you pick a new file, you drive it again before we check it.": "Ha új fájlt választasz, újra végig kell menned vele, mielőtt ellenőrizzük.",
  "Change what you like": "Módosíts, amit szeretnél",
  "Your file isn't here any more. Pick it again to upload it.": "A fájlod már nincs itt. Válaszd ki újra a feltöltéshez.",
