@@ -18,6 +18,7 @@ import { modsPage } from '../src/modspage.js';
 import { modSendPage } from '../src/modsendpage.js';
 import { customEditPage, customPage } from '../src/customevents.js';
 import { donatePage } from '../src/donatepage.js';
+import { onlinePage } from '../src/onlinepage.js';
 import { teamH2hPage, teamCupsPage, teamCupPage } from '../src/teampages.js';
 import { qrPage } from '../src/qrlogin.js';
 
@@ -29,6 +30,7 @@ const env = { CREDITS_FROM: '2026-10-12', SOURCE_URL: 'https://github.com/x/y', 
   DOWNLOAD_URL: 'https://example.com/ACR-Daily.exe', TIME_TRIAL_FROM: '2026-11-09' };
 const QRC = { h: 'a'.repeat(64), expires: Date.now() + 200000, country: 'PL', check: '0427' };
 const pages = {
+  online: () => onlinePage(env),
   site: () => sitePage(env), guide: () => guidePage(env), stats: () => statsPage('2026-11-10', 1), viewer: () => viewerPage(5),
   lab: () => labMapPage(), leagues: () => leaguesPage(env), league: () => leaguePage('7', env), event: () => eventPage(3, env),
   newEvent: () => eventEditPage({ leagueId: '7' }, env), editEvent: () => eventEditPage({ eventId: 3 }, env), join: () => joinPage('ABCDEFGH', env), newRally: () => rallyNewPage(env),

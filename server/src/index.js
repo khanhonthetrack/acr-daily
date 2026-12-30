@@ -94,6 +94,7 @@ import { siteHookTick } from './sitehooks.js';
 import { EMBED_HEADERS, embedKind, embedPage } from './embeds.js';
 import { developersPage } from './developerspage.js';
 import { donatePage } from './donatepage.js';
+import { onlinePage } from './onlinepage.js';
 import { broadcastPage, BROADCAST_HEADERS } from './broadcast.js';
 import { dailiesOverlayPage } from './dailiesoverlay.js';
 import { betsAdmin, betsControl, betsCron, betsTick, betsView, keyOk as betsKeyOk } from './streambets.js';
@@ -2130,6 +2131,11 @@ async function route(req, env, ctx, L) {
     // the ACR Remixer builds an app fetches by itself, without an update of its own (src/remixers.js)
     if (path === '/api/remixers') return json(remixersOut());
     // LIVE NOW: how many apps are open (each open app calls every 2 minutes; src/presence.js)
+    if (path === '/api/online' && req.method === 'GET') {                      // ... and over time (COMMUNITY's Stats)
+      const q = url.searchParams.get('days'), days = ['1', '7', '30', '365'].includes(q) ? q : '7';
+      // (a year is up to 105,000 rows: its copy stays longer)
+      return json(await cached(env, `online:${days}`, days === '365' ? 3600000 : 60000, () => adminOnline(env, days, Date.now())));
+    }
     if (path === '/api/presence') return presenceApi(req, env, Date.now(), { json, err });
     if (path === '/api/version') {
       // url / sha256: the apps' UPDATE (the one-file exe); download / downloadSha256: the website's (the installer's zip)
@@ -2194,6 +2200,7 @@ async function route(req, env, ctx, L) {
       return r;
     }
     if (path === '/remixer') return Response.redirect(new URL('/', url).toString(), 302);   // (a page until 22 Dec 2026)
+    if (path === '/stats') return html(inLang(L, () => onlinePage(env)));     // how many are online (src/onlinepage.js)
     if (path === '/donate') return html(inLang(L, () => donatePage(env)));   // support ACR Daily (src/donatepage.js)
     if (path === '/mods') return html(inLang(L, () => modsPage(env)));   // the drivers' mods (src/modspage.js)
     if (path === '/mods/new') return html(inLang(L, () => modSendPage(env)));   // sharing one, step by step (src/modsendpage.js)
