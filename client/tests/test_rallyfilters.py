@@ -58,6 +58,9 @@ class Sift(unittest.TestCase):
                      {'id': 9, 'kind': 'event', 'entry': {'status': 'finished'}}, {'id': 10, 'kind': 'event', 'entry': {'status': 'dnf'}},
                      {'id': 11, 'kind': 'event', 'entry': {'status': 'dnf', 'superrallyOffer': True}}]
         self.assertEqual([e['id'] for e in ig_comp.sift(evs, {'racc': 'mine'}, 0)], [7, 8, 11])
+        evs += [{'id': 12, 'kind': 'league', 'leagueId': 'club1'}, {'id': 13, 'kind': 'league', 'leagueId': 'other'},
+                {'id': 14, 'kind': 'league', 'leagueId': 'club1', 'entry': {'status': 'finished'}}]
+        self.assertEqual([e['id'] for e in ig_comp.sift(evs, {'racc': 'mine', 'mychamps': ['club1']}, 0)], [7, 8, 11, 12])
 
     def test_kept_between_starts_and_what_is_left_out_is_said(self):
         from unittest import mock
@@ -126,7 +129,7 @@ class PickList(unittest.TestCase):
         self.assertEqual(check(node), [])
         flat = str(node)
         self.assertIn('community.setcar:p2', flat)
-        self.assertEqual(node['h'], 12 + 37 * 3, 'short lists: no empty room')
+        self.assertEqual(node['h'], 12 + 46 * 3, 'short lists: no empty room')
         self.assertEqual(pick_list('t', 'a', ['x'] * 50, 0, 300)['h'], 340, 'long ones scroll')
 
 

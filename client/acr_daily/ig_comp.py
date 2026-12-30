@@ -585,10 +585,13 @@ def places_of(e):
     return list(dict.fromkeys(i18n.data(x).strip() for x in got if x and x.strip()))
 
 
-def is_mine(e):
-    """One I'm entered in, or have started, and not finished (issue #214: the one I'm in the middle of, quick to find)."""
+def is_mine(e, champs=()):
+    """One I have started and not finished, or a round of a championship I'm in (champs: their ids) that I haven't driven (issue #214:
+    the one I'm in the middle of, quick to find)."""
     entry = e.get('entry') or {}
-    return bool(entry) and (entry.get('status') not in ('finished', 'dnf', 'dsq') or bool(entry.get('superrallyOffer')))
+    if not entry:
+        return str(e.get('leagueId')) in champs
+    return (entry.get('status') not in ('finished', 'dnf', 'dsq') or bool(entry.get('superrallyOffer')))
 
 
 def rally_filtered(m):
@@ -623,7 +626,7 @@ def sift(evs, m, now):
     category or location"). m: the page's state ('rsort', 'racc', 'rcar', 'rplace')."""
     acc, car, place = m.get('racc') or 'all', m.get('rcar'), m.get('rplace')
     out = [e for e in evs
-           if (acc == 'all' or (is_mine(e) if acc == 'mine' else (acc == 'private') == (e.get('kind') == 'event' and e.get('public') is False)))
+           if (acc == 'all' or (is_mine(e, m.get('mychamps') or ()) if acc == 'mine' else (acc == 'private') == (e.get('kind') == 'event' and e.get('public') is False)))
            and (not car or car in cars_of(e)) and (not place or place in places_of(e))]
     how = m.get('rsort') or 'default'
     if how == 'ends':                            # (open ones by what's left, then the ones still to open)
@@ -654,8 +657,7 @@ def rally_tools(m, evs):
 
     def drop(action, label, value, w, usual=None):
         on = value is not None
-        # (chosen: the value alone, "PLACE  Monte Carlo" didn't fit; else "PLACE  ANY")
-        return size(btn(tab_id(TAB, action, 'open'), cut(value, 16) if on else '%s  %s' % (label, usual or _('ANY')),
+        return size(btn(tab_id(TAB, action, 'open'), cut('%s  %s' % (label, value if on else usual or _('ANY')), 32),
                         bg=blue if on else '-', hov=blue if on else PANEL2, foc=FOCUS, fg=BG if on else SOFT,
                         hfg=BG if on else WHITE, sz=14, f='bold', sp=60, p=[10, 5, 10, 5], r=2,
                         ol=None if on else LINE2, al='f'), w=w, va='c')
@@ -666,15 +668,16 @@ def rally_tools(m, evs):
     for key, _label in RALLY_DROPS:
         k = m.get(key)
         said[key] = next((words for v, words in lists[key][1:] if v == k), None)
-    row1 = row(*[x for i, (key, label) in enumerate(RALLY_DROPS) for x in (sp(6) if i else None, drop(
-        key, _(label), said[key], 164, lists[key][0][1])) if x is not None])
+    # (two and two: four beside each other ran into one another in Polish, seen in the game, 30 Dec 2026)
+    boxes = [drop(key, _(label), said[key], 330, lists[key][0][1]) for key, label in RALLY_DROPS]
+    row1 = col(row(boxes[0], sp(6), boxes[1]), row(boxes[2], sp(6), boxes[3], pad=[0, 6, 0, 0]))
     opened = m.get('ropen')
     lst = None
     if opened in lists:
         i = [key for key, _l in RALLY_DROPS].index(opened)
         words = [w for _v, w in lists[opened]]
-        lst = row(sp(w=min(i, 2) * 170, h=1) if i else None,
-                  pick_list(TAB, opened, words, words.index(said[opened]) if said[opened] else 0, 330 if opened == 'rcar' else 260))
+        lst = row(sp(w=336, h=1) if i % 2 else None,
+                  pick_list(TAB, opened, words, words.index(said[opened]) if said[opened] else 0, 330))
         lst['al'], lst['pad'] = 'f', [0, 6, 0, 0]          # (the list under its own button)
     left = None
     if rally_filtered(m):                                  # (kept between starts: said, or a rally would seem to be gone)
@@ -688,6 +691,7 @@ def rally_part(ig, m):
     a = ig.app
     now = _now()
     kept_list(m)
+    m['mychamps'] = [str(x.get('id')) for x in getattr(a, 'my_champs', None) or ()]
     every_ev, n_hidden = unhidden(_events(a, 'league'), m.get('rshowhid'))
     tools, _cars, _places = rally_tools(m, every_ev)
     if n_hidden:

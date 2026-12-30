@@ -226,6 +226,7 @@ OFFICIAL_WAIT_S = 30 * 60     # how long at most (the game still running)
 # game still on it (frozen on the loading after the finish, Turini: issue #101). A save written and not read yet is
 # waited for first, FINISH_SETTLE_S at most: the results screen left within SETTLE_S of it sent +31 where the game had
 # given +48 (17 Dec 2026: the game takes the car at the stop control, and the mod reads no penalties from then on).
+SAVE_USUAL_S = 10.0           # (longer than this isn't how long the game takes: the driver was still on the results screen)
 SAVE_LATE_S = 30.0            # the game has written nothing this long after its results screen: no bar any more, what to do instead
 FINISH_LEFT_S = 2.0
 FINISH_SETTLE_S = 16.0        # (over SETTLE_S and a look; under BACK_IN_MENUS_S, when a run without a time is given up)
@@ -2964,7 +2965,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         seconds left in _save_left; 'wait': the save is read and has no result, or the game writes none. (It filled over 4 s
         from the results screen whatever happened, and stood full for the ten after them: the user, 30 Dec 2026.)"""
         now, look = time.time(), OFFICIAL_CHECK_MS / 1000.0
-        usual = setupprogress.usual('gamesave')
+        kept = getattr(self, '_save_usual', None)
+        if kept is None or kept[0] != start:                  # (the same for the whole wait: learnt meanwhile, the bar jumped)
+            kept = self._save_usual = (start, setupprogress.usual('gamesave'))
+        usual = kept[1]
         total = usual + saveslot.SETTLE_S + look
         seen = [(w.seen[0] / 1e9, w.seen == w.done) for w in watches if getattr(w, 'seen', None)]
         wrote = max((x for x in seen if x[0] > finished), default=None)
@@ -2972,15 +2976,17 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             if now - start > SAVE_LATE_S:
                 return 'wait'
             at = usual * setupprogress.by_clock(now - start, usual)
+            slow = now - start > 2 * usual
         else:
             if wrote[1]:                                      # (read, and this run's time wasn't in it: the next save)
                 return 'wait'
             if getattr(self, '_save_timed', None) != start:   # (how long the game takes on this PC: the next one's first step)
                 self._save_timed = start
-                setupprogress.took('gamesave', max(0.5, min(SAVE_LATE_S, wrote[0] - start)))
-            t = now - wrote[0]
+                if wrote[0] - start <= SAVE_USUAL_S:
+                    setupprogress.took('gamesave', max(0.5, wrote[0] - start))
+            t, slow = now - wrote[0], False
             at = usual + min(t, saveslot.SETTLE_S) + look * setupprogress.by_clock(max(0.0, t - saveslot.SETTLE_S), look)
-        self._save_left = max(1.0, total - at)
+        self._save_left = None if slow else max(1.0, total - at)     # (nobody knows when it will write: no seconds that stand still)
         # (never back: the game writes twice at times, and the ten seconds begin again)
         top = getattr(self, '_save_top', None)
         frac = min(0.99, max(0.0, at / total))
