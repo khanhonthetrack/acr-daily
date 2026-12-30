@@ -260,7 +260,7 @@ def pick_list(tab, action, labels, on, w, h=340, sid=None):
         rows.append(btn(tab_id(tab, action, 'p%d' % i), label, bg=WHITE if here else '-', hov=PANEL2, foc=FOCUS,
                         fg=BG if here else SOFT, hfg=WHITE, sz=17, f='semi', p=[14, 7, 14, 7], cal='l', al='f'))
     body = scroll(col(*rows), id=sid or 'pick:%s.%s' % (tab, action), fill=1)
-    return size(box(body, bg=PANEL, ol=LINE2, p=[4, 4, 4, 4], r=2), w=w, h=min(h, 12 + 37 * max(1, len(labels))))
+    return size(box(body, bg=PANEL, ol=LINE2, p=[4, 4, 4, 4], r=2), w=w, h=min(h, 12 + 46 * max(1, len(labels))))     # (a row is 46 high as the game draws it)
 
 
 def tab_id(tab, action, arg=None):

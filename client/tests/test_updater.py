@@ -115,6 +115,15 @@ class UpdaterTest(unittest.TestCase):
             self.assertEqual(updater.download_setup(self.base + 'ACR-Daily.exe'), name())
             self.assertEqual(os.listdir(temp), [os.path.basename(name())])               # (the others cleared away)
 
+    def test_an_old_versions_folder_goes_once_nothing_has_it_open(self):
+        d = os.path.dirname(updater.exe_path())
+        for n in ('_internal.old', '_internal.old2', '_internal'):
+            os.makedirs(os.path.join(d, n))
+        with open(os.path.join(d, '_internal.old2', 'a.dll'), 'wb') as f:
+            f.write(b'x')
+        updater.cleanup_old()
+        self.assertEqual([n for n in sorted(os.listdir(d)) if n.startswith('_internal')], ['_internal'])
+
     def test_failed_swap_puts_the_old_version_back(self):
         new = updater.download(self.base + 'ACR-Daily.exe')
         real = os.replace

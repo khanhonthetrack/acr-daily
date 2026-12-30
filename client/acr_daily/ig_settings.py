@@ -253,15 +253,16 @@ def button_row(a, action, label, i=0, w=120):
                pad=[0, 0 if not i else 6, 0, 0])
 
 
-def ghost_buttons(a):
-    """The key and the wheel's / pad's button that hide and show the ghost cars while driving: none until set."""
+def ghost_buttons(a, what='ghosts'):
+    """The key and the wheel's / pad's button that hide and show the ghost cars (what 'names': only the names over them) while
+    driving: none until set."""
     from . import cardbuttons
-    key = cardbuttons.ghost_key(a)
-    items = [('off', _('NONE'))] + [(k, k) for k in cardbuttons.ghost_keys(a)]
+    key = cardbuttons.ghost_key(a, what)
+    items = [('off', _('NONE'))] + [(k, k) for k in cardbuttons.ghost_keys(a, what)]
     return col(row(size(txt(_('KEY'), 15, 'bold', FG2), w=170, va='c'), sp(8),
-                   row(*[choice('gkey', arg, label, arg == (key or 'off'), sz=15, p=[8, 5, 8, 5], pad=[0 if i == 0 else 4, 0, 0, 0])
+                   row(*[choice('gkey' if what == 'ghosts' else 'nkey', arg, label, arg == (key or 'off'), sz=15, p=[8, 5, 8, 5], pad=[0 if i == 0 else 4, 0, 0, 0])
                          for i, (arg, label) in enumerate(items)])),
-               button_row(a, 'ghosts', _('WHEEL / PAD'), 1, w=170), pad=[0, 6, 0, 0])
+               button_row(a, what, _('WHEEL / PAD'), 1, w=170), pad=[0, 6, 0, 0])
 
 
 def timer_panel(a, o):
@@ -286,6 +287,8 @@ def timer_panel(a, o):
                          switch('timer', bool(o.get('visible', True)))),
                  setting(_('Show split times'), _('Where you stand at each split, for a few seconds under the timer. Your finish always shows.'),
                          switch('splitwin', a.split_window_on())),
+                 setting(_('Show your gap'), _('While you drive: how far you are from the leader, under the timer. Off: only LIVE and how much of the stage is done.'),
+                         switch('gapline', a.gap_on())),
                  setting(_('Size'), _("How big ACR Daily's displays are in the game."), how_big),
                  setting(_('Only on a stage'), _('Hidden in menus.'),
                          switch('only', bool(o.get('onlyOnDaily', True)))),
@@ -339,6 +342,8 @@ def displays_panel(a):
     rows.append(setting(_('Ghost cars on / off while driving'), _('Pick a key, or a button on your wheel or pad: a press on the '
                                                                   'stage hides them, another shows them again.'),
                         under=ghost_buttons(a)))
+    rows.append(setting(_("Drivers' names on / off while driving"), _('The same for the names alone: the cars stay.'),
+                        under=ghost_buttons(a, 'names')))
     from . import rankedchat
     rows.append(setting(_('Ranked chat'), _('The drivers of your ranked session, on the stage. T to write.'),
                         switch('chat', rankedchat.on(a))))
@@ -511,6 +516,9 @@ def click(ig, action, arg):
     elif action == 'timer':
         if on != bool(o.get('visible', True)):
             a.toggle_overlay(on)
+    elif action == 'gapline':
+        if on != a.gap_on():
+            a.toggle_gap()
     elif action == 'splitwin':
         if on != a.split_window_on():
             a.toggle_split_window()
@@ -536,6 +544,9 @@ def click(ig, action, arg):
     elif action == 'gkey':                           # (the ghost cars' own key on the stage: cardbuttons.ghost_key)
         from . import cardbuttons
         cardbuttons.set_ghost_key(a, None if arg == 'off' else arg)
+    elif action == 'nkey':                           # (... and the one for their names alone)
+        from . import cardbuttons
+        cardbuttons.set_ghost_key(a, None if arg == 'off' else arg, 'names')
     elif action == 'btn':                            # (a wheel's / pad's button for the cards: cardbuttons.py)
         what, _sep, which = (arg or '').partition('-')
         from . import cardbuttons

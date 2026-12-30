@@ -1,4 +1,4 @@
-"""The "sending your time" bar from the results screen, not the finish line; and SETUP on DRIVE's screen (the user,
+"""The "saving your time" bar from the results screen, not the finish line; and SETUP on DRIVE's screen (the user,
 29 Nov 2026)."""
 import os
 import tempfile
@@ -7,17 +7,22 @@ import unittest
 from types import SimpleNamespace
 from unittest import mock
 
-from acr_daily import ig_prep, ingamedrive, setups
-from acr_daily.app import App, RESULTS_SAVE_S
+from acr_daily import ig_prep, ingamedrive, saveslot, setupprogress, setups
+from acr_daily.app import App
 from acr_daily.ingamekit import check
 
 
 class ResultsScreen(unittest.TestCase):
-    def app(self, stop):
+    def app(self, stop, written=None, read=False):
+        for x in (mock.patch.object(setupprogress, 'usual', return_value=3.0), mock.patch.object(setupprogress, 'took')):
+            self.took = x.start()
+            self.addCleanup(x.stop)
         a = App.__new__(App)
         a.league_run = None
         a.awaiting = [{'until': time.time() + 1000, 'live': {'at': time.time() - 20}, 'ingameChanged': []}]
         a._results_seen = None
+        seen = None if written is None else (int(written * 1e9), 1000, 7)
+        a._official_watch = SimpleNamespace(seen=seen, done=seen if read else None)
         p = mock.patch.object(ingamedrive, 'read_stop_save', return_value=stop)
         p.start()
         self.addCleanup(p.stop)
@@ -29,15 +34,40 @@ class ResultsScreen(unittest.TestCase):
         a = self.app({'v': 2, 'ready': True, 'results': time.time() - 600})
         self.assertIsNone(a._saving(), 'a results screen from before this finish: not this one')
 
-    def test_fills_from_the_results_screen(self):
-        a = self.app({'v': 2, 'ready': True, 'results': time.time() - RESULTS_SAVE_S / 2})
-        s = a._saving()
-        self.assertTrue(0.3 < s < 0.7, s)
-        self.assertTrue(a._sending_now)
+    def test_shows_what_has_really_happened(self):
+        """3 s for the game's save as a rule, 10 s it is left alone, 2 s to the next look: 15 s in all."""
+        now = time.time()
+        a = self.app({'v': 2, 'ready': True, 'results': now - 1.5})
+        self.assertAlmostEqual(a._saving(), 1.5 / 15, delta=0.02)
+        self.assertAlmostEqual(a._save_left, 13.5, delta=0.3)
+        a = self.app({'v': 2, 'ready': True, 'results': now - 20}, now - 300)
+        self.assertLess(a._saving(), 0.2, 'nothing written yet: it goes no further, however long')
+        self.assertIsNone(a._save_left, 'and no seconds that stand still')
+        top = a._saving()
+        a._official_watch.seen = (int((time.time() - 1) * 1e9), 1000, 7)
+        with mock.patch.object(setupprogress, 'usual', return_value=19.0):     # (learnt meanwhile: this wait keeps its own)
+            self.assertAlmostEqual(a._saving(), 4 / 15, delta=0.02)
+        self.assertGreater(a._saving(), top)
+        self.took.assert_not_called()                                         # (19 s: the driver, not the game)
+        a = self.app({'v': 2, 'ready': True, 'results': now - 6}, now - 5)
+        self.assertAlmostEqual(a._saving(), 8 / 15, delta=0.02)
+        self.assertAlmostEqual(self.took.call_args.args[1], 1.0, delta=0.1)
+        a._official_watch.seen = (int(time.time() * 1e9), 1000, 7)
+        self.assertAlmostEqual(a._saving(), 8 / 15, delta=0.02, msg='written again: the wait begins again, the bar never goes back')
+        self.assertGreater(a._save_left, 11)
+        a = self.app({'v': 2, 'ready': True, 'results': now - 19}, now - saveslot.SETTLE_S - 6)
+        self.assertTrue(0.9 < a._saving() < 1, 'full only once it is in')
+
+    def test_no_bar_when_nothing_is_coming(self):
+        now = time.time()
+        self.assertEqual(self.app({'v': 2, 'ready': True, 'results': now - 15}, now - 14, read=True)._saving(), 'wait')
+        a = self.app({'v': 2, 'ready': True, 'results': now - 60})
+        a.awaiting[0]['live']['at'] = now - 80
+        self.assertEqual(a._saving(), 'wait')
 
     def test_an_older_mod_from_the_line(self):
         a = self.app({'v': 1, 'ready': True})
-        self.assertEqual(a._saving(), 1.0, 'from the line, as before (20 s ago: full)')
+        self.assertLess(a._saving(), 0.2)
 
 
 class PrepSetup(unittest.TestCase):

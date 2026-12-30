@@ -47,11 +47,33 @@ class Sift(unittest.TestCase):
         self.assertEqual(ig_comp.rally_tools({}, evs)[1], ['H3', 'Lancia 037', 'Rally2', 'Rally4'])
 
     def test_tools_draw(self):
-        for m in ({}, {'ropen': 'rcar'}, {'ropen': 'rplace', 'rplace': 'Wales'}):
-            node, cars, places = ig_comp.rally_tools(m, EVS)
+        for m in ({}, {'ropen': 'rcar'}, {'ropen': 'rplace', 'rplace': 'Wales'}, {'ropen': 'rsort', 'rsort': 'ends'}, {'ropen': 'racc', 'racc': 'mine'}):
+            node, cars, places = ig_comp.rally_tools(dict(m), EVS)
             self.assertEqual(check(node), [], m)
         self.assertEqual(cars, ['Lancia 037', 'Rally2', 'Rally4'])
         self.assertEqual(places, ['Monte Carlo', 'Sweden', 'Wales'])
+
+    def test_mine_are_the_ones_i_am_in_and_not_done_with(self):
+        evs = EVS + [{'id': 7, 'kind': 'event', 'entry': {'status': 'running'}}, {'id': 8, 'kind': 'event', 'entry': {'status': 'registered'}},
+                     {'id': 9, 'kind': 'event', 'entry': {'status': 'finished'}}, {'id': 10, 'kind': 'event', 'entry': {'status': 'dnf'}},
+                     {'id': 11, 'kind': 'event', 'entry': {'status': 'dnf', 'superrallyOffer': True}}]
+        self.assertEqual([e['id'] for e in ig_comp.sift(evs, {'racc': 'mine'}, 0)], [7, 8, 11])
+        evs += [{'id': 12, 'kind': 'league', 'leagueId': 'club1'}, {'id': 13, 'kind': 'league', 'leagueId': 'other'},
+                {'id': 14, 'kind': 'league', 'leagueId': 'club1', 'entry': {'status': 'finished'}}]
+        self.assertEqual([e['id'] for e in ig_comp.sift(evs, {'racc': 'mine', 'mychamps': ['club1']}, 0)], [7, 8, 11, 12])
+
+    def test_kept_between_starts_and_what_is_left_out_is_said(self):
+        from unittest import mock
+        from acr_daily import settings
+        kept = {}
+        with mock.patch.object(settings, 'load', lambda: dict(kept)), mock.patch.object(settings, 'save', kept.update):
+            ig_comp.keep_list({'rsort': 'ends', 'racc': 'mine', 'rcar': None, 'ropen': 'rsort'})
+            self.assertEqual(kept, {'rallyList': {'rsort': 'ends', 'racc': 'mine'}})
+            m = {}
+            ig_comp.kept_list(m)
+            self.assertEqual((m['rsort'], m['racc']), ('ends', 'mine'))
+        self.assertIn('1 of 4 rallies', str(ig_comp.rally_tools({'rcar': 'Rally4'}, EVS)[0]))
+        self.assertNotIn('of 4 rallies', str(ig_comp.rally_tools({'rsort': 'ends'}, EVS)[0]), 'sorted, none left out')
 
     def test_pick_from_the_list(self):
         app = type('A', (), {'league_events': EVS})()
@@ -60,10 +82,11 @@ class Sift(unittest.TestCase):
         ig_comp.click(ig, 'rcar', 'open')
         self.assertEqual(m['ropen'], 'rcar')
         old, ig_comp._events = ig_comp._events, lambda a, kind: EVS
+        keep, ig_comp.keep_list = ig_comp.keep_list, lambda m: None
         try:
             ig_comp.click(ig, 'rcar', 'p2')          # (0: ANY, then the cars in order)
         finally:
-            ig_comp._events = old
+            ig_comp._events, ig_comp.keep_list = old, keep
         self.assertEqual((m['rcar'], m['ropen']), ('Rally2', None))
 
 
@@ -106,7 +129,7 @@ class PickList(unittest.TestCase):
         self.assertEqual(check(node), [])
         flat = str(node)
         self.assertIn('community.setcar:p2', flat)
-        self.assertEqual(node['h'], 12 + 37 * 3, 'short lists: no empty room')
+        self.assertEqual(node['h'], 12 + 46 * 3, 'short lists: no empty room')
         self.assertEqual(pick_list('t', 'a', ['x'] * 50, 0, 300)['h'], 340, 'long ones scroll')
 
 

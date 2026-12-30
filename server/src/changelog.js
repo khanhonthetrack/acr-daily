@@ -75,6 +75,17 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.39', date: '2026-12-31', title: N_("Updates that go through, and names you can hide"), photo: 'greece',
+    changes: [
+      FIX(N_("Updating no longer fails with \"one of its files is in use\" because the game or another program still has one of our files open.")),
+      BETTER(N_("\"Saving your official time\" shows what really happens, with the seconds left, and is full only once your time is in.")),
+      NEW(N_("Ghost cars: a key or wheel button of its own hides only the drivers' names while you drive. The cars stay.")),
+      NEW(N_("SETTINGS › Timer: switch off the gap to the leader while driving. The timer then only says LIVE and how far you are.")),
+      BETTER(N_("RALLIES: SORT and SHOW are lists to pick from, MINE shows the ones you are driving, and your choice is there again next time.")),
+      NEW(N_("Organizers: send one message to all drivers of your event, or only to those who haven't started or are still driving.")),
+    ],
+  },
+  {
     version: '0.2.38', date: '2026-12-30', title: N_("Watching a replay no longer ends your rally"), photo: 'replay',
     changes: [
       FIX(N_("Pausing a stage to watch the game's replay no longer ends your run as \"restarted\". It counts as a pause, in rallies, dailies and ranked.")),

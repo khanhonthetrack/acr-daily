@@ -1,6 +1,7 @@
 """ACR Daily desktop app: main window + the timer window that sits over the game's own timer."""
 import ctypes
 import json
+import math
 import os
 import re
 import secrets
@@ -16,7 +17,7 @@ from .i18n import N_, _, local, n_, said
 from .api import TOO_OLD, Api, ApiError, refused
 from .judge import Judge, fmt_ms
 from . import (assists, autodrive, commentator, community, drivermods, gamelog, gamewatch, ghostui, ingamedrive, ingamehud,
-               leagues, liverally, modprint, notify, modinstall, nextcard, photos,
+               leagues, liverally, modprint, notify, modinstall, nextcard, photos, setupprogress,
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet
 from .copilot import CP_SLOT
@@ -225,8 +226,8 @@ OFFICIAL_WAIT_S = 30 * 60     # how long at most (the game still running)
 # game still on it (frozen on the loading after the finish, Turini: issue #101). A save written and not read yet is
 # waited for first, FINISH_SETTLE_S at most: the results screen left within SETTLE_S of it sent +31 where the game had
 # given +48 (17 Dec 2026: the game takes the car at the stop control, and the mod reads no penalties from then on).
-FINISH_SAVE_S = 10.0          # the game's save after the line, as usual (the "sending" bar fills over it: an older mod)
-RESULTS_SAVE_S = 4.0          # from the results screen (the mod tells it, stopsave.lua v2): the bar fills over this
+SAVE_USUAL_S = 10.0           # (longer than this isn't how long the game takes: the driver was still on the results screen)
+SAVE_LATE_S = 30.0            # the game has written nothing this long after its results screen: no bar any more, what to do instead
 FINISH_LEFT_S = 2.0
 FINISH_SETTLE_S = 16.0        # (over SETTLE_S and a look; under BACK_IN_MENUS_S, when a run without a time is given up)
 FINISH_FALLBACK_S = 90.0
@@ -1515,6 +1516,16 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         settings.save(self.s)
         self._overlay_buttons()
 
+    def gap_on(self):
+        """The gap to the leader under the timer while driving (SETTINGS > Timer; issue #167: "so you know everything is running fine but
+        without knowing what position you are"): on unless switched off. Off: LIVE and how far into the stage."""
+        return bool((self.s.get('overlay') or {}).get('gapLine', True))
+
+    def toggle_gap(self):
+        self.s['overlay']['gapLine'] = not self.gap_on()
+        settings.save(self.s)
+        self._overlay_buttons()
+
     def toggle_only_daily(self):
         o = self.s['overlay']
         o['onlyOnDaily'] = not o.get('onlyOnDaily', True)
@@ -1865,8 +1876,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         keys = self.ingame_keys()
         if action not in keys or key not in nextcard.GAME_KEYS or keys[action] == key:
             return
-        if self.s['overlay'].get('ghostKey') == key:   # (the ghost cars' key: that one gets this one's, cardbuttons.py)
-            self.s['overlay']['ghostKey'] = keys[action]
+        for own in ('ghostKey', 'nameKey'):            # (the ghost cars' key: that one gets this one's, cardbuttons.py)
+            if self.s['overlay'].get(own) == key:
+                self.s['overlay'][own] = keys[action]
         for a, k in keys.items():
             if k == key:
                 keys[a] = keys[action]
@@ -1897,16 +1909,20 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.root.after(int(ingamehud.FEED_S * 1000), self.ingame_tick)
 
     def _ghost_button(self):
-        """The wheel's / pad's button that hides and shows the ghost cars while driving (cardbuttons.GhostButton)."""
+        """The wheel's / pad's buttons that hide and show the ghost cars, or only the names over them, while driving
+        (cardbuttons.GhostButton)."""
         from . import cardbuttons
-        if not cardbuttons.bound(self.s).get('ghosts'):
+        set_ = [w for w in cardbuttons.KEYS if cardbuttons.bound(self.s).get(w)]
+        if not set_:
             return
-        b = getattr(self, '_ghost_btn', None)
-        if b is None:
-            b = self._ghost_btn = cardbuttons.GhostButton()
+        btns = getattr(self, '_ghost_btns', None)
+        if btns is None:
+            btns = self._ghost_btns = {w: cardbuttons.GhostButton(w) for w in cardbuttons.KEYS}
         cb, ig = getattr(self, '_card_buttons', None), getattr(self, 'ingame_app', None)
-        if b.tick(self.s, ig is not None and ig._on_a_stage() and ig._game_in_front(), bool(cb is not None and cb.capturing)):
-            self.flip_ghosts()
+        live = ig is not None and ig._on_a_stage() and ig._game_in_front()
+        for w in set_:
+            if btns[w].tick(self.s, live, bool(cb is not None and cb.capturing)):
+                self.flip_ghosts() if w == 'ghosts' else self.flip_names()
 
     CARD_NAMES = ('comment_card', 'next_card', 'tt_next_card')   # the cards that take keys in the game, first first
 
@@ -2125,6 +2141,19 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         ig = getattr(self, 'ingame_app', None)
         if ig is not None:
             ig.flash(_('GHOST CARS ON') if show else _('GHOST CARS OFF'))
+
+    def flip_names(self):
+        """The driver's own key or button on the stage: only the names over the ghost cars hidden, or shown again (issue #221: with
+        several cars around they bounce about in the middle of the view). The switch in SETTINGS, kept."""
+        view = getattr(self, 'ghostcars', None)
+        if view is not None and (view._watching() or view._roaming()):
+            return
+        cfg = ghostui.config(self.s)
+        cfg['names'] = not cfg.get('names', True)
+        settings.save(self.s)
+        ig = getattr(self, 'ingame_app', None)
+        if ig is not None:
+            ig.flash(_("DRIVERS' NAMES ON") if cfg['names'] else _("DRIVERS' NAMES OFF"))
 
     def want_game_mod(self):
         """The game mod wanted: always (IN_GAME: the displays are drawn by the game, and the mod tells the game's mode;
@@ -2904,24 +2933,19 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             items.append(w)
         if not waits:
             return None
-        # a run set up by ACR DAILY in the running game: "sending" filling up from the line over the game's usual save
-        # (FINISH_SAVE_S), sent with it (the user, 24 Nov 2026: the window at the finish, not once the results are left)
+        # a run set up by ACR DAILY in the running game: how far its time is on its way in (_save_steps; the user, 24 Nov
+        # 2026: the window at the finish, not once the results are left)
         fin = [a['live']['at'] for a in items if (a.get('live') or {}).get('at') and a.get('ingameChanged') == []
                and not a.get('other')]
         if fin:
-            # (a mod that tells the results screen, stopsave.lua v2: the time is saved there, so "sending" fills up
-            # from it, nothing shown over the roll-out after the line; the user, 29 Nov 2026: "do this saving at the
+            # (a mod that tells the results screen, stopsave.lua v2: the time is saved there, so the bar starts
+            # with it, nothing shown over the roll-out after the line; the user, 29 Nov 2026: "do this saving at the
             # result screen, not at the finish line". An older mod: from the line, as before)
             res = self._results_screen_at()
             if res is not False:
                 if res is None or res < max(fin) - 2:
-                    self._sending_now = False
                     return None
-                self._sending_now = True
-                return min(1.0, max(0.0, (time.time() - res) / RESULTS_SAVE_S))
-            self._sending_now = True
-            return min(1.0, max(0.0, (time.time() - max(fin)) / FINISH_SAVE_S))
-        self._sending_now = False
+            return self._save_steps(max(fin), res or max(fin), [w for _since, w in waits if w is not None])
         best = None
         for since, watch in waits:
             seen = getattr(watch, 'seen', None)
@@ -2932,7 +2956,44 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 continue                                  # written before the finish: the results screen is still up
             frac = (time.time() - written) / saveslot.SETTLE_S
             best = frac if best is None else max(best, frac)
+            self._save_left = max(0.0, saveslot.SETTLE_S - (time.time() - written))
         return 'wait' if best is None else min(1.0, max(0.0, best))
+
+    def _save_steps(self, finished, start, watches):
+        """How far a finished run's time is on its way in, by what has really happened: the game writes its save after its results
+        screen came up (start), the app leaves it alone for SETTLE_S, then looks at it within OFFICIAL_CHECK_MS. 0..0.99, the
+        seconds left in _save_left; 'wait': the save is read and has no result, or the game writes none. (It filled over 4 s
+        from the results screen whatever happened, and stood full for the ten after them: the user, 30 Dec 2026.)"""
+        now, look = time.time(), OFFICIAL_CHECK_MS / 1000.0
+        kept = getattr(self, '_save_usual', None)
+        if kept is None or kept[0] != start:                  # (the same for the whole wait: learnt meanwhile, the bar jumped)
+            kept = self._save_usual = (start, setupprogress.usual('gamesave'))
+        usual = kept[1]
+        total = usual + saveslot.SETTLE_S + look
+        seen = [(w.seen[0] / 1e9, w.seen == w.done) for w in watches if getattr(w, 'seen', None)]
+        wrote = max((x for x in seen if x[0] > finished), default=None)
+        if wrote is None:
+            if now - start > SAVE_LATE_S:
+                return 'wait'
+            at = usual * setupprogress.by_clock(now - start, usual)
+            slow = now - start > 2 * usual
+        else:
+            if wrote[1]:                                      # (read, and this run's time wasn't in it: the next save)
+                return 'wait'
+            if getattr(self, '_save_timed', None) != start:   # (how long the game takes on this PC: the next one's first step)
+                self._save_timed = start
+                if wrote[0] - start <= SAVE_USUAL_S:
+                    setupprogress.took('gamesave', max(0.5, wrote[0] - start))
+            t, slow = now - wrote[0], False
+            at = usual + min(t, saveslot.SETTLE_S) + look * setupprogress.by_clock(max(0.0, t - saveslot.SETTLE_S), look)
+        self._save_left = None if slow else max(1.0, total - at)     # (nobody knows when it will write: no seconds that stand still)
+        # (never back: the game writes twice at times, and the ten seconds begin again)
+        top = getattr(self, '_save_top', None)
+        frac = min(0.99, max(0.0, at / total))
+        if top is not None and top[0] == start:
+            frac = max(frac, top[1])
+        self._save_top = (start, frac)
+        return frac
 
     def _results_screen_at(self):
         """When the game's results screen last came up (the mod's stopsave.lua v2, ingame-stopsave.json 'results':
@@ -2976,8 +3037,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.overlay.set_alert(OFFICIAL_HEAD, OFFICIAL_ALERT, 'warn')
             self.overlay.set_progress('wait', colour=SLOW)
         else:
-            self.overlay.set_alert(_('Sending your time…') if getattr(self, '_sending_now', False) else SAVING_ALERT,
-                                   kind='info')
+            left = getattr(self, '_save_left', None)
+            self.overlay.set_alert(SAVING_ALERT + ('  %d s' % math.ceil(left) if left else ''), kind='info')
             self.overlay.set_progress('saving', s, ACC)
 
     def _waiting_text(self):
@@ -4251,7 +4312,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             gap = j.gap_ms
             if j.paused:
                 line, lc = _('PAUSED · the run carries on with the clock'), SOFT
-            elif gap is not None:
+            elif gap is not None and self.gap_on():
                 line = _('vs %s  %s%.2f') % (getattr(self, 'ghost_name', '#1'), '+' if gap >= 0 else '−', abs(gap) / 1000)
                 lc = SLOW if gap > 0 else GOOD
             else:

@@ -373,3 +373,21 @@ test("a DNF the stewards took back: the app's old one, sent again, ends nothing;
   // a run begun after it, and an app that doesn't say when: they count
   assert.equal((await call(env, `/api/events/${id}/dnf`, BEN, { no: 0, reason: 'restarted', ago: 0 })).body.status, 'dnf');
 });
+
+test("the organizers' message to the event's drivers (issue #132): a group, one an hour, not to who blocks them, on no page", async () => {
+  const { env, db, id } = world(), url = `/api/events/${id}/announce`;
+  assert.equal((await call(env, url, BEN, { to: 'all', body: 'hi' })).status, 403, 'its staff only');
+  await call(env, `/api/events/${id}/start`, BEN, { car: 'Skoda Fabia RS Rally2', at: NOW - 600000 });
+  assert.deepEqual((await call(env, url, ANN, {})).body, { counts: { all: 2, waiting: 1, running: 1 }, wait: 0, maxLen: 240 });
+  assert.equal((await call(env, url, ANN, { to: 'nobody', body: 'hi' })).status, 400);
+  assert.equal((await call(env, url, ANN, { to: 'all', body: ' ' })).status, 400);
+  assert.equal((await call(env, url, ANN, { to: 'all', body: 'x'.repeat(241) })).status, 400);
+  db.prepare('INSERT INTO blocks (steam_id, blocked, created) VALUES (?, ?, 0)').run(CAT, ANN);
+  assert.deepEqual((await call(env, url, ANN, { to: 'all', body: 'SS2 is icy:  take snow tyres' })).body, { sent: 1 });
+  const got = db.prepare('SELECT to_id, from_id, kind, body, ref FROM messages').all().map((r) => ({ ...r }));
+  assert.deepEqual(got, [{ to_id: BEN, from_id: null, kind: 'event', body: 'x · Round 1: SS2 is icy: take snow tyres', ref: `event:${id}` }]);
+  const again = await call(env, url, ANN, { to: 'running', body: 'again' });
+  assert.deepEqual([again.status, db.prepare('SELECT COUNT(*) AS n FROM messages').get().n], [429, 1]);
+  assert.equal((await call(env, url, ANN, {})).body.wait, 3600000);
+  assert.deepEqual((await call(env, `/api/events/${id}`, BEN)).body.decisions, []);
+});

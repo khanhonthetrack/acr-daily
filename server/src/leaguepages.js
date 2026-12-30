@@ -1192,7 +1192,8 @@ export function eventPage(id, env, meta = {}) {
     if(e.me.staff){var ed=el('a','btn ghost small',${tq('Edit event')});ed.href=rk?'/rallies/new?edit='+id:'/e/'+id+'/edit';
       var cp=el('a','btn ghost small',rk?${tq('Copy as a new rally')}:${tq('Copy as the next round')});cp.href=rk?'/rallies/new?from='+id:'/l/'+e.league.id+'/new?from='+id;cp.title=${tq('A new event like this one, opening when this one closes')};
       var dl=el('button','btn danger small',${tq('Delete event')});dl.onclick=function(){if(!confirm(F(${tq('Delete {0} and its results?')},e.name)))return;
-        api('/api/events/'+id+'/delete',{}).then(function(){location.href=rk?'/rallies':'/l/'+e.league.id},function(x){msg('am',x.message)})};add(a,ed,cp,dl)}
+        api('/api/events/'+id+'/delete',{}).then(function(){location.href=rk?'/rallies':'/l/'+e.league.id},function(x){msg('am',x.message)})};
+      var an=el('button','btn ghost small',${tq('Message the drivers')});an.onclick=function(){announce(e)};add(a,ed,cp,an,dl)}
     if(rk&&e.league.code){var iv=el('div','row');iv.style.width='100%';var link=location.origin+'/join/'+e.league.code;     // (its maker: a private rally's link)
       add(iv,el('span','code',e.league.code));var cl=el('button','btn ghost small',${tq('Copy invite link')});
       cl.onclick=function(){navigator.clipboard.writeText(link).then(function(){msg('am',F(${tq('Copied: {0}')},link),true)})};iv.appendChild(cl);
@@ -1341,6 +1342,19 @@ export function eventPage(id, env, meta = {}) {
     if(M.odd.length)add(box,el('p','note',${tq("This doesn't change any times. A different version can mean a different road or car, so it's your call.")}));
     else if(M.items.length&&!M.silent.length)add(box,el('p','note',${tq('Everyone drove the same version.')}))}
   // the stewards' decisions, for everyone; the owner and admins add and take them back
+  // one message to the event's drivers, into their inboxes (issue #132)
+  function announce(e){var old=$('annbox');if(old){old.remove();return}
+    var U='/api/events/'+id+'/announce';
+    api(U,{}).then(function(j){var c=el('div','card');c.id='annbox';c.style.marginTop='14px';$('am').after(c);
+      add(c,el('h3',null,${tq('Message the drivers')}),el('p','note',${tq('It goes to their ACR Daily inbox, with your name. One message an hour for an event.')}));
+      var s=el('select'),names={all:${tq('Everyone in it ({0})')},waiting:${tq('Not started yet ({0})')},running:${tq('Still driving ({0})')}};
+      ['all','waiting','running'].forEach(function(g){var o=el('option',null,F(names[g],j.counts[g]));o.value=g;o.disabled=!j.counts[g];s.appendChild(o)});
+      var t=el('textarea');t.maxLength=j.maxLen;t.rows=3;t.style.cssText='width:100%;margin:10px 0';t.setAttribute('aria-label',${tq('Your message')});t.placeholder=${tq('Your message')};
+      var b=el('button','btn small',${tq('Send')}),m=el('div','msg');m.id='annmsg';
+      if(j.wait)b.disabled=true;
+      b.onclick=function(){if(!t.value.trim())return;b.disabled=true;
+        api(U,{to:s.value,body:t.value}).then(function(r){c.remove();msg('am',F(${tq('Sent to {0} drivers.')},r.sent),true)},function(x){b.disabled=false;msg('annmsg',x.message)})};
+      add(c,s,t,b,m);if(j.wait)msg('annmsg',F(${tq('The next message can go in {0} min.')},Math.ceil(j.wait/60000)));else t.focus()},function(x){msg('am',x.message)})}
   function stewards(e){var box=$('stewards');box.innerHTML='';var D=e.decisions||[];if(!D.length&&!e.me.staff)return;
     add(box,el('h2',null,${tq('Stewards')}));
     if(!D.length)add(box,el('div','empty',${tq('No decisions.')}));

@@ -1004,7 +1004,7 @@ class TimeTrialUI:
             gap = j.gap_ms
             if j.paused:
                 line, lc = _('PAUSED · the run carries on with the clock'), c.SOFT
-            elif gap is not None:
+            elif gap is not None and self.gap_on():
                 line = _('vs %s  %s%.2f') % (t.get('ghost_name') or 'P1', '+' if gap >= 0 else '−', abs(gap) / 1000)
                 lc = c.SLOW if gap > 0 else c.GOOD
             else:
