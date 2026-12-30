@@ -1,5 +1,5 @@
 // /stats: COMMUNITY's Stats: how many are online and on a stage (src/onlinechart.js), then ACR Daily in numbers: players, countries, stages
-// (src/playerstats.js). The user, 30 Dec 2026. GET /api/online?days=1|7|30|365 (src/presence.js adminOnline) and /api/numbers: no names in them.
+// (src/playerstats.js). The user, 30 Dec 2026. GET /api/online?days=1|7|30|0 (src/presence.js adminOnline) and /api/numbers: no names in them.
 
 import { shell } from './leaguepages.js';
 import { t, tq } from './i18n.js';
@@ -31,7 +31,7 @@ ${onlineJs(tq, 'LOC')}
   setInterval(function(){if(!document.hidden)v.load()},300000)})();
 (function(){var box=document.getElementById('numbers'),N=null,wide=0;
   function n(x){return x.toLocaleString(LOC)}
-  function grow(){var g=document.getElementById('growth');g.innerHTML='';if(N.growth.length>1)statPlot(g,${tq('Total players')},N.growth,1,86400000,365,LOC);wide=box.clientWidth}
+  function grow(){var g=document.getElementById('growth');g.innerHTML='';if(N.growth.length>1)statPlot(g,${tq('Total players')},N.growth,1,86400000,0,LOC);wide=box.clientWidth}
   function row(c){var r=el('div','ct');flag(r,c[0]);r.appendChild(el('span','nm',CNAME[c[0]]||c[0].toUpperCase()));var w=el('span','br'),i=el('i');i.style.width=100*c[1]/N.countries[0][1]+'%';w.appendChild(i);
     r.appendChild(w);r.appendChild(el('span','vl',n(c[1])));return r}
   fetch('/api/numbers').then(function(r){if(!r.ok)throw new Error();return r.json()}).then(function(j){N=j;box.hidden=false;var s=box.querySelector('.nums');

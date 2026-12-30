@@ -5322,7 +5322,6 @@ export default {
   "24 hours": "24 Stunden",
   "7 days": "7 Tage",
   "30 days": "30 Tage",
-  "1 year": "1 Jahr",
   "Stats": "Statistik",
   "Online": "Online",
   "countries": "Länder",
@@ -5345,4 +5344,6 @@ export default {
   "Total players": "Spieler gesamt",
   "{0} players with a flag": "{0} Spieler mit Flagge",
   "Players, countries, stages": "Spieler, Länder, Prüfungen",
+  "Before {0}: estimates.": "Vor dem {0}: Schätzwerte.",
+  "All time": "Gesamt",
 };

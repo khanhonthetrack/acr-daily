@@ -5286,7 +5286,6 @@ export default {
   "24 hours": "24時間",
   "7 days": "7日間",
   "30 days": "30日間",
-  "1 year": "1年",
   "Stats": "統計",
   "Online": "オンライン",
   "countries": "国と地域",
@@ -5309,4 +5308,6 @@ export default {
   "Total players": "プレイヤー総数",
   "{0} players with a flag": "国旗を設定した{0}人",
   "Players, countries, stages": "プレイヤー、国、ステージ",
+  "Before {0}: estimates.": "{0}より前は推定値です。",
+  "All time": "全期間",
 };

@@ -5286,7 +5286,6 @@ export default {
   "24 hours": "24 óra",
   "7 days": "7 nap",
   "30 days": "30 nap",
-  "1 year": "1 év",
   "Stats": "Statisztika",
   "Online": "Online",
   "countries": "ország",
@@ -5309,4 +5308,6 @@ export default {
   "Total players": "Összes játékos",
   "{0} players with a flag": "{0} játékos zászlóval",
   "Players, countries, stages": "Játékosok, országok, szakaszok",
+  "Before {0}: estimates.": "{0} előtt: becslések.",
+  "All time": "Összes",
 };

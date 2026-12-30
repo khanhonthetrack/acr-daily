@@ -5286,7 +5286,6 @@ export default {
   "24 hours": "24 小时",
   "7 days": "7 天",
   "30 days": "30 天",
-  "1 year": "1 年",
   "Stats": "统计",
   "Online": "在线",
   "countries": "国家和地区",
@@ -5309,4 +5308,6 @@ export default {
   "Total players": "玩家总数",
   "{0} players with a flag": "{0} 位玩家设置了旗帜",
   "Players, countries, stages": "玩家、国家、赛段",
+  "Before {0}: estimates.": "{0} 之前为估算值。",
+  "All time": "全部时间",
 };
