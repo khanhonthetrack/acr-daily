@@ -307,6 +307,10 @@ def installer(cmd):
         return cmd
 
 
+WRITTEN = re.compile(r'^\s*wrote .*\.stagegen\.json$')      # (the last of a build's lines about its files: the stage is whole)
+CHECK_S = 30.0                                              # the check it then does for its log (4 s here) waited for this long
+
+
 def _run(cmd, args, progress=None, timeout=1800, flags=0):
     """The remixer with these arguments; its progress lines to progress(fraction, what). -> its output. Raises
     RemixError('build') with its last lines when it fails."""
@@ -320,16 +324,48 @@ def _run(cmd, args, progress=None, timeout=1800, flags=0):
     return _run_now(cmd, args, progress, timeout, flags)
 
 
+def _end(p):
+    """A program of ours stopped with the one it started (the remixer is one file: it unpacks itself and runs that)."""
+    if os.name == 'nt':
+        subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                       creationflags=NO_WINDOW)
+    if p.poll() is None:
+        p.kill()
+
+
 def _run_now(cmd, args, progress, timeout, flags):
+    """timeout: seconds without a word from it."""
     env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
     try:
         p = subprocess.Popen(list(cmd) + list(args), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, creationflags=NO_WINDOW | flags, env=env)
     except OSError as e:                                 # (it was there a moment ago: fetch)
         raise _taken(str(cmd[0]), e) or RemixError('build', str(e)) from None
-    out = []
+    out, silent, quiet, whole = [], [0.0], threading.Event(), []
+
+    def watch():
+        # (its lines are read until it ends, so p.wait's limit never came: one that hung kept the page at its last percent for good)
+        # (counted a second or two at a time: a PC that slept meanwhile isn't a program that hung)
+        last = time.monotonic()
+        while p.poll() is None:
+            now = time.monotonic()
+            passed, last = min(now - last, 2.0), now
+            silent[0] += passed
+            if silent[0] > timeout:
+                quiet.set()
+                _end(p)
+                return
+            if whole:
+                whole[0] += passed
+            if whole and whole[0] > CHECK_S:      # (up to 10 minutes at 99%, "finishing", for a line in a log)
+                whole.append('ended')
+                _end(p)
+                return
+            time.sleep(0.5)
+    threading.Thread(target=watch, daemon=True).start()
     try:
         for raw in p.stdout:
+            silent[0] = 0.0
             line = raw.decode('utf-8', 'replace').rstrip()
             m = PROGRESS_RE.match(line)
             if m:
@@ -340,11 +376,15 @@ def _run_now(cmd, args, progress, timeout, flags):
                         pass
                 continue
             out.append(line)
+            if WRITTEN.match(line):
+                whole[:] = [0.0]
         p.wait(timeout=timeout)
     except subprocess.TimeoutExpired:
-        p.kill()
-        raise RemixError('build', 'ACR Remixer took too long') from None
-    if p.returncode != 0:
+        _end(p)
+        quiet.set()
+    if quiet.is_set():
+        raise RemixError('build', 'ACR Remixer took too long')
+    if p.returncode != 0 and 'ended' not in whole:
         tail = [x for x in out if x.strip()][-3:]
         raise RemixError('build', ' / '.join(tail) or 'ACR Remixer stopped (%d)' % p.returncode)
     return out
@@ -721,6 +761,11 @@ def save_guard(gone):
 
 
 REMIXER_TABLES = 'pakchunk99-Tables_Stagegen_9999_P'   # (the remixer's menu tables: above every other list in the game)
+
+
+def tables_tool_here():
+    """What writes the menu tables is on this PC: else refresh_tables fetches it first (58 MB)."""
+    return backend(INSTALLER) is not None
 
 
 def refresh_tables(game, force=False):

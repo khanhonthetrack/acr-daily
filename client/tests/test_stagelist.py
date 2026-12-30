@@ -858,6 +858,84 @@ class Built(unittest.TestCase):
         self.assertEqual(sl.build(self.game, self.tool, run=self.fake), {'acrdaily': 2})
         self.assertEqual(self.rows('DT_Tracks'), ['Wales', 'AcrXsLn02r0'])
 
+    def other_tool(self, *stages, n=9999):
+        """Another program's list of every mod it knew, loading over ours: the game's rows and these stages'."""
+        stem = 'zz_acrb_registry_%d_P' % n
+        self.put(self.mods, stem, index(TRACKS, LEVELS))
+        self.sets['zz_acrb_registry_997_P'] = self.sets[stem] = (self.mods, [TRACKS, LEVELS], [row('Wales', 'W')] + [{'Name': s, 'Value': [
+            {'Name': 'Level', 'Value': {'AssetPath': {'PackageName': '/Game/Levels/' + s, 'AssetName': s}}}]} for s in stages])
+        return stem
+
+    def lists(self):
+        return sorted(n[:-len('.utoc')] for n in os.listdir(self.mods) if n.endswith('.utoc') and ('acrb_' in n or 'stagelist' in n))
+
+    def test_another_programs_list_goes_under_ours(self):
+        # (issue #235: a zz_acrb_registry_9999_P loaded over our _999_P, and the tracks only ours has weren't in the game. Ours keeps the
+        # name ACR Launcher knows: the user, 30 Dec 2026)
+        from acr_daily import remix
+        self.only('zz_acrxs_registry_P', 'zz_acrxs_lousa_registry_P')
+        sl.build(self.game, self.tool, run=self.fake)
+        self.assertFalse(sl.stale(self.game))
+        self.assertEqual(sl.lowered(), {})
+        self.other_tool('TheirStage', 'GoneStage')
+        self.level('TheirStage')
+        self.assertTrue(sl.stale(self.game))
+        sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual(self.lists(), ['zz_acrb_registry_997_P', sl.NAME])
+        self.assertTrue(all(os.path.isfile(os.path.join(self.mods, 'zz_acrb_registry_997_P.' + x)) for x in sl.EXTS))
+        self.assertEqual(max(sl.carriers(self.game) + [(sl.NAME, [])], key=lambda c: sl.pak_order(c[0]))[0], sl.NAME)
+        self.assertLess(sl.pak_order('zz_acrb_registry_997_P'), sl.pak_order('AcrLauncherTables_998_P'))
+        self.assertEqual(self.rows('DT_Tracks'), ['Wales', 'AcrXsLn02r0', 'AcrXsPtLousa', 'TheirStage'], 'its stage too, not the one gone')
+        self.assertEqual(sl.lowered(), {'zz_acrb_registry_997_p': 'zz_acrb_registry_9999_P'})
+        self.assertFalse(sl.stale(self.game))
+        with open(os.path.join(self.mods, sl.NAME + '.ucas'), 'wb') as f:
+            f.write(b'WelesS4HafrenSouthFullForward AcrXsLn02r0')
+        self.assertIsNone(remix.table_without(self.game, 'AcrXsLn02r0'))
+        # its program makes it anew: that one takes the place of the one before
+        self.other_tool('TheirStage', 'NewStage')
+        self.level('NewStage')
+        self.assertTrue(sl.stale(self.game))
+        sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual(self.lists(), ['zz_acrb_registry_997_P', sl.NAME])
+        self.assertIn('NewStage', self.rows('DT_Tracks'))
+        # left behind alone (its program doesn't know it any more): ours stays over it, without the stages gone
+        self.sets.pop('zz_acrb_registry_9999_P')
+        self.only('zz_acrb_registry_997_P')
+        shutil.rmtree(os.path.join(self.mods, 'Stages'))
+        self.assertTrue(sl.needed(self.game))
+        sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual(self.rows('DT_Tracks'), ['Wales'])
+
+    def test_one_that_cant_be_moved_stays_and_ours_isnt_made_for_ever(self):
+        self.only('zz_acrxs_registry_P', 'zz_acrxs_lousa_registry_P')
+        stem = self.other_tool('TheirStage')
+        self.level('TheirStage')
+        real = os.replace
+
+        def held(a, b):
+            if a.endswith(stem + '.ucas'):
+                raise PermissionError('held')
+            return real(a, b)
+        with mock.patch.object(sl.os, 'replace', held):
+            sl.build(self.game, self.tool, run=self.fake)
+            self.assertEqual(self.lists(), [stem, sl.NAME], 'whole, under its own name')
+            self.assertFalse(sl.stale(self.game))
+        self.assertEqual(sl.lowered(), {})
+
+    def test_whose_lists_are_put_under_ours(self):
+        from acr_daily import addmod
+        self.only('zz_acrxs_registry_P')
+        self.put(self.mods, 'pakchunk99-Tables_Stagegen_9999_P', index(TRACKS))
+        self.launcher(TRACKS, n=1000)
+        self.assertEqual(sl.over_ours(self.game, sl.carriers(self.game)), [], "not ACR Remixer's, nor ACR Launcher's")
+        self.put(self.mods, 'zz_acrb_registry_997_P', index(TRACKS))              # (a file of that name there already, not one of these)
+        stem = self.other_tool()
+        found = sl.carriers(self.game)
+        self.assertEqual([os.path.basename(s) for s in sl.over_ours(self.game, found)], [stem])
+        with mock.patch.object(addmod, 'added', return_value={'x': {'name': 'X', 'files': [stem + '.utoc']}}):
+            self.assertEqual(sl.over_ours(self.game, found), [], "nor a mod's MY MODS put in")
+        self.assertEqual(sl.lower(self.game, found), {'zz_acrb_registry_996_P': stem})
+
     def test_a_sets_own_row_stays_over_acr_launchers_copy(self):
         names = ['DT_TracksLocations', 'Coast']
 

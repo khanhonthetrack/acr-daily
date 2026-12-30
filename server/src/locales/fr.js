@@ -5296,4 +5296,6 @@ export default {
   "1 to {0}": "De 1 à {0}",
   "Rejoining: enter a whole number of minutes from 1 to {0}.": "Retour : saisis un nombre entier de minutes de 1 à {0}.",
   "Back in: {0} min a stage": "Retour : {0} min par spéciale",
+  "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "D'autres spéciales installées qui manquaient dans le jeu sont de retour : la liste d'un autre outil de mods ne remplace plus celle d'ACR Daily, et le jeu attend que la liste soit prête.",
+  "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "La barre de progression ne reste plus à 99 % pendant des minutes. Une étape plus longue que d'habitude le dit, avec sa durée.",
 };

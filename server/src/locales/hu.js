@@ -5260,4 +5260,6 @@ export default {
   "1 to {0}": "1–{0}",
   "Rejoining: enter a whole number of minutes from 1 to {0}.": "Visszatérés: adj meg egy egész percszámot 1 és {0} között.",
   "Back in: {0} min a stage": "Visszatérés: {0} perc szakaszonként",
+  "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "További telepített, de a játékból hiányzó pályák tértek vissza: egy másik modkezelő listája már nem váltja fel az ACR Dailyét, és a játék megvárja, amíg a lista elkészül.",
+  "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "A folyamatjelző már nem áll percekig 99%-on. Ha egy lépés a szokásosnál tovább tart, kiírja, az idejével együtt.",
 };

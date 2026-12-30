@@ -178,7 +178,9 @@ class Downloads:
                 if getattr(a, '_lists_tools_busy', False) or getattr(a, '_lists_busy', False):
                     job = setupprogress.current() if getattr(a, '_lists_busy', False) else None
                     f = job.fraction() if job is not None else getattr(a, '_lists_tools_frac', None)
-                    return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss + (' %d%%' % int(f * 100) if f is not None else ''),
+                    late = job.late() if job is not None else None
+                    return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss + (' %d%%' % int(f * 100) if f is not None else '') +
+                            ('  ·  ' + setupprogress.still(late) if late is not None else ''),
                             'frac': f}
                 return {'state': 'failed', 'remove': not theirs, 'button': _('TRY AGAIN'), 'listfix': True, 'dot': 'bad',
                         'words': _('Installed, but not in the game yet.') + '  ' + (

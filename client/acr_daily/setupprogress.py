@@ -17,7 +17,7 @@ from . import settings
 
 TOOK = 'setup-times.json'
 # (seconds, before this PC's own are known)
-GUESS = {'close': 15, 'setup': 8, 'start': 25, 'back': 45, 'install': 60, 'copy': 30, 'list': 90, 'tables': 40, 'cars': 40, 'calendars': 30}
+GUESS = {'close': 15, 'setup': 8, 'start': 25, 'back': 45, 'install': 60, 'copy': 30, 'list': 90, 'tables': 40, 'cars': 40, 'calendars': 30, 'tool': 30}
 _lock = threading.RLock()
 _jobs = []                                           # the ones going on, the last started last
 _took = None
@@ -60,7 +60,19 @@ def took(key, seconds):
 def by_clock(seconds, of):
     """0..1 for a step that can't say how far it is, `seconds` into one that takes `of`: even up to 80%, then ever slower."""
     x = max(0.0, seconds) / max(1.0, of)
-    return x if x <= 0.8 else 1 - 0.2 * math.exp(-(x - 0.8) / 0.2)
+    # (it was at 99% by one and a half times as long as usual and stood there, for minutes on a slow PC, 30 Dec 2026)
+    return x if x <= 0.8 else 1 - 0.2 * math.sqrt(0.8 / x)
+
+
+def late(seconds, of):
+    """`seconds` into a step that takes `of` as a rule: much longer than that, so it is said (the percent hardly moves)."""
+    return seconds >= max(1.5 * of, of + 20)
+
+
+def still(seconds):
+    """The words for it: '3:20 on this step, still working'."""
+    from .i18n import _
+    return _('still working, %s on this step') % ('%d:%02d' % divmod(int(seconds), 60))
 
 
 class Job:
@@ -117,6 +129,14 @@ class Job:
             else:
                 here = est * (1 - (self.f if self.f is not None else by_clock(t, est)))
             return here + sum(self.est[self.i + 1:])
+
+    def late(self):
+        """Seconds this step has gone on for when it can't say how far it is and takes much longer than usual here, else None."""
+        with _lock:
+            if not self.keys or self not in _jobs or self.f is not None:
+                return None
+            t = self.now() - self.since
+            return t if late(t, self.est[self.i]) else None
 
     def begin(self):
         """Going on from now (current())."""

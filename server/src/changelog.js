@@ -79,6 +79,8 @@ export const CHANGELOG = [
     changes: [
       FIX(N_("Pausing a stage to watch the game's replay no longer ends your run as \"restarted\". It counts as a pause, in rallies, dailies and ranked.")),
       FIX(N_("Tracks from ACR Launcher that were installed but missing in the game are back: one removed track no longer hides all the others.")),
+      FIX(N_("More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.")),
+      FIX(N_("The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.")),
       BETTER(N_("Large pages in the game, like DAILIES, open with a much shorter freeze: a long list is filled in while you see its top.")),
       NEW(N_("MULTIPLAYER: your own championships are at the top of the list, with the open round and the time left in it.")),
       NEW(N_("Rallies: organizers choose what a stage missed before rejoining counts as: a fixed time, or the slowest time + X minutes.")),

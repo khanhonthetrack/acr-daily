@@ -5260,4 +5260,6 @@ export default {
   "1 to {0}": "1〜{0}",
   "Rejoining: enter a whole number of minutes from 1 to {0}.": "復帰：1から{0}までの整数で分数を入力してください。",
   "Back in: {0} min a stage": "復帰：1ステージ {0} 分",
+  "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "インストール済みなのにゲームに出なかったコースが、さらに表示されるようになりました。別の MOD ツールの一覧が ACR Daily の一覧を置き換えなくなり、ゲームは一覧の準備ができるまで待ちます。",
+  "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "進行状況バーが 99% のまま何分も止まらなくなりました。いつもより長くかかる作業は、経過時間とともに表示されます。",
 };

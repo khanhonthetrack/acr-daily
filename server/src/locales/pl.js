@@ -5332,4 +5332,6 @@ export default {
   "1 to {0}": "Od 1 do {0}",
   "Rejoining: enter a whole number of minutes from 1 to {0}.": "Powrót: wpisz całkowitą liczbę minut od 1 do {0}.",
   "Back in: {0} min a stage": "Powrót: {0} min za odcinek",
+  "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "Wróciły kolejne zainstalowane trasy, których brakowało w grze: lista innego narzędzia do modów nie zastępuje już listy ACR Daily, a gra czeka, aż lista będzie gotowa.",
+  "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "Pasek postępu nie stoi już minutami na 99%. Gdy krok trwa dłużej niż zwykle, widać to razem z jego czasem.",
 };

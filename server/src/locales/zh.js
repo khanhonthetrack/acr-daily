@@ -5260,4 +5260,6 @@ export default {
   "1 to {0}": "1 到 {0}",
   "Rejoining: enter a whole number of minutes from 1 to {0}.": "重返：请输入 1 到 {0} 之间的整数分钟数。",
   "Back in: {0} min a stage": "重返：每赛段 {0} 分钟",
+  "More installed tracks missing in the game are back: another mod tool's list no longer replaces ACR Daily's, and the game waits until the list is ready.": "更多已安装却在游戏中缺失的赛道回来了：其他模组工具的列表不再取代 ACR Daily 的列表，游戏也会等到列表准备好再启动。",
+  "The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.": "进度条不再在 99% 停留数分钟。某一步比平时更久时，会显示出来并附上用时。",
 };

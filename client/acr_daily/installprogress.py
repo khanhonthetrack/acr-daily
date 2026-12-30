@@ -96,6 +96,15 @@ class InstallProgress:
             return setupprogress.by_clock(time.monotonic() - self._since, setupprogress.usual(self.clock))
         return None
 
+    def _late(self):
+        """Seconds in a step that takes much longer than usual (setupprogress.late), or None."""
+        if self.job is not None:
+            return self.job.late()
+        if self.clock is None or self.frac is not None:
+            return None
+        t = time.monotonic() - self._since
+        return t if setupprogress.late(t, setupprogress.usual(self.clock)) else None
+
     def _draw(self):
         if not self.shown:
             return
@@ -105,7 +114,10 @@ class InstallProgress:
             self.bar.delete('all')
             f = self.share()
             words = '' if f is None else '%d%%' % int(f * 100)
-            if self.job is not None and self.job.left() >= 30:
+            late = self._late()
+            if late is not None:
+                words += '  ·  ' + setupprogress.still(late)
+            elif self.job is not None and self.job.left() >= 30:
                 words += '  ·  ' + _('about %s left') % span(self.job.left())
             self.pct_l.configure(text=words)
             if f is None:                            # (not known: a block sweeping across)

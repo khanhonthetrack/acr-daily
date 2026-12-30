@@ -2580,7 +2580,9 @@ class CommunityUI:
             self._progress_close()
 
     # -------------------------------------------------------------- every set in the game: one list (stagelist.py)
-    LISTS_WAIT_S = 240                  # the game started at most this long after an install, waiting for the lists
+    # the game started at most this long after an install, waiting for the lists. (240 until 0.2.37: on a slow PC, or with many mods, the
+    # game was started in the middle of it, the list was given up and the tracks weren't in the game; its programs end by themselves)
+    LISTS_WAIT_S = 1800
 
     def _launch_game_after_lists(self, waited=0.0):
         """The game started again once the sets' lists are made (the one stage list for every set, WRC Generations'
@@ -2731,7 +2733,10 @@ class CommunityUI:
         ui, failed = _c().ui, []
         cals = [k for k in stagecalendars.PACKS if cal_due(k)]
         # (how far it is: the progress windows and DOWNLOADS, setupprogress.py)
-        job = setupprogress.job((['cars'] if cars_due else []) + (['calendars'] * len(cals) + ['list', 'tables'] if stages_due else [])).begin()
+        after = stages_due and (os.path.isfile(os.path.join(remix.mods(game), remix.REMIXER_TABLES + '.utoc')) or remix.tables_wrong(game))
+        tool_due = after and not remix.tables_tool_here()          # (downloaded first: a step of its own, counted)
+        job = setupprogress.job((['cars'] if cars_due else []) + (['calendars'] * len(cals) + ['list'] + ['tool'] * tool_due + ['tables'] * after
+                                                                  if stages_due else [])).begin()
 
         def go():
             with job:
@@ -2788,7 +2793,12 @@ class CommunityUI:
                 # (ACR Remixer's menu tables rank above every list and hold a copy of every set's rows: made again,
                 # or a set just put in or taken out wasn't in the game's menu until the next remixed stage; made from
                 # the same sets, the list stays theirs: stagelist.resign)
-                if not community.game_running():
+                if after and not community.game_running():
+                    if tool_due:
+                        try:
+                            remix.fetch(remix.INSTALLER, lambda f, _what: job.tell('tool', f))
+                        except remix.RemixError:         # (tried again below, and left out if it can't be had)
+                            pass
                     job.tell('tables')
                     if remix.refresh_tables(game, force=tables_due or relist) and made:
                         try:
@@ -2823,6 +2833,8 @@ class CommunityUI:
             self._lists_problem = None
         if failed:
             self._lists_log(' / '.join(str(e) for e in failed))
+        if stagelist.lowered():                         # (issue #235: which program's list was put under ours)
+            self._lists_log("put under ACR Daily's list: " + ', '.join('%s (it was %s)' % x for x in sorted(stagelist.lowered().items())))
         if self._lists_left():
             self._lists_log('left out: ' + ' / '.join('%s: %s' % x for x in sorted(self._lists_left().items())))
         self._rally_weekend_guard()                     # (a calendar or stage not in the game: not left in the save)

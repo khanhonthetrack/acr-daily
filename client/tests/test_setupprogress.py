@@ -35,6 +35,26 @@ class Jobs(Own):
             self.assertTrue(last <= f < 1)
             last = f
 
+    def test_a_step_far_longer_than_guessed_doesnt_stand_at_99(self):
+        # (players, 30 Dec 2026: "the progress bar is stuck at 99%": the menu tables, 40 s as a guess, 2 minutes and more on their PCs)
+        j = sp.job(['list', 'tables'], now=self.now).begin()
+        self.t[0] += 90
+        j.tell('tables')
+        self.assertIsNone(j.late())
+        seen = []
+        for _s in range(6):
+            self.t[0] += 40
+            seen.append(int(j.fraction() * 100))
+        self.assertLess(seen[-1], 99)
+        self.assertEqual(seen, sorted(seen))
+        self.assertGreater(seen[-1], seen[1])
+        self.assertEqual(j.late(), 240, 'and it is said that it takes longer')
+        self.assertIn('4:00', sp.still(240))
+        j.tell('tables', 0.5)
+        self.assertIsNone(j.late(), 'one that can count says so itself')
+        j.__exit__(None, None, None)
+        self.assertIsNone(j.late())
+
     def test_steps_by_their_length_and_never_back(self):
         j = sp.job(['install', 'install', 'list', 'tables'], now=self.now)     # (60 + 60 + 90 + 40 s: 250)
         self.t[0] += 30
@@ -143,12 +163,16 @@ class Windows(Own):
         tick(w, False, launched)
         self.t[0] += 20
         tick(w, False, launched)
+        self.assertNotIn('Steam', w.detail.cget('text'))
+        self.t[0] += 30                                             # (Steam asks something, and the game doesn't come)
+        tick(w, False, launched)
+        self.assertIn('Steam', w.detail.cget('text'))
         tick(w, True, launched)
         self.assertEqual(seen, sorted(seen))
         self.assertGreaterEqual(seen[-2], 90)
         self.assertEqual(seen[-1], 100)
         self.assertEqual(sp.usual('close'), 15)
-        self.assertEqual(sp.usual('start'), 20)
+        self.assertEqual(sp.usual('start'), 50)
 
     def test_the_install_window_says_the_lists_share(self):
         p = installprogress.InstallProgress(self.root)
@@ -163,6 +187,9 @@ class Windows(Own):
         self.assertIn('2 minutes left', p.pct_l.cget('text'))
         p.show(step='Closing', clock='close')
         self.assertEqual(p.pct_l.cget('text'), '0%')
+        p._since -= 100
+        p._draw()
+        self.assertIn('1:40', p.pct_l.cget('text'))
 
 
 if __name__ == '__main__':

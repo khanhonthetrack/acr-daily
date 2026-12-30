@@ -311,6 +311,60 @@ def pak_order(stem):
     return order
 
 
+LOWERED = 'listsLowered'                         # settings: {the name it has now (lower case): the name it came with}
+UNDER = 997                                      # (ours is _999_P, ACR Launcher's _998_P: agreed with its developer)
+
+
+def lowered():
+    """The other programs' lists put under ours: {name now, lower case: the name it came with}."""
+    got = settings.load().get(LOWERED)
+    return got if isinstance(got, dict) else {}
+
+
+def over_ours(game, found):
+    """Another program's lists among these containers (carriers') that would load over ours: [path without extension]. Two players' logs
+    had a zz_acrb_registry_9999_P, one tool's list of every mod it knew: the game took it, and the tracks and Rally Weekends only
+    ours has were missing (issue #235). Not ACR Remixer's, written from ours, nor a mod's this app keeps the files of."""
+    from . import addmod
+    high = [s for s, t in found if pak_order(s) >= pak_order(NAME) and not REMIXER.match(os.path.basename(s)) and
+            any(x in LISTING for x in t) and group_of(s).startswith('other:')]
+    mine = {n.rsplit('.', 1)[0].lower() for r in addmod.added(game).values() for n in r.get('files') or ()} if high else ()
+    return [s for s in high if os.path.basename(s).lower() not in mine]
+
+
+def lower(game, found):
+    """Those lists put under ours, with a lower number in their name, nothing in them changed: ours stays _999_P, the name ACR Launcher
+    knows, and has their stages in. One made anew by its program takes the place of the one lowered before. -> {name now: before}."""
+    names, done = lowered(), {}
+    for stem in over_ours(game, found):
+        d, was = os.path.split(stem)
+        for n in range(UNDER, UNDER - 50, -1):
+            now = re.sub(r'_\d+_P$', '_%d_P' % n, was)
+            if names.get(now.lower()) == was or not any(os.path.exists(os.path.join(d, now + '.' + x)) for x in EXTS):
+                break
+        else:
+            continue
+        moved = []
+        try:
+            for x in ('utoc', 'ucas', 'pak'):            # (its index first: without it the game sees none of it)
+                if os.path.isfile(stem + '.' + x):
+                    os.replace(stem + '.' + x, os.path.join(d, now + '.' + x))
+                    moved.append(x)
+        except OSError:                                  # (held by another program: as it was)
+            for x in reversed(moved):
+                try:
+                    os.replace(os.path.join(d, now + '.' + x), stem + '.' + x)
+                except OSError:
+                    pass
+            continue
+        done[now] = names[now.lower()] = was
+    if done:
+        s = settings.load()
+        s[LOWERED] = names
+        settings.save(s)
+    return done
+
+
 def carriers(game):
     """The containers in the game (not parked) that carry the stage list's tables, other than the game's own and
     ours: [(path without extension, [its tables])], in the order the game loads them (the last wins). ACR Launcher's
@@ -627,7 +681,9 @@ def wanted(game, found=None):
     so only our list brings them its rows."""
     found = carriers(game) if found is None else found
     mine = _listed(found)
+    names = lowered()                                    # (one put under ours may name stages gone since: ours over it)
     return len(sets(game, mine)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in mine) or \
+        any(os.path.basename(s).lower() in names for s, _t in mine) or \
         _opens(game, found) or bool(own_db(game)) or bool(_launcher_tables(game)) or \
         remixer_above(found) and any(in_subfolder(game, s) for s, _t in mine)
 
@@ -707,6 +763,8 @@ def signature(game, found=None):
             parts.append('remixed:' + ','.join(whole))
     if open_present(game, found):                        # (a list made before OPEN, 14 Dec 2026: made again, with their
         parts.append('open:1')                           # Rally Weekend)
+    # (another program's list over ours: the list made again, which puts it under; one that can't be moved stays named here)
+    parts += ['under:' + os.path.basename(s).lower() for s in over_ours(game, found)]
     return ';'.join(parts)
 
 
@@ -1234,6 +1292,8 @@ def build(game, tool=None, run=None, tell=None):
     if not t:
         remove(game)
         raise ListError('tools', "Sando's tools aren't on this PC")
+    if lower(game, found):                               # (another program's list over ours: under it)
+        found = carriers(game)
     work = work_dir(game)
     shutil.rmtree(work, ignore_errors=True)
     try:
@@ -1242,6 +1302,7 @@ def build(game, tool=None, run=None, tell=None):
         if not stock:
             raise ListError('build', "the game's stage list isn't where it should be")
         theirs_too = launcher_paks(game) if _launcher_tables(game) else []
+        merged = {group_of(s) for s, _t in found if os.path.basename(s).lower() in lowered()}   # (it may name stages gone since)
         ph.phase(0.35, (1 + len(found) + len(theirs_too)) * len(FILTERS))
         _read(t, run, game, stock, os.path.join(work, 'stock'))
         legacy, left, converted, gone = [], {}, set(), {}
@@ -1335,13 +1396,13 @@ def build(game, tool=None, run=None, tell=None):
                     mine[k], old = theirs_of(root, table, 'c%d-%d' % (i, k), bases[k])
                     if old:
                         converted.add(who)
-                    bad = _foreign(bases[k], mine[k], who in NEW_ONLY or _drivers(who) or old or who == LAUNCHER_SET)
+                    bad = _foreign(bases[k], mine[k], who in NEW_ONLY or _drivers(who) or old or who == LAUNCHER_SET or who in merged)
                     if bad:
                         raise ListError('build', "%s's %s refers to other packages" % (bad, table.rsplit('/', 1)[-1]))
                 lv = TABLES.index(LEVELS)
-                if who == LAUNCHER_SET:
-                    if lv not in mine:
-                        raise ListError('build', "ACR Launcher's merged tables name no levels")
+                if who == LAUNCHER_SET and lv not in mine:
+                    raise ListError('build', "ACR Launcher's merged tables name no levels")
+                if who == LAUNCHER_SET or who in merged and lv in mine:
                     out_of_it = launcher_gone(game, _rows(mine[lv]), _rows(bases[lv]))
                     if out_of_it:                        # (the rest of its list as it is: issue #235)
                         without({TABLES[k]: a for k, a in mine.items()}, {TABLES[k]: bases[k] for k in mine}, out_of_it)

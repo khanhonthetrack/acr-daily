@@ -7,6 +7,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -99,6 +100,29 @@ class Antivirus(Base):
                     remix.fetch('9.9')
             self.assertIn('antivirus', e.exception.detail)
             self.assertIn('stagegen-backend.exe', e.exception.detail)
+
+    def program(self, *lines):
+        """A builder that says these lines, then never ends."""
+        p = os.path.join(self.tmp, 'hangs.py')
+        with open(p, 'w') as f:
+            f.write('import time\n' + ''.join('print(%r, flush=True)\n' % x for x in lines) + 'time.sleep(600)\n')
+        return [sys.executable, p]
+
+    def test_a_stage_that_is_written_is_not_waited_for(self):
+        # (it stood at 99%, "finishing", up to 10 minutes for a check whose words only go into a log)
+        lines = ['@progress 0.990 finishing', 'placed at offset (1.0, 2.0, 3.0) m; 5 packages', r'  wrote C:\x\a.utoc', r'  wrote C:\x\a.stagegen.json']
+        with mock.patch.object(remix, 'CHECK_S', 1.0):
+            t = time.monotonic()
+            self.assertEqual(remix._run_now(self.program(*lines), [], None, 60, 0), lines[1:])
+        self.assertLess(time.monotonic() - t, 20)
+
+    def test_one_that_says_nothing_more_is_ended(self):
+        # (its lines were read until it ended, so its time limit never came)
+        t = time.monotonic()
+        with self.assertRaises(remix.RemixError) as e:
+            remix._run_now(self.program('reading'), [], None, 2, 0)
+        self.assertIn('too long', e.exception.detail)
+        self.assertLess(time.monotonic() - t, 20)
 
     def test_gone_or_barred_as_it_is_started(self):
         with self.assertRaises(remix.RemixError) as e:

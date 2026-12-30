@@ -188,6 +188,8 @@ ACR Launcher merges the mods' tables too. The code: `client/acr_daily/stagelist.
 | `pakchunk99-Tables_Stagegen_9999_P` | ACR Remixer: a copy of our list with its own stages | over ours |
 
 - ACR Launcher never reads the last three, nor counts them for its own number.
+- **These names and numbers don't change.** Another tool's list that would load over ours (seen: `zz_acrb_registry_9999_P`) is put under both, as
+  `..._997_P`, from 0.2.38 on: only the number in its name changes, and its stages are in ours (issue #235, `stagelist.lower`).
 - ACR Daily reads any `AcrLauncherTables_*_P` as one more stage set. It is never parked, nor taken for Sando Rally's list.
   Its rows only add to the other sets', and only while every stage it adds is in the game: otherwise none of them is read.
 - ACR Daily also reads the mods in the folders of `~mods`.

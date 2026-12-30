@@ -196,6 +196,7 @@ def report(game, items):
     out.append('Remixed stages: %d' % len(stagelist.remixed_in_game(game)))
     out.append('Stage list: %s%s' % ('in the game' if stagelist.present(game) else 'none', ', made from other sets' if stagelist.stale(game) else ''))
     out += ['  left out: %s: %s' % x for x in sorted(notes['left'].items())]
+    out += ['  put under it: %s (it was %s)' % x for x in sorted(stagelist.lowered().items())]
     out += ['  without its stages that have no files: %s: %s' % (k, ', '.join(v)) for k, v in sorted((notes.get('gone') or {}).items())]
     out += ['  converted: %s' % ', '.join(notes['converted'])] if notes['converted'] else []
     return out

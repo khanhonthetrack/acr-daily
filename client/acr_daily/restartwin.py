@@ -29,6 +29,7 @@ ACC, GOOD, ACC_TEXT = '#E30613', '#30D158', '#FF4655'
 FONT, FONT_C = i18n.font('Bahnschrift'), i18n.font('Bahnschrift SemiBold Condensed')
 W = 520
 POLL_MS = 400
+STEAM_S = 40        # the game not up this long after Steam was asked to start it: Steam may be waiting for the player
 DONE_S = 6           # the game running again this long: said, then the window goes
 GIVE_UP_S = 20 * 60  # never left up for good (from the set-up's last sign of work on)
 CLOSED, READY = 0.05, 0.9      # how far it is with the game closed, and set up
@@ -212,16 +213,20 @@ class RestartWindow:
                     mark.configure(text='○', fg=MUTED)
                     lab.configure(fg=MUTED)
             text = self._status()
+            waited = now - self.launched_at if step == 2 and self.launched_at else 0
+            if waited >= STEAM_S:
+                text = _('Waiting for Steam to start the game. If Steam shows a question or an update, answer it there.')
             if step == 3:
                 text = _('The game is starting. Your set-up is ready in it.')
-            elif text == self.first_text and self.closed:
+            elif text == self.first_text and self.closed and waited < STEAM_S:
                 text = ''                            # (still the words from before the game closed)
             self.detail.configure(text=text)
             el = int(now - self.t0)
             job = setupprogress.current() if step == 1 else None
             left = job.left() + setupprogress.usual('start') if job is not None else 0
+            late = job.late() if job is not None else None
             self.clock.configure(text='%d:%02d' % (el // 60, el % 60) + (
-                '  ·  ' + _('about %s left') % span(left) if left >= 30 else ''))
+                '  ·  ' + setupprogress.still(late) if late is not None else '  ·  ' + _('about %s left') % span(left) if left >= 30 else ''))
             wd = max(int(self.track.winfo_width()), 100)
             f = self.share(step, now)
             self.pct.configure(text='%d%%' % int(f * 100))
