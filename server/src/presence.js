@@ -57,15 +57,30 @@ const RANGES = { 1: COUNT_MS, 7: 30 * 60000, 30: 2 * 3600000, 0: 86400000 };
 const ALL = `(SELECT at, apps, driving, 0 AS about FROM online_counts UNION ALL
   SELECT at, apps, driving, 1 FROM online_history WHERE at < COALESCE((SELECT MIN(at) FROM online_counts), 9e15))`;
 
-/** GET /api/online?days=1|7|30|0 (COMMUNITY's Stats), /api/admin/online the same -> {days, stepMs, points: [[at, apps, driving]] (oldest first; a
- *  point's highest; apps null: not known), since (the first real count; before it the numbers are worked out), now (the apps open),
- *  peak: {apps: [count, at, 1: worked out], driving: the same} over the range, or null with nothing kept} */
-export async function adminOnline(env, days, now) {
+/** A range's chart: {days, stepMs, points: [[at, apps, driving]] (oldest first; a point's highest; apps null: not known), since (the first
+ *  real count; before it the numbers are worked out)} */
+export async function onlineRange(env, days, now) {
   const d = Object.hasOwn(RANGES, days) ? Number(days) : 7, stepMs = RANGES[d], from = d ? now - d * 86400000 : 0;
-  const top = (c) => env.DB.prepare(`SELECT ${c} AS n, at, about FROM ${ALL} WHERE at >= ? AND ${c} IS NOT NULL ORDER BY ${c} DESC, at DESC LIMIT 1`).bind(from);
-  const [pts, apps, driving, first] = await env.DB.batch([env.DB.prepare(`SELECT CAST(at / ?2 AS INTEGER) * ?2 AS t, MAX(apps) AS apps, MAX(driving) AS driving
-    FROM ${ALL} WHERE at >= ?1 GROUP BY t ORDER BY t`).bind(from, stepMs), top('apps'), top('driving'), env.DB.prepare('SELECT MIN(at) AS at FROM online_counts')]);
+  const [pts, first] = await env.DB.batch([env.DB.prepare(`SELECT CAST(at / ?2 AS INTEGER) * ?2 AS t, MAX(apps) AS apps, MAX(driving) AS driving
+    FROM ${ALL} WHERE at >= ?1 GROUP BY t ORDER BY t`).bind(from, stepMs), env.DB.prepare('SELECT MIN(at) AS at FROM online_counts')]);
+  return { days: d, stepMs, points: pts.results.map((r) => [r.t, r.apps, r.driving]), since: first.results[0].at };
+}
+
+/** The highest ever, whatever range is looked at: {apps: [count, at, 1: worked out], driving: the same}, or null with nothing kept. */
+export async function onlinePeak(env) {
+  const top = (c) => env.DB.prepare(`SELECT ${c} AS n, at, about FROM ${ALL} WHERE ${c} IS NOT NULL ORDER BY ${c} DESC, at DESC LIMIT 1`);
+  const [apps, driving] = await env.DB.batch([top('apps'), top('driving')]);
   const p = (r) => (r.results[0] ? [r.results[0].n, r.results[0].at, r.results[0].about] : null);
-  return { days: d, stepMs, points: pts.results.map((r) => [r.t, r.apps, r.driving]), since: first.results[0].at, now: await liveCount(env, now),
-    peak: p(driving) && { apps: p(apps), driving: p(driving) } };
+  return p(driving) && { apps: p(apps), driving: p(driving) };
+}
+
+/** GET /api/online?days=1|7|30|0 (COMMUNITY's Stats), /api/admin/online the same -> onlineRange's, with now (the apps open) and peak: both the
+ *  same in every range. keep(key, ms, build): the public one's copies. Never `now` in a copy: ALL TIME's said an hour-old number beside
+ *  24 HOURS' new one (the user, 30 Dec 2026). */
+export async function adminOnline(env, days, now, keep = (key, ms, build) => build()) {
+  const d = Object.hasOwn(RANGES, days) ? days : '7';
+  const [range, top, n] = await Promise.all([keep(`online:${d}`, d === '0' ? COUNT_MS : 60000, () => onlineRange(env, d, now)),
+    keep('online:peak', 60000, () => onlinePeak(env)), liveCount(env, now)]);
+  // (more than ever at this very moment: the next count will say so)
+  return { ...range, now: n, peak: top && top.apps && n > top.apps[0] ? { ...top, apps: [n, now, 0] } : top };
 }

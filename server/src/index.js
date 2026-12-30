@@ -2133,9 +2133,7 @@ async function route(req, env, ctx, L) {
     if (path === '/api/remixers') return json(remixersOut());
     // LIVE NOW: how many apps are open (each open app calls every 2 minutes; src/presence.js)
     if (path === '/api/online' && req.method === 'GET') {                      // ... and over time (COMMUNITY's Stats)
-      const q = url.searchParams.get('days'), days = ['1', '7', '30', '0'].includes(q) ? q : '7';
-      // (everything is 105,000 rows a year: its copy stays longer)
-      return json(await cached(env, `online:${days}`, days === '0' ? 3600000 : 60000, () => adminOnline(env, days, Date.now())));
+      return json(await adminOnline(env, url.searchParams.get('days'), Date.now(), (key, ms, build) => cached(env, key, ms, build)));
     }
     // ACR Daily in numbers: players, countries, stages (src/playerstats.js): worked out once an hour
     if (path === '/api/numbers' && req.method === 'GET') return json(await cached(env, 'numbers', 3600000, () => playerStats(env, Date.now())));

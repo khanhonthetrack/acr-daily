@@ -7,7 +7,7 @@ export const ONLINE_CSS = `.onl .lead{color:var(--fg2);font-size:15px;line-heigh
   padding:10px 13px;border:1px solid var(--line2);background:none;color:var(--fg);cursor:pointer}.onl .rng button:hover{border-color:var(--fg2)}
 .onl .rng button[aria-pressed=true]{border-color:var(--fg);background:var(--fg);color:#0A0A0B}
 .onl .rng button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.onl .nums{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.onl .num{border:1px solid var(--line);background:var(--panel);padding:12px 16px;min-width:150px;flex:0 1 auto}
+.onl .nums{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.onl .nums+.rng{margin-top:20px}.onl .num{border:1px solid var(--line);background:var(--panel);padding:12px 16px;min-width:150px;flex:0 1 auto}
 .onl .num b{display:block;font:700 34px/1.1 'Barlow Condensed',sans-serif}.onl .num span{color:var(--fg2);font-size:13px}
 .onl .plot{position:relative;border:1px solid var(--line);background:var(--panel);padding:14px 16px 10px;margin-top:10px}
 .onl .plot h3{font:600 18px/1.2 'Barlow Condensed',sans-serif;margin:0;text-transform:none;letter-spacing:0}
@@ -55,17 +55,18 @@ const PLOT_JS = `function statPlot(into,title,P,c,step,DAYS,LC){
  *  tq: the words as the page's script takes them (tq: in the reader's language). loc: the language the dates are in. */
 export const onlineJs = (tq, loc = 'undefined') => `${PLOT_JS}
 function onlineView(into,o){
-  var DAYS=7,FOLD=false,J=null,LC=${loc},RNG=[[1,${tq('24 hours')}],[7,${tq('7 days')}],[30,${tq('30 days')}],[0,${tq('All time')}]];into.classList.add('onl');
+  var DAYS=7,FOLD=false,J=null,TOP=null,LC=${loc},RNG=[[1,${tq('24 hours')}],[7,${tq('7 days')}],[30,${tq('30 days')}],[0,${tq('All time')}]];into.classList.add('onl');
   function e(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=String(text);return x}
   function put(p){for(var i=1;i<arguments.length;i++)p.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);return p}
-  function at(t){return new Date(t).toLocaleString(LC,!DAYS?{weekday:'short',day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
   function n(x){return x.toLocaleString(LC)}
-  function load(){return o.load(DAYS).then(function(j){J=j;draw()}).catch(function(x){if(o.failed)o.failed(x)})}
+  function when(t){return new Date(t).toLocaleString(LC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+  // (fresh: opened, or five minutes on. Another range picked changes the chart alone, never the numbers above it)
+  function load(fresh){var d=DAYS;return o.load(d).then(function(j){if(d!==DAYS)return;J=j;if(fresh||!TOP)TOP={now:j.now,peak:j.peak};draw()}).catch(function(x){if(o.failed)o.failed(x)})}
   function draw(){into.innerHTML='';J.points=J.points.filter(function(p){return p[1]!=null});   // (the days before LIVE NOW have no number)
     into.appendChild(e('p','lead',${tq('Updated every 5 minutes.')}+(J.since&&J.points.length&&J.points[0][0]<J.since-J.stepMs?' '+${tq('Before {0}: estimates.')}.replace('{0}',new Date(J.since).toLocaleDateString(LC,{day:'numeric',month:'short',year:'numeric'})):'')));
-    var r=e('div','rng');RNG.forEach(function(g){var b=e('button',null,g[1]);b.type='button';b.setAttribute('aria-pressed',String(g[0]===DAYS));b.onclick=function(){DAYS=g[0];load()};r.appendChild(b)});into.appendChild(r);
-    var s=e('div','nums'),k=J.peak;function num(v,w,about){s.appendChild(put(e('div','num'),e('b',null,(about?'~':'')+n(v)),e('span',null,w)))}
-    num(J.now,${tq('online now')});if(k){if(k.apps)num(k.apps[0],${tq('peak online')}+', '+at(k.apps[1]),k.apps[2])}into.appendChild(s);
+    var s=e('div','nums'),k=TOP.peak;function num(v,w,about){s.appendChild(put(e('div','num'),e('b',null,(about?'~':'')+n(v)),e('span',null,w)))}
+    num(TOP.now,${tq('online now')});if(k){if(k.apps)num(k.apps[0],${tq('peak online')}+', '+when(k.apps[1]),k.apps[2])}into.appendChild(s);
+    var r=e('div','rng');RNG.forEach(function(g){var b=e('button',null,g[1]);b.type='button';b.setAttribute('aria-pressed',String(g[0]===DAYS));b.onclick=function(){DAYS=g[0];load(false)};r.appendChild(b)});into.appendChild(r);
     if(!J.points.length){into.appendChild(e('div','none',${tq('No data yet.')}));return}
     plot(1,${tq('Players online')});
     // (each day's highest: the same numbers to read)
@@ -75,4 +76,4 @@ function onlineView(into,o){
     var f=e('details');f.open=FOLD;f.ontoggle=function(){FOLD=f.open};f.appendChild(e('summary',null,${tq('Daily peaks')}));days.reverse().forEach(function(d){t.appendChild(put(e('tr'),e('td',null,d[0]),e('td',null,d[1]==null?'\\u2013':n(d[1]))))});f.appendChild(t);into.appendChild(f)}
   function plot(c,title){statPlot(into,title,J.points,c,J.stepMs,DAYS,LC)}
   var wide=0;addEventListener('resize',function(){if(J&&into.clientWidth&&into.clientWidth!==wide){wide=into.clientWidth;draw()}});
-  return {load:load}}`;
+  return {load:function(){return load(true)}}}`;

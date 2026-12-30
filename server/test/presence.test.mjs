@@ -73,7 +73,7 @@ test('the cron keeps how many are online every 5 minutes; the admin reads a rang
   row.run(t + 300000, 9, 1); row.run(t - 86400000 * 3, 5, 5); row.run(t - 86400000 * 20, 50, 7);
   const now = t + 600000, week = await adminOnline(env, '7', now);
   assert.deepEqual(week.points, [[t - 86400000 * 3, 5, 5], [t, 9, 3]]);
-  assert.deepEqual(week.peak, { apps: [9, t + 300000, 0], driving: [5, t - 86400000 * 3, 0] });
+  assert.deepEqual(week.peak, { apps: [50, t - 86400000 * 20, 0], driving: [7, t - 86400000 * 20, 0] });     // (of all time, in every range)
   assert.deepEqual((await adminOnline(env, '1', now)).points, [[t, 3, 3], [t + 300000, 9, 1]]);
   assert.equal((await adminOnline(env, '30', now)).peak.apps[0], 50);
   assert.equal((await adminOnline(env, 'x; DROP', now)).days, 7);
@@ -140,4 +140,18 @@ test('the hours before the counts began: shown too, said to be worked out, and n
   assert.deepEqual(all.peak, { apps: [300, t - 2 * H, 1], driving: [21, t, 0] });
   assert.deepEqual((await adminOnline(env, '1', t + 1000)).points, [[t - 2 * H, 300, 20], [t, 280, 21]]);
   assert.equal((await (await worker.fetch(new Request('https://acrdaily.com/api/online?days=0'), env, { waitUntil() {} })).json()).days, 0);
+});
+
+test('online now and the peak are the same in every range, and never an old copy\'s', async () => {
+  const { env, db } = fakeD1(), now = Date.now(), app = db.prepare('INSERT OR REPLACE INTO app_presence (id, seen) VALUES (?, ?)');
+  const ask = async (d) => { forgetCount(); return (await worker.fetch(new Request(`https://acrdaily.com/api/online?days=${d}`), env, { waitUntil() {} })).json(); };
+  db.prepare('INSERT INTO online_counts (at, apps, driving) VALUES (?, 5, 1), (?, 2, 1)').run(now - 20 * 86400000, now - 600000);
+  app.run(id(1), now); app.run(id(2), now);
+  const first = await ask('0');
+  assert.deepEqual([first.now, first.peak.apps], [2, [5, now - 20 * 86400000, 0]]);
+  app.run(id(3), now);                                    // (one more since ALL TIME's copy was made)
+  for (const d of ['1', '7', '30', '0']) { const j = await ask(d); assert.deepEqual([d, j.now, j.peak.apps[0]], [d, 3, 5]); }
+  for (let i = 4; i <= 8; i++) app.run(id(i), now);        // (more than ever)
+  const j = await ask('0');
+  assert.deepEqual([j.now, j.peak.apps[0]], [8, 8]);
 });
