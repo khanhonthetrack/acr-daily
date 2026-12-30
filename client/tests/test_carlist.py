@@ -38,6 +38,53 @@ def paths(asset):
     return {k: v[0]['Value'][0]['Value'] for k, v in cl.bank_rows(asset).items()}
 
 
+REF = 'UAssetAPI.PropertyTypes.Objects.ObjectPropertyData, UAssetAPI'
+
+
+def liveries(*rows, unknown=0):
+    """DT_Liveries as UaTool writes it: rows (name, the class of its stickers), each class an import in a package of its own."""
+    names, imports, data = ['DT_Liveries'], [], []
+    for _i in range(unknown):
+        imports.append({'ObjectName': 'UnknownExport', 'ClassName': 'Object', 'OuterIndex': 0})
+    for name, cls in rows:
+        imports += [{'ObjectName': cls + '_C', 'ClassName': 'BlueprintGeneratedClass', 'OuterIndex': -len(imports) - 2},
+                    {'ObjectName': '/Game/' + cls, 'ClassName': 'Package', 'OuterIndex': 0}]
+        data.append({'Name': name, 'Value': [{'$type': REF, 'Name': 'StickersProjectorsClass', 'Value': -len(imports) + 1}]})
+        names += [name, cls + '_C', '/Game/' + cls]
+    return {'NameMap': names, 'NamesReferencedFromExportDataCount': len(names), 'Imports': imports,
+            'Exports': [{'ObjectName': 'DT_Liveries', 'Table': {'Data': data}, 'CreateBeforeSerializationDependencies': [d['Value'][0]['Value'] for d in data]}]}
+
+
+def classes(asset):
+    """{row: (its class, the package it is in)}."""
+    im, out = asset['Imports'], {}
+    for r in sl._rows(asset):
+        x = im[-r['Value'][0]['Value'] - 1]
+        out[r['Name']] = (x['ObjectName'], im[-x['OuterIndex'] - 1]['ObjectName'])
+    return out
+
+
+class Rows(unittest.TestCase):
+    def test_each_cars_liveries_keep_the_class_of_its_own(self):
+        """ACR Launcher's Audi beside X7R1's Puma: 'DT_Liveries refers to other packages', no list, and one car of the two (30 Dec 2026)."""
+        stock = liveries(('Fiat', 'BC_Fiat'))
+        audi, puma = liveries(('Fiat', 'BC_Old'), ('Audi', 'BC_Audi'), unknown=5), liveries(('Puma', 'BC_Puma'), ('Puma_2', 'BC_Puma'), unknown=2)
+        m, brought = cl.merge_rows(stock, [('Audi_P', audi), ('Puma_P', puma)])
+        self.assertEqual(brought, {'Audi_P': ['Audi'], 'Puma_P': ['Puma', 'Puma_2']})
+        self.assertEqual(classes(m), {'Fiat': ('BC_Fiat_C', '/Game/BC_Fiat'), 'Audi': ('BC_Audi_C', '/Game/BC_Audi'),
+                                      'Puma': ('BC_Puma_C', '/Game/BC_Puma'), 'Puma_2': ('BC_Puma_C', '/Game/BC_Puma')})
+        self.assertEqual(len(m['Imports']), 6, 'each once')
+        self.assertEqual(len(m['Exports'][0]['CreateBeforeSerializationDependencies']), 3, 'loaded before the table is')
+        self.assertIn('/Game/BC_Puma', m['NameMap'])
+
+    def test_a_reference_nobody_can_name_is_said_with_the_car(self):
+        bad = liveries(('Bad', 'BC_Bad'))
+        bad['Imports'][0]['ObjectName'] = 'UnknownExport'
+        with self.assertRaises(cl.CarError) as e:
+            cl.merge_rows(liveries(('Fiat', 'BC_Fiat')), [('Bad_P', bad)])
+        self.assertEqual(e.exception.who, 'Bad_P')
+
+
 class Banks(unittest.TestCase):
     STOCK = [('{A}', 'a.bank'), ('{B}', 'b.bank')]
 
@@ -150,6 +197,27 @@ class Game(unittest.TestCase):
         self.assertEqual(set(made), {cl.BANKS}, 'only what two of them bring')
         self.assertEqual(paths(made[cl.BANKS]), {'{A}': 'a.bank', '{P}': 'puma.bank', '{J}': 'ja.bank'})
         self.assertTrue(cl.present(self.game) and not cl.due(self.game))
+
+    def test_a_car_that_cant_be_read_is_left_out_alone(self):
+        calls = []
+
+        def once(_game, _tool, _run, out):
+            calls.append(dict(out))
+            if not out:
+                raise cl.CarError('Bad_P', 'Bad_P: broken')
+            return {'Puma_1_P': 3}
+        with mock.patch.object(cl, '_build', once):
+            self.assertEqual(cl.build(self.game), {'Puma_1_P': 3})
+        self.assertEqual(calls, [{}, {'Bad_P': 'Bad_P: broken'}])
+
+    def test_a_car_that_would_load_over_the_list_goes_under_it(self):
+        self.put('Puma_1_P', cl._CARS_ID, mods=True)
+        self.put('Evo_9999_P', cl._CARS_ID, mods=True)
+        over = cl.over_ours(cl.carriers(self.game))
+        self.assertEqual([os.path.basename(s) for s in over], ['Evo_9999_P'])
+        sl.lower(self.game, [], over, cl.UNDER)
+        self.assertEqual(sorted(os.path.basename(s) for s in cl.carriers(self.game)), ['Evo_8997_P', 'Puma_1_P'])
+        self.assertEqual(cl.over_ours(cl.carriers(self.game)), [])
 
     def test_stale_when_a_car_changes_and_gone_when_one_is_left(self):
         self.put('zz_JJSEvo8GroupN_3000_P', cl._CARS_ID)

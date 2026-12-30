@@ -22,7 +22,7 @@ import threading
 import time
 import zipfile
 
-from . import community, dlfolder, stagelist
+from . import community, dlfolder, setupprogress, stagelist
 from .i18n import _
 
 RECORD = 'ACRDaily-tcacr.json'
@@ -357,6 +357,13 @@ class Build:
                 # (below normal: the PC stays usable, and a game in front of it keeps its frames)
                 self.proc = subprocess.Popen([str(a) for a in args], stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                              env=env, cwd=self.work, creationflags=NO_WINDOW | (0x4000 if os.name == 'nt' else 0))
+                quiet = setupprogress.Quiet()
+                while self.proc.poll() is None:
+                    if quiet.hung(os.fstat(log.fileno()).st_size):
+                        setupprogress.end(self.proc)
+                        self.proc.wait()
+                        raise StageError(_("The stage couldn't be built: %s") % _('%s stopped answering.') % os.path.basename(str(args[0])), 'step')
+                    time.sleep(0.1)
                 code = self.proc.wait()
             except OSError as e:
                 raise StageError(_("The stage couldn't be built: %s") % e, 'step', str(e))

@@ -192,5 +192,31 @@ class Windows(Own):
         self.assertIn('1:40', p.pct_l.cget('text'))
 
 
+class Standing(unittest.TestCase):
+    def test_a_bar_that_stands_still_says_it_is_still_working(self):
+        t = [0.0]
+        s = sp.Stood(lambda: t[0])
+        self.assertEqual(s.on('a', '94%'), '')
+        t[0] = 44
+        self.assertEqual(s.on('a', '94%'), '')
+        t[0] = 200
+        self.assertIn('3:20', s.on('a', '94%'))
+        self.assertEqual(s.on('a', '95%'), '', 'it moved')
+
+    def test_a_hung_program_is_told_from_a_slow_one_and_a_sleeping_pc(self):
+        t = [0.0]
+        q = sp.Quiet(10, lambda: t[0])
+        for i in range(30):                              # (its log grows)
+            t[0] += 1
+            self.assertFalse(q.hung(i))
+        t[0] += 5000                                     # (the PC slept)
+        self.assertFalse(q.hung(29))
+        for _i in range(7):
+            t[0] += 1
+            self.assertFalse(q.hung(29))
+        t[0] += 2
+        self.assertTrue(q.hung(29))
+
+
 if __name__ == '__main__':
     unittest.main()

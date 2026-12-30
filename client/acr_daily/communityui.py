@@ -2865,6 +2865,8 @@ class CommunityUI:
             self._lists_log(' / '.join(str(e) for e in failed))
         if stagelist.lowered():                         # (issue #235: which program's list was put under ours)
             self._lists_log("put under ACR Daily's list: " + ', '.join('%s (it was %s)' % x for x in sorted(stagelist.lowered().items())))
+        if carlist.left():
+            self._lists_log('car list, left out: ' + ' / '.join('%s: %s' % x for x in sorted(carlist.left().items())))
         if self._lists_left():
             self._lists_log('left out: ' + ' / '.join('%s: %s' % x for x in sorted(self._lists_left().items())))
         self._rally_weekend_guard()                     # (a calendar or stage not in the game: not left in the save)

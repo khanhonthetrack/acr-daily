@@ -1753,6 +1753,8 @@
  "These couldn't be installed:": "Não foi possível instalar estes:",
  "Stop installing? The one going in now finishes (a stage being made stops: the game keeps the stages it had), and the ones waiting are taken off.": "Parar a instalação? O que está a entrar termina (uma especial em criação para: o jogo mantém as especiais que tinha), e os que esperam são retirados.",
  "Another version of this is in the game already (%s). Installing %s takes it out.\n\nInstall it?": "Já há outra versão no jogo (%s). Instalar %s a remove.\n\nInstalar?",
+ "%s stopped answering.": "%s deixou de responder.",
+ "This car can't be read with this version of the game: it needs an update from its author.": "Este carro não pode ser lido com esta versão do jogo: precisa de uma atualização do seu autor.",
  "another version of it is in the way (%s)": "outra versão está no caminho (%s)",
  "other converted stages are in the way (%s)": "outras especiais convertidas estão no caminho (%s)",
  "not downloaded from its page": "não foi baixado da página",

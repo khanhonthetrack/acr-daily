@@ -1785,6 +1785,8 @@
  "These couldn't be installed:": "Tych nie udało się zainstalować:",
  "Stop installing? The one going in now finishes (a stage being made stops: the game keeps the stages it had), and the ones waiting are taken off.": "Zatrzymać instalację? Bieżąca się dokończy (tworzony odcinek się zatrzyma: gra zachowa swoje odcinki), a oczekujące zostaną usunięte.",
  "Another version of this is in the game already (%s). Installing %s takes it out.\n\nInstall it?": "W grze jest już inna wersja (%s). Instalacja %s ją usunie.\n\nZainstalować?",
+ "%s stopped answering.": "%s przestał odpowiadać.",
+ "This car can't be read with this version of the game: it needs an update from its author.": "Tego auta nie da się odczytać w tej wersji gry: potrzebuje aktualizacji od autora.",
  "another version of it is in the way (%s)": "przeszkadza inna wersja (%s)",
  "other converted stages are in the way (%s)": "przeszkadzają inne przekonwertowane odcinki (%s)",
  "not downloaded from its page": "nie pobrano ze strony",

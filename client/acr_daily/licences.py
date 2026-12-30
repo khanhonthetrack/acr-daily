@@ -119,6 +119,7 @@ class Licences:
         self.test = None
         self.phase = 'idle'          # idle | fetching | building | installing | driving | failed
         self.progress = (0.0, '')
+        self._stood = setupprogress.Stood()
         self.msg = ''
         self.last = {}               # test id -> my last run's words ('GOLD · P3 OF 12', 'NEW BEST'...)
         self._at = -1e9
@@ -262,7 +263,8 @@ class Licences:
             return b.get('putting') or _('Putting %d stages into the game...') % b['n']
         if b.get('stop'):
             return _('Stopping after this stage...')
-        return _('Building %d of %d · %s · %d%%') % (b['i'] + 1, b['n'], b['code'], round(b['f'] * 100))
+        said = _('Building %d of %d · %s · %d%%') % (b['i'] + 1, b['n'], b['code'], round(b['f'] * 100))
+        return ' · '.join(x for x in (said, self._stood.on('batch', said)) if x)
 
     def _batch(self, game):
         """(a thread) The licence's stages made, a few at a time (remix.at_once); their routes sent; then into the game."""
@@ -428,7 +430,8 @@ class Licences:
     def status(self):
         if self.phase in ('fetching', 'building'):
             f, what = self.progress
-            return _('Making the stage · %d%%') % round(f * 100) + (' · ' + what if what else '')
+            said = _('Making the stage · %d%%') % round(f * 100) + (' · ' + what if what else '')
+            return ' · '.join(x for x in (said, self._stood.on('one', said)) if x)
         if self.phase == 'installing':
             return _('Putting the stage into the game...')
         return self.msg if self.phase in ('driving', 'failed') else ''

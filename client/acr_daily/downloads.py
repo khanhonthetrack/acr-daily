@@ -27,7 +27,7 @@ import time
 import tkinter as tk
 import webbrowser
 
-from . import dlfolder, photos, settings, trackfilter
+from . import dlfolder, photos, settings, setupprogress, trackfilter
 from .i18n import _, n_
 from .stars import Stars, weight
 
@@ -66,6 +66,7 @@ class Downloads:
         self.waiting = []            # started, and now waiting for the player (the game, a page): the next ones go on
         self.why = {}                # key -> why it failed, until it is tried again
         self.asked = set()           # the ones DRIVE started (beside): the player is in the game, so what happens is said there
+        self._stood = setupprogress.Stood()     # (the bars that stand still say they are still working)
         self._clock = {}             # key -> [time, fraction at that time, the last one]
         self._ticking = False
         self.moving = None           # the downloads on their way to another folder: {to, done, total, stop, over, error, left}
@@ -112,6 +113,12 @@ class Downloads:
             s.update(state='queued', words=_('Waiting for its turn'), button=None, remove=False, stop=True)
         elif key in self.why and s['state'] in ('none', 'update'):
             s.update(state='failed', words=self.why[key], button=_('TRY AGAIN'))
+        if s['state'] != 'busy':
+            self._stood.over(key)
+        else:
+            more = self._stood.on(key, s['words'])
+            if more:
+                s['words'] = '  ·  '.join(x for x in (s['words'], more) if x)
         return s
 
     def _comm(self, code):

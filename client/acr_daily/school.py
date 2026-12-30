@@ -35,7 +35,7 @@ import threading
 import time
 import zipfile
 
-from . import cpu, dlfolder, settings
+from . import cpu, dlfolder, settings, setupprogress
 from .i18n import _
 
 NAME = 'SAPPORO TEINE RALLY SCHOOL'
@@ -449,8 +449,20 @@ def run_script(pkg, action, game, work=None, on=None, popen=subprocess.Popen):
            '-Action', action, '-Game', game, '-Json'] + (['-Work', work] if work else [])
     p = popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=pkg, env=script_env(game, work),
               creationflags=0x08000000 if os.name == 'nt' else 0)
-    last, said = None, ''
+    last, said, heard, hung = None, '', [0], []
+
+    def watch():
+        quiet = setupprogress.Quiet()
+        while p.poll() is None:
+            if quiet.hung(heard[0]):
+                hung.append(True)
+                setupprogress.end(p)
+                return
+            time.sleep(1.0)
+    if hasattr(p, 'poll'):
+        threading.Thread(target=watch, daemon=True).start()
     for raw in p.stdout:
+        heard[0] += 1
         line = raw.decode('utf-8', 'replace').strip()
         try:
             ev = json.loads(line)
@@ -464,7 +476,7 @@ def run_script(pkg, action, game, work=None, on=None, popen=subprocess.Popen):
                 on(ev)
     code = p.wait()
     if last is None:
-        raise SchoolError('error', said or 'the installer stopped (%s)' % code)
+        raise SchoolError('error', _('%s stopped answering.') % SCRIPT if hung else said or 'the installer stopped (%s)' % code)
     if not last.get('ok'):
         raise SchoolError(str(last.get('code') or 'error'), str(last.get('text') or ''))
     return last

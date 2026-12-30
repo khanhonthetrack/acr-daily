@@ -10,6 +10,7 @@ towards its end: it never says done before it is. The whole never goes back.
 import json
 import math
 import os
+import subprocess
 import threading
 import time
 
@@ -73,6 +74,54 @@ def still(seconds):
     """The words for it: '3:20 on this step, still working'."""
     from .i18n import _
     return _('still working, %s on this step') % ('%d:%02d' % divmod(int(seconds), 60))
+
+
+STILL_S = 45                                         # a bar that hasn't moved for this long says it is still working
+
+
+class Stood:
+    """How long each bar has stood where it is, for the ones another program moves (a stage being built says nothing for minutes, and
+    the page looked stuck): `on(key, where)` -> the words to put after it, or ''."""
+
+    def __init__(self, now=time.monotonic):
+        self.now, self.at = now, {}
+
+    def on(self, key, where):
+        now = self.now()
+        was = self.at.get(key)
+        if was is None or was[0] != where:
+            self.at[key] = was = (where, now)
+        return still(now - was[1]) if now - was[1] >= STILL_S else ''
+
+    def over(self, key):
+        self.at.pop(key, None)
+
+
+QUIET_S = 3600                                       # a program without a sign of life for this long has hung
+
+
+class Quiet:
+    """Whether a program has hung: no sign of life (`sign`, e.g. how long its log is, unchanged) for QUIET_S. Counted a second or two at a
+    time: a PC that slept meanwhile isn't a program that hung."""
+
+    def __init__(self, limit=None, now=time.monotonic):
+        self.limit, self.now, self.last, self.sign, self.silent = limit or QUIET_S, now, now(), None, 0.0
+
+    def hung(self, sign=None):
+        now = self.now()
+        passed, self.last = min(now - self.last, 2.0), now
+        self.silent = self.silent + passed if sign == self.sign else 0.0
+        self.sign = sign
+        return self.silent > self.limit
+
+
+def end(p):
+    """A program stopped with the ones it started."""
+    if os.name == 'nt':
+        subprocess.run(['taskkill', '/PID', str(p.pid), '/T', '/F'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                       creationflags=0x08000000)
+    if p.poll() is None:
+        p.kill()
 
 
 class Job:

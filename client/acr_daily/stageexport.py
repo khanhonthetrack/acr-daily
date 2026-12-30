@@ -31,7 +31,7 @@ import time
 import urllib.request
 import zipfile
 
-from . import USER_AGENT, dlfolder, settings
+from . import USER_AGENT, dlfolder, settings, setupprogress
 
 WORKER = os.path.join('_internal', 'wrcg2acr-worker.exe')
 TOOL_EXE = 'Sando-Rally-Stage-Export-Tool.exe'
@@ -734,9 +734,13 @@ class Job:
         return self.proc.poll() is None if self.proc is not None else running()
 
     def wait(self, poll=0.5):
-        pos, rest, looked = 0, b'', 0.0
+        pos, rest, looked, quiet = 0, b'', 0.0, setupprogress.Quiet()
         while True:
             alive = self._alive()
+            if alive and quiet.hung(pos):                 # (it hung: its last word in the log, as when it fails)
+                self.lines.append('it stopped answering')
+                self.cancel()
+                self.cancelled = False
             if alive and self.watch and time.time() - looked >= SPACE_EVERY:
                 looked = time.time()
                 full = low_space(self.watch)

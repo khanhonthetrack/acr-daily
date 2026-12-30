@@ -154,6 +154,8 @@ def others(game, notes=None, items=()):
                 bad = None
         if bad:
             x['state'], x['why'] = BAD, bad
+        elif 'utoc' in have and stem in carlist.left():
+            x['state'], x['why'] = BAD, _("This car can't be read with this version of the game: it needs an update from its author.")
         elif 'utoc' in have:
             holds.setdefault(key, set()).update(chunks(utoc) or ())
             cars.setdefault(key, set()).update(carlist.table_ids(utoc[:-len('.utoc')]))
@@ -196,6 +198,9 @@ def report(game, items):
     out.append('Remixed stages: %d' % len(stagelist.remixed_in_game(game)))
     out.append('Stage list: %s%s' % ('in the game' if stagelist.present(game) else 'none', ', made from other sets' if stagelist.stale(game) else ''))
     out += ['  left out: %s: %s' % x for x in sorted(notes['left'].items())]
+    if stagelist.supported(game) and (carlist.present(game) or carlist.wanted(game)):
+        out.append('Car list: %s%s' % ('in the game' if carlist.present(game) else 'none, and it should be there', ', made from other cars' if carlist.stale(game) else ''))
+        out += ['  left out: %s: %s' % x for x in sorted(carlist.left().items())]
     out += ['  put under it: %s (it was %s)' % x for x in sorted(stagelist.lowered().items())]
     out += ['  without its stages that have no files: %s: %s' % (k, ', '.join(v)) for k, v in sorted((notes.get('gone') or {}).items())]
     out += ['  converted: %s' % ', '.join(notes['converted'])] if notes['converted'] else []

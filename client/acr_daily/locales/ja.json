@@ -1721,6 +1721,8 @@
  "These couldn't be installed:": "次のものはインストールできませんでした：",
  "Stop installing? The one going in now finishes (a stage being made stops: the game keeps the stages it had), and the ones waiting are taken off.": "インストールを止めますか？今進行中のものは完了します（作成中のステージは止まり、ゲームは元のステージを保持します）。待機中のものは取り消されます。",
  "Another version of this is in the game already (%s). Installing %s takes it out.\n\nInstall it?": "別のバージョンがすでにゲームに入っています (%s)。%s をインストールすると、そちらは外れます。\n\nインストールしますか？",
+ "%s stopped answering.": "%s が応答しなくなりました。",
+ "This car can't be read with this version of the game: it needs an update from its author.": "この車はこのバージョンのゲームでは読み込めません。作者によるアップデートが必要です。",
  "another version of it is in the way (%s)": "別のバージョンが妨げています（%s）",
  "other converted stages are in the way (%s)": "他の変換済みステージが妨げています（%s）",
  "not downloaded from its page": "ページからダウンロードされていません",

@@ -1721,6 +1721,8 @@
  "These couldn't be installed:": "以下内容未能安装：",
  "Stop installing? The one going in now finishes (a stage being made stops: the game keeps the stages it had), and the ones waiting are taken off.": "停止安装吗？正在进行的会完成（正在制作的赛段会停止：游戏保留原有赛段），等待中的将被取消。",
  "Another version of this is in the game already (%s). Installing %s takes it out.\n\nInstall it?": "游戏中已有它的另一个版本（%s）。安装 %s 会移除那个版本。\n\n要安装吗？",
+ "%s stopped answering.": "%s 已停止响应。",
+ "This car can't be read with this version of the game: it needs an update from its author.": "此游戏版本无法读取这辆车：需要作者更新。",
  "another version of it is in the way (%s)": "另一个版本有冲突（%s）",
  "other converted stages are in the way (%s)": "其他转换的赛段有冲突（%s）",
  "not downloaded from its page": "未从其页面下载",

@@ -16,6 +16,10 @@ a sound mod's. The Japanese Language Pack 0.10.0 beside X7R1's Puma: both brough
 the co-driver was silent (Uzu Rally Lab, 24 Dec 2026). So whatever brings one of the two that something else brings as well
 is in the list, with that table only when it is no car.
 
+A car's rows may refer to a file of its own (its liveries to the class that places the stickers): the reference goes into the list
+with them (merge_rows). The game's own rows stay the game's. A car that can't be read is left out alone (SETTING_LEFT says which), not the
+whole list with it: ACR Launcher's Audi beside X7R1's Puma left the game with one of the two, 30 Dec 2026.
+
 It is read back from the container just packed before it goes in, and every table must hold what was put in it.
 """
 import copy
@@ -33,7 +37,9 @@ from .stagelist import ListError
 
 # above every car's own copy (JJ SimLab's beside his private cars: _3201_P)
 NAME = 'zz_acrdaily_carlist_9000_P'
+UNDER = 8997                                     # (a car mod that would load over it is put here: stagelist.lower)
 SETTING = 'carList'                              # settings: the containers the list was made from
+SETTING_LEFT = 'carListLeft'                     # settings: {a car mod it couldn't be made with: why}
 CARS = 'Database/Main/CarSelection/DT_Cars'      # (what makes a container a car mod)
 BANKS = 'Audio/PrivateIntegrationData/FMBL_BankLookup'
 STRINGS = 'Database/Main/Options/DT_StringIds'   # (the names and texts, by key)
@@ -43,6 +49,14 @@ _CARS_ID = sl.package_id('/Game/Data/' + CARS).to_bytes(8, 'little') + b'\x00\x0
 _BANKS_ID = sl.package_id('/Game/Data/' + BANKS).to_bytes(8, 'little') + b'\x00\x00\x00\x01'
 _STRINGS_ID = sl.package_id('/Game/Data/' + STRINGS).to_bytes(8, 'little') + b'\x00\x00\x00\x01'
 SHARED_IDS = frozenset((_BANKS_ID, _STRINGS_ID))  # (as a container's index has them: modhealth.chunks)
+
+
+class CarError(ListError):
+    """One car mod's (who) tables can't go in: the rest can."""
+
+    def __init__(self, who, detail):
+        super().__init__('build', detail)
+        self.who = who
 
 
 def _held(stem, *ids):
@@ -109,6 +123,16 @@ def wanted(game, found=None):
     return len(found) >= 2 and (any(not sl.in_subfolder(game, s) for s in found) or not _launcher(game))
 
 
+def over_ours(found):
+    """The car mods that would load over the list, and hide every other car (as other tools' stage lists did, issue #235)."""
+    return [s for s in found if sl.pak_order(s) >= sl.pak_order(NAME)]
+
+
+def left():
+    """{car mod's container: why it isn't in the list}."""
+    return settings.load().get(SETTING_LEFT) or {}
+
+
 def _launcher(game):
     """ACR Launcher's merged tables are in the game, with the cars' in them."""
     for d in sl._folders(game):
@@ -158,7 +182,7 @@ def stale(game, found=None):
 def due(game):
     """The list isn't as it should be: missing, not needed any more, or made from other cars."""
     found = carriers(game)
-    return needed(game, found) != present(game) or stale(game, found)
+    return needed(game, found) != present(game) or stale(game, found) or present(game) and bool(over_ours(found))
 
 
 def remove(game):
@@ -171,7 +195,7 @@ def remove(game):
         except OSError:
             pass
     s = settings.load()
-    if s.pop(SETTING, None) is not None:
+    if [s.pop(k, None) for k in (SETTING, SETTING_LEFT)] != [None, None]:
         settings.save(s)
     return gone
 
@@ -242,11 +266,64 @@ def merge_banks(stock, theirs):
     return stock
 
 
+def _refs(x):
+    """The properties of a row that refer to an import (an object of another package): [the property]."""
+    if isinstance(x, dict):
+        if str(x.get('$type', '')).startswith('UAssetAPI.PropertyTypes.Objects.ObjectPropertyData') and isinstance(x.get('Value'), int) \
+                and x['Value'] < 0:
+            return [x]
+        return [p for v in x.values() for p in _refs(v)]
+    return [p for v in x for p in _refs(v)] if isinstance(x, list) else []
+
+
+def _import(stock, asset, index):
+    """The import `index` (negative) of a car's table, in the game's table too, with the package it is in. -> its index there. One it
+    can't name (of a package that isn't the car's) can't be put in: ValueError."""
+    x = asset['Imports'][-index - 1]
+    if 'Unknown' in str(x.get('ObjectName')):
+        raise ValueError('refers to a file that is not its own')
+    new = dict(copy.deepcopy(x), OuterIndex=_import(stock, asset, x['OuterIndex']) if x.get('OuterIndex') else 0)
+    for i, y in enumerate(stock['Imports']):
+        if sl._same(y, new):
+            return -i - 1
+    stock['Imports'].append(new)
+    return -len(stock['Imports'])
+
+
+def merge_rows(stock, theirs):
+    """The game's table with the rows each car adds (theirs: [(its name, its copy)], in the order the game loads them: of two of one name the
+    last car's). The game's own rows stay as they are: a car brings them as they were when it was made. -> (stock, {car: [rows]})."""
+    rows, brought = sl._rows(stock), {}
+    own, at = {r['Name'] for r in rows}, {}
+    ex = next(e for e in stock['Exports'] if isinstance(e.get('Table'), dict))
+    for who, asset in theirs:
+        for r in sl._rows(asset):
+            if r['Name'] in own:
+                continue
+            r = copy.deepcopy(r)
+            for p in _refs(r):
+                try:
+                    p['Value'] = _import(stock, asset, p['Value'])
+                except (ValueError, IndexError) as e:
+                    raise CarError(who, "%s's %s: %s %s" % (who, sl._table_name(stock), r['Name'], e))
+                # (loaded before the table is read, as the game's own table has it for its cars)
+                if p['Value'] not in ex.setdefault('CreateBeforeSerializationDependencies', []):
+                    ex['CreateBeforeSerializationDependencies'].append(p['Value'])
+            if r['Name'] in at:
+                rows[at[r['Name']]] = r
+            else:
+                at[r['Name']] = len(rows)
+                rows.append(r)
+            brought.setdefault(who, []).append(r['Name'])
+        sl._names(stock, asset)
+    return stock, brought
+
+
 def _holding(table, asset):
     """What a table holds, to compare the one made with the one read back."""
     if table == BANKS:
         return {k: [p.get('Value') for r in v for p in r.get('Value') or []] for k, v in bank_rows(asset).items()}
-    return [r['Name'] for r in sl._rows(asset)]
+    return [(r['Name'], len(_refs(r))) for r in sl._rows(asset)]
 
 
 # ---------------------------------------------------------------------- made on the PC
@@ -262,6 +339,18 @@ def _tables(root):
 
 
 def build(game, tool=None, run=None):
+    """_build, without a car whose tables can't be read or put in (left()): the others are in the game."""
+    out = {}
+    while True:
+        try:
+            return _build(game, tool, run, out)
+        except CarError as e:
+            if e.who in out:
+                raise
+            out[e.who] = str(e)
+
+
+def _build(game, tool, run, out_of_it):
     """The list made for the car mods in the game now and put in ~mods (None: fewer than two, and any list of ours taken
     out). -> {car mod: number of rows it brought}. Raises ListError ('running', 'tools', 'build'): then no list of
     ours made from other cars is left in the game."""
@@ -273,6 +362,9 @@ def build(game, tool=None, run=None):
     if not needed(game, found):
         remove(game)
         return None
+    if real and over_ours(found):
+        sl.lower(game, [], over_ours(found), UNDER)
+        found = carriers(game)
     same = present(game) and not stale(game, found)
     if not same:
         remove(game)
@@ -282,11 +374,17 @@ def build(game, tool=None, run=None):
     work = os.path.join(os.path.dirname(sl.work_dir(game)), 'carlist')
     shutil.rmtree(work, ignore_errors=True)
     try:
-        sig = signature(game, found)
+        sig = signature(game, found)                     # (the ones left out too: another version of one, and it is made again)
+        found = [s for s in found if os.path.basename(s) not in out_of_it]
+        if len(found) < 2:
+            raise ListError('build', ' / '.join(out_of_it.values()))
         os.makedirs(os.path.join(work, 'json'))
         roots = [os.path.join(work, 'c%d' % i) for i in range(len(found))]
         for stem, root in zip(found, roots):
-            sl._read(t, run, game, [stem], root, FILTERS)
+            try:
+                sl._read(t, run, game, [stem], root, FILTERS)
+            except (ListError, OSError) as e:
+                raise CarError(os.path.basename(stem), str(e))
         # (a mod that is no car: only the tables any mod may share)
         carried = [t_ if _holds(stem, _CARS_ID) else {k: v for k, v in t_.items() if k in SHARED}
                    for stem, t_ in zip(found, map(_tables, roots))]
@@ -323,14 +421,28 @@ def build(game, tool=None, run=None):
             raise ListError('build', "the game's %s isn't where it should be" % gone[0].rsplit('/', 1)[-1])
         jobs = [(stock[k], 's%d' % n) for n, k in enumerate(shared)]
         jobs += [(c[k], 'c%d-%d' % (i, n)) for n, k in enumerate(shared) for i, c in enumerate(carried) if k in c]
-        read = dict(zip([j[1] for j in jobs], each(load, jobs)))
+        whose = {'c%d-%d' % (i, n): os.path.basename(s) for i, s in enumerate(found) for n in range(len(shared))}
+
+        def theirs_or_not(usmap, src, key):
+            try:
+                return load(usmap, src, key)
+            except (ListError, OSError, ValueError) as e:
+                if key in whose:
+                    raise CarError(whose[key], '%s: %s' % (whose[key], e))
+                raise
+        read = dict(zip([j[1] for j in jobs], each(theirs_or_not, jobs)))
         counts, wants, writes, mod = {}, {}, [], os.path.join(work, 'mod')
         for n, k in enumerate(shared):
             theirs = [(os.path.basename(found[i]), read['c%d-%d' % (i, n)]) for i, c in enumerate(carried) if k in c]
             if k == BANKS:
-                merged = merge_banks(read['s%d' % n], [j for _w, j in theirs])
+                merged = read['s%d' % n]
+                for who, j in theirs:
+                    try:
+                        merged = merge_banks(merged, [j])
+                    except ListError as e:
+                        raise CarError(who, '%s: %s' % (who, e))
             else:
-                merged, brought, _clash = sl.merge(read['s%d' % n], theirs)
+                merged, brought = merge_rows(read['s%d' % n], theirs)
                 for who, names in brought.items():
                     counts[who] = counts.get(who, 0) + len(names)
             wants[k] = _holding(k, merged)
@@ -364,6 +476,8 @@ def build(game, tool=None, run=None):
             raise
         s = settings.load()
         s[SETTING] = sig
+        if out_of_it:
+            s[SETTING_LEFT] = dict(out_of_it)
         settings.save(s)
         return counts
     except ListError:

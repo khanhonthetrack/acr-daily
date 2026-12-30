@@ -342,14 +342,14 @@ def _owner(game, stem):
     return None
 
 
-def lower(game, found):
-    """Those lists put under ours, with a lower number in their name, nothing in them changed: ours stays _999_P, the name ACR Launcher
+def lower(game, found, over=None, under=UNDER):
+    """Those lists (over: others than over_ours, the cars': carlist.py) put under ours, with a lower number in their name, nothing in them changed: ours stays _999_P, the name ACR Launcher
     knows, and has their stages in. One made anew by its program takes the place of the one lowered before; two mods' of one name stay
     two. The app's record of a mod says its new name, so REMOVE takes it out. -> {name now: before}."""
     names, done = lowered(), {}
-    for stem in over_ours(game, found):
+    for stem in over_ours(game, found) if over is None else over:
         d, was = os.path.split(stem)
-        for n in range(UNDER, UNDER - 50, -1):
+        for n in range(under, under - 50, -1):
             now = re.sub(r'_\d+_P$', '_%d_P' % n, was)
             if not any(os.path.exists(os.path.join(d, now + '.' + x)) for x in EXTS) or \
                     names.get(now.lower()) == was and not _owner(game, now) and not _owner(game, was):

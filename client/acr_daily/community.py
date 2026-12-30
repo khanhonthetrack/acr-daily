@@ -57,7 +57,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from . import USER_AGENT, acrlauncher, dlfolder, settings
+from . import USER_AGENT, acrlauncher, dlfolder, settings, setupprogress
 from .i18n import _
 from .saveslot import STEAM_APP
 
@@ -1006,7 +1006,12 @@ def _run(args, what, tick=None):
                                  creationflags=0x08000000 if os.name == 'nt' else 0)     # (no console window)
         except OSError as e:
             raise CommunityError('assemble', '%s: %s' % (what, e))
+        quiet = setupprogress.Quiet()
         while p.poll() is None:
+            if quiet.hung(os.fstat(log.fileno()).st_size):   # (it hung: the bar stood where it was for good)
+                setupprogress.end(p)
+                p.wait()
+                raise CommunityError('assemble', _('%s stopped answering.') % what)
             if tick:
                 try:
                     tick()
@@ -1017,6 +1022,13 @@ def _run(args, what, tick=None):
             log.seek(0)
             tail = log.read().decode('utf-8', 'replace').strip().splitlines()[-3:]
             raise CommunityError('assemble', '%s failed: %s' % (what, ' / '.join(tail) or 'exit %d' % p.returncode))
+
+
+def _size_of(path):
+    try:
+        return os.path.getsize(path)
+    except OSError:
+        return 0
 
 
 def _bytes_in(path):
@@ -1272,10 +1284,14 @@ def build_kit(game, man, zip_path, say=None, progress=None):
                                  stdin=subprocess.DEVNULL, env=env, **hidden)
         except OSError as e:
             raise CommunityError('assemble', 'its build: %s' % e)
-        step, t_step = None, time.time()
+        step, t_step, quiet = None, time.time(), setupprogress.Quiet()
         while p.poll() is None:
             log.seek(0)
             text = log.read().decode('utf-8', 'replace')
+            if quiet.hung((len(text), _size_of(os.path.join(pkg, 'build.log')))):
+                setupprogress.end(p)
+                p.wait()
+                raise CommunityError('assemble', _('%s stopped answering.') % k['script'])
             for i, (key, _at, _secs) in enumerate(KIT_STEPS):
                 if '=== ' + key in text and (step is None or i > step):
                     step, t_step = i, time.time()
