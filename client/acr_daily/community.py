@@ -204,7 +204,7 @@ def status(item, man, game, build=None, packs=None, env=None):
             return 'update' if man and have and older(have, man['version']) else 'installed'
         return 'ready' if man and manager_exe(man) else 'install'
     if item.get('install') == 'launcher':
-        if car_in_game(item, game) if item.get('kind') == 'car' else stages_in_game(item, packs):
+        if (car_in_game(item, game) if item.get('kind') == 'car' else stages_in_game(item, packs)) and not was_ours(item, game):
             return 'installed'
         if acrlauncher.switched_off(game, item):
             return 'launcheroff'
@@ -233,7 +233,17 @@ def status(item, man, game, build=None, packs=None, env=None):
         return 'installed'
     # (another version of the same car in the game, the player's choice of the two (`swap`): INSTALL changes to this one)
     old = replaced(game, man) and not (man.get('replaces') or {}).get('swap')
+    if fits and not have and not old and copy_in(game, man):     # (the very same files, put in by another tool or by hand)
+        return 'installed'
     return ('update' if have or old else 'install') if fits else 'wait'
+
+
+def was_ours(item, game):
+    """The items of ours in the game that ACR Launcher has now instead (the server's `was`: Semetín, from 7 Jan 2027, with another
+    road). They count as not installed, and go when ACR Launcher is opened for the new one."""
+    ids = item.get('was') or ()
+    have = installed(game) if ids and game else {}
+    return [i for i in ids if i in have]
 
 
 def replaced(game, man):
@@ -245,11 +255,28 @@ def replaced(game, man):
     return [i for i in ids if i in have]
 
 
+def copy_in(game, man):
+    """Whether the package is in the game without us: its very containers (name and size) in a folder of ~mods, as ACR
+    Launcher keeps its mods (Semetín 0.9.0, its "Barum Rally Zlín", 30 Dec 2026). Put in by us too, the game would have it twice."""
+    want = {str(f['name']).lower(): int(f.get('size') or 0) for f in (man or {}).get('files') or () if str(f.get('name')).lower().endswith('.ucas')}
+    if not game or not want or not all(want.values()):
+        return False
+    for d, _dirs, files in os.walk(mods_dir(game)):
+        for n in files:
+            try:
+                if want.get(n.lower()) == os.path.getsize(os.path.join(d, n)):
+                    del want[n.lower()]
+            except (KeyError, OSError):
+                pass
+    return not want
+
+
 def older_files(game, man):
-    """Files of the items it takes the place of that the player put in by hand: anywhere under ~mods, as the zips have
-    them in a folder of their own. [path from ~mods]"""
+    """Files of the items it takes the place of, and other copies of its own, that the player or another tool put in: anywhere
+    under ~mods, as the zips and ACR Launcher have them in a folder of their own. [path from ~mods]"""
     from .stageswitch import OFF
     names = {n.lower() for n in ((man or {}).get('replaces') or {}).get('files') or ()}
+    names |= {str(f['name']).lower() for f in (man or {}).get('files') or ()}
     if not names:
         return []
     ours = {n.lower() for it in installed(game).values() for n in it.get('files', [])}
@@ -1516,8 +1543,18 @@ def _install(game, man, zip_path, clash, say, tell):
 
 def remove(game, item):
     """REMOVE on an item: its files, and those of the older items it takes the place of (no longer listed themselves)."""
+    man = item.get('package') if isinstance(item.get('package'), dict) else None
+    ours = item['id'] in installed(game)
     gone = uninstall(game, item['id'])
-    for i in replaced(game, item.get('package') if isinstance(item.get('package'), dict) else None):
+    if not ours and copy_in(game, man):                  # (not put in by us: the copy the page shows as INSTALLED)
+        for n in older_files(game, man):
+            _rm(os.path.join(mods_dir(game), n))
+            gone.append(n)
+            try:
+                os.rmdir(os.path.join(mods_dir(game), os.path.dirname(n)) if os.path.dirname(n) else '')
+            except OSError:
+                pass
+    for i in replaced(game, man):
         gone += uninstall(game, i)
     return gone
 

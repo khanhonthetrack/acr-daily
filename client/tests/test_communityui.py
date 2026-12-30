@@ -528,7 +528,7 @@ class DriveNeedsIt(Community):
                 self.assertEqual(asked.called, stops)
                 self.assertEqual(install.called, stops and yes)
                 if stops:
-                    self.assertIn('the road has changed since your version', asked.call_args.args[1])
+                    self.assertIn('your version of it has another road', asked.call_args.args[1])
 
     def test_a_stage_another_tool_put_in_is_found_in_the_games_packages(self):
         """A WRC Generations stage (Stage Exporter's: never in the app's own install record) counts as installed when
@@ -780,6 +780,20 @@ class DriversMods(ToolsHarness):
         lines = dict((k, w) for w, k in reversed(a._community_spec(hill)[1]['lines']))
         self.assertEqual(lines['info'], 'A fast gravel road. Ours.')
         self.assertEqual(dict((k, w) for w, k in reversed(a._community_spec(plain)[1]['lines']))['info'], 'Ours.')
+
+    def test_our_old_version_goes_before_acr_launcher_opens(self):
+        it = {'id': 'pool-barum', 'kind': 'track', 'name': 'Barum', 'install': 'launcher', 'library': True, 'was': ['old-ours'], 'stages': [{'stageId': 'SemetinFull', 'name': 'S'}]}
+        a = self.a
+        self.loaded(it)
+        with mock.patch.object(communityui.community, 'installed', return_value={'old-ours': {'files': []}}), mock.patch.object(communityui.community, 'uninstall') as out, \
+                mock.patch.object(communityui.acrlauncher, 'path', return_value='x.exe'), mock.patch.object(communityui.acrlauncher, 'drop_setups'), mock.patch.object(a, 'refresh_community'), \
+                mock.patch.object(communityui.acrlauncher, 'open_it') as opened, mock.patch.object(a, '_lists_update') as lists, mock.patch.object(communityui.messagebox, 'showinfo') as said:
+            self.assertFalse(a.community_ready('pool-barum', look=True, stage_id='SemetinFull'), 'DRIVE stops: another road')
+            a.launcher_open(it)
+            self.assertEqual((out.call_args.args[1], opened.call_count, lists.call_count), ('old-ours', 1, 1))
+            out.side_effect = communityui.community.CommunityError('running')
+            a.launcher_open(it)
+            self.assertEqual((opened.call_count, said.call_count), (1, 1), 'the game is open: nothing half done')
 
     def test_a_zip_is_dropped_on_the_row_that_waits_for_it(self):
         """No box over TRACKS any more (ACR Launcher manages mods): only a track waiting for its zip from a web page has one, and only

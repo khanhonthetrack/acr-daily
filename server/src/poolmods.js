@@ -36,7 +36,7 @@
 //                                     [{stageId, name}], car: {telemetry}} (free: the sync's again)
 
 import { CARS, carByName } from './cars.js';
-import { COMMUNITY, itemOfCar, POOL_WORDS } from './community.js';
+import { COMMUNITY, GIVEN, given, itemOfCar, POOL_WORDS } from './community.js';
 import { text } from './leagues.js';
 import { modsChanged, OWN_STAGES, placeOf, sameRoad, SURFACES } from './mods.js';
 import { liveMods, MOD_CLASS, modCar, modOfStage, MODS_APP, stageLike } from './modset.js';
@@ -61,6 +61,7 @@ const REF_RE = /^[a-z0-9][a-z0-9-]{1,79}$/, ID_RE = /^[A-Za-z][A-Za-z0-9_]{2,59}
 const https = (u) => { try { const x = new URL(String(u)); return x.protocol === 'https:' && !x.username && x.hostname.includes('.') ? x.href.slice(0, 300) : null; } catch { return null; } };
 const place = (s) => text(s, 30).replace(/[·()<>]/g, '').trim();
 
+const GIVEN_APP = '0.2.38';                              // (the first app that takes ours out for ACR Launcher's: `was`)
 export const poolId = (ref) => `pool-${ref}`;
 const COLS = ['ref', 'source', 'kind', 'title', 'author', 'author_url', 'version', 'sha256', 'location', 'surface', 'paks', 'stages', 'car', 'image', 'about', 'access', 'roads', 'held', 'status', 'looked', 'created', 'updated'];
 const LISTS = { paks: [], stages: [], car: null, roads: null, held: [] };
@@ -100,11 +101,13 @@ const gettable = (r) => r.source === 'acrlauncher' || !!(r.car && itemOfCar(r.ca
  *  files: carFiles), and opens ACR Launcher for it. library: it is in that one's list; else its maker's page is all there is. */
 export function poolItem(r) {
   const id = poolId(r.ref), lib = r.source === 'acrlauncher', theirs = lib && THEIRS.shown, car = r.car, paks = r.paks;
+  const was = [...GIVEN].filter(([, ref]) => lib && ref === r.ref).map(([own]) => own);        // (ours before: the app takes that one out first)
   const ours = car && itemOfCar(car.id);                  // (one the app installs from DOWNLOADS: DRIVE asks for that)
   return {
     id, kind: r.kind, name: r.title, subtitle: [lib && LAUNCHER.name, r.location, r.surface && r.surface.toLowerCase()].filter(Boolean).join(' · ') || null,
     description: POOL_WORDS[r.access === 'members' ? 'members' : lib ? 'library' : 'found'],
-    author: r.author, location: r.location || null, surface: r.surface || null, stages: r.stages, image: (theirs && r.image) || null, group: id, minApp: MODS_APP,
+    author: r.author, location: r.location || null, surface: r.surface || null, stages: r.stages, image: (theirs && r.image) || null, group: id, minApp: was.length ? GIVEN_APP : MODS_APP,
+    ...(was.length ? { was } : {}),
     ...(theirs && r.about ? { about: r.about } : {}), ...(theirs && (r.image || r.about) ? { credits: POOL_WORDS.theirs } : {}),
     install: 'launcher', library: lib, ...(r.access === 'members' ? { members: true } : {}), version: r.version || null,
     page: lib ? LAUNCHER.get : r.author_url || null, support: r.author_url ? { name: r.author, url: r.author_url } : null, paks,
@@ -170,7 +173,7 @@ export function libraryRow(m) {
 /** The catalogue's own item an entry is the very file of, or has the same containers as, or null. */
 export function ownItem(r) {
   const paks = new Set(r.paks.map(low));
-  return COMMUNITY.flatMap((c) => c.items).find((it) => {
+  return COMMUNITY.flatMap((c) => c.items).filter((it) => !given(it)).find((it) => {
     const p = it.package || {}, files = (p.files || []).map((f) => low(f.name).replace(/\.[a-z]+$/, ''));
     return (r.sha256 && p.zip && low(p.zip.sha256) === r.sha256) || files.some((f) => paks.has(f));
   }) || null;

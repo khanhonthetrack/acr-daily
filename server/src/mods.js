@@ -48,7 +48,7 @@
 
 import { CARS } from './cars.js';
 import { MENU_NAMES } from './stages.js';
-import { catalog, COMMUNITY, COMMUNITY_STAGE_IDS, PHOTOS_URL } from './community.js';
+import { catalog, COMMUNITY, COMMUNITY_STAGE_IDS, PHOTOS_URL, stageGiven } from './community.js';
 import { EVENT_RALLIES, eventItemOf, text } from './leagues.js';
 import { para, sniff } from './reports.js';
 import { noticeStmt } from './social.js';
@@ -99,7 +99,9 @@ const STAGE_RE = /^[A-Za-z][A-Za-z0-9_]{2,59}$/;
 const CAR_RE = /^[A-Za-z][A-Za-z0-9_]{1,59}$/;
 const ownCar = (id) => CARS.find((c) => c.id.toLowerCase() === String(id || '').toLowerCase()) || null;
 const VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/;        // (names the download's file on the PC: client community.manifest)
-export const OWN_STAGES = new Set(Object.keys(MENU_NAMES).concat(COMMUNITY_STAGE_IDS).map((s) => s.toLowerCase()));
+const OURS = new Set(Object.keys(MENU_NAMES).concat(COMMUNITY_STAGE_IDS).map((s) => s.toLowerCase()));
+/** The game's stages and the catalogue's own (in lower case), but one that is ACR Launcher's by now. */
+export const OWN_STAGES = { has: (id) => OURS.has(id) && !stageGiven(id) };
 
 /** The address of the file itself, for the app to download with no web page in the way, or null (a page: the browser). */
 export function fileUrl(link) {

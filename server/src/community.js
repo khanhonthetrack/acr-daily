@@ -855,7 +855,7 @@ const SKNN_SZUTER = {
 // Albert Palahí's Christmas gift (24 Dec 2026, the user: "Add these 2 to community tracks. From Albert Palahi"): the full Tossa de Mar and
 // the first beta of Semetín, free on a public post of his Patreon (its files download without an account). Tossa is in ACR Launcher's library
 // too, the same file: since 28 Dec 2026 it is that one's, in the pool with the rest of the library (migration 0120, src/poolmods.js), and
-// Semetín alone is here. The zip has the stage's one container, which carries its own copy of the stage list; the small menu containers
+// Semetín alone is here, until SEMETIN_FROM. The zip has the stage's one container, which carries its own copy of the stage list; the small menu containers
 // beside it (tramosmenu_41_P, one for each combination of his stages, all of one name) are his installer's: the app's own one stage
 // list does that work (client stagelist.OPEN 'albert'), with a Rally Weekend, so they are left out.
 const ALBERT_APP = '0.2.29';                   // (the first app that knows the set: stageswitch.GROUPS, stagelist.OPEN)
@@ -881,13 +881,13 @@ const albert = (it, version, post, zip, stem, folder, files, replaces) => ({
   },
   ...it,
 });
-/** Semetín v0.8.9 takes v0.8.1 r3's place at this moment (the user, 28 Dec 2026: "swap", once nobody is running a rally on it): the last open
- *  event on r3 closes an hour before. It was to be r4; v0.8.9 (29 Dec 2026, the user: "can you easily update semetin?") has r4's road to the
- *  centimetre, both ways, so r4's routes are its own. Another road than r3's (its two lines read from the files: Tam starts 213 m further on, both ways go round
- *  behind the bus stop at km 6.5), so the routes change with it (src/routesnext.js, migration 0117) and whoever makes an event
- *  that is open then is told (`changes`). `roadSince` is each one's own version: DRIVE asks for the right one, of someone who has the
- *  other, put in by Albert Palahí's own installer, too (the new road on r3's route: "the clock started 211 m away from the stage start",
- *  issue #194). docs/touquet-switch.md */
+/** Semetín is ACR Launcher's from this moment (the user, 30 Dec 2026: "Semetin from acr launcher has priority. So, we should remove our
+ *  semetin and put theirs"): our own v0.8.1 r3 goes (`off`), and its library's Barum Rally Zlín (v0.9, in the pool: migration 0122) is the one.
+ *  Not before: its road is another than r3's (its two lines read from the files: Tam starts 213 m further on, both ways go round behind
+ *  the bus stop at km 6.5), and the last open event on r3 closes an hour earlier. The routes change with it (src/routesnext.js, migration
+ *  0117: v0.8.1 r4's, whose road v0.8.9 and v0.9 have to the centimetre), and whoever makes an event that is open then is told (`changes`).
+ *  `roadSince`: until then DRIVE asks for ours of someone who has the launcher's, or Albert Palahí's own installer's (the new road on r3's
+ *  route: "the clock started 211 m away from the stage start", issue #194). docs/touquet-switch.md */
 export const SEMETIN_FROM = Date.UTC(2027, 0, 7, 7);
 const semetin = (version, name, post, m, size, sha256, files) => { const it = albert({
   id: 'palahi-semetin',
@@ -907,17 +907,7 @@ const SEMETIN_R3 = semetin('0.8.1-r3', 'ACR_Semetin_Installer_v0.8.1_r3', 179189
   ['ucas', 812777824, '378534a7a10558eab325a56309839d9314f8a18b941b9f434990064064466f32'],
   ['utoc', 510841, '6b7a4f03fea395735322e22ca6e1cf13443b293106cd8ef98148e1f64aee6200'],
 ]);
-const SEMETIN_NEW = semetin('0.8.9', 'ACR_Semetin_Installer_v0.8.9', 179738051, 814052466, 924475678,
-  '06aebdb2dc823757361026f5a51e60b5e97443f169180b6b6d023a95ae67f010', [SEMETIN_PAK,
-  ['ucas', 859186400, '29c8ac33cf33ee9729d2ae5fb85b8c70d689881ccd46917d4dec134ec0342624'],
-  ['utoc', 587801, 'f71211db5d3efa9c9dc9d4e6685309c5408c98ebf31bbce06054ef87731023ef'],
-]);
-const PALAHI_SEMETIN = {
-  ...SEMETIN_R3,
-  get changes() { return SEMETIN_FROM; },
-  get page() { return (Date.now() < SEMETIN_FROM ? SEMETIN_R3 : SEMETIN_NEW).page; },
-  get package() { return (Date.now() < SEMETIN_FROM ? SEMETIN_R3 : SEMETIN_NEW).package; },
-};
+const PALAHI_SEMETIN = { ...SEMETIN_R3, get changes() { return SEMETIN_FROM; }, get off() { return Date.now() >= SEMETIN_FROM; } };
 
 // Contour gravel stages by generaljudas. Each ZIP has its own menu under Contour Stages.
 // Keep withdrawn stages known for previous runs, but out of Downloads and new events.
@@ -1392,14 +1382,21 @@ export const COMMUNITY = [
 
 const ITEMS = COMMUNITY.flatMap((c) => c.items);
 
+/** Our own items that are ACR Launcher's to install once they are `off`: id -> its library's (src/poolmods.js; the app takes ours out for it). */
+export const GIVEN = new Map([['palahi-semetin', 'barum-rally-zlin']]);
+export const given = (it) => !!it.off && GIVEN.has(it.id);
+const givenStages = () => ITEMS.filter(given).flatMap((it) => it.stages.map((s) => s.stageId.toLowerCase()));
+
 /** Every community stage id (as the game spells it). */
 export const COMMUNITY_STAGE_IDS = ITEMS.flatMap((it) => (it.stages || []).map((s) => s.stageId));
+/** Whether a stage id (lower case) was ours and is ACR Launcher's now. */
+export const stageGiven = (id) => givenStages().includes(id);
 
 /** The item a stage id belongs to (case-insensitive: the save's case varies), or null. */
 export function itemOfStage(stageId) {
   const id = String(stageId || '').toLowerCase();
   // (two items may share a stage id: the one on offer now)
-  const has = ITEMS.filter((it) => (it.stages || []).some((s) => s.stageId.toLowerCase() === id));
+  const has = ITEMS.filter((it) => !given(it) && (it.stages || []).some((s) => s.stageId.toLowerCase() === id));
   return has.find((it) => !it.off) || has[0] || (modOfStage(stageId) || {}).item || null;   // (or a driver's mod's)
 }
 
@@ -1408,7 +1405,7 @@ export function itemOfStage(stageId) {
 // in four; Contour's roads are real ones laid in a desert, its Hairpin drawn by hand: in none).
 const COUNTRY_AT = {
   London: ['gb'], Portugal: ['pt'], 'Thiérache': ['fr'], 'Costa Brava Rally': ['es'], 'Costa Brava': ['es'],
-  'Barum Czech Rally Zlín': ['cz'], "Côte d'Opale": ['fr'], 'Rallye du Touquet': ['fr'], Finland: ['fi'], Poland: ['pl'],
+  'Barum Czech Rally Zlín': ['cz'], 'Barum Rally Zlín': ['cz'], "Côte d'Opale": ['fr'], 'Rallye du Touquet': ['fr'], Finland: ['fi'], Poland: ['pl'],
   'RALLY POLAND 24': ['pl'], Chile: ['cl'], Spain: ['es'], Corsica: ['fr'], Greece: ['gr'], Italy: ['it'], Kenya: ['ke'],
   'Giraglia 2006': ['fr'], Polska: ['pl'], Mexico: ['mx'], Germany: ['de'], Sweden: ['se'],
 };

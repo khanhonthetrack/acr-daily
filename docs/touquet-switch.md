@@ -71,22 +71,27 @@ npx wrangler d1 execute acr-daily --remote --file=migrations/0107_palahi_tossa_s
 
 If the deploy comes after that moment, nothing else changes: the first cron run does it all.
 
-## Albert Palahí's Semetín v0.8.9: 7 January 2027, 07:00 UTC
+## Albert Palahí's Semetín goes to ACR Launcher: 7 January 2027, 07:00 UTC
 
-His Semetín v0.8.9 (29 December 2026; r4 was to come before it, with the same road to the centimetre) has another road than r3: "Tam" starts 213 m further on, and both directions go round behind the bus stop at
-km 6.5. The last event open on r3 closes on 7 January, 06:00 UTC. `SEMETIN_FROM` (`server/src/community.js`) switches the download an
-hour later, for results that come in late, and the next cron run puts the new road's routes (read from r4) in the place of r3's. Whoever makes an event that is
-open at that moment is warned.
+ACR Launcher's library has it since 30 December 2026 as *Barum Rally Zlín* (v0.9), and that one has priority: ours (v0.8.1 r3) goes. Its
+road is another one: "Tam" starts 213 m further on, and both directions go round behind the bus stop at km 6.5. The last event open on r3
+closes on 7 January, 06:00 UTC, so `SEMETIN_FROM` (`server/src/community.js`) makes the change an hour later, for results that come in late:
 
-From the deploy on, DRIVE offers our version to anyone with the other one, which they may have from his own installer.
+- our item goes out of DOWNLOADS and the library's comes in, with the names its two stages had;
+- the next cron run puts the new road's routes in the place of r3's (read from r4: v0.9 has them to the centimetre) and moves the stars.
 
-Run its migration once, before that moment:
+Until then DRIVE offers our version to anyone with the other one, which they may have from ACR Launcher or from his own installer. From then
+on whoever still has ours sees it as not installed: the button takes ours out and opens ACR Launcher. Only the app from 0.2.38 does that, so
+older ones aren't offered it. Whoever makes an event that is open at that moment is warned.
+
+Run its two migrations once, before that moment, then deploy the server:
 
 ```
 npx wrangler d1 execute acr-daily --remote --file=migrations/0117_semetin_r4.sql
+npx wrangler d1 execute acr-daily --remote --file=migrations/0122_semetin_launcher.sql
 ```
 
-On the day, see that his post still has v0.8.9 (https://www.patreon.com/posts/179738051), and which events are open:
+On the day, see that app 0.2.38 is out, and which events are open:
 
 ```sql
 SELECT id, name, opens, closes FROM league_events WHERE stages LIKE '%Barum Czech Rally%' AND closes > 1799305200000;

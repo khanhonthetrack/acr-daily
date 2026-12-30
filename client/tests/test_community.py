@@ -404,6 +404,38 @@ class TestCommunity(Base):
         cm.install(self.game, man, cm.download(man), force=True)
         self.assertEqual(self.mods(), sorted(list(self.files) + [cm.INSTALLED, 'other_mod_P.pak']))
 
+    def test_ours_that_is_acr_launchers_now(self):
+        """Our Semetin (r3, another road) counts as not in the game once ACR Launcher has it: the server's `was`."""
+        theirs = {'id': 'pool-barum', 'kind': 'track', 'install': 'launcher', 'library': True, 'was': ['old-ours'], 'stages': [{'stageId': 'SemetinFull'}]}
+        packs = {'semetin_30_P': {'SemetinFull'}}
+        self.assertEqual(cm.status(theirs, None, self.game, packs=packs), 'installed')
+        os.makedirs(cm.mods_dir(self.game), exist_ok=True)
+        cm._save_installed(self.game, {'old-ours': {'version': '0.8.1-r3', 'files': ['semetin_30_P.ucas']}})
+        self.assertEqual((cm.status(theirs, None, self.game, packs=packs), cm.was_ours(theirs, self.game)), ('launcher', ['old-ours']))
+        self.assertEqual(cm.was_ours(dict(theirs, was=None), self.game), [])
+
+    def test_a_copy_another_tool_put_in(self):
+        """ACR Launcher's Barum Rally Zlin is our Semetin, the same file, in a folder of its own: INSTALLED, not a second one
+        beside it; another version of it under the same names is asked about and goes; REMOVE takes out what it shows."""
+        man, own = cm.manifest(self.item), os.path.join(cm.mods_dir(self.game), 'Stages', 'Barum')
+        def put(more=b''):
+            os.makedirs(own, exist_ok=True)
+            for n, data in self.files.items():
+                self.write(own, n, data + more)
+        put()
+        self.assertEqual(cm.status(self.item, man, self.game), 'installed')
+        self.assertEqual(len(cm.remove(self.game, dict(self.item, package=man))), len(self.files))
+        self.assertFalse(os.path.isdir(own))
+        put(b'another version')
+        self.assertEqual(cm.status(self.item, man, self.game), 'install')
+        self.assertEqual(cm.remove(self.game, dict(self.item, package=man)), [], 'not the one the page shows: left alone')
+        with self.assertRaises(cm.CommunityError) as e:
+            cm.install(self.game, man, cm.download(man))
+        self.assertEqual(e.exception.kind, 'clash')
+        cm.install(self.game, man, cm.download(man), force=True)
+        self.assertFalse(os.path.isdir(own))
+        self.assertEqual(cm.status(self.item, man, self.game), 'installed')
+
     def test_what_a_pack_replaces_is_checked(self):
         for bad in ({'files': ['..\\save.sav']}, {'items': ['../x']}, {'items': ['acrdaily-london']},
                     {'files': [next(iter(self.files)).upper()]}):

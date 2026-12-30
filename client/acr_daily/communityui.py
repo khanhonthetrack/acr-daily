@@ -325,6 +325,8 @@ class CommunityUI:
         it = self.community_item(need)
         if it is not None and it.get('install') == 'launcher' and it.get('kind') == 'car':   # (no record of it here: its files)
             return community.car_in_game(it, game or community._game())
+        if it is not None and community.was_ours(it, game or community._game()):      # (our old version of it, on another road)
+            return False
         if car_id and str(need).startswith('pool-'):
             return bool(community.pack_of(game or community._game(), car_id=car_id))
         return community.requires_ok(need, game, stage_id, self._stages_in_game(game or community._game(), look)
@@ -375,8 +377,8 @@ class CommunityUI:
             if it is not None and community.old_road(self._community_game or community._game(),
                                                      (self._community_man or {}).get(need)):
                 return self._community_offer(it, _(
-                    '%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\n'
-                    'Update it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE '
+                    '%s is on %s, and your version of it has another road: your time could not be compared.\n\n'
+                    'Get the right version now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE '
                     'again.') % (what, self.community_name(need)))
             if it is None or self._list_missing(it) is None:
                 return False
@@ -452,6 +454,8 @@ class CommunityUI:
             if it.get('page'):
                 webbrowser.open(it['page'])
             return
+        if it is not None and not self._ours_out(it):
+            return
         if acrlauncher.path() is not None:
             acrlauncher.drop_setups()
         elif proton.is_wine():                            # (Linux: a program of its own there, outside Proton, unpacked anywhere: docs/linux.md)
@@ -463,6 +467,20 @@ class CommunityUI:
         else:
             return self._launcher_get()
         acrlauncher.open_it()
+
+    def _ours_out(self, it):
+        """Our own version of what ACR Launcher has now (community.was_ours), out of the game before it puts its one in: the two are files of
+        the same names, in two folders. -> False: the game is open, it stays (said)."""
+        game = self._community_game or community._game()
+        try:
+            gone = [community.uninstall(game, i) for i in community.was_ours(it, game)]
+        except community.CommunityError as e:
+            messagebox.showinfo('ACR Daily', CLOSE_GAME if e.kind == 'running' else str(e))
+            return False
+        if gone:
+            self._lists_update(force=True)
+            self.refresh_community()
+        return True
 
     _launcher_getting = None                              # ACR Launcher's setup on its way: {'stop': pressed again, 'frac': how far}
 
@@ -1109,11 +1127,11 @@ class CommunityUI:
         older = bool(clash) and set(clash) <= set(community.older_files(game, man))   # (its own stages, put in by hand before)
         if clash and quiet:
             self._community_done(it, community.CommunityError('clash', (
-                _('an older version is in the way (%s)') if older else _('other converted stages are in the way (%s)'))
+                _('another version of it is in the way (%s)') if older else _('other converted stages are in the way (%s)'))
                 % ', '.join(clash[:4])))
             return
         if older:
-            if not messagebox.askyesno('ACR Daily', _('An older version of these stages is in the game (%s). Installing %s '
+            if not messagebox.askyesno('ACR Daily', _('Another version of this is in the game already (%s). Installing %s '
                                                       'takes it out.\n\nInstall it?') % (
                     ', '.join(clash[:4]) + (' …' if len(clash) > 4 else ''), it.get('name', it['id']))):
                 return
