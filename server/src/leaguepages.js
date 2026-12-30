@@ -5,7 +5,7 @@
 // (/login, a session cookie).
 
 import { coinSvg, FAVICON } from './logo.js';
-import { BANNER, COMMUNITY_EVENTS_APP, POINTS_PRESETS, POWER_PRESET } from './leagues.js';
+import { BANNER, COMMUNITY_EVENTS_APP, LIMITS, POINTS_PRESETS, POWER_PRESET } from './leagues.js';
 import { TEAM } from './drivers.js';
 import { CHAMP_METHODS } from './teamscore.js';
 import { SCORING_JS } from './teampages.js';
@@ -1571,7 +1571,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   function rulesSum(){var R=S.rules,L=function(x){return LEVELS[x]||x};
     return [R.hardcore?${tq('Hardcore Mode')}:[R.damage?F(${tq('Damage {0}')},L(R.damageIntensity)):${tq('No damage')},F(${tq('Wear {0}')},L(R.wear)),F(${tq('Failures {0}')},L(R.failures)),F(${tq('Penalties {0}')},L(R.penalty))].join(' · '),
       [R.respawn?${tq('Respawn on')}:${tq('No respawn')}].concat(R.assists==='off'?[${tq('No driving aids')}]:[],R.camera==='cockpit'?[${tq('Cockpit only')}]:[],R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[],
-        R.superrally?[R.superrallyAs==='slowest'?F(${tq('Back in: slowest + {0} min')},R.superrally):${tq('Back in after a retirement')}]:[]).join(' · ')]}
+        R.superrally?[R.superrallyAs==='slowest'?F(${tq('Back in: slowest + {0} min')},R.superrally):F(${tq('Back in: {0} min a stage')},R.superrally)]:[]).join(' · ')]}
   function seeSum(){var H=S.hide,hid=[H.stages?${tq('Stages')}:'',H.weather?${tq('Weather')}:''].filter(Boolean),R=S.rules;
     return [F(${tq('Results: {0}')},(R.ownStages?${tq('Stage by stage')}:H.times?${tq('When the event is over')}:${tq('Straight away')}))+(R.splits?' · '+${tq('Live splits')}:''),
       hid.length?F(${tq('Hidden until a driver starts: {0}')},hid.join(', ')):'']}
@@ -1586,7 +1586,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
       {id:'basics',name:${tq('Details')},title:${tq('Details')},draw:basics,check:basicsCheck,sum:basicsSum,skip:function(){return o.name===false&&!o.window&&!o.seasons}},
       {id:'stages',name:${tq('Stages')},title:${tq('Stages')},draw:stages,check:stagesCheck,sum:stagesSum},
       {id:'car',name:${tq('Cars')},title:${tq('Cars')},draw:cars,check:carsCheck,sum:carsSum},
-      {id:'rules',name:${tq('Rules')},title:${tq('Rules')},draw:rules,sum:rulesSum},
+      {id:'rules',name:${tq('Rules')},title:${tq('Rules')},draw:rules,check:rulesCheck,sum:rulesSum},
       {id:'see',name:${tq('Visibility')},title:${tq('Visibility')},draw:results,sum:seeSum}],o.more||[]),
     look:{name:${tq('Review')},title:${tq('Review')},draw:cautions},
     // (the importer: beside the first step, and with what it says where its file led to)
@@ -1618,11 +1618,16 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     mins0(g2,${tq('Their result')},'retire',${tq('DNF')},${tq('Slowest time + {0} min for each stage they miss')});
     backIn(g2)}
   // back in after a retirement: what a missed stage counts as is the organizer's choice (leagues.js BACK_IN_AS, issue #233)
-  function backIn(p){var s=el('select'),R=S.rules,was=R.superrally?(R.superrallyAs==='slowest'?'s':'m')+R.superrally:'0',all=['0'];
-    ['s','m'].forEach(function(as){[5,10,15,30].forEach(function(m){all.push(as+m)})});if(all.indexOf(was)<0)all.push(was);
-    all.forEach(function(v){var m=+v.slice(1);opt(s,v,v==='0'?${tq('No')}:F(v[0]==='s'?${tq('Yes, once: the slowest time + {0} min for each stage they miss')}:${tq('Yes, once, with {0} min for each stage they miss')},m),was)});
-    s.onchange=function(){var m=+this.value.slice(1);delete R.superrally;delete R.superrallyAs;if(m){R.superrally=m;if(this.value[0]==='s')R.superrallyAs='slowest'}};
-    bField(p,${tq('Can they rejoin?')},s,${tq('They rejoin at the next service park.')})}
+  function backIn(p){var s=el('select'),R=S.rules,kind=S.backBad||(R.superrally?(R.superrallyAs==='slowest'?'slowest':'minutes'):'');
+    [['',${tq('No')}],['slowest',${tq('Yes, once: slowest time + minutes for each stage they miss')}],['minutes',${tq('Yes, once: a fixed time for each stage they miss')}]].forEach(function(x){opt(s,x[0],x[1],kind)});
+    s.onchange=function(){delete S.backBad;delete R.superrallyAs;if(!this.value)delete R.superrally;else{R.superrally=R.superrally||10;if(this.value==='slowest')R.superrallyAs='slowest'}draw()};
+    bField(p,${tq('Can they rejoin?')},s,${tq('They rejoin at the next service park.')});if(!kind)return;
+    // (the organizer's own minutes; not a whole number in reach: kept as typed, and said at NEXT: rulesCheck)
+    var m=el('input');m.type='number';m.min=1;m.max=${LIMITS.retireMinutes};m.step=1;m.inputMode='numeric';m.value=S.backBad?S.backWas:R.superrally;
+    m.oninput=function(){var v=+this.value;if(/^\\d+$/.test(this.value.trim())&&v>=1&&v<=${LIMITS.retireMinutes}){R.superrally=v;if(kind==='slowest')R.superrallyAs='slowest';delete S.backBad}
+      else{delete R.superrally;delete R.superrallyAs;S.backBad=kind;S.backWas=this.value}};
+    bField(p,kind==='slowest'?${tq('Minutes added to the slowest time')}:${tq('Minutes for each stage they miss')},m,F(${tq('1 to {0}')},${LIMITS.retireMinutes}))}
+  function rulesCheck(){if(S.backBad)return F(${tq('Rejoining: enter a whole number of minutes from 1 to {0}.')},${LIMITS.retireMinutes})}
   // what the drivers see of each other while they drive
   // The results as they come in, up to each driver's own last stage (a championship's event or a rally: src/hidden.js upTo), or once it is over
   // (hide.times). Live splits show the others' times on the stage, so nothing is held back with them (src/leagues.js checkEvent)
