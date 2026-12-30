@@ -66,7 +66,7 @@ ${group('comm', t('Community'), C.comm, [
     item('liveries', '/liveries', t('Liveries'), t('Painted by the drivers, ready for your car'), C.liveries),
     hasDiscord(env) ? item('discord', '/discord', 'Discord', t('Chat, ideas and live timing'), C.discord, true) : '',
     // STATS: how many are online (the user, 30 Dec 2026: "in the community tab (stats), just above donate"; src/onlinepage.js)
-    item('stats', '/stats', t('Stats'), t('How many are driving right now'), C.stats),
+    item('stats', '/stats', t('Stats'), t('Players, countries, stages'), C.stats),
     // DONATE (the user, 27 Nov 2026; src/donatepage.js)
     item('donate', '/donate', t('Donate'), t('Buy Me a Coffee or PayPal'), C.donate)])}
 </nav>

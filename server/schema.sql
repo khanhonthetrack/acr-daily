@@ -1958,6 +1958,12 @@ CREATE TABLE IF NOT EXISTS online_counts (
   apps    INTEGER NOT NULL,              -- the apps open (heard from in the 5 minutes before)
   driving INTEGER NOT NULL               -- the drivers on a stage of a daily, a time trial or an event
 );
+-- ... and before those counts began, one row an hour (migrations/0124)
+CREATE TABLE IF NOT EXISTS online_history (
+  at      INTEGER PRIMARY KEY,           -- ms, a whole hour
+  apps    INTEGER,                       -- the apps open, from Cloudflare's samples of their calls (about 20 % off); NULL: not known
+  driving INTEGER NOT NULL               -- the most drivers on a stage at once, from the results sent
+);
 -- FREE ROAM in SAPPORO TEINE RALLY SCHOOL (src/roam.js, migrations/0092): each driver's best on each activity's board.
 CREATE TABLE IF NOT EXISTS roam_scores (
   board TEXT NOT NULL,

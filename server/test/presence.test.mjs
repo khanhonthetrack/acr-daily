@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 import { adminOnline, countOnline, presenceApi, presenceCleanup, forgetCount, WINDOW_MS } from '../src/presence.js';
 import { adminPage } from '../src/adminpage.js';
+import { playerStats } from '../src/playerstats.js';
 import { fakeD1 } from './faked1.mjs';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status });
@@ -58,7 +59,7 @@ test('the cron keeps how many are online every 5 minutes; the admin reads a rang
   forgetCount();
   const { env, db } = fakeD1();
   const t = Date.UTC(2026, 11, 30, 18, 0), app = db.prepare('INSERT OR REPLACE INTO app_presence (id, seen) VALUES (?, ?)');
-  assert.deepEqual(await adminOnline(env, '7', t), { days: 7, stepMs: 1800000, points: [], now: 0, peak: null });
+  assert.deepEqual(await adminOnline(env, '7', t), { days: 7, stepMs: 1800000, points: [], since: null, now: 0, peak: null });
   for (let i = 1; i <= 3; i++) app.run(id(i), t - 60000);
   app.run(id(4), t - WINDOW_MS - 1);                                            // (closed a while ago)
   db.prepare("INSERT INTO live (steam_id, date, slot, x, z, progress, total_ms, resets, state, updated) VALUES ('a', 'd', 1, 0, 0, 0, 0, 0, 'live', ?)").run(t - 1000);
@@ -72,7 +73,7 @@ test('the cron keeps how many are online every 5 minutes; the admin reads a rang
   row.run(t + 300000, 9, 1); row.run(t - 86400000 * 3, 5, 5); row.run(t - 86400000 * 20, 50, 7);
   const now = t + 600000, week = await adminOnline(env, '7', now);
   assert.deepEqual(week.points, [[t - 86400000 * 3, 5, 5], [t, 9, 3]]);
-  assert.deepEqual(week.peak, { apps: [9, t + 300000], driving: [5, t - 86400000 * 3] });
+  assert.deepEqual(week.peak, { apps: [9, t + 300000, 0], driving: [5, t - 86400000 * 3, 0] });
   assert.deepEqual((await adminOnline(env, '1', now)).points, [[t, 3, 3], [t + 300000, 9, 1]]);
   assert.equal((await adminOnline(env, '30', now)).peak.apps[0], 50);
   assert.equal((await adminOnline(env, 'x; DROP', now)).days, 7);
@@ -100,8 +101,42 @@ test('COMMUNITY\'s Stats: the page in the header above Donate, its numbers for e
   const r = await get('/api/online?days=1');
   assert.equal(r.status, 200);
   const j = await r.json();
-  assert.deepEqual([j.points, j.peak.apps], [[[at, 12, 4]], [12, at]]);
+  assert.deepEqual([j.points, j.peak.apps], [[[at, 12, 4]], [12, at, 0]]);
   db.prepare('UPDATE online_counts SET apps = 99').run();
   assert.equal((await (await get('/api/online?days=1')).json()).peak.apps[0], 12);     // (the copy)
   assert.equal((await (await get('/api/online?days=zzz')).json()).days, 7);
+});
+
+test('ACR Daily in numbers: players, countries, stages finished; nobody counted twice, no names', async () => {
+  const { env, db } = fakeD1(), now = Date.UTC(2026, 11, 30, 18), day = 86400000;
+  assert.deepEqual(await playerStats(env, now), { players: 0, newWeek: 0, drivers: 0, driversWeek: 0, stages: 0, hours: 0, teams: 0, flags: 0, countries: [], growth: [] });
+  const pl = db.prepare('INSERT INTO players (steam_id, name, created, banned, country) VALUES (?, ?, ?, ?, ?)');
+  pl.run('a', 'Ann', now - 20 * day, 0, 'pl'); pl.run('b', 'Bob', now - 20 * day, 0, 'gb-eng'); pl.run('c', 'Cy', now - day, 0, 'gb'); pl.run('d', 'Di', now - day, 0, null);
+  pl.run('x', 'Banned', now - day, 1, 'fr');
+  const run = db.prepare("INSERT INTO runs (date, slot, steam_id, track, car, status, clock_ms, total_ms, created) VALUES (?, 1, ?, 't', 'c', ?, 1800000, 1800000, ?)");
+  run.run('2026-12-10', 'a', 'finished', now - 20 * day); run.run('2026-12-11', 'a', 'dnf', now - day); run.run('2026-12-11', 'b', 'finished', now - 19 * day);
+  const st = db.prepare('INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, started, created, retired) VALUES (1, ?, ?, ?, 0, ?, ?, ?)');
+  st.run('a', 0, 3600000, now - 2 * day, now - 2 * day, null); st.run('c', 0, 0, now - day, now - day, 'dnf');
+  const s = await playerStats(env, now);
+  assert.deepEqual({ ...s, growth: s.growth.map((g) => g[1]) }, { players: 4, newWeek: 2, drivers: 2, driversWeek: 1, stages: 3, hours: 2, teams: 0,
+    flags: 3, countries: [['gb', 2], ['pl', 1]], growth: [...Array(19).fill(2), 4, 4] });
+  assert.equal(s.growth[0][0] % day, day / 2);
+  const r = await worker.fetch(new Request('https://acrdaily.com/api/numbers'), env, { waitUntil() {} });
+  assert.equal(r.status, 200);
+  assert.doesNotMatch(await r.text(), /Ann|Bob|"a"/);
+});
+
+test('the hours before the counts began: shown too, said to be worked out, and never in place of a real count', async () => {
+  forgetCount();
+  const { env, db } = fakeD1(), H = 3600000, t = Date.UTC(2026, 11, 30, 18);
+  const old = db.prepare('INSERT INTO online_history (at, apps, driving) VALUES (?, ?, ?)');
+  old.run(t - 60 * 24 * H, null, 7); old.run(t - 2 * H, 300, 20); old.run(t, 999, 99);     // (the last: a real count is there)
+  assert.deepEqual((await adminOnline(env, '0', t)).peak, { apps: [999, t, 1], driving: [99, t, 1] });     // (no count yet: the history alone)
+  db.prepare('INSERT INTO online_counts (at, apps, driving) VALUES (?, 280, 21)').run(t);
+  const all = await adminOnline(env, '0', t + 1000);
+  assert.equal(all.since, t);
+  assert.deepEqual(all.points.map((p) => p.slice(1)), [[null, 7], [300, 21]]);
+  assert.deepEqual(all.peak, { apps: [300, t - 2 * H, 1], driving: [21, t, 0] });
+  assert.deepEqual((await adminOnline(env, '1', t + 1000)).points, [[t - 2 * H, 300, 20], [t, 280, 21]]);
+  assert.equal((await (await worker.fetch(new Request('https://acrdaily.com/api/online?days=0'), env, { waitUntil() {} })).json()).days, 0);
 });

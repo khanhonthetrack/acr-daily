@@ -51,17 +51,21 @@ export const countOnline = (env, now) => env.DB.prepare(`INSERT OR IGNORE INTO o
     (SELECT COUNT(*) FROM (${LIVE_TABLES.map((t) => `SELECT steam_id FROM ${t} WHERE state = 'live' AND updated >= ?3`).join(' UNION ')}))`)
   .bind(Math.floor(now / COUNT_MS) * COUNT_MS, now - WINDOW_MS, now - DRIVING_MS);
 
-/** The ranges the tab offers, in days, and how wide a point is in each: its highest count. */
-const RANGES = { 1: COUNT_MS, 7: 30 * 60000, 30: 2 * 3600000, 365: 86400000 };
+/** The ranges the tab offers, in days (0: everything there is), and how wide a point is in each: its highest count. */
+const RANGES = { 1: COUNT_MS, 7: 30 * 60000, 30: 2 * 3600000, 0: 86400000 };
+// (the hours before the counts began: online_history, worked out from the results and Cloudflare's samples; src/onlinepage.js says so)
+const ALL = `(SELECT at, apps, driving, 0 AS about FROM online_counts UNION ALL
+  SELECT at, apps, driving, 1 FROM online_history WHERE at < COALESCE((SELECT MIN(at) FROM online_counts), 9e15))`;
 
-/** GET /api/online?days=1|7|30|365 (COMMUNITY's Stats), /api/admin/online the same -> {days, stepMs, points: [[at, apps, driving]] (oldest first; a point's highest),
- *  now (the apps open), peak: {apps: [count, at], driving: [count, at]} over the range, or null with nothing kept} */
+/** GET /api/online?days=1|7|30|0 (COMMUNITY's Stats), /api/admin/online the same -> {days, stepMs, points: [[at, apps, driving]] (oldest first; a
+ *  point's highest; apps null: not known), since (the first real count; before it the numbers are worked out), now (the apps open),
+ *  peak: {apps: [count, at, 1: worked out], driving: the same} over the range, or null with nothing kept} */
 export async function adminOnline(env, days, now) {
-  const d = Object.hasOwn(RANGES, days) ? Number(days) : 7, stepMs = RANGES[d], from = now - d * 86400000;
-  const top = (c) => env.DB.prepare(`SELECT ${c} AS n, at FROM online_counts WHERE at >= ? ORDER BY ${c} DESC, at DESC LIMIT 1`).bind(from);
-  const [pts, apps, driving] = await env.DB.batch([env.DB.prepare(`SELECT CAST(at / ?2 AS INTEGER) * ?2 AS t, MAX(apps) AS apps, MAX(driving) AS driving
-    FROM online_counts WHERE at >= ?1 GROUP BY t ORDER BY t`).bind(from, stepMs), top('apps'), top('driving')]);
-  const p = (r) => (r.results[0] ? [r.results[0].n, r.results[0].at] : null);
-  return { days: d, stepMs, points: pts.results.map((r) => [r.t, r.apps, r.driving]), now: await liveCount(env, now),
-    peak: p(apps) && { apps: p(apps), driving: p(driving) } };
+  const d = Object.hasOwn(RANGES, days) ? Number(days) : 7, stepMs = RANGES[d], from = d ? now - d * 86400000 : 0;
+  const top = (c) => env.DB.prepare(`SELECT ${c} AS n, at, about FROM ${ALL} WHERE at >= ? AND ${c} IS NOT NULL ORDER BY ${c} DESC, at DESC LIMIT 1`).bind(from);
+  const [pts, apps, driving, first] = await env.DB.batch([env.DB.prepare(`SELECT CAST(at / ?2 AS INTEGER) * ?2 AS t, MAX(apps) AS apps, MAX(driving) AS driving
+    FROM ${ALL} WHERE at >= ?1 GROUP BY t ORDER BY t`).bind(from, stepMs), top('apps'), top('driving'), env.DB.prepare('SELECT MIN(at) AS at FROM online_counts')]);
+  const p = (r) => (r.results[0] ? [r.results[0].n, r.results[0].at, r.results[0].about] : null);
+  return { days: d, stepMs, points: pts.results.map((r) => [r.t, r.apps, r.driving]), since: first.results[0].at, now: await liveCount(env, now),
+    peak: p(driving) && { apps: p(apps), driving: p(driving) } };
 }

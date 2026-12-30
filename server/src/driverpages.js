@@ -13,7 +13,7 @@ import { t, tq, tqp } from './i18n.js';
 
 // the flags a driver can pick (src/countries.js), by name; CNAME: a code's name
 // country names in the page's language (the browser's own, Intl.DisplayNames), else src/countries.js's English
-const COUNTRY_JS = () => `var COUNTRIES=${JSON.stringify(COUNTRIES.map((c) => [c.code, c.name]))},CNAME={};
+export const COUNTRY_JS = () => `var COUNTRIES=${JSON.stringify(COUNTRIES.map((c) => [c.code, c.name]))},CNAME={};
 (function(){var dn=null;try{dn=new Intl.DisplayNames([LOC],{type:'region'})}catch(e){}
   COUNTRIES.forEach(function(c){var n=null;try{n=dn&&/^[a-z]{2}$/.test(c[0])?dn.of(c[0].toUpperCase()):null}catch(e){}if(n&&n!==c[0].toUpperCase())c[1]=n;CNAME[c[0]]=c[1]});
   if(LANG!=='en')COUNTRIES.sort(function(a,b){return a[1].localeCompare(b[1],LOC)})})();`;
