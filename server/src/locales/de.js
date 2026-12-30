@@ -5354,4 +5354,6 @@ export default {
   "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "Das Mausrad scrollt im Spiel etwa drei Zeilen pro Raste statt einer, und weiter im Fenster der App.",
   "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "Lange Ranglisten im Spiel zeigen die ersten 100 Fahrer, darunter ALLE ZEIGEN. Deine eigene Zeit bleibt sichtbar.",
   "Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.": "Linux: Über protontricks-launch gestartet, aktualisiert sich ACR Daily jetzt selbst und öffnet sich wieder. Danke an woldendans.",
+  "of Steam players": "der Steam-Spieler",
+  "% of Steam players": "% der Steam-Spieler",
 };

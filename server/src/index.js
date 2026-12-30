@@ -134,7 +134,7 @@ import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
 import { wrsApi, wrsTick } from './wrsapi.js';
-import { adminOnline, countOnline, presenceApi, presenceCleanup } from './presence.js';
+import { adminOnline, countOnline, countSteam, presenceApi, presenceCleanup } from './presence.js';
 import { wrsPage, wrsRoundPage } from './wrspage.js';
 import { customApi, customEditPage, customGroupHookTick, customListPage, customPage, logoResponse } from './customevents.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
@@ -2569,6 +2569,7 @@ export default {
   async scheduled(event, env, ctx) {
     const t = event.scheduledTime, at = new Date(t);
     ctx.waitUntil(countOnline(env, t).run().catch((e) => console.error('online count', e)));   // (every run: the admin's Online)
+    ctx.waitUntil(countSteam(env, t).catch((e) => console.error('steam count', e)));
     await freshMods(env, ctx);
     // (the career's opening and its weeks' turns: a run of its own, the rest with the next one)
     if (careerOn(env, t) && careerAlone(env, t)) {

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
-import { adminOnline, countOnline, presenceApi, presenceCleanup, forgetCount, WINDOW_MS } from '../src/presence.js';
+import { adminOnline, countOnline, countSteam, presenceApi, presenceCleanup, forgetCount, WINDOW_MS } from '../src/presence.js';
 import { adminPage } from '../src/adminpage.js';
 import { playerStats } from '../src/playerstats.js';
 import { fakeD1 } from './faked1.mjs';
@@ -59,7 +59,7 @@ test('the cron keeps how many are online every 5 minutes; the admin reads a rang
   forgetCount();
   const { env, db } = fakeD1();
   const t = Date.UTC(2026, 11, 30, 18, 0), app = db.prepare('INSERT OR REPLACE INTO app_presence (id, seen) VALUES (?, ?)');
-  assert.deepEqual(await adminOnline(env, '7', t), { days: 7, stepMs: 1800000, points: [], since: null, now: 0, peak: null });
+  assert.deepEqual(await adminOnline(env, '7', t), { days: 7, stepMs: 1800000, points: [], since: null, now: 0, steam: null, peak: null });
   for (let i = 1; i <= 3; i++) app.run(id(i), t - 60000);
   app.run(id(4), t - WINDOW_MS - 1);                                            // (closed a while ago)
   db.prepare("INSERT INTO live (steam_id, date, slot, x, z, progress, total_ms, resets, state, updated) VALUES ('a', 'd', 1, 0, 0, 0, 0, 0, 'live', ?)").run(t - 1000);
@@ -72,9 +72,9 @@ test('the cron keeps how many are online every 5 minutes; the admin reads a rang
   const row = db.prepare('INSERT INTO online_counts (at, apps, driving) VALUES (?, ?, ?)');
   row.run(t + 300000, 9, 1); row.run(t - 86400000 * 3, 5, 5); row.run(t - 86400000 * 20, 50, 7);
   const now = t + 600000, week = await adminOnline(env, '7', now);
-  assert.deepEqual(week.points, [[t - 86400000 * 3, 5, 5], [t, 9, 3]]);
+  assert.deepEqual(week.points, [[t - 86400000 * 3, 5, 5, null, null], [t, 9, 3, null, null]]);
   assert.deepEqual(week.peak, { apps: [50, t - 86400000 * 20, 0], driving: [7, t - 86400000 * 20, 0] });     // (of all time, in every range)
-  assert.deepEqual((await adminOnline(env, '1', now)).points, [[t, 3, 3], [t + 300000, 9, 1]]);
+  assert.deepEqual((await adminOnline(env, '1', now)).points, [[t, 3, 3, null, null], [t + 300000, 9, 1, null, null]]);
   assert.equal((await adminOnline(env, '30', now)).peak.apps[0], 50);
   assert.equal((await adminOnline(env, 'x; DROP', now)).days, 7);
 });
@@ -102,7 +102,7 @@ test('COMMUNITY\'s Stats: the page in the header above Donate, its numbers for e
   const r = await get('/api/online?days=1');
   assert.equal(r.status, 200);
   const j = await r.json();
-  assert.deepEqual([j.points, j.peak.apps], [[[at, 12, 4]], [12, at, 0]]);
+  assert.deepEqual([j.points, j.peak.apps], [[[at, 12, 4, null, null]], [12, at, 0]]);
   db.prepare('UPDATE online_counts SET apps = 99').run();
   assert.equal((await (await get('/api/online?days=1')).json()).peak.apps[0], 12);     // (the copy)
   assert.equal((await (await get('/api/online?days=zzz')).json()).days, 7);
@@ -136,9 +136,9 @@ test('the hours before the counts began: shown too, said to be worked out, and n
   db.prepare('INSERT INTO online_counts (at, apps, driving) VALUES (?, 280, 21)').run(t);
   const all = await adminOnline(env, '0', t + 1000);
   assert.equal(all.since, t);
-  assert.deepEqual(all.points.map((p) => p.slice(1)), [[null, 7], [300, 21]]);
+  assert.deepEqual(all.points.map((p) => p.slice(1, 3)), [[null, 7], [300, 21]]);
   assert.deepEqual(all.peak, { apps: [300, t - 2 * H, 1], driving: [21, t, 0] });
-  assert.deepEqual((await adminOnline(env, '1', t + 1000)).points, [[t - 2 * H, 300, 20], [t, 280, 21]]);
+  assert.deepEqual((await adminOnline(env, '1', t + 1000)).points.map((p) => p.slice(0, 3)), [[t - 2 * H, 300, 20], [t, 280, 21]]);
   assert.equal((await (await worker.fetch(new Request('https://acrdaily.com/api/online?days=0'), env, { waitUntil() {} })).json()).days, 0);
 });
 
@@ -154,4 +154,25 @@ test('online now and the peak are the same in every range, and never an old copy
   for (let i = 4; i <= 8; i++) app.run(id(i), now);        // (more than ever)
   const j = await ask('0');
   assert.deepEqual([j.now, j.peak.apps[0]], [8, 8]);
+});
+
+test('the share of the players on Steam: Steam\'s count kept beside ours, nothing kept when Steam is away', async () => {
+  forgetCount();
+  const { env, db } = fakeD1(), t = Date.UTC(2026, 11, 31, 18), m5 = 300000, says = (x, ok = true) => async () => ({ ok, json: async () => ({ response: x }) });
+  assert.equal(await countSteam(env, t + 9000, says({ player_count: 2000, result: 1 })), 2000);
+  const asked = [];
+  for (const k of [2, 3]) await countSteam(env, t + k * m5, async (u) => { asked.push(u); return { ok: false }; });
+  assert.notEqual(asked[0], asked[1]);                                         // (never the kept copy of the last one)
+  assert.match(asked[0], /appid=3917090&at=\d+$/);
+  assert.equal(await countSteam(env, t + 20000, says({ player_count: 1, result: 1 })), null);           // (Steam down for its Tuesday)
+  assert.equal(await countSteam(env, t + m5, says({ result: 42 })), null);
+  assert.equal(await countSteam(env, t + m5, says({}, false)), null);
+  await assert.rejects(countSteam(env, t + m5, async () => { throw new Error('timeout'); }));
+  assert.deepEqual(db.prepare('SELECT * FROM steam_counts').all().map((r) => ({ ...r })), [{ at: t, players: 2000 }]);
+  const row = db.prepare('INSERT INTO online_counts (at, apps, driving) VALUES (?, ?, 0)');
+  row.run(t, 200); row.run(t + m5, 900);                                       // (no Steam count beside the second: not in the share)
+  const j = await adminOnline(env, '7', t + m5 + 1000);
+  assert.deepEqual(j.points, [[t, 900, 0, 10, 2000]]);
+  assert.equal(j.steam, 2000);
+  assert.equal((await adminOnline(env, '7', t + 3600000)).steam, null);         // (an hour old: no share now)
 });

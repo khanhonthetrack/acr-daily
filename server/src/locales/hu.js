@@ -5318,4 +5318,6 @@ export default {
   "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "Az egérgörgő a játékban fordulatonként körülbelül három sort görget egy helyett, és az app ablakában is többet.",
   "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "A játékban a hosszú táblázatok az első 100 versenyzőt mutatják, alattuk: MIND MUTATÁSA. A saját időd látható marad.",
   "Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.": "Linux: a protontricks-launch segítségével indított ACR Daily most már magától frissül, és újra megnyílik. Köszönet: woldendans.",
+  "of Steam players": "a Steam-játékosokból",
+  "% of Steam players": "A Steam-játékosok %-a",
 };
