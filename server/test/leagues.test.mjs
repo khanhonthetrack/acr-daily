@@ -318,6 +318,21 @@ test('banners: wide, not too small, not too big', () => {
   assert.equal(checkBanner(big).status, 413);
 });
 
+test('the position after each stage counts a missed stage at its price, as the result does', () => {
+  const missed = (id, k, why) => ({ ...time(id, k, 0), penalty_ms: 0, retired: why });
+  const entries = [entry('a', 'Ann', 'finished', 3), entry('b', 'Ben', 'finished', 3), entry('c', 'Cat', 'finished', 3)];
+  // Cat, the fastest, out on SS2 and back in at SS3 (a superrally: 5 minutes for it)
+  const times = [time('a', 0, 100000), time('a', 1, 200000), time('a', 2, 150000), time('b', 0, 101000), time('b', 1, 205000), time('b', 2, 151000),
+    time('c', 0, 90000), missed('c', 1, 'superrally'), time('c', 2, 140000)];
+  const after = (ev, t = times) => eventStandings(ev, entries, t, NOW).rows.map((r) => [r.name, r.rank, r.stages.map((s) => s.cumPos)]);
+  assert.deepEqual(after({ ...E, superMs: 300000 }), [['Ann', 1, [2, 1, 1]], ['Ben', 2, [3, 2, 2]], ['Cat', 3, [1, null, 3]]]);
+  // the retirement rule's price: the slowest on it + 5 minutes
+  const kept = times.map((t) => (t.retired ? missed('c', 1, 'driven without ACR Daily') : t));
+  assert.deepEqual(after({ ...E, retireMs: 300000 }, kept).find((r) => r[0] === 'Cat')[2], [1, null, 3]);
+  // no price for it yet: no position after it, and nobody is behind a total that says too little
+  assert.deepEqual(after(E, kept).map((r) => [r[0], r[2][2]]).sort(), [['Ann', 1], ['Ben', 2], ['Cat', null]]);
+});
+
 test('the stewards: a penalty on a stage moves its positions, one on the total moves the result, a DSQ takes none', () => {
   const entries = [entry('a', 'Ann', 'finished', 3), entry('b', 'Ben', 'finished', 3), { ...entry('e', 'Ed', 'finished', 3), dsq: 'wrong car' }];
   const times = [time('a', 0, 100000), time('a', 1, 200000), time('a', 2, 150000),

@@ -1288,8 +1288,8 @@ export function eventPage(id, env, meta = {}) {
           if(bits.length)td.appendChild(el('small',s.penaltyMs?'pen':null,bits.join(' · ')));
           if(s.stewardMs)td.appendChild(el('small','st'+(s.stewardMs<0?' back':''),F(${tq('{0} stewards')},secs(s.stewardMs))));
           td.title=F(${tq('stage time {0}')},ms(s.timeMs))+(s.penaltyMs?' + '+F(${tq('{0} game penalty')},pen(s.penaltyMs)):'')+(s.stewardMs?' '+F(${tq('{0} from the stewards')},secs(s.stewardMs)):'')+
-            (s.pos?' · '+F(${tq('P{0} on the stage, P{1} overall after it')},s.pos,s.cumPos):'')+
-            (s.clsPos&&r.cls?' · '+F(${tq('{0}: P{1} on the stage, P{2} in the class after it')},r.cls,s.clsPos,s.clsCumPos):'')+(s.cumGapMs?' · '+F(${tq('{0} behind the best after it')},gap(s.cumGapMs)):'')}return td});
+            (s.pos&&s.cumPos?' · '+F(${tq('P{0} on the stage, P{1} overall after it')},s.pos,s.cumPos):'')+
+            (s.clsPos&&s.clsCumPos&&r.cls?' · '+F(${tq('{0}: P{1} on the stage, P{2} in the class after it')},r.cls,s.clsPos,s.clsCumPos):'')+(s.cumGapMs?' · '+F(${tq('{0} behind the best after it')},gap(s.cumGapMs)):'')}return td});
       var tot=el('td','r tot');var gp=el('td','r muted');
       // (the Gap column: gaps only; why a DNF or a DSQ, a time still hidden or so far: under the total, a UI review)
       function why(x){if(x)tot.appendChild(el('small','why',x))}

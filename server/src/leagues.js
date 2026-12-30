@@ -611,19 +611,14 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   // (a stage missed under a superrally counts as driven for the ranking: its driver ranks with the finishers by total)
   const counted = (x) => x && (!x.retired || x.retired === SUPERRALLY);
   const stageTotal = (d, k) => d.t[k].time_ms + d.t[k].penalty_ms + d.pen[k];
-  // stage positions (each stage on its own) and positions after each stage (the total so far); no DSQ among them
+  // stage positions (each stage on its own); no DSQ among them
   const stages = [];
-  const cum = new Map();
   for (let k = 0; k < n; k++) {
-    const on = off[k] ? [] : [...byDriver.values()].filter((d) => driven(d.t[k]) && !d.e.dsq).map((d) => {
-      const total = stageTotal(d, k);
-      cum.set(d.e.steam_id, (cum.get(d.e.steam_id) || 0) + total);
-      return { steamId: d.e.steam_id, name: d.e.name, totalMs: total, cumMs: cum.get(d.e.steam_id) };
-    });
-    const byStage = [...on].sort((a, b) => a.totalMs - b.totalMs);
-    rankBy(byStage, 'totalMs', 'pos');
-    rankBy([...on].sort((a, b) => a.cumMs - b.cumMs), 'cumMs', 'cumPos');
-    stages.push(byStage);
+    const on = off[k] ? [] : [...byDriver.values()].filter((d) => driven(d.t[k]) && !d.e.dsq)
+      .map((d) => ({ steamId: d.e.steam_id, name: d.e.name, totalMs: stageTotal(d, k) }));
+    on.sort((a, b) => a.totalMs - b.totalMs);
+    rankBy(on, 'totalMs', 'pos');
+    stages.push(on);
   }
   // the retirement rule: a stage retired, or not driven by a DNF, counts as its slowest total + ev.retireMs (none while
   // nobody has a time on it)
@@ -635,6 +630,20 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     return { retired: true, reason: (x && x.retired) || null, ...(x && x.retired === SUPERRALLY ? { superrally: true } : {}), timeMs: null,
       penaltyMs: 0, stewardMs: d.pen[k], totalMs: base == null ? null : base + d.pen[k], pos: null, cumPos: null, splits: null };
   };
+  // positions after each stage: the total so far, a missed stage at its price as in the result (lockekazumaru, 30 Dec 2026: 5
+  // minutes for SS3 left out, "2nd" after SS4 and 17th in the end); none after one that has no price yet
+  for (const d of byDriver.values()) {
+    let sum = 0;
+    for (let k = 0; k < n; k++) {
+      const x = d.t[k];
+      if (off[k] || !x) continue;
+      const ms = driven(x) ? stageTotal(d, k) : standIn(d, k, x).totalMs;
+      sum = sum == null || ms == null ? null : sum + ms;
+      const on = driven(x) && stages[k].find((y) => y.steamId === d.e.steam_id);
+      if (on) on.cumMs = sum;
+    }
+  }
+  for (const on of stages) rankBy(on.filter((x) => x.cumMs != null).sort((a, b) => a.cumMs - b.cumMs), 'cumMs', 'cumPos');
   const rows = [...byDriver.values()].map((d) => {
     const { e, t } = d;
     const st = entryState(e, ev, now);
@@ -693,11 +702,11 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
       for (const list of byCls.values()) {
         const st = [...list].sort((a, b) => a.totalMs - b.totalMs);
         rankBy(st, 'totalMs', 'clsPos');
-        rankBy([...list].sort((a, b) => a.cumMs - b.cumMs), 'cumMs', 'clsCumPos');
+        rankBy(list.filter((x) => x.cumMs != null).sort((a, b) => a.cumMs - b.cumMs), 'cumMs', 'clsCumPos');
       }
       for (const r of rows) {
         const cell = r.stages[k], x = on.find((y) => y.steamId === r.steamId);
-        if (cell && x && !off[k] && !cell.retired) Object.assign(cell, { clsPos: x.clsPos, clsCumPos: x.clsCumPos });
+        if (cell && x && !off[k] && !cell.retired) Object.assign(cell, { clsPos: x.clsPos, clsCumPos: x.clsCumPos || null });
       }
     });
   }
