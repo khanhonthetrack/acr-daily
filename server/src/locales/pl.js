@@ -5389,4 +5389,6 @@ export default {
   "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "W grze strony z długimi listami wyników dużo mniej obniżają liczbę klatek. ODCINKI DNIA nie powodują już regularnych przycięć.",
   "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "Kółko myszy przewija w grze około trzech wierszy na jeden ruch, a nie jeden, i dalej w oknie aplikacji.",
   "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "Długie tabele w grze pokazują pierwszych 100 kierowców, a pod nimi POKAŻ WSZYSTKIE. Twój czas pozostaje widoczny.",
+  "of Steam players": "graczy na Steam",
+  "% of Steam players": "% graczy na Steam",
 };

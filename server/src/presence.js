@@ -51,19 +51,35 @@ export const countOnline = (env, now) => env.DB.prepare(`INSERT OR IGNORE INTO o
     (SELECT COUNT(*) FROM (${LIVE_TABLES.map((t) => `SELECT steam_id FROM ${t} WHERE state = 'live' AND updated >= ?3`).join(' UNION ')}))`)
   .bind(Math.floor(now / COUNT_MS) * COUNT_MS, now - WINDOW_MS, now - DRIVING_MS);
 
+// ---- and how many play the game on Steam then (the user, 30 Dec 2026: "comparison or ratio"): Steam's own count, no key needed
+const STEAM_URL = 'https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3917090';
+const STEAM_LEAST = 50;                         // (fewer: Steam itself is down, no number to compare with)
+const STEAM_FRESH_MS = 20 * 60000;
+
+/** the cron's, beside countOnline. Steam away or odd: no row, and the chart has a break there. */
+export async function countSteam(env, now, get = fetch) {
+  const r = await get(STEAM_URL, { signal: AbortSignal.timeout(8000) });
+  const x = r.ok ? (await r.json()).response : null, n = x && x.result === 1 ? Number(x.player_count) : 0;
+  if (!Number.isInteger(n) || n < STEAM_LEAST) return null;
+  await env.DB.prepare('INSERT OR IGNORE INTO steam_counts (at, players) VALUES (?, ?)').bind(Math.floor(now / COUNT_MS) * COUNT_MS, n).run();
+  return n;
+}
+
 /** The ranges the tab offers, in days (0: everything there is), and how wide a point is in each: its highest count. */
 const RANGES = { 1: COUNT_MS, 7: 30 * 60000, 30: 2 * 3600000, 0: 86400000 };
 // (the hours before the counts began: online_history, worked out from the results and Cloudflare's samples; src/onlinepage.js says so)
 const ALL = `(SELECT at, apps, driving, 0 AS about FROM online_counts UNION ALL
   SELECT at, apps, driving, 1 FROM online_history WHERE at < COALESCE((SELECT MIN(at) FROM online_counts), 9e15))`;
 
-/** A range's chart: {days, stepMs, points: [[at, apps, driving]] (oldest first; a point's highest; apps null: not known), since (the first
- *  real count; before it the numbers are worked out)} */
+/** A range's chart: {days, stepMs, points: [[at, apps, driving, share, steam]] (oldest first; a point's highest; apps null: not known; share:
+ *  the apps in % of the players on Steam at the same moments, steam: those on average, null: not known), since (the first real count;
+ *  before it the numbers are worked out)} */
 export async function onlineRange(env, days, now) {
   const d = Object.hasOwn(RANGES, days) ? Number(days) : 7, stepMs = RANGES[d], from = d ? now - d * 86400000 : 0;
-  const [pts, first] = await env.DB.batch([env.DB.prepare(`SELECT CAST(at / ?2 AS INTEGER) * ?2 AS t, MAX(apps) AS apps, MAX(driving) AS driving
-    FROM ${ALL} WHERE at >= ?1 GROUP BY t ORDER BY t`).bind(from, stepMs), env.DB.prepare('SELECT MIN(at) AS at FROM online_counts')]);
-  return { days: d, stepMs, points: pts.results.map((r) => [r.t, r.apps, r.driving]), since: first.results[0].at };
+  const [pts, first] = await env.DB.batch([env.DB.prepare(`SELECT CAST(at / ?2 AS INTEGER) * ?2 AS t, MAX(apps) AS apps, MAX(driving) AS driving,
+      100.0 * SUM(CASE WHEN players IS NOT NULL THEN apps END) / SUM(CASE WHEN apps IS NOT NULL THEN players END) AS share, AVG(players) AS steam
+    FROM ${ALL} LEFT JOIN steam_counts USING (at) WHERE at >= ?1 GROUP BY t ORDER BY t`).bind(from, stepMs), env.DB.prepare('SELECT MIN(at) AS at FROM online_counts')]);
+  return { days: d, stepMs, points: pts.results.map((r) => [r.t, r.apps, r.driving, r.share == null ? null : Math.round(r.share * 10) / 10, r.steam == null ? null : Math.round(r.steam)]), since: first.results[0].at };
 }
 
 /** The highest ever, whatever range is looked at: {apps: [count, at, 1: worked out], driving: the same}, or null with nothing kept. */
@@ -74,13 +90,14 @@ export async function onlinePeak(env) {
   return p(driving) && { apps: p(apps), driving: p(driving) };
 }
 
-/** GET /api/online?days=1|7|30|0 (COMMUNITY's Stats), /api/admin/online the same -> onlineRange's, with now (the apps open) and peak: both the
- *  same in every range. keep(key, ms, build): the public one's copies. Never `now` in a copy: ALL TIME's said an hour-old number beside
+/** GET /api/online?days=1|7|30|0 (COMMUNITY's Stats), /api/admin/online the same -> onlineRange's, with now (the apps open), steam (the players on Steam
+ *  now, null: not known) and peak: all the same in every range. keep(key, ms, build): the public one's copies. Never `now` in a copy: ALL TIME's said an hour-old number beside
  *  24 HOURS' new one (the user, 30 Dec 2026). */
 export async function adminOnline(env, days, now, keep = (key, ms, build) => build()) {
   const d = Object.hasOwn(RANGES, days) ? days : '7';
-  const [range, top, n] = await Promise.all([keep(`online:${d}`, d === '0' ? COUNT_MS : 60000, () => onlineRange(env, d, now)),
-    keep('online:peak', 60000, () => onlinePeak(env)), liveCount(env, now)]);
+  const [range, top, n, st] = await Promise.all([keep(`online:${d}`, d === '0' ? COUNT_MS : 60000, () => onlineRange(env, d, now)),
+    keep('online:peak', 60000, () => onlinePeak(env)), liveCount(env, now),
+    env.DB.prepare('SELECT players FROM steam_counts WHERE at >= ? ORDER BY at DESC LIMIT 1').bind(now - STEAM_FRESH_MS).first()]);
   // (more than ever at this very moment: the next count will say so)
-  return { ...range, now: n, peak: top && top.apps && n > top.apps[0] ? { ...top, apps: [n, now, 0] } : top };
+  return { ...range, now: n, steam: st ? st.players : null, peak: top && top.apps && n > top.apps[0] ? { ...top, apps: [n, now, 0] } : top };
 }

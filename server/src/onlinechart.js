@@ -1,5 +1,5 @@
 // How many are online, drawn (src/presence.js countOnline keeps the numbers, a count every 5 minutes): the ranges to pick, how many
-// now and the most, a chart to point at, each day's highest as a table to unfold. For the admin page's Online tab and COMMUNITY's Stats
+// now and the most, two charts to point at (how many, and in % of the players on Steam), each day's highest as a table to unfold. For the admin page's Online tab and COMMUNITY's Stats
 // (/stats, src/onlinepage.js; the user, 30 Dec 2026: "You can also put this in the community tab (stats), just above donate").
 
 export const ONLINE_CSS = `.onl .lead{color:var(--fg2);font-size:15px;line-height:1.5;max-width:80ch;margin:0 0 14px}
@@ -20,7 +20,8 @@ export const ONLINE_CSS = `.onl .lead{color:var(--fg2);font-size:15px;line-heigh
 .onl .none{color:var(--fg2);padding:18px 0}.onl [hidden]{display:none!important}`;
 
 /** One line over time, to point at: statPlot(into, title, points [[ms, value...]], which value, ms a point covers, the days shown, the dates' language) */
-const PLOT_JS = `function statPlot(into,title,P,c,step,DAYS,LC){
+const PLOT_JS = `function share(x){return (x<10?Math.round(x*10)/10:Math.round(x))+'%'}
+function statPlot(into,title,P,c,step,DAYS,LC,pct){
   function e(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=String(text);return x}
   function n(x){return x.toLocaleString(LC)}
   function at(t){return new Date(t).toLocaleString(LC,!DAYS?{weekday:'short',day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
@@ -30,7 +31,7 @@ const PLOT_JS = `function statPlot(into,title,P,c,step,DAYS,LC){
   // (round steps, at most 5 lines)
   var g=1;[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000].some(function(x){g=x;return hi/x<=4});var top=Math.max(g,Math.ceil(hi/g)*g);
   function X(t){return L+(W-L-6)*(t-t0)/(t1-t0)}function Y(v){return T+(H-T-B)*(1-v/top)}
-  var s='';for(var v=0;v<=top;v+=g)s+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(v?'#26262b':'#474747')+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+  var s='';for(var v=0;v<=top;v+=g)s+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(v?'#26262b':'#474747')+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+(pct?'%':'')+'</text>';
   // the days (or hours, months) along the bottom, where there is room for the word
   var d=new Date(t0),hrs=DAYS===1,mon=!DAYS&&t1-t0>62*86400000,last=-1e9,wide=hrs?68:52;d.setMinutes(0,0,0);if(!hrs)d.setHours(0);if(mon)d.setDate(1);
   for(var i=0;i<400&&+d<=t1;i++){if(+d>=t0&&X(+d)-last>=wide&&X(+d)<W-wide&&(!hrs||d.getHours()%3===0)){last=X(+d);
@@ -48,7 +49,7 @@ const PLOT_JS = `function statPlot(into,title,P,c,step,DAYS,LC){
   svg.onpointermove=svg.onpointerdown=function(ev){var b=svg.getBoundingClientRect(),x=(ev.clientX-b.left)*W/b.width,p=P[0];
     P.forEach(function(z){if(Math.abs(X(z[0]+step/2)-x)<Math.abs(X(p[0]+step/2)-x))p=z});var px=X(p[0]+step/2),py=Y(p[c]);
     mark.setAttribute('visibility','visible');mark.firstChild.setAttribute('x1',px);mark.firstChild.setAttribute('x2',px);mark.lastChild.setAttribute('cx',px);mark.lastChild.setAttribute('cy',py);
-    tip.textContent='';tip.appendChild(e('b',null,n(p[c])));tip.appendChild(document.createTextNode('  '+at(p[0])));tip.hidden=false;tip.style.left=Math.max(4,Math.min(px+24,box.clientWidth-tip.offsetWidth-6))+'px';tip.style.top='34px'};
+    tip.textContent='';tip.appendChild(e('b',null,pct?share(p[c]):n(p[c])));tip.appendChild(document.createTextNode('  '+at(p[0])+(pct?' \\u00b7 Steam: '+n(p[4]):'')));tip.hidden=false;tip.style.left=Math.max(4,Math.min(px+24,box.clientWidth-tip.offsetWidth-6))+'px';tip.style.top='34px'};
   svg.onpointerleave=function(){tip.hidden=true;mark.setAttribute('visibility','hidden')}}`;
 
 /** The view's script: onlineView(into, {load: days -> Promise of GET /api/online's answer, failed(e)}) -> {load()}.
@@ -61,19 +62,19 @@ function onlineView(into,o){
   function n(x){return x.toLocaleString(LC)}
   function when(t){return new Date(t).toLocaleString(LC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
   // (fresh: opened, or five minutes on. Another range picked changes the chart alone, never the numbers above it)
-  function load(fresh){var d=DAYS;return o.load(d).then(function(j){if(d!==DAYS)return;J=j;if(fresh||!TOP)TOP={now:j.now,peak:j.peak};draw()}).catch(function(x){if(o.failed)o.failed(x)})}
+  function load(fresh){var d=DAYS;return o.load(d).then(function(j){if(d!==DAYS)return;J=j;if(fresh||!TOP)TOP={now:j.now,peak:j.peak,steam:j.steam};draw()}).catch(function(x){if(o.failed)o.failed(x)})}
   function draw(){into.innerHTML='';J.points=J.points.filter(function(p){return p[1]!=null});   // (the days before LIVE NOW have no number)
     into.appendChild(e('p','lead',${tq('Updated every 5 minutes.')}+(J.since&&J.points.length&&J.points[0][0]<J.since-J.stepMs?' '+${tq('Before {0}: estimates.')}.replace('{0}',new Date(J.since).toLocaleDateString(LC,{day:'numeric',month:'short',year:'numeric'})):'')));
     var s=e('div','nums'),k=TOP.peak;function num(v,w,about){s.appendChild(put(e('div','num'),e('b',null,(about?'~':'')+n(v)),e('span',null,w)))}
-    num(TOP.now,${tq('online now')});if(k){if(k.apps)num(k.apps[0],${tq('peak online')}+', '+when(k.apps[1]),k.apps[2])}into.appendChild(s);
+    num(TOP.now,${tq('online now')});if(TOP.steam)s.appendChild(put(e('div','num'),e('b',null,share(100*TOP.now/TOP.steam)),e('span',null,${tq('of Steam players')})));if(k){if(k.apps)num(k.apps[0],${tq('peak online')}+', '+when(k.apps[1]),k.apps[2])}into.appendChild(s);
     var r=e('div','rng');RNG.forEach(function(g){var b=e('button',null,g[1]);b.type='button';b.setAttribute('aria-pressed',String(g[0]===DAYS));b.onclick=function(){DAYS=g[0];load(false)};r.appendChild(b)});into.appendChild(r);
     if(!J.points.length){into.appendChild(e('div','none',${tq('No data yet.')}));return}
-    plot(1,${tq('Players online')});
+    plot(1,${tq('Players online')});plot(3,${tq('% of Steam players')},true);
     // (each day's highest: the same numbers to read)
     var days=[],by={};J.points.forEach(function(p){var d=new Date(p[0]).toLocaleDateString(LC,{weekday:'short',day:'numeric',month:'short',year:DAYS?undefined:'numeric'});
       if(!by[d]){by[d]=[d,null];days.push(by[d])}if(p[1]!=null)by[d][1]=Math.max(by[d][1]||0,p[1]);});
     var t=e('table');t.appendChild(put(e('tr'),e('th',null,${tq('Day')}),e('th',null,${tq('Online')})));
     var f=e('details');f.open=FOLD;f.ontoggle=function(){FOLD=f.open};f.appendChild(e('summary',null,${tq('Daily peaks')}));days.reverse().forEach(function(d){t.appendChild(put(e('tr'),e('td',null,d[0]),e('td',null,d[1]==null?'\\u2013':n(d[1]))))});f.appendChild(t);into.appendChild(f)}
-  function plot(c,title){statPlot(into,title,J.points,c,J.stepMs,DAYS,LC)}
+  function plot(c,title,pct){statPlot(into,title,J.points,c,J.stepMs,DAYS,LC,pct)}
   var wide=0;addEventListener('resize',function(){if(J&&into.clientWidth&&into.clientWidth!==wide){wide=into.clientWidth;draw()}});
   return {load:function(){return load(true)}}}`;

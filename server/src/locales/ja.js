@@ -5317,4 +5317,6 @@ export default {
   "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "ゲーム内で、長い結果一覧のあるページがフレームレートに与える影響が大幅に減りました。デイリーで定期的なカクつきが起きなくなりました。",
   "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "マウスホイール1目盛りで、ゲーム内では1行ではなく約3行スクロールし、アプリのウィンドウでもより大きく動きます。",
   "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "ゲーム内の長いランキングは最初の100人を表示し、その下に「すべて表示」があります。自分のタイムは常に見えます。",
+  "of Steam players": "Steamプレイヤー比",
+  "% of Steam players": "Steamプレイヤーに占める割合（%）",
 };

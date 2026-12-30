@@ -5317,4 +5317,6 @@ export default {
   "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "在游戏中，带有长成绩列表的页面对帧率的影响大幅降低。每日赛段不再造成规律性卡顿。",
   "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "在游戏中，鼠标滚轮每格滚动约三行，而不是一行；在应用窗口中也滚动得更远。",
   "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "游戏中的长榜单先显示前 100 名车手，下方有“显示全部”。你自己的成绩始终可见。",
+  "of Steam players": "占 Steam 玩家",
+  "% of Steam players": "占 Steam 玩家的百分比",
 };

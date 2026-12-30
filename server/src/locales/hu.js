@@ -5317,4 +5317,6 @@ export default {
   "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "A játékban a hosszú eredménylistás oldalak sokkal kevesebb képkockába kerülnek. A NAPI SZAKASZOK oldal már nem okoz rendszeres akadásokat.",
   "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "Az egérgörgő a játékban fordulatonként körülbelül három sort görget egy helyett, és az app ablakában is többet.",
   "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "A játékban a hosszú táblázatok az első 100 versenyzőt mutatják, alattuk: MIND MUTATÁSA. A saját időd látható marad.",
+  "of Steam players": "a Steam-játékosokból",
+  "% of Steam players": "A Steam-játékosok %-a",
 };
