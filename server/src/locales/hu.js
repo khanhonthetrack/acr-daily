@@ -5250,4 +5250,8 @@ export default {
   "\"The app closed by itself\" is no longer asked when it didn't.": "Az „Az app magától bezárult” kérdés már nem jelenik meg ok nélkül.",
   "Rallies: a DNF the stewards took back no longer returns by itself.": "Ralik: a versenybírók által visszavont DNF már nem tér vissza magától.",
   "If your antivirus removes the licence stage builder, ACR Daily tells you so and what to do.": "Ha a vírusirtód törli a licencszakaszok készítőjét, az ACR Daily szól, és megmondja, mit tegyél.",
+  "Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts its slowest time + {0} min.": "Kiestél? Egyszer visszatérhetsz, a következő szervizparkban (SUPERRALLY az eseménynél az appban): minden kihagyott szakasz a leglassabb idő + {0} percnek számít.",
+  "Yes, once: the slowest time + {0} min for each stage they miss": "Igen, egyszer: kihagyott szakaszonként a leglassabb idő + {0} perc",
+  "Back in: slowest + {0} min": "Visszatérés: leglassabb + {0} perc",
+  "Rallies: organizers choose what a stage missed before rejoining counts as: a fixed time, or the slowest time + X minutes.": "Ralik: a szervező dönti el, mennyit ér a visszatérés előtt kihagyott szakasz: fix időt vagy a leglassabb időt + X percet.",
 };

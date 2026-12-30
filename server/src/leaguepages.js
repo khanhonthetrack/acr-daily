@@ -1219,7 +1219,7 @@ export function eventPage(id, env, meta = {}) {
     var rt=$('rulestext');rt.innerHTML='';
     [${tq('One go: your first start counts.')},sdOf(e)?${tq('A shakedown comes first: a stage to try the car and set it up. It is free, and its time and damage count for nothing. You can skip it, and retiring on it takes you on to SS1.')}:null,${tq("The game's stage times plus penalties.")},
      ${tq('Retire, restart or drive without the app: DNF.')}+(R.retire?' '+F(${tq('A DNF stays in the results: each stage not driven counts as its slowest time + {0} min.')},R.retire):''),
-     R.superrally?F(${tq('Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts {0} min.')},R.superrally):null,${tq('Damage carries over between service parks.')},
+     R.superrally?F(R.superrallyAs==='slowest'?${tq('Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts its slowest time + {0} min.')}:${tq('Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts {0} min.')},R.superrally):null,${tq('Damage carries over between service parks.')},
      R.realWeather&&R.realWeather.name?F(${tq("The weather: the real weather of {0} on the day, at each stage's start time.")},R.realWeather.name):null,
      ${tq('Finish before the event closes.')},
      hk==='h2h'?${tq('Lower total wins the stakes. No finisher or a tie: stakes back.')}:
@@ -1571,7 +1571,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   function rulesSum(){var R=S.rules,L=function(x){return LEVELS[x]||x};
     return [R.hardcore?${tq('Hardcore Mode')}:[R.damage?F(${tq('Damage {0}')},L(R.damageIntensity)):${tq('No damage')},F(${tq('Wear {0}')},L(R.wear)),F(${tq('Failures {0}')},L(R.failures)),F(${tq('Penalties {0}')},L(R.penalty))].join(' · '),
       [R.respawn?${tq('Respawn on')}:${tq('No respawn')}].concat(R.assists==='off'?[${tq('No driving aids')}]:[],R.camera==='cockpit'?[${tq('Cockpit only')}]:[],R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[],
-        R.superrally?[${tq('Back in after a retirement')}]:[]).join(' · ')]}
+        R.superrally?[R.superrallyAs==='slowest'?F(${tq('Back in: slowest + {0} min')},R.superrally):${tq('Back in after a retirement')}]:[]).join(' · ')]}
   function seeSum(){var H=S.hide,hid=[H.stages?${tq('Stages')}:'',H.weather?${tq('Weather')}:''].filter(Boolean),R=S.rules;
     return [F(${tq('Results: {0}')},(R.ownStages?${tq('Stage by stage')}:H.times?${tq('When the event is over')}:${tq('Straight away')}))+(R.splits?' · '+${tq('Live splits')}:''),
       hid.length?F(${tq('Hidden until a driver starts: {0}')},hid.join(', ')):'']}
@@ -1616,7 +1616,13 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     // every event: Discord #general, 23 Dec 2026, e/922, a night stage retired on, day 2 not driven)
     add(b,el('h3',null,${tq('If someone retires')}));var g2=el('div','twocol');b.appendChild(g2);
     mins0(g2,${tq('Their result')},'retire',${tq('DNF')},${tq('Slowest time + {0} min for each stage they miss')});
-    mins0(g2,${tq('Can they rejoin?')},'superrally',${tq('No')},${tq('Yes, once, with {0} min for each stage they miss')},${tq('They rejoin at the next service park.')})}
+    backIn(g2)}
+  // back in after a retirement: what a missed stage counts as is the organizer's choice (leagues.js BACK_IN_AS, issue #233)
+  function backIn(p){var s=el('select'),R=S.rules,was=R.superrally?(R.superrallyAs==='slowest'?'s':'m')+R.superrally:'0',all=['0'];
+    ['s','m'].forEach(function(as){[5,10,15,30].forEach(function(m){all.push(as+m)})});if(all.indexOf(was)<0)all.push(was);
+    all.forEach(function(v){var m=+v.slice(1);opt(s,v,v==='0'?${tq('No')}:F(v[0]==='s'?${tq('Yes, once: the slowest time + {0} min for each stage they miss')}:${tq('Yes, once, with {0} min for each stage they miss')},m),was)});
+    s.onchange=function(){var m=+this.value.slice(1);delete R.superrally;delete R.superrallyAs;if(m){R.superrally=m;if(this.value[0]==='s')R.superrallyAs='slowest'}};
+    bField(p,${tq('Can they rejoin?')},s,${tq('They rejoin at the next service park.')})}
   // what the drivers see of each other while they drive
   // The results as they come in, up to each driver's own last stage (a championship's event or a rally: src/hidden.js upTo), or once it is over
   // (hide.times). Live splits show the others' times on the stage, so nothing is held back with them (src/leagues.js checkEvent)

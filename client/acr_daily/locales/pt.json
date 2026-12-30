@@ -4389,5 +4389,6 @@
  "No round open": "Nenhuma etapa aberta",
  "OPEN ROUND  ›": "ETAPA ABERTA  ›",
  "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Preparando as listas de especiais. O ACR Daily abre sozinho em instantes.",
- "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Seu antivírus removeu o gerador de especiais (%s). É um alarme falso: permita este arquivo no antivírus e tente de novo."
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Seu antivírus removeu o gerador de especiais (%s). É um alarme falso: permita este arquivo no antivírus e tente de novo.",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: de volta a %s no parque de assistência do PE%d. Uma vez por rali.\n\nCada trecho perdido conta como o seu tempo mais lento + %d minutos; você é classificado com quem terminou. Seu carro vem como o abandono o deixou: os reparos no parque são pagos por minuto.\n\nVamos?"
 }

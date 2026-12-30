@@ -17,7 +17,7 @@
 
 import { carByName } from './cars.js';
 import { MODS_APP } from './modset.js';
-import { checkEvent, eventCars, ownClasses, COMMUNITY_EVENTS_APP, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, shakedownOf, text } from './leagues.js';
+import { checkEvent, eventCars, ownClasses, COMMUNITY_EVENTS_APP, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, BACK_IN_AS, shakedownOf, text } from './leagues.js';
 import { xlsxRead, xlsxWrite, STYLE } from './xlsx.js';
 import { checkCustom, CUSTOM } from './customrules.js';
 import { checkPlace } from './realweather.js';
@@ -104,6 +104,8 @@ export const COLUMNS = [
     help: `A retirement keeps the driver in: the slowest time + this many minutes for each stage missed (0 to ${LIMITS.retireMinutes}). 0: a retirement is out of the event.`, def: '0' },
   { key: 'back_in', head: 'Back in (min)', modes: MODES, width: 9, number: [0, LIMITS.retireMinutes], aliases: ['backin', 'rejoin', 'superrally', 'backinafteraretirement'],
     help: `A driver who retires may come back once, at the next service park: each stage missed counts as this many minutes (0 to ${LIMITS.retireMinutes}). 0: no coming back.`, def: '0' },
+  { key: 'back_in_as', head: 'Back in counts', modes: MODES, width: 11, list: 'backinas', values: BACK_IN_AS, aliases: ['backincounts', 'backinas', 'rejoincounts', 'missedstage'],
+    help: 'With "Back in (min)". minutes: a stage missed counts as those minutes alone. slowest: as the slowest time on that stage plus those minutes.', def: 'minutes' },
   { key: 'by_class', head: 'Results by class', modes: ['league', 'rally', 'custom'], width: 9, list: 'yesno', aliases: ['resultssplitbyclass', 'splitbyclass', 'byclass'],
     help: 'With several classes. yes: each class has its own places, as well as the overall ones. no: one table for everyone.', def: 'yes' },
   { key: 'splits', head: 'Live splits', modes: MODES, width: 9, list: 'yesno', aliases: ['splits', 'livesplit'],
@@ -506,6 +508,8 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
       const n = norm(s.val), hit = opts.find((o) => norm(o) === n)
         || (key === 'assists' && ['on', 'yes', 'all'].includes(n) ? 'any' : null)
         || (key === 'camera' && ['cockpitonly', 'interior', 'incar'].includes(n) ? 'cockpit' : null)
+        || (key === 'back_in_as' && ['min', 'flat', 'fixed'].includes(n) ? 'minutes' : null)
+        || (key === 'back_in_as' && ['slowesttime', 'slow'].includes(n) ? 'slowest' : null)
         || (key === 'camera' && ['free', 'all'].includes(n) ? 'any' : null)
         || (n === 'none' && opts.includes('off') ? 'off' : null);
       if (!hit) bad(s.at, key, `${q(s.val)} is not allowed for "${byKey[key].head}". Use ${list(opts)}.`, { value: shown(s.val) });
@@ -518,6 +522,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     level('penalty', 'penalty', PENALTIES);
     level('assists', 'assists', ASSISTS);
     level('camera', 'camera', CAMERAS);
+    level('back_in_as', 'superrallyAs', BACK_IN_AS);
     const flag = (key) => {
       const s = setting(key);
       if (!s.val) return undefined;
@@ -829,7 +834,7 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   const inline = (a) => `"${a.join(',')}"`;
   const SRC = { stages: `Lists!$A$2:$A$${stageList.length + 1}`, cars: `Lists!$F$2:$F$${cars.length + 1}`,
     classes: `Lists!$J$2:$J$${classes.length + 1}`, weathers: `Lists!$N$2:$N$${weathers.length + 1}`,
-    yesno: inline(['yes', 'no']), onoff: inline(['on', 'off']), penalties: inline(PENALTIES), assists: inline(ASSISTS), camera: inline(CAMERAS) };
+    yesno: inline(['yes', 'no']), onoff: inline(['on', 'off']), penalties: inline(PENALTIES), assists: inline(ASSISTS), camera: inline(CAMERAS), backinas: inline(BACK_IN_AS) };
   const validations = t.cols.map((c) => {
     const v = { sqref: range(c.key), title: c.head, prompt: c.help + (c.def ? ` Empty: ${c.def}.` : '') };
     if (c.list) {
@@ -942,7 +947,7 @@ export function exportEvents(evs, cat, { tz = null } = {}) {
     const hide = ev.hide ? json(ev.hide) : null;
     const head = { event: ev.name, opens: when(ev.opens), closes: when(ev.closes), car: ev.car || (ownClasses(ev) ? ownClasses(ev).map((k) => `${k.name}: ${k.cars.join('; ')}`).join(' | ') : (eventCars(ev) || []).join('; ')), class: ev.cars ? '' : classes.join(', '),
       respawn: rules.respawn === false ? 'off' : 'on', assists: rules.assists || 'any', camera: rules.camera === 'cockpit' ? 'cockpit' : 'any', hardcore: yn(rules.hardcore),
-      retire: rules.retire ? String(rules.retire) : '', back_in: rules.superrally ? String(rules.superrally) : '', ...(ev.one_table ? { by_class: 'no' } : {}), hide_stages: yn(hide && hide.stages), hide_weather: yn(hide && hide.weather), hide_times: yn(hide && hide.times),
+      retire: rules.retire ? String(rules.retire) : '', back_in: rules.superrally ? String(rules.superrally) : '', ...(rules.superrallyAs === 'slowest' ? { back_in_as: 'slowest' } : {}), ...(ev.one_table ? { by_class: 'no' } : {}), hide_stages: yn(hide && hide.stages), hide_weather: yn(hide && hide.weather), hide_times: yn(hide && hide.times),
       splits: yn(rules.splits), own_stages: yn(rules.ownStages), real_weather: rules.realWeather && rules.realWeather.name ? `${rules.realWeather.name} (${rules.realWeather.lat}, ${rules.realWeather.lon})` : '' };
     if (!rules.hardcore) {                                  // (Hardcore Mode locks these: leaving them empty says so)
       Object.assign(head, { damage: rules.damage === false ? 'off' : rules.damageIntensity || 'light', wear: rules.wear || 'light',

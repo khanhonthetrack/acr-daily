@@ -121,6 +121,10 @@ export const ASSISTS = ['any', 'off'];
 // camera view: each driver's choice, or cockpit only (the two interior views: dashboard / with wheel). Enforced by the
 // game mod (CycleCamera hook + periodic guard) and verified by the app on the start line and during the stage.
 export const CAMERAS = ['any', 'cockpit'];
+/** What a stage missed before coming back after a retirement counts as (rules.superrally, its minutes): those minutes alone, or the
+ *  slowest time on that stage and those minutes (issue #233; the user, 30 Dec 2026: "let organisers choose in the settings"). Left out:
+ *  the minutes, as every event had it before; CAREER's rules (careerdata.js) and the World Rally Series (30:00, wrs.js) stay so. */
+export const BACK_IN_AS = ['minutes', 'slowest'];
 // hardcore: the game's Hardcore Mode (it locks damage, wear, failures and penalties at realistic: checkEvent too)
 export const DEFAULT_RULES = { penalty: 'light', respawn: true, damage: true, damageIntensity: 'light', wear: 'light',
   failures: 'off', hardcore: false, assists: 'any' };
@@ -398,6 +402,7 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   if (Number.isFinite(superrally) && superrally > 0) {
     if (superrally > LIMITS.retireMinutes) return { error: `a superrally's stage counts at most ${LIMITS.retireMinutes} minutes` };
     rules.superrally = superrally;
+    if (r.superrallyAs === 'slowest') rules.superrallyAs = 'slowest';     // (BACK_IN_AS)
   }
   const list = Array.isArray(b.stages) ? b.stages : [];
   if (!list.length) return { error: 'add at least one stage' };
@@ -571,8 +576,8 @@ export function superrallyAt(ev, rules, stages, entry, now) {
  *  stage it did not drive counted the same. Finishers and classified DNFs rank by stages driven, then the total. Not
  *  while a stage to price has no time from anyone yet (totalMs null). The gaps while it runs: cumGapMs on a stage's cell,
  *  liveGapMs / liveGapAfter on a row not finished (below). ev.superMs (rules.superrally, in ms): a stage missed under a
- *  superrally (`retired` SUPERRALLY) counts as superMs flat, whatever the retirement rule, and as driven: a superrally's
- *  finisher ranks among the finishers by total.
+ *  superrally (`retired` SUPERRALLY) counts as superMs flat, or as the slowest total on it + superMs (ev.superSlowest:
+ *  rules.superrallyAs), whatever the retirement rule, and as driven: a superrally's finisher ranks among the finishers by total.
  *  With a shakedown (shakedownOf): also shakedown: its own results [{steamId, name, country, car, totalMs, pos}], each cell
  *  of it `place`, and a row `warming` while its driver has not started SS1. */
 export function eventStandings(ev, entries, times, now = Date.now(), penalties = []) {
@@ -622,11 +627,16 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   }
   // the retirement rule: a stage retired, or not driven by a DNF, counts as its slowest total + ev.retireMs (none while
   // nobody has a time on it)
-  const slowest = stages.map((on) => (ev.retireMs > 0 && on.length ? on[on.length - 1].totalMs + ev.retireMs : null));
+  const worst = stages.map((on) => (on.length ? on[on.length - 1].totalMs : null));
+  const slowest = worst.map((ms) => (ev.retireMs > 0 && ms != null ? ms + ev.retireMs : null));
   // a superrally's missed stage (a time row `retired` SUPERRALLY: leaguesapi superrally): ev.superMs flat (the user,
-  // 14 Dec 2026: "dont do slowest, just put 30 minutes")
+  // 14 Dec 2026: "dont do slowest, just put 30 minutes"), or by the organizer's choice the slowest time and those minutes, so missing a
+  // stage is never faster than driving it (issue #233). Nobody's time on it yet: no price, as with the retirement rule; nobody's when
+  // the event is over: the minutes alone
+  const missedMs = (k) => (!ev.superSlowest ? ev.superMs || 0 : worst[k] != null ? worst[k] + (ev.superMs || 0)
+    : now > ev.closes + LIMITS.graceMs ? ev.superMs || 0 : null);
   const standIn = (d, k, x) => {
-    const base = x && x.retired === SUPERRALLY ? (ev.superMs || 0) : slowest[k];
+    const base = x && x.retired === SUPERRALLY ? missedMs(k) : slowest[k];
     return { retired: true, reason: (x && x.retired) || null, ...(x && x.retired === SUPERRALLY ? { superrally: true } : {}), timeMs: null,
       penaltyMs: 0, stewardMs: d.pen[k], totalMs: base == null ? null : base + d.pen[k], pos: null, cumPos: null, splits: null };
   };

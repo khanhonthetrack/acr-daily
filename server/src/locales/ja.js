@@ -5250,4 +5250,8 @@ export default {
   "\"The app closed by itself\" is no longer asked when it didn't.": "「アプリが勝手に閉じました」と、理由もなく聞かれることがなくなりました。",
   "Rallies: a DNF the stewards took back no longer returns by itself.": "ラリー：スチュワードが取り消したDNFが、勝手に戻らなくなりました。",
   "If your antivirus removes the licence stage builder, ACR Daily tells you so and what to do.": "ウイルス対策ソフトがライセンスステージの作成ツールを削除した場合、ACR Dailyが知らせて対処法を案内します。",
+  "Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts its slowest time + {0} min.": "リタイアした？次のサービスパークで1回だけ復帰できます（アプリのイベントで「SUPERRALLY」）。走らなかったステージは、それぞれの最も遅いタイム + {0}分として計算されます。",
+  "Yes, once: the slowest time + {0} min for each stage they miss": "1 回可能（走らなかったステージごとに最も遅いタイム + {0} 分）",
+  "Back in: slowest + {0} min": "復帰：最遅 + {0} 分",
+  "Rallies: organizers choose what a stage missed before rejoining counts as: a fixed time, or the slowest time + X minutes.": "ラリー：復帰までに走らなかったステージの扱いを主催者が選べます。固定時間、または最も遅いタイム + X分です。",
 };

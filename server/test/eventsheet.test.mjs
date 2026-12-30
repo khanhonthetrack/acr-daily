@@ -92,7 +92,7 @@ test('the league template: two rounds, the second one opening when the first clo
 test('the template: the cup\'s has no name, dates or season; the rally\'s no season', () => {
   assert.ok(!templateTable(CAT, 'cup').head.some((h) => ['Event', 'Opens', 'Closes', 'Season'].includes(h)));
   assert.ok(!templateTable(CAT, 'rally').head.includes('Season') && templateTable(CAT, 'rally').head.includes('Opens'));
-  assert.equal(templateTable(CAT, 'league').head.length, 30);
+  assert.equal(templateTable(CAT, 'league').head.length, 31);
   assert.ok(templateTable(CAT, 'league').head.includes('Camera'));
   assert.ok(templateCsv(CAT).startsWith('\ufeffEvent,Opens,'), 'the BOM that makes Excel read UTF-8');
 });
@@ -680,6 +680,14 @@ test('coming back after a retirement, results by class and cars picked one by on
   assert.deepEqual(again.events[0].body, b);
   const two = CAT.classes.slice(0, 2).map((c) => c.cls).join(', ');
   assert.deepEqual([one('', two, '', 'no').events[0].body.byClass, one('', two, '', '').events[0].body.byClass, one('', two, '', '').events[0].body.rules.superrally], [false, true, undefined]);
+  // what a missed stage counts as (issue #233): its own column, blank as before
+  const H2 = 'Event,Opens,Closes,Car,Class,Stage,Time,Back in (min),Back in counts', as = (w) => imp(`${H2}\nHill Night,2026-12-05 18:00,2026-12-09 20:00,"","${two}",Wales: Afon Bidno - Severn,09:00,5,${w}`);
+  const rule = (x) => checkEvent(x.events[0].body, CAT, NOW).value.rules;
+  assert.deepEqual(['', 'minutes', 'flat', 'slowest', 'Slowest time'].map((w) => { const x = rule(as(w)); return [x.superrally, x.superrallyAs]; }),
+    [[5, undefined], [5, undefined], [5, undefined], [5, 'slowest'], [5, 'slowest']]);
+  assert.match(as('half').errors[0].message, /"Back in counts".*minutes.*slowest/);
+  const v2 = checkEvent(as('slowest').events[0].body, CAT, NOW).value;
+  assert.equal(exportEvents([{ ...v2, rules: JSON.stringify(v2.rules), stages: JSON.stringify(v2.stages), car_classes: v2.car_classes && JSON.stringify(v2.car_classes), hide: v2.hide && JSON.stringify(v2.hide) }], CAT)[0][0].back_in_as, 'slowest');
   for (const bad of [one('', two, '99999', ''), one(names[0] + '; Batmobile', '', '', ''), one('', two, '', 'perhaps')]) assert.equal(bad.errors.length, 1, JSON.stringify(bad.errors));
   assert.match(imp(`Car,Stage,Time\n"${names.slice(0, 2).join('; ')}",Wales: Afon Bidno - Severn,09:00`, { mode: 'cup' }).errors[0].message, /one car or one class/);
 });

@@ -5286,4 +5286,8 @@ export default {
   "\"The app closed by itself\" is no longer asked when it didn't.": "Ya no se pregunta «La app se cerró sola» cuando no fue así.",
   "Rallies: a DNF the stewards took back no longer returns by itself.": "Rallies: un DNF que los comisarios anularon ya no vuelve solo.",
   "If your antivirus removes the licence stage builder, ACR Daily tells you so and what to do.": "Si tu antivirus elimina el generador de tramos de licencia, ACR Daily te lo dice y te explica qué hacer.",
+  "Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts its slowest time + {0} min.": "¿Abandonaste? Puedes volver una vez, en el siguiente parque de asistencia (SUPERRALLY en la prueba, en la app): cada tramo perdido cuenta su tiempo más lento + {0} min.",
+  "Yes, once: the slowest time + {0} min for each stage they miss": "Sí, una vez: el tiempo más lento + {0} min por cada tramo perdido",
+  "Back in: slowest + {0} min": "De vuelta: más lento + {0} min",
+  "Rallies: organizers choose what a stage missed before rejoining counts as: a fixed time, or the slowest time + X minutes.": "Rallies: el organizador elige cuánto cuenta un tramo perdido antes de volver: un tiempo fijo o el tiempo más lento + X minutos.",
 };

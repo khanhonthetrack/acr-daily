@@ -4331,5 +4331,6 @@
  "No round open": "開催中のラウンドなし",
  "OPEN ROUND  ›": "開催中のラウンド  ›",
  "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "ステージリストを準備しています。ACR Dailyはまもなく自動で開きます。",
- "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "ウイルス対策ソフトがステージ作成ツール（%s）を削除しました。これは誤検出です。このファイルを許可してから、もう一度お試しください。"
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "ウイルス対策ソフトがステージ作成ツール（%s）を削除しました。これは誤検出です。このファイルを許可してから、もう一度お試しください。",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "スーパーラリー：%s に SS%d のサービスパークから復帰します。ラリーごとに1回。\n\n走れなかった各ステージはその最も遅いタイム + %d 分として計算され、完走者と一緒に順位が付きます。車はリタイアした時のままです：パークでの修理は分単位で支払います。\n\n行きますか？"
 }

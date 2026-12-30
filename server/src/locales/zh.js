@@ -5250,4 +5250,8 @@ export default {
   "\"The app closed by itself\" is no longer asked when it didn't.": "不会再无故询问“应用自行关闭了”。",
   "Rallies: a DNF the stewards took back no longer returns by itself.": "拉力赛：干事撤销的 DNF 不会再自动回来。",
   "If your antivirus removes the licence stage builder, ACR Daily tells you so and what to do.": "如果杀毒软件删除了执照赛段生成器，ACR Daily 会告诉你，并说明该怎么做。",
+  "Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts its slowest time + {0} min.": "退赛了？你可以在下一个维修区重返一次（在应用中该赛事上点击 SUPERRALLY）：每个错过的赛段计该赛段最慢成绩 + {0} 分钟。",
+  "Yes, once: the slowest time + {0} min for each stage they miss": "可以，仅一次：每缺一个赛段计最慢成绩 + {0} 分钟",
+  "Back in: slowest + {0} min": "重返：最慢 + {0} 分钟",
+  "Rallies: organizers choose what a stage missed before rejoining counts as: a fixed time, or the slowest time + X minutes.": "拉力赛：主办方可以选择重返之前错过的赛段如何计时：固定时间，或最慢成绩 + X 分钟。",
 };

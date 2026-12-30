@@ -124,6 +124,11 @@ can be undone.
 The **retirement rule** (off by default, 1 to 60 minutes) keeps a driver who retires in the results: each stage they
 missed counts as the slowest time on it plus that many minutes, and they're classified after everyone who finished.
 
+**Rejoining** (off by default) lets a driver who retires come back once, at the next service park. The organizer chooses what
+each stage they missed counts as: the slowest time on it plus some minutes, so missing a stage is never faster than driving
+it, or those minutes alone. They're ranked with everyone who finished. CAREER (30 minutes) and the World Rally Series (30:00)
+have a fixed time.
+
 ## 1V1
 
 A driver challenges another (`/1v1`, their driver page, or the app's 1V1 tab) to an event of their own making: the

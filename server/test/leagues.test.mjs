@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { BANNER, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason, DEFAULT_SEASON,
   describeSeason, eventClasses, eventStandings, groupStandings, LIMITS, newCode, normCode, seasonStandings, showCode,
   sniffImage, COMMUNITY_EVENTS_APP, COMMUNITY_EVENTS_NEWEST, communityAppFor, eventAppOf, eventItemOf, olderApp } from '../src/leagues.js';
+import { CAREER_RULES } from '../src/careerdata.js';
 import { itemOfStage } from '../src/community.js';
 import { stageParts } from '../src/conditions.js';
 import { duePosts, openMessage, resultsMessage } from '../src/leaguediscord.js';
@@ -280,6 +281,10 @@ test('the retirement rule: a DNF stays classified, each stage missed at its slow
   assert.equal(checkEvent(ev({ rules: { superrally: 10 } }), CAT, NOW).value.rules.superrally, 10);
   assert.equal('superrally' in checkEvent(ev({ rules: { superrally: 0 } }), CAT, NOW).value.rules, false);
   assert.match(checkEvent(ev({ rules: { superrally: 61 } }), CAT, NOW).error, /at most 60 minutes/);
+  // ... and what a missed stage counts as (issue #233): the minutes alone unless the organizer says the slowest time and them
+  const as = (r) => { const v = checkEvent(ev({ rules: r }), CAT, NOW).value.rules; return [v.superrally, v.superrallyAs]; };
+  assert.deepEqual([as({ superrally: 5, superrallyAs: 'slowest' }), as({ superrally: 5, superrallyAs: 'minutes' }), as({ superrally: 5, superrallyAs: 'x' }), as({ superrallyAs: 'slowest' })],
+    [[5, 'slowest'], [5, undefined], [5, undefined], [undefined, undefined]]);
 });
 
 test('still running when the event has closed: a DNF', () => {
@@ -326,6 +331,15 @@ test('the position after each stage counts a missed stage at its price, as the r
     time('c', 0, 90000), missed('c', 1, 'superrally'), time('c', 2, 140000)];
   const after = (ev, t = times) => eventStandings(ev, entries, t, NOW).rows.map((r) => [r.name, r.rank, r.stages.map((s) => s.cumPos)]);
   assert.deepEqual(after({ ...E, superMs: 300000 }), [['Ann', 1, [2, 1, 1]], ['Ben', 2, [3, 2, 2]], ['Cat', 3, [1, null, 3]]]);
+  // the slowest time on it + 5 minutes, by the organizer's choice (issue #233): 205 s (Ben's) + 300 s
+  const slow = (t, at = NOW) => eventStandings({ ...E, superMs: 300000, superSlowest: true }, entries, t, at).rows.find((r) => r.name === 'Cat');
+  assert.deepEqual([slow(times).stages[1].totalMs, slow(times).totalMs, slow(times).rank], [505000, 735000, 3]);
+  // nobody's time on it yet: no price; nobody's when it is all over: the 5 minutes alone
+  const nobody = times.filter((t) => t.stage_no !== 1 || t.retired);
+  assert.equal(slow(nobody).stages[1].totalMs, null);
+  assert.equal(slow(nobody, E.closes + 3600000).stages[1].totalMs, 300000);
+  // CAREER and the World Rally Series keep their fixed time (the user, 30 Dec 2026: "for WRS it stays as fixed")
+  assert.deepEqual([CAREER_RULES.superrally, CAREER_RULES.superrallyAs], [30, undefined]);
   // the retirement rule's price: the slowest on it + 5 minutes
   const kept = times.map((t) => (t.retired ? missed('c', 1, 'driven without ACR Daily') : t));
   assert.deepEqual(after({ ...E, retireMs: 300000 }, kept).find((r) => r[0] === 'Cat')[2], [1, null, 3]);

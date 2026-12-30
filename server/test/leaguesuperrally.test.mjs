@@ -77,3 +77,25 @@ test('without the rule: no offer, and the call is refused', async () => {
   assert.equal(r.status, 409);
   assert.match(r.body.error, /no superrally/);
 });
+
+test('a missed stage at its slowest time and the minutes, by the organizer\'s choice (issue #233)', async () => {
+  const { env, db, id } = world({ superrally: 5, superrallyAs: 'slowest' });
+  // (a third driver, slower on SS2 than Ann: 8 minutes, more than the 5 alone)
+  const CAT3 = sid(3);
+  db.prepare("INSERT INTO players (steam_id, name, created) VALUES (?, 'Cid', 0)").run(CAT3);
+  db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, done, on_stage, total_ms, started, updated)
+    VALUES (?, ?, 'Ford Fiesta Rally2', 'running', 2, NULL, 700000, 0, 0)`).run(id, CAT3);
+  db.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, splits, started, created)
+    VALUES (?1, ?2, 0, 220000, 0, NULL, 0, 0), (?1, ?2, 1, 470000, 10000, NULL, 0, 0)`).run(id, CAT3);
+  await call(env, `/api/events/${id}/begin`, BEN, { no: 1, at: NOW - 60000 });
+  await call(env, `/api/events/${id}/dnf`, BEN, { no: 1, reason: 'retired or left the stage' });
+  assert.deepEqual((await mine(env, id)).entry.superrallyOffer, { at: 2, minutes: 5, slowest: true, park: false }, 'the app says it');
+  await call(env, `/api/events/${id}/superrally`, BEN, {});
+  for (const k of [2, 3]) {
+    await call(env, `/api/events/${id}/begin`, BEN, { no: k, at: NOW - 50000 + k });
+    await call(env, `/api/events/${id}/stage`, BEN, { no: k, timeMs: 195000, penaltyMs: 0 });
+  }
+  const st = (await call(env, `/api/events/${id}`, BEN)).body.standings, ben = st.find((x) => x.name === 'Ben');
+  // SS2: Cid's 8:00 (with his penalties) + 5 min = 13 min, never faster than driving it
+  assert.deepEqual([ben.stages[1].totalMs, ben.totalMs, ben.status, ben.rank], [780000, 190000 + 780000 + 390000, 'finished', 2]);
+});

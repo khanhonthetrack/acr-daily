@@ -267,16 +267,17 @@ const EMPTY = { entries: [], times: [], penalties: [] };
 const evSpec = (ev) => ({ stages: JSON.parse(ev.stages), opens: ev.opens, closes: ev.closes, car_class: ev.car_class, car_classes: ev.car_classes,
   cars: ev.cars || null, one_table: ev.one_table || 0,
   retireMs: ((JSON.parse(ev.rules || '{}') || {}).retire || 0) * 60000,
-  superMs: ((JSON.parse(ev.rules || '{}') || {}).superrally || 0) * 60000 });
+  superMs: ((JSON.parse(ev.rules || '{}') || {}).superrally || 0) * 60000,
+  superSlowest: (JSON.parse(ev.rules || '{}') || {}).superrallyAs === 'slowest' });
 const standingsOf = (ev, res, now) => eventStandings(evSpec(ev), res.entries, res.times, now, res.penalties);
 /** A retired entry's superrally, if it may (leagues.js superrallyAt): {at (the stage, 0-based), minutes (each stage
- *  missed counts as these), park (a Service Park of its own there: the Power Stage, no park of the event's)}, or null. */
+ *  missed counts as these), slowest (true: as the slowest time on it and these), park (a Service Park of its own there: the Power Stage, no park of the event's)}, or null. */
 function superOffer(ev, entry, now) {
   if (isLiveEvent(ev, ev.league_kind)) return null;      // (live, on a timed queue: none)
   const rules = JSON.parse(ev.rules || '{}') || {};
   const at = superrallyAt(ev, rules, JSON.parse(ev.stages), { ...entry, status: entryState(entry, ev, now).status }, now);
   const stages = JSON.parse(ev.stages);
-  return at == null ? null : { at, minutes: rules.superrally, park: !(stages[at] && stages[at].service) };
+  return at == null ? null : { at, minutes: rules.superrally, ...(rules.superrallyAs === 'slowest' ? { slowest: true } : {}), park: !(stages[at] && stages[at].service) };
 }
 const divisionsOf = (l) => (l.kind === 'league' && l.divisions ? JSON.parse(l.divisions) : []);
 /** An event's standings within each of its classes and the league's divisions (leagues.js groupStandings). */

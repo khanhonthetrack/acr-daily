@@ -4389,5 +4389,6 @@
  "No round open": "Keine Runde offen",
  "OPEN ROUND  ›": "OFFENE RUNDE  ›",
  "Getting the stage lists ready. ACR Daily opens by itself in a moment.": "Die Prüfungslisten werden vorbereitet. ACR Daily öffnet sich gleich von selbst.",
- "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Dein Virenschutz hat den Prüfungs-Baukasten entfernt (%s). Das ist ein Fehlalarm: Erlaube diese Datei im Virenschutz und versuche es noch einmal."
+ "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Dein Virenschutz hat den Prüfungs-Baukasten entfernt (%s). Das ist ein Fehlalarm: Erlaube diese Datei im Virenschutz und versuche es noch einmal.",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: zurück in %s am Service Park vor WP%d. Einmal pro Rallye.\n\nJede verpasste Prüfung zählt mit ihrer langsamsten Zeit + %d Minuten; gewertet wirst du mit den Fahrern im Ziel. Dein Auto kommt, wie der Ausfall es hinterlassen hat: Die Reparaturen im Park werden pro Minute bezahlt.\n\nLos?"
 }

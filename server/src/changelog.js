@@ -81,6 +81,7 @@ export const CHANGELOG = [
       FIX(N_("Tracks from ACR Launcher that were installed but missing in the game are back: one removed track no longer hides all the others.")),
       BETTER(N_("Large pages in the game, like DAILIES, open with a much shorter freeze: a long list is filled in while you see its top.")),
       NEW(N_("MULTIPLAYER: your own championships are at the top of the list, with the open round and the time left in it.")),
+      NEW(N_("Rallies: organizers choose what a stage missed before rejoining counts as: a fixed time, or the slowest time + X minutes.")),
       BETTER(N_("Licences: DRIVE asks first only when the game has to restart.")),
       FIX(N_("Started while the stage lists are being made, ACR Daily says so in a small window and no longer opens several times.")),
       FIX(N_("\"The app closed by itself\" is no longer asked when it didn't.")),
