@@ -2164,10 +2164,10 @@ function M.tick(t)
     local fk = rawget(_G, "ACRDAILY_FREEKEY")
     _G.ACRDAILY_FREEKEY = nil
     local fkey = type(fk) == "table" and os.clock() - (fk.at or 0) < 0.5 and fk.k or nil
-    -- the ghost cars' key (picked in SETTINGS: data.ghostKey): the app hides them, or shows them again
-    if fkey and fkey == state.data.ghostKey and fkey ~= (quiz and quiz.key) and on_stage and not shown and not chatbox and
+    -- the ghost cars' key (picked in SETTINGS: data.ghostKey): the app hides them, or shows them again; data.nameKey: their names alone
+    if fkey and (fkey == state.data.ghostKey or fkey == state.data.nameKey) and fkey ~= (quiz and quiz.key) and on_stage and not shown and not chatbox and
             not rawget(_G, "ACRDAILY_TYPING") then
-        tell("ghosts")
+        tell(fkey == state.data.ghostKey and "ghosts" or "names")
     end
     pcall(flash, on_stage and state.data.flash or nil, state.data and state.data.flashLow)
     if quiz and fkey and fkey == quiz.key and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then

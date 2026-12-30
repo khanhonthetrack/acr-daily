@@ -1515,6 +1515,16 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         settings.save(self.s)
         self._overlay_buttons()
 
+    def gap_on(self):
+        """The gap to the leader under the timer while driving (SETTINGS > Timer; issue #167: "so you know everything is running fine but
+        without knowing what position you are"): on unless switched off. Off: LIVE and how far into the stage."""
+        return bool((self.s.get('overlay') or {}).get('gapLine', True))
+
+    def toggle_gap(self):
+        self.s['overlay']['gapLine'] = not self.gap_on()
+        settings.save(self.s)
+        self._overlay_buttons()
+
     def toggle_only_daily(self):
         o = self.s['overlay']
         o['onlyOnDaily'] = not o.get('onlyOnDaily', True)
@@ -1865,8 +1875,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         keys = self.ingame_keys()
         if action not in keys or key not in nextcard.GAME_KEYS or keys[action] == key:
             return
-        if self.s['overlay'].get('ghostKey') == key:   # (the ghost cars' key: that one gets this one's, cardbuttons.py)
-            self.s['overlay']['ghostKey'] = keys[action]
+        for own in ('ghostKey', 'nameKey'):            # (the ghost cars' key: that one gets this one's, cardbuttons.py)
+            if self.s['overlay'].get(own) == key:
+                self.s['overlay'][own] = keys[action]
         for a, k in keys.items():
             if k == key:
                 keys[a] = keys[action]
@@ -1897,16 +1908,20 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.root.after(int(ingamehud.FEED_S * 1000), self.ingame_tick)
 
     def _ghost_button(self):
-        """The wheel's / pad's button that hides and shows the ghost cars while driving (cardbuttons.GhostButton)."""
+        """The wheel's / pad's buttons that hide and show the ghost cars, or only the names over them, while driving
+        (cardbuttons.GhostButton)."""
         from . import cardbuttons
-        if not cardbuttons.bound(self.s).get('ghosts'):
+        set_ = [w for w in cardbuttons.KEYS if cardbuttons.bound(self.s).get(w)]
+        if not set_:
             return
-        b = getattr(self, '_ghost_btn', None)
-        if b is None:
-            b = self._ghost_btn = cardbuttons.GhostButton()
+        btns = getattr(self, '_ghost_btns', None)
+        if btns is None:
+            btns = self._ghost_btns = {w: cardbuttons.GhostButton(w) for w in cardbuttons.KEYS}
         cb, ig = getattr(self, '_card_buttons', None), getattr(self, 'ingame_app', None)
-        if b.tick(self.s, ig is not None and ig._on_a_stage() and ig._game_in_front(), bool(cb is not None and cb.capturing)):
-            self.flip_ghosts()
+        live = ig is not None and ig._on_a_stage() and ig._game_in_front()
+        for w in set_:
+            if btns[w].tick(self.s, live, bool(cb is not None and cb.capturing)):
+                self.flip_ghosts() if w == 'ghosts' else self.flip_names()
 
     CARD_NAMES = ('comment_card', 'next_card', 'tt_next_card')   # the cards that take keys in the game, first first
 
@@ -2125,6 +2140,19 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         ig = getattr(self, 'ingame_app', None)
         if ig is not None:
             ig.flash(_('GHOST CARS ON') if show else _('GHOST CARS OFF'))
+
+    def flip_names(self):
+        """The driver's own key or button on the stage: only the names over the ghost cars hidden, or shown again (issue #221: with
+        several cars around they bounce about in the middle of the view). The switch in SETTINGS, kept."""
+        view = getattr(self, 'ghostcars', None)
+        if view is not None and (view._watching() or view._roaming()):
+            return
+        cfg = ghostui.config(self.s)
+        cfg['names'] = not cfg.get('names', True)
+        settings.save(self.s)
+        ig = getattr(self, 'ingame_app', None)
+        if ig is not None:
+            ig.flash(_("DRIVERS' NAMES ON") if cfg['names'] else _("DRIVERS' NAMES OFF"))
 
     def want_game_mod(self):
         """The game mod wanted: always (IN_GAME: the displays are drawn by the game, and the mod tells the game's mode;
@@ -4278,7 +4306,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             gap = j.gap_ms
             if j.paused:
                 line, lc = _('PAUSED · the run carries on with the clock'), SOFT
-            elif gap is not None:
+            elif gap is not None and self.gap_on():
                 line = _('vs %s  %s%.2f') % (getattr(self, 'ghost_name', '#1'), '+' if gap >= 0 else '−', abs(gap) / 1000)
                 lc = SLOW if gap > 0 else GOOD
             else:

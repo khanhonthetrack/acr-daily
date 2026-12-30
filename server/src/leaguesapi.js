@@ -77,6 +77,7 @@ import { countryName } from './countries.js';
 import { champOf, entryTeamStmts, eventTeamAction, eventTeams, leagueTeamAction, leagueTeamData, seasonChampField, seasonTeamPenalty,
   seasonTeams, tagRows, teamOfEntries } from './leagueteams.js';
 import { noticesStmt, noticeStmt } from './social.js';
+import { badWord } from './wordfilter.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
 import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
@@ -292,6 +293,7 @@ function decisions(res, nStages, entryDecisions = []) {
   }
   // (a DNF taken back, an entry retired, a stage's time set: stewardEntry)
   for (const d of entryDecisions) {
+    if (d.op === 'announce') continue;                  // (a message to the drivers: theirs, not a decision)
     if (d.op === 'cancel' || d.op === 'uncancel') {     // (a stage cancelled for everyone, or counted again: stewardStage)
       out.push({ id: null, kind: d.op, steamId: null, driver: null, stage: d.stage_no != null && d.stage_no < nStages ? d.stage_no + 1 : null,
         ms: 0, reason: d.reason, by: d.by_name || 'a steward', at: d.created });
@@ -1579,6 +1581,41 @@ async function commentsSetting(env, l, b) {
   return json({ comments: b.mode });
 }
 
+/** One message from an event's organizers to its drivers (issue #132): who gets it, as SQL. 'all': the championship's members and whoever
+ *  started; 'waiting': of those, who hasn't started; 'running': started, not finished. */
+const ANNOUNCE = { maxLen: 240, everyMs: 3600000, groups: {
+  all: 'SELECT steam_id FROM league_members WHERE league_id = ?1 UNION SELECT steam_id FROM league_entries WHERE event_id = ?2',
+  waiting: 'SELECT steam_id FROM league_members WHERE league_id = ?1 EXCEPT SELECT steam_id FROM league_entries WHERE event_id = ?2',
+  running: "SELECT steam_id FROM league_entries WHERE ?1 = ?1 AND event_id = ?2 AND status = 'running'" } };
+/** (never the sender, nor somebody who blocks them) */
+const announceTo = (g) => `FROM (${ANNOUNCE.groups[g]}) g JOIN players p ON p.steam_id = g.steam_id AND p.banned = 0 WHERE g.steam_id != ?3
+  AND NOT EXISTS (SELECT 1 FROM blocks b WHERE b.steam_id = g.steam_id AND b.blocked = ?3)`;
+
+/** {} -> {counts, wait}: how many each group is, and when the next may be sent; {to, body} -> {sent}. A notice in each one's inbox, with
+ *  who it is from; one an hour an event, kept in league_decisions (op 'announce', not on the event's page). */
+async function announce(env, ev, l, b, me, now) {
+  const last = await env.DB.prepare("SELECT MAX(created) AS at FROM league_decisions WHERE event_id = ? AND op = 'announce'").bind(ev.id).first();
+  const wait = Math.max(0, ((last && last.at) || 0) + ANNOUNCE.everyMs - now);
+  if (b.to == null) {
+    const n = await env.DB.batch(Object.keys(ANNOUNCE.groups).map((g) => env.DB.prepare(`SELECT COUNT(*) AS n ${announceTo(g)}`).bind(l.id, ev.id, me.steam_id)));
+    return json({ counts: Object.fromEntries(Object.keys(ANNOUNCE.groups).map((g, i) => [g, n[i].results[0].n])), wait, maxLen: ANNOUNCE.maxLen });
+  }
+  if (!Object.hasOwn(ANNOUNCE.groups, b.to)) return err('pick who it is for');
+  const body = text(b.body, ANNOUNCE.maxLen + 1);
+  if (!body) return err('write something');
+  if (body.length > ANNOUNCE.maxLen) return err(`${ANNOUNCE.maxLen} characters at most`);
+  if (badWord(body)) return err('please keep it clean');
+  if (wait) return err(`one message an hour for an event: again in ${Math.ceil(wait / 60000)} min`, 429);
+  const words = text(`${me.name} · ${ev.name}: ${body}`, 400);
+  const [sent] = await env.DB.batch([
+    env.DB.prepare(`INSERT INTO messages (to_id, from_id, kind, body, ref, created) SELECT g.steam_id, NULL, 'event', ?4, ?5, ?6 ${announceTo(b.to)}`)
+      .bind(l.id, ev.id, me.steam_id, words, `event:${ev.id}`, now),
+    env.DB.prepare("INSERT INTO league_decisions (event_id, steam_id, op, reason, by, created) VALUES (?, '', 'announce', ?, ?, ?)")
+      .bind(ev.id, `${b.to}: ${body}`, me.steam_id, now),
+  ]);
+  return json({ sent: sent.meta.changes });
+}
+
 async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn = fetch) {
   const staff = isStaff(role);
   const b = await readBody(req) || {};
@@ -1601,14 +1638,15 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     return json(body, status);
   }
   // a head-to-head's or a cup's match: no stewards (its maker is one of its drivers); only its two drivers drive it
-  if (!STEWARDED.has(l.kind) && ['edit', 'delete', 'penalty', 'dsq', 'steward'].includes(action)) return err('a match has no stewards', 403);
+  if (!STEWARDED.has(l.kind) && ['edit', 'delete', 'penalty', 'dsq', 'steward', 'announce'].includes(action)) return err('a match has no stewards', 403);
   if (ev.only_ids && !JSON.parse(ev.only_ids).includes(me.steam_id)) {
     if (TEAM_KINDS.includes(l.kind)) return err('only the drivers in its teams\' lineups drive this match', 403);
     return err('this match is for its two drivers', 403);
   }
   const ta = await eventTeamAction(env, ev, l, me, action, b, now, { json, err, staff });   // its teams (src/leagueteams.js)
   if (ta) return ta;
-  if (['edit', 'delete', 'penalty', 'dsq', 'steward'].includes(action) && !staff) return err('only the league\'s owner and admins can do that', 403);
+  if (['edit', 'delete', 'penalty', 'dsq', 'steward', 'announce'].includes(action) && !staff) return err('only the league\'s owner and admins can do that', 403);
+  if (action === 'announce') return announce(env, ev, l, b, me, now);
   if (action === 'steward') return stewardEntry(env, ev, b, me, nStages, now);
   if (action === 'delete') {
     await dropEventFiles(env, { eventId: ev.id });

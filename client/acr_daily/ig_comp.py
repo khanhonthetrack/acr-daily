@@ -562,10 +562,11 @@ def standings(ig, ev):
 # ---------------------------------------------------------------------- RALLIES
 RALLY_SORTS = (('default', 'USUAL'), ('ends', 'ENDS SOON'), ('drivers', 'DRIVERS'), ('short', 'SHORTEST'),
                ('long', 'LONGEST'))
-RALLY_ACCESS = (('all', 'ALL'), ('public', 'PUBLIC'), ('private', 'PRIVATE'))
+RALLY_ACCESS = (('all', 'ALL'), ('mine', 'MINE'), ('public', 'PUBLIC'), ('private', 'PRIVATE'))
+RALLY_KEPT = ('rsort', 'racc', 'rcar', 'rplace')       # (kept in the settings, 'rallyList': there again at the next start, issue #214)
 # (the labels above go through _() where drawn: these marks let the translations' tool find them)
 _LABELS = (N_('USUAL'), N_('ENDS SOON'), N_('DRIVERS'), N_('SHORTEST'), N_('LONGEST'), N_('ALL'), N_('PUBLIC'),
-           N_('PRIVATE'))
+           N_('PRIVATE'), N_('MINE'))
 
 
 def cars_of(e):
@@ -584,13 +585,45 @@ def places_of(e):
     return list(dict.fromkeys(i18n.data(x).strip() for x in got if x and x.strip()))
 
 
+def is_mine(e):
+    """One I'm entered in, or have started, and not finished (issue #214: the one I'm in the middle of, quick to find)."""
+    entry = e.get('entry') or {}
+    return bool(entry) and (entry.get('status') not in ('finished', 'dnf', 'dsq') or bool(entry.get('superrallyOffer')))
+
+
+def rally_filtered(m):
+    return bool(m.get('rcar') or m.get('rplace') or (m.get('racc') or 'all') != 'all')
+
+
+def keep_list(m):
+    """The list's sort and filters into the settings."""
+    from . import settings
+    s = settings.load()
+    now = {k: m[k] for k in RALLY_KEPT if m.get(k)}
+    if s.get('rallyList') != now:
+        s['rallyList'] = now
+        settings.save(s)
+
+
+def kept_list(m):
+    """... and back, once a run of the app."""
+    if m.get('rkept'):
+        return
+    m['rkept'] = True
+    from . import settings
+    got = settings.load().get('rallyList')
+    for k in RALLY_KEPT if isinstance(got, dict) else ():
+        if isinstance(got.get(k), str) and m.get(k) is None:
+            m[k] = got[k]
+
+
 def sift(evs, m, now):
     """The events as the list's sort and filters have them (the testers, 29 Nov 2026: "as the number of rallies is
     growing ... sorting by time remaining, number of drivers, number of stages; filtering by public or private, car
     category or location"). m: the page's state ('rsort', 'racc', 'rcar', 'rplace')."""
     acc, car, place = m.get('racc') or 'all', m.get('rcar'), m.get('rplace')
     out = [e for e in evs
-           if (acc == 'all' or (acc == 'private') == (e.get('kind') == 'event' and e.get('public') is False))
+           if (acc == 'all' or (is_mine(e) if acc == 'mine' else (acc == 'private') == (e.get('kind') == 'event' and e.get('public') is False)))
            and (not car or car in cars_of(e)) and (not place or place in places_of(e))]
     how = m.get('rsort') or 'default'
     if how == 'ends':                            # (open ones by what's left, then the ones still to open)
@@ -602,56 +635,59 @@ def sift(evs, m, now):
     return out
 
 
+RALLY_DROPS = (('rsort', N_('SORT')), ('racc', N_('SHOW')), ('rcar', N_('CAR')), ('rplace', N_('PLACE')))
+
+
+def rally_lists(cars, places):
+    """Each drop-down's choices: {action: [(value, words)]}, the usual one first."""
+    any_ = [(None, _('ANY'))]
+    return {'rsort': [(k, _(w)) for k, w in RALLY_SORTS], 'racc': [(k, _(w)) for k, w in RALLY_ACCESS],
+            'rcar': any_ + [(c, c) for c in cars], 'rplace': any_ + [(p, p) for p in places]}
+
+
 def rally_tools(m, evs):
-    """SORT, and the filters (ALL / PUBLIC / PRIVATE, a car, a place: each a list to pick from) over the rallies'
-    list, and the open pick list, if any."""
+    """SORT, SHOW (all, mine, public, private), a car, a place: each a list to pick from, over the rallies' list (issue #214:
+    SORT and SHOW were rows of buttons, too wide in French); the open one's list, and what the filters leave out."""
     # (the user, 29 Nov 2026: "a bit messy, maybe put some colours to distinguish; PLACE ANY is a bit tight": in a
     # panel of its own, what's chosen in colour, CAR and PLACE narrower with their value cut to fit)
     blue = COLOUR['league'].lstrip('#')
 
-    def seg(action, items, on, colours):
-        out = []
-        for k, label in items:
-            here = k == on
-            c = colours.get(k, blue)
-            out.append(btn(tab_id(TAB, action, k), _(label), bg=c if here else '-', hov=c if here else PANEL2, foc=FOCUS,
-                           fg=BG if here else FG2, hfg=BG if here else WHITE, sz=14, f='bold', sp=80, p=[11, 5, 11, 5],
-                           r=2, pad=[0 if not out else 4, 0, 0, 0]))
-        return row(*out, va='c')
-
-    def drop(action, label, value, w):
+    def drop(action, label, value, w, usual=None):
         on = value is not None
         # (chosen: the value alone, "PLACE  Monte Carlo" didn't fit; else "PLACE  ANY")
-        return size(btn(tab_id(TAB, action, 'open'), cut(value, 16) if on else '%s  %s' % (label, _('ANY')),
+        return size(btn(tab_id(TAB, action, 'open'), cut(value, 16) if on else '%s  %s' % (label, usual or _('ANY')),
                         bg=blue if on else '-', hov=blue if on else PANEL2, foc=FOCUS, fg=BG if on else SOFT,
                         hfg=BG if on else WHITE, sz=14, f='bold', sp=60, p=[10, 5, 10, 5], r=2,
                         ol=None if on else LINE2, al='f'), w=w, va='c')
     cars = sorted({c for e in evs for c in cars_of(e)})
     places = sorted({p for e in evs for p in places_of(e)})
-    label = lambda s: size(kicker(s, va='c'), w=64, va='c')
-    sort_row = row(label(_('Sort')), seg('rsort', RALLY_SORTS, m.get('rsort') or 'default', {}))
-    filt_row = row(label(_('Show')),
-                   seg('racc', RALLY_ACCESS, m.get('racc') or 'all',
-                       {'all': WHITE, 'public': GOOD, 'private': COLOUR['event'].lstrip('#')}),
-                   sp(fill=1), drop('rcar', _('CAR'), m.get('rcar'), 168), sp(6),
-                   drop('rplace', _('PLACE'), m.get('rplace'), 168), pad=[0, 6, 0, 0])
+    lists = rally_lists(cars, places)
+    said = {}
+    for key, _label in RALLY_DROPS:
+        k = m.get(key)
+        said[key] = next((words for v, words in lists[key][1:] if v == k), None)
+    row1 = row(*[x for i, (key, label) in enumerate(RALLY_DROPS) for x in (sp(6) if i else None, drop(
+        key, _(label), said[key], 164, lists[key][0][1])) if x is not None])
     opened = m.get('ropen')
     lst = None
-    if opened == 'rcar':
-        lst = row(sp(fill=1), pick_list(TAB, 'rcar', [_('ANY')] + cars,
-                                        (cars.index(m['rcar']) + 1) if m.get('rcar') in cars else 0, 330), sp(w=174, h=1))
-    elif opened == 'rplace':
-        lst = row(sp(fill=1), pick_list(TAB, 'rplace', [_('ANY')] + places,
-                                        (places.index(m['rplace']) + 1) if m.get('rplace') in places else 0, 260))
-    if lst is not None:
-        lst['al'], lst['pad'] = 'f', [0, 6, 0, 0]          # (across the panel: the list under its own button)
-    tools = box(col(sort_row, filt_row, lst), bg=PANEL, p=[12, 9, 12, 9], r=2, pad=[0, 8, 0, 0])
+    if opened in lists:
+        i = [key for key, _l in RALLY_DROPS].index(opened)
+        words = [w for _v, w in lists[opened]]
+        lst = row(sp(w=min(i, 2) * 170, h=1) if i else None,
+                  pick_list(TAB, opened, words, words.index(said[opened]) if said[opened] else 0, 330 if opened == 'rcar' else 260))
+        lst['al'], lst['pad'] = 'f', [0, 6, 0, 0]          # (the list under its own button)
+    left = None
+    if rally_filtered(m):                                  # (kept between starts: said, or a rally would seem to be gone)
+        left = row(txt(_('%d of %d rallies') % (len(sift(evs, m, 0)), len(evs)), 15, 'medium', MUTED, va='c'), sp(10),
+                   quiet(tab_id(TAB, 'rclear', ''), _('SHOW ALL')), pad=[0, 6, 0, 0])
+    tools = box(col(row1, lst, left), bg=PANEL, p=[12, 9, 12, 9], r=2, pad=[0, 8, 0, 0])
     return tools, cars, places
 
 
 def rally_part(ig, m):
     a = ig.app
     now = _now()
+    kept_list(m)
     every_ev, n_hidden = unhidden(_events(a, 'league'), m.get('rshowhid'))
     tools, _cars, _places = rally_tools(m, every_ev)
     if n_hidden:
@@ -660,7 +696,7 @@ def rally_part(ig, m):
                                                  (_('HIDE THEM AGAIN') if on else _('SHOW HIDDEN (%d)') % n_hidden)),
                               pad=[0, 6, 0, 0]))
     evs = sift(every_ev, m, now)
-    filtered = bool(m.get('rcar') or m.get('rplace') or (m.get('racc') or 'all') != 'all')
+    filtered = rally_filtered(m)
     champs = [] if filtered else list(a.champ_rows or ())        # (a car, a place, private: rounds and rallies only)
     # (the ones I'm in, over everything: a driver in several couldn't find them among everybody's rallies, #225)
     own = [] if filtered or m['filter'] == 'event' else list(getattr(a, 'my_champs', None) or ())
@@ -1302,23 +1338,25 @@ def click(ig, action, arg):
         m['filter'] = arg or 'all'
     elif action == 'cfilter':
         m['cfilter'] = arg or 'all'
-    elif action == 'rsort':
-        m['rsort'] = arg if arg in dict(RALLY_SORTS) else 'default'
+    elif action == 'rclear':
+        for k in RALLY_KEPT[1:]:
+            m[k] = None
+        m['ropen'] = None
+        keep_list(m)
     elif action == 'rshowhid':
         m['rshowhid'] = not m.get('rshowhid')
     elif action == 'rhide' and arg:
         set_hidden(arg, str(arg) not in hidden_ids())
-    elif action == 'racc':
-        m['racc'] = arg if arg in dict(RALLY_ACCESS) else 'all'
-    elif action in ('rcar', 'rplace'):
+    elif action in RALLY_KEPT:
         if arg == 'open':                        # (its list opened, or closed again)
             m['ropen'] = None if m.get('ropen') == action else action
         elif arg and arg.startswith('p') and arg[1:].isdigit():
             evs = _events(a, 'league')
-            opts = sorted({c for e in evs for c in (cars_of(e) if action == 'rcar' else places_of(e))})
+            opts = rally_lists(sorted({c for e in evs for c in cars_of(e)}), sorted({p for e in evs for p in places_of(e)}))[action]
             i = int(arg[1:])
-            m[action] = opts[i - 1] if 0 < i <= len(opts) else None
+            m[action] = opts[i][0] if 0 < i < len(opts) else None
             m['ropen'] = None
+            keep_list(m)
     elif action == 'pick' and arg:
         kind, _sep, key = arg.partition(':')
         if kind == 'c':

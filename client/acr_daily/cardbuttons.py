@@ -14,7 +14,8 @@ import time
 from . import joys
 from .ingamenav import _XINPUT_STATE
 
-ACTIONS = ('comment', 'close', 'ghosts')   # (ghosts: the ghost cars hidden / shown while driving, GhostButton)
+ACTIONS = ('comment', 'close', 'ghosts', 'names')   # (ghosts: the ghost cars hidden / shown while driving, GhostButton;
+                                                    # names: only the drivers' names over them, issue #221)
 PAD_LOOK_S = 3.0
 CAPTURE_S = 10.0                      # SET waits this long for a press
 XNAMES = {0x1000: 'A', 0x2000: 'B', 0x4000: 'X', 0x8000: 'Y', 0x0100: 'LB', 0x0200: 'RB', 0x0010: 'START',
@@ -136,40 +137,43 @@ class CardButtons:
 
 # ---- the ghost cars hidden and shown while driving (Rob_russo on Discord, 25 Dec 2026: a fast driver's ghost went past on
 # a timed run and off at the next turn; the user: "could be binded in settings and then use")
-def ghost_key(app):
-    """The key that hides / shows them (F1 to F12: the game mod catches it, appui.lua), or None: none until one is picked."""
-    from .nextcard import GAME_KEYS
-    k = (app.s.get('overlay') or {}).get('ghostKey')
-    return k if k in GAME_KEYS and k not in app.ingame_keys().values() else None
+KEYS = {'ghosts': 'ghostKey', 'names': 'nameKey'}       # settings' overlay: each one's key
 
 
-def ghost_keys(app):
-    """The keys free for it: not the cards' own."""
+def ghost_key(app, what='ghosts'):
+    """The key that hides / shows them (F1 to F12: the game mod catches it, appui.lua), or None: none until one is picked. what:
+    'ghosts', or 'names': only the names over them."""
+    k = (app.s.get('overlay') or {}).get(KEYS[what])
+    return k if k in ghost_keys(app, what) else None
+
+
+def ghost_keys(app, what='ghosts'):
+    """The keys free for it: not the cards' own, nor the other one's."""
     from .nextcard import GAME_KEYS
-    taken = set(app.ingame_keys().values())
+    taken = set(app.ingame_keys().values()) | {(app.s.get('overlay') or {}).get(k) for w, k in KEYS.items() if w != what}
     return [k for k in GAME_KEYS if k not in taken]
 
 
-def set_ghost_key(app, key):
+def set_ghost_key(app, key, what='ghosts'):
     """key: one of ghost_keys(), or None for none."""
-    if key is not None and key not in ghost_keys(app):
+    if key is not None and key not in ghost_keys(app, what):
         return
-    app.s.setdefault('overlay', {})['ghostKey'] = key
+    app.s.setdefault('overlay', {})[KEYS[what]] = key
     from . import settings
     settings.save(app.s)
 
 
 class GhostButton:
     """The wheel's / pad's button set for it, looked at while the game is on a stage and in front (the game reads the same
-    controller: a button the game uses too does both)."""
+    controller: a button the game uses too does both). what: 'ghosts', or 'names'."""
 
-    def __init__(self):
-        self.buttons = None
+    def __init__(self, what='ghosts'):
+        self.buttons, self.what = None, what
         self.was = True                      # (held as the stage starts, or just set: not a press)
 
     def tick(self, s, live, capturing=False):
         """live: on a stage, the game in front. -> pressed now?"""
-        b = bound(s).get('ghosts')
+        b = bound(s).get(self.what)
         if not b or not live or capturing:
             self.was = True
             return False

@@ -43,6 +43,26 @@ class Flip(Base):
         with mock.patch.object(ingameapp.time, 'monotonic', return_value=ingameapp.time.monotonic() + ingameapp.FLASH_S):
             self.assertIsNone(a.ingame_app._flash_now())
 
+    def test_the_names_alone(self):
+        """Issue #221: the names over them hidden with a key or a button of their own, the cars stay."""
+        a = driver()
+        a.ingame_app.event('names', '')
+        self.assertFalse(ghostui.config(a.s)['names'])
+        self.assertTrue(a.ghost_cars_on())
+        self.assertEqual(a.ingame_app._flash_now(), "DRIVERS' NAMES OFF")
+        a.flip_names()
+        self.assertTrue(ghostui.config(a.s)['names'])
+
+    def test_each_has_a_key_of_its_own(self):
+        a = driver()
+        free = cardbuttons.ghost_keys(a)
+        cardbuttons.set_ghost_key(a, free[0])
+        self.assertNotIn(free[0], cardbuttons.ghost_keys(a, 'names'))
+        cardbuttons.set_ghost_key(a, free[0], 'names')
+        self.assertIsNone(cardbuttons.ghost_key(a, 'names'), 'taken')
+        cardbuttons.set_ghost_key(a, free[1], 'names')
+        self.assertEqual((a.ingame_app._ghost_key(), a.ingame_app._ghost_key('names')), (free[0], free[1]))
+
     def test_off_in_settings_a_press_puts_them_on(self):
         a = driver(on=False)
         a.flip_ghosts()
@@ -115,7 +135,7 @@ class Key(Base):
         with open(APPUI, encoding='utf-8') as f:
             s = f.read()
         self.assertIn('state.data.ghostKey', s)
-        self.assertIn('tell("ghosts")', s)
+        self.assertIn('tell(fkey == state.data.ghostKey and "ghosts" or "names")', s)
         self.assertIn('state.data.flash', s)
 
     def test_picked_in_settings(self):

@@ -478,6 +478,9 @@ class InGameApp:
         if what == 'ghosts':                         # (their key pressed on the stage: cardbuttons.ghost_key)
             self.app.flip_ghosts()
             return
+        if what == 'names':
+            self.app.flip_names()
+            return
         if what == 'open':
             self.shown = True
             self.ask_open = False
@@ -1064,13 +1067,13 @@ class InGameApp:
                 'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None,
                 'gone': gone_words(),
                 # (the ghost cars' key, told back as "ghosts"; what to say over the stage for a moment)
-                'ghostKey': self._ghost_key(), 'flash': self._flash_now(),
+                'ghostKey': self._ghost_key(), 'nameKey': self._ghost_key('names'), 'flash': self._flash_now(),
                 'flashLow': bool(getattr(self, '_flash_low', False) and self._flash_now())}
 
-    def _ghost_key(self):
+    def _ghost_key(self, what='ghosts'):
         try:
             from . import cardbuttons
-            return cardbuttons.ghost_key(self.app)
+            return cardbuttons.ghost_key(self.app, what)
         except Exception:
             return None
 

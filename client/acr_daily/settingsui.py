@@ -160,6 +160,8 @@ class SettingsUI:
                                              lambda: self.toggle_overlay(not o.get('visible', True))))
         self._set_row(p, _('Show split times'), _('Where you stand at each split, for a few seconds under the timer. Your '
                       'finish always shows.'), lambda r: self._switch(r, self.split_window_on, lambda: self.toggle_split_window()))
+        self._set_row(p, _('Show your gap'), _('While you drive: how far you are from the leader, under the timer. Off: only LIVE and how much of the stage is done.'),
+                      lambda r: self._switch(r, self.gap_on, lambda: self.toggle_gap()))
         self._set_row(p, _('Size'), _("How big ACR Daily's displays are in the game."), self._size_buttons)
         self._set_row(p, _('Only on a stage'), _("ACR Daily's displays show only while a daily's, an event's or a time trial "
                       'stage is loaded in the game.'),
