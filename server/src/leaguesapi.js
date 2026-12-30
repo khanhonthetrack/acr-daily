@@ -876,7 +876,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const ids = rows.map((r) => r.event_id);
     if (!ids.length) return json({ now, drivers: [] });
     const { results: evs } = await env.DB.prepare(`SELECT e.*, l.kind AS league_kind, l.public AS league_public, l.owner AS league_owner,
-        l.name AS league_name, (SELECT role FROM league_members m WHERE m.league_id = l.id AND m.steam_id = ?2) AS my_role,
+        l.name AS league_name, l.unlisted AS league_unlisted, (SELECT role FROM league_members m WHERE m.league_id = l.id AND m.steam_id = ?2) AS my_role,
         c.public AS cu_public, c.owner AS cu_owner
       FROM league_events e JOIN leagues l ON l.id = e.league_id LEFT JOIN custom_events c ON l.id = 'cust' || c.id
       WHERE e.id IN (SELECT value FROM json_each(?1))`)
@@ -884,7 +884,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const hid = evs.filter((ev) => activeHide(ev, ev.league_kind, now)).map((ev) => ev.id);
     const who = me && hid.length ? await viewerOf(env, me.steam_id, hid) : { knows: new Set(), staff: new Set() };
     const routes = await routesRows(env);
-    const seen = new Map();
+    const seen = new Map(), kept = new Map();
     for (const ev of evs) {
       const role = me && me.steam_id === ev.league_owner ? 'owner' : ev.my_role || null;
       if (!canSee({ public: ev.league_public, kind: ev.league_kind }, role)) continue;          // (a private rally)
@@ -893,12 +893,14 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       if (ev.cu_public === 0 && !(me && (me.steam_id === ev.cu_owner || JSON.parse(ev.only_ids || '[]').includes(me.steam_id)))) continue;
       const h = activeHide(ev, ev.league_kind, now);
       const v = viewHide(h, { knows: who.knows.has(ev.id), staff: who.staff.has(ev.id) });
-      if (v && v.stages) continue;                       // (its stages kept from this driver: nobody on it shown)
+      // (its stages kept from this driver: nobody on it shown, only that somebody is. Without a word WATCH looked broken: #240)
+      if (v && v.stages) { if (!ev.league_unlisted || role) kept.set(ev.id, { eventId: ev.id, kind: ev.league_kind, event: ev.name, league: ev.league_name, drivers: 0 }); continue; }
       seen.set(ev.id, { ev, v, out: maskEvent(eventOut(ev, routes, now), h, v) });
     }
     const drivers = [];
-    for (const d of await eventLive(env, [...seen.keys()], now)) {
-      const s = seen.get(d.eventId);
+    for (const d of await eventLive(env, [...seen.keys(), ...kept.keys()], now)) {
+      const s = seen.get(d.eventId), k = kept.get(d.eventId);
+      if (k && d.state === 'live' && !(me && d.steamId === me.steam_id)) k.drivers++;
       if (!s || d.state !== 'live') continue;
       // (event_live keeps the stage from 0; WATCH's list has it from 1, as SSn: SS2's drivers were listed, and
       // watched, as SS1's and on SS1's set-up until 25 Nov 2026)
@@ -909,7 +911,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         steamId: d.steamId, name: d.name, country: d.country, look: d.look, progress: d.progress,
         totalMs: s.v && s.v.results ? null : d.totalMs });
     }
-    return json({ now, drivers });
+    return json({ now, drivers, hidden: [...kept.values()].filter((k) => k.drivers) });
   }
 
   m = path.match(/^\/api\/events\/(\d+)(?:\/([a-z]+))?$/);

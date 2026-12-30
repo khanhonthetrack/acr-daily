@@ -4347,5 +4347,9 @@
  "Waiting for Steam to start the game. If Steam shows a question or an update, answer it there.": "正在等待 Steam 启动游戏。如果 Steam 显示问题或更新，请在那里处理。",
  "%d hidden": ["已隐藏 %d 个"],
  "Hidden by me": "我隐藏的",
- "Show again": "重新显示"
+ "Show again": "重新显示",
+ "%(event)s hides its stages until it ends, so its drivers can't be watched yet. On a stage now: %(n)d.": "%(event)s 在结束前隐藏赛段，因此暂时无法观看其车手。当前在赛段上的人数：%(n)d。",
+ "Assetto Corsa Rally is on this PC twice: the game that runs now is in %(run)s, and ACR DAILY's game mod is in %(mod)s. Start the other one, or remove the copy you don't use.": "这台电脑上有两份 Assetto Corsa Rally：正在运行的游戏在 %(run)s，而 ACR DAILY 的游戏模组在 %(mod)s。请启动另一份，或删除你不用的那份。",
+ "Files of ACR DAILY's game mod are gone from the game's folder, maybe taken away by an antivirus. Allow them there, close the game and start it again.": "ACR DAILY 游戏模组的文件从游戏文件夹中消失了，可能被杀毒软件删除。请在杀毒软件中允许它们，关闭游戏后重新启动。",
+ "ACR DAILY's game mod isn't running in the game. Close Assetto Corsa Rally and start it again with PLAY. If that doesn't help: LEGACY MENU › SETTINGS › Send diagnostics.": "ACR DAILY 的游戏模组没有在游戏中运行。请关闭 Assetto Corsa Rally，然后用 开始游戏 重新启动。如果仍无效：旧版菜单 › 设置 › 发送诊断信息。"
 }

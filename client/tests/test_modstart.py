@@ -52,6 +52,33 @@ class ModStart(unittest.TestCase):
         self.watch.say.assert_called_once()
         self.watch.restart.assert_not_called()
 
+    def test_never_loaded_is_said_with_why(self):
+        # (issue #237: no ACR DAILY tile on MULTIPLAYER, and no word of why)
+        from acr_daily import modinstall, waiting
+        t = time.time()
+        self.watch.app._pulse.return_value.alive.return_value = False
+        with mock.patch.object(waiting, 'note') as note:
+            self.tick(t, t + 60)
+            self.assertEqual(self.watch.words, '', 'too early')
+            self.log(GOOD_LOG, t - 3600)                    # (the last game's)
+            self.tick(t, t + 100)
+            self.assertIn('antivirus', self.watch.words)
+            self.tick(t, t + 115)
+            note.assert_called_once()
+            self.watch.app._pulse.return_value.alive.return_value = True
+            self.tick(t, t + 130)
+            self.assertEqual(self.watch.words, '', 'heard of after all')
+            self.watch.app._pulse.return_value.alive.return_value = False
+            self.log(GOOD_LOG, t + 8)
+            self.tick(t, t + 145)
+            self.assertEqual(self.watch.words, '', 'its log begun with this game: loaded')
+        self.assertIn('twice', modstart.why_missing('C:\\a\\Game', 'D:\\b\\Game'))
+        self.assertNotIn('twice', modstart.why_missing('C:\\a\\Game', 'c:\\A\\game\\'))
+        with mock.patch.object(modinstall, 'state', return_value='clash'):
+            self.assertIn('dwmapi.dll', modstart.why_missing(self.game, self.game))
+        with mock.patch.object(modinstall, 'state', return_value='theirs'):
+            self.assertIn('Send diagnostics', modstart.why_missing(self.game, self.game))
+
     def test_a_good_start_or_an_older_log_is_nothing(self):
         t = time.time()
         self.log(GOOD_LOG, t + 8)

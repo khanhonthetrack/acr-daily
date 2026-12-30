@@ -35,6 +35,7 @@ def refresh(ig):
             r = a.api.events_live() or {}
             me = str(a.s.get('steamId') or '')
             m['events'] = [x for x in r.get('drivers') or [] if str(x.get('steamId') or '') != me]
+            m['hidden'] = [x for x in r.get('hidden') or [] if isinstance(x, dict) and x.get('drivers')]
             m['events_at'] = time.monotonic()
             m.pop('error', None)
         except Exception as e:
@@ -133,10 +134,16 @@ def page(ig):
                    pad=[0, 8, 0, 18]))
     if not a.s.get('token'):
         return col(head, empty(_('Not signed in. Sign in from the ACR Daily launcher.')), al='l')
+    # (rallies whose stages are hidden from this driver: said, or the list looks as if nobody drove; issue #240, 30 Dec 2026)
+    kept = [txt(_('%(event)s hides its stages until it ends, so its drivers can\'t be watched yet. On a stage now: %(n)d.') % {
+                'event': x.get('event') or x.get('league') or _('EVENT'), 'n': int(x['drivers'])}, 18, 'medium', FG2, wrap=True, pad=[0, 14, 0, 0])
+            for x in m.get('hidden') or ()]
+    if not rows and kept:
+        return col(head, *kept)
     if not rows:
         words = _('Nobody is on a stage right now.') if m.get('events_at') or m.get('error') else _('Looking…')
         return col(head, empty(words), al='l')
-    return col(head, *[_line(r, k) for k, r in enumerate(rows)])
+    return col(head, *[_line(r, k) for k, r in enumerate(rows)], *kept)
 
 
 def click(ig, action, arg):

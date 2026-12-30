@@ -57,7 +57,14 @@ test('WATCH\'s list: who is on a stage now, only where the asker may look', asyn
     VALUES (?, ?, 1, 5, 6, 0.4, 90000, 'live', ?)`).run(id, BEN, NOW - 2000);   // (SS2: event_live counts from 0, the list from 1)
   const hidden = world();
   live(hidden.db, hidden.id);
-  assert.deepEqual((await call(hidden.env, '/api/events/live', CID)).body.drivers, [], 'its stages kept from Cid');
+  const kept = (await call(hidden.env, '/api/events/live', CID)).body;
+  assert.deepEqual(kept.drivers, [], 'its stages kept from Cid');
+  assert.deepEqual(kept.hidden.map((k) => [Object.keys(k).sort().join(), k.eventId, k.drivers]), [['drivers,event,eventId,kind,league', hidden.id, 1]],
+    'but that somebody is on one, or WATCH looks broken (#240); not who, nor which stage');
+  assert.deepEqual((await call(hidden.env, '/api/events/live', BEN)).body.hidden, [], 'Ben himself: nobody else is');
+  assert.deepEqual((await call(hidden.env, '/api/events/live', ANN)).body.hidden, []);
+  hidden.db.prepare('UPDATE leagues SET unlisted = 1').run();
+  assert.deepEqual((await call(hidden.env, '/api/events/live', CID)).body.hidden, [], 'a hidden rally: not even its name');
   const own = (await call(hidden.env, '/api/events/live', ANN)).body.drivers;          // (the league's owner sees them)
   assert.deepEqual(own.map((d) => [d.name, d.stageNo, d.stage.track, d.stage.weather, d.totalMs, d.kind]),
     [['Ben', 2, 'Wales Sweet Lamb', 'LightRain', 90000, 'league']]);   // (staff: times too)

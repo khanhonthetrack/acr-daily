@@ -424,6 +424,7 @@ class Launcher:
         if not (proton.SESSION is not None and proton.SESSION.leaving):     # (Linux: PLAY's words until it closes)
             self.state.configure(text=busy or (_('Sign in to use ACR DAILY in the game.') if not signed else
                                                LINUX_HINT if proton.is_wine() and not running else
+                                               running and getattr(getattr(a, 'mod_start', None), 'words', '') or
                                                _('In the game: MULTIPLAYER, then the ACR DAILY tile.')))
         info = getattr(a, 'update_info', None)
         self._offer((info.get('version') or '?') if info and not busy else None)

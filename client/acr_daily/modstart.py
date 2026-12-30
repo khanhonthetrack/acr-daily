@@ -4,6 +4,10 @@ Post-initialization: Was unable to find 'Engine.Default__GameModeBase'..." about
 (14 Dec 2026, in the game: the first start right after Créquy and JAnVi's demo went in, ~10 GB of new packages read
 cold; the next start was fine.)
 
+Or it was never loaded: its files taken away (an antivirus), another mod's dwmapi.dll in its place, or the game run from another
+folder than the one it was put into (two installations). Then no tile is on MULTIPLAYER and nothing said why (issue #237, 30 Dec
+2026): missing(), said on the launcher's own window for as long as it is so.
+
 Watch.tick(), from the app's in-game tick: once a game has run CHECK_AFTER_S, its UE4SS.log is looked at once. A game
 the app started itself shortly before (an install, a set-up, PLAY: saveslot.LAUNCHED_AT) is started again, once; any
 other is said, so the player starts it again."""
@@ -21,6 +25,8 @@ CHECK_UNTIL_S = 300         # ...and no later: an older game's start isn't looke
 OURS_WITHIN_S = 90          # the app started it this shortly before its process began: started again by itself
 AGAIN_GAP_S = 600           # at most one start again this often (never a loop)
 TAIL = 128 * 1024
+MISSING_S = 90              # the game up this long, its UE4SS.log not begun and nothing heard of the mod: it isn't there
+LOOK_S = 10
 
 
 def log_path(game):
@@ -42,12 +48,32 @@ def failed(game, started_at):
     return FATAL in tail and STARTED not in tail
 
 
+def why_missing(game, running=None):
+    """What the player can do about a game mod that isn't in the running game: words. running: the folder that game runs from."""
+    from . import modinstall
+    same = lambda p: os.path.normcase(os.path.normpath(p))                  # noqa: E731
+    if game and running and same(game) != same(running):
+        return _('Assetto Corsa Rally is on this PC twice: the game that runs now is in %(run)s, and ACR DAILY\'s game mod is in '
+                 '%(mod)s. Start the other one, or remove the copy you don\'t use.') % {'run': running, 'mod': game}
+    if game and modinstall.state(game) == 'clash':
+        return modinstall.NOTES['clash']
+    win64 = os.path.join(game or '', 'acr', 'Binaries', 'Win64')
+    need = [*modinstall.UE4SS_FILES.values(), 'ue4ss/Mods/%s/Scripts/main.lua' % modinstall.MOD]
+    if game and modinstall.state(game) != 'theirs' and not all(os.path.isfile(os.path.join(win64, n)) for n in need):
+        return _('Files of ACR DAILY\'s game mod are gone from the game\'s folder, maybe taken away by an antivirus. Allow them there, '
+                 'close the game and start it again.')
+    return _('ACR DAILY\'s game mod isn\'t running in the game. Close Assetto Corsa Rally and start it again with PLAY. If that '
+             'doesn\'t help: LEGACY MENU › SETTINGS › Send diagnostics.')
+
+
 class Watch:
     def __init__(self, app, game_dir=None):
         self.app = app
         self.game_dir = game_dir
         self.seen = None                             # the game start already looked at
         self.again_at = -1e9                         # when the app last started it again for this
+        self.words = ''                              # the mod isn't in the running game: why (launcher.py shows it)
+        self._looked = -1e9
 
     def _game(self):
         if self.game_dir:
@@ -55,10 +81,33 @@ class Watch:
         from .modinstall import game_dir
         return game_dir(running=True) or game_dir(running=False)
 
+    def missing(self, started, now):
+        """Looked at every LOOK_S: the mod never loaded in this game (words), or nothing wrong ('')."""
+        if not started:
+            self.words = ''
+            return
+        if now - self._looked < LOOK_S and now >= self._looked:
+            return
+        self._looked = now
+        if now - started < MISSING_S or self.app._pulse().alive():
+            self.words = ''
+            return
+        try:
+            begun = os.stat(log_path(self._game())).st_mtime >= started - 2
+        except OSError:
+            begun = False
+        if begun:
+            self.words = ''
+        elif not self.words:
+            from . import modinstall, waiting
+            self.words = why_missing(self.game_dir or modinstall.game_dir(running=False), self.game_dir or modinstall._running_game_dir())
+            waiting.note('the game mod is not in the running game: %s' % self.words)
+
     def tick(self, now=None):
         """-> 'again' (started again), 'said' (the player told), or None."""
         now = time.time() if now is None else now
         started = saveslot.game_started_at()
+        self.missing(started, now)
         if not started or self.seen == started:
             return None
         age = now - started
