@@ -18,7 +18,8 @@ from . import settings
 
 TOOK = 'setup-times.json'
 # (seconds, before this PC's own are known)
-GUESS = {'close': 15, 'setup': 8, 'start': 25, 'back': 45, 'install': 60, 'copy': 30, 'list': 90, 'tables': 40, 'cars': 40, 'calendars': 30, 'tool': 30}
+GUESS = {'close': 15, 'setup': 8, 'start': 25, 'back': 45, 'install': 60, 'copy': 30, 'list': 90, 'tables': 40, 'cars': 40, 'calendars': 30, 'tool': 30,
+         'gamesave': 3}                              # (the game's save written after a stage: app._save_steps)
 _lock = threading.RLock()
 _jobs = []                                           # the ones going on, the last started last
 _took = None
