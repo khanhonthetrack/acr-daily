@@ -1250,6 +1250,9 @@ class OfficialResult(unittest.TestCase):
     def write(self, entries):
         with open(self.save, 'wb') as f:
             f.write(b'junk' + self.t.results_list('DefaultRally', entries))
+        # (its time a little ago, and later than the last one's: test_leagues.saving)
+        self.saved_at = max(getattr(self, 'saved_at', 0) + 10 ** 7, time.time_ns() - 5 * 10 ** 9)
+        os.utime(self.save, ns=(self.saved_at, self.saved_at))
 
     def finish(self, clock_ms=203284):
         known = self.a._game_results()
