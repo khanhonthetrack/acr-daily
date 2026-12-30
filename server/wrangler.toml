@@ -65,7 +65,8 @@ LATEST_VERSION = "0.2.39"
 # can lose the wheel's buttons between stages (#223).
 # 0.2.38 from the 2026-12-31 dailies (the user, 30 Dec 2026: "make 0.2.38 mandatory from tomorrow"): in 0.2.37 a look at the game's replay
 # during a stage ends the run as restarted (#226).
-MIN_APP_VERSION = "0.2.38"
+# 0.2.39 from the same 2026-12-31 dailies (the user, 30 Dec 2026: "i want 0.2.39 as required"), in place of 0.2.38's rule.
+MIN_APP_VERSION = "0.2.39"
 MIN_APP_FROM = "2026-12-31"
 # The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
 # lift today's. Raising the minimum: the two above move down here.
