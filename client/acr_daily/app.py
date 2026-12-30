@@ -5169,10 +5169,41 @@ def record_crashes():
         pass
 
 
+HANG_S = 20              # the window standing still this long: what every thread was at goes into crash.txt
+HANG_TICK_MS = 4000
+HANGS_MAX = 5            # ... this often in one run of the app at most
+
+
+def watch_hang(root, clock=time.monotonic):
+    """A window that stands still (Windows ends such an app: "Application Hang", issue #209, report #832, 30 Dec 2026) leaves no word
+    of what it was at. A clock outside Python, wound again by each tick of the window: when it runs out, every thread's stack is
+    written to crash.txt, and once the window goes on again, for how long it stood."""
+    import faulthandler
+    state = {'at': None, 'n': 0}
+
+    def tick():
+        now = clock()
+        try:
+            faulthandler.cancel_dump_traceback_later()
+            if state['at'] is not None and now - state['at'] > HANG_S:
+                state['n'] += 1
+                _crash_file.write('== the window stood still for %d s, until %s\n' % (now - state['at'], time.strftime('%Y-%m-%d %H:%M:%S')))
+                _crash_file.flush()
+            state['at'] = now
+            if state['n'] < HANGS_MAX:
+                faulthandler.dump_traceback_later(HANG_S, file=_crash_file)
+        except Exception:                                # (no file for it: nothing to watch with)
+            return
+        root.after(HANG_TICK_MS, tick)
+    tick()
+
+
 def record_closed():
     """crash.txt told that the app was closed (quit, an update, a restart): a start without this line after it is an app
     that went away by itself (gamelog.crash_text)."""
     try:
+        import faulthandler
+        faulthandler.cancel_dump_traceback_later()       # (watch_hang: closing takes its time)
         _crash_file.write('== closed %s (pid %d)\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), os.getpid()))
         _crash_file.flush()
     except Exception:
@@ -5247,6 +5278,7 @@ def main():
         app.root.after(300, app.to_front)
     # what's new in this version, once (whatsnew.py): after the window is up
     app.root.after(1500, lambda: whatsnew.check(app, __version__, '--updated' in sys.argv))
+    watch_hang(app.root)
     app.root.mainloop()
     record_closed()
 

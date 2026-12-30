@@ -80,5 +80,34 @@ class AppGone(unittest.TestCase):
         self.assertIsNone(self.gone())                       # long ago
 
 
+class WindowStoodStill(unittest.TestCase):
+    """What the app was at when its window stood still (issue #209, report #832)."""
+
+    def test_written_with_its_stack_and_how_long(self):
+        import faulthandler
+        now, later = [100.0], []
+        root = mock.Mock()
+        root.after = lambda _ms, f: later.append(f)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'crash.txt')
+            with open(p, 'w', encoding='utf-8') as f, mock.patch.object(app_mod, '_crash_file', f), \
+                    mock.patch.object(app_mod, 'HANG_S', 0.2):
+                app_mod.watch_hang(root, lambda: now[0])
+                time.sleep(0.6)                              # (the window doesn't tick)
+                now[0] += 31
+                later.pop()()
+                faulthandler.cancel_dump_traceback_later()
+                now[0] += 0.1
+                later.pop()()                                # (in time: nothing more)
+                app_mod.record_closed()
+                time.sleep(0.4)
+            with open(p, encoding='utf-8') as f:
+                text = f.read()
+        self.assertEqual(text.count('Timeout ('), 1, text)
+        self.assertIn('test_written_with_its_stack_and_how_long', text)
+        self.assertIn('== the window stood still for 31 s', text)
+        self.assertLess(text.index('stood still'), text.index('== closed'))
+
+
 if __name__ == '__main__':
     unittest.main()

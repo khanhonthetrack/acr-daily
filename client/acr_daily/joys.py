@@ -190,12 +190,20 @@ def _note(text):
         pass
 
 
-class Joys:
-    """The app's side. Every look is cheap and never waits; {} while nothing is known (not started yet, gone, hung)."""
+def _aside(job):
+    threading.Thread(target=job, daemon=True, name='joys').start()
 
-    def __init__(self, spawn=_spawn, clock=time.monotonic):
-        self._spawn, self._clock = spawn, clock
-        self._lock = threading.Lock()                                    # (the app's Tk thread and the judge's)
+
+class Joys:
+    """The app's side. Every look is cheap and never waits; {} while nothing is known (not started yet, gone, hung). The process
+    is started and ended on a thread of its own (aside): Windows can take its time over a new program (an antivirus reading it, a
+    PC busy with VR), and the look that started it was the window's, with the others waiting for the lock: the window stood still
+    after a stage and Windows ended the app (issue #209, report #832, 30 Dec 2026)."""
+
+    def __init__(self, spawn=_spawn, clock=time.monotonic, aside=_aside):
+        self._spawn, self._clock, self._aside = spawn, clock, aside
+        self._lock = threading.RLock()                                   # (the app's Tk thread and the judge's)
+        self._starting = False
         self._mem = self._proc = None
         self._looks = self._rescans = 0
         self._last = None                                                # (what was read last from this process)
@@ -218,35 +226,49 @@ class Joys:
             hung = code is None and now - self._still > HUNG_S
             if code is None and not hung:
                 return self._mem
-            if hung:
-                try:
-                    self._proc.kill()
-                except OSError:
-                    pass
-            self._proc = None
+            proc, self._proc = self._proc, None
             if self._gone < len(AGAIN_S):
                 self._again_at = now + AGAIN_S[self._gone]
             else:
                 self._over = True
             self._gone += 1
-            _note('controllers: their process %s%s' % (
+            said = 'controllers: their process %s%s' % (
                 'hung in a driver, ended' if hung else 'went by itself (0x%08X)' % (code & 0xFFFFFFFF),
-                ': not started again' if self._over else ''))
-        if self._over or now < self._again_at:
+                ': not started again' if self._over else '')
+
+            def end():
+                if hung:
+                    try:
+                        proc.kill()
+                    except OSError:
+                        pass
+                _note(said)
+            self._aside(end)
+        if self._over or self._starting or now < self._again_at:
             return None
+        self._starting = True
+        self._aside(self._begin)
+        return self._mem if self._proc is not None else None
+
+    def _begin(self):
+        """A new process, with the lock only once it is there."""
+        mem = proc = None
         try:
             name = 'Local\\acrdaily-joys-%d-%s' % (os.getpid(), os.urandom(4).hex())
             mem = mmap.mmap(-1, SIZE, tagname=name)
             mem[:HEAD.size] = HEAD.pack(MAGIC, 0, 0, 0, 0, 0, 0)
-            self._proc = self._spawn(name)
+            proc = self._spawn(name)
         except (OSError, ValueError, TypeError, AttributeError) as e:    # (TypeError: no tagname, not Windows)
-            self._over = True
             _note('controllers: not read: %r' % (e,))
-            return None
-        self._mem, self._beat, self._beat_at, self._last = mem, None, now, None
-        self._still = self._looked_at = now
-        self._looks = self._rescans = 0
-        return mem
+        with self._lock:
+            self._starting = False
+            if proc is None:
+                self._over = True
+                return
+            now = self._clock()
+            self._mem, self._proc, self._beat, self._beat_at, self._last = mem, proc, None, now, None
+            self._still = self._looked_at = now
+            self._looks = self._rescans = 0
 
     def _look(self):
         """-> [(there, vid, pid, axes, buttons, hat)] by jid, or None."""

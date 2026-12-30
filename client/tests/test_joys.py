@@ -108,7 +108,7 @@ class Side(unittest.TestCase):
         def spawn(name):
             self.procs.append(Popen())
             return self.procs[-1]
-        self.j = joys.Joys(spawn, lambda: self.t)
+        self.j = joys.Joys(spawn, lambda: self.t, lambda job: job())
 
     def beat(self, slot=None, writes=2):
         m = self.mems[-1]
@@ -176,9 +176,36 @@ class Side(unittest.TestCase):
         self.assertTrue(self.j.states())
 
     def test_it_cant_be_started(self):
-        j = joys.Joys(mock.Mock(side_effect=OSError('no')), lambda: self.t)
+        j = joys.Joys(mock.Mock(side_effect=OSError('no')), lambda: self.t, lambda job: job())
         self.assertEqual((j.states(), j.states()), ({}, {}))
         j.rescan()
+
+
+class SlowStart(unittest.TestCase):
+    def test_a_look_never_waits_for_the_process_to_start(self):
+        # (issue #209, report #832: started again by the window's own look, and the window stood still)
+        import threading
+        go, started = threading.Event(), []
+
+        def spawn(_name):
+            started.append(1)
+            go.wait(10)
+            return Popen()
+        self.addCleanup(go.set)
+        real = mmap.mmap
+        with mock.patch.object(joys.mmap, 'mmap', lambda _f, size, tagname=None: real(-1, size)):
+            j = joys.Joys(spawn)
+            t = time.monotonic()
+            for _i in range(50):
+                self.assertEqual(j.states(), {})
+                j.rescan()
+            self.assertLess(time.monotonic() - t, 1.0)
+            go.set()
+            end = time.monotonic() + 5
+            while j._proc is None and time.monotonic() < end:
+                time.sleep(0.01)
+        self.assertIsNotNone(j._proc)
+        self.assertEqual(len(started), 1, 'one start, however many look')
 
 
 class OnlyHere(unittest.TestCase):
@@ -194,7 +221,7 @@ class OnlyHere(unittest.TestCase):
 class Real(unittest.TestCase):
     def test_the_real_process_beats_and_ends_with_the_app(self):
         code = ("import sys, time; sys.path.insert(0, %r)\nfrom acr_daily import joys\nj = joys.shared(); t = time.time()\n"
-                "while time.time() - t < 15:\n    j.states()\n    if joys._get(j._mem, joys.AT_SCANS) and joys._get(j._mem, joys.AT_WRITES): break\n"
+                "while time.time() - t < 15:\n    j.states()\n    if j._mem and joys._get(j._mem, joys.AT_SCANS) and joys._get(j._mem, joys.AT_WRITES): break\n"
                 "    time.sleep(0.05)\nprint(j._proc.pid, joys._get(j._mem, joys.AT_SCANS), joys._get(j._mem, joys.AT_BEAT) > 0, flush=True)\n"
                 % os.path.join(HERE, '..'))
         r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, timeout=40)
