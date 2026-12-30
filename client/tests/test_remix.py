@@ -1,5 +1,7 @@
 """remix.py: a stage ACR Remixer made (a licence test's): its route in the game's coordinates, the
 stages events had made taken off the PC, the stage's calendar, the judge's start line."""
+import hashlib
+import io
 import json
 import os
 import shutil
@@ -72,6 +74,40 @@ class Remix(Base):
         self.assertIn(remix.INSTALLER, remix.known().split(','))
         with self.assertRaises(remix.RemixError):
             remix.fetch('0.4.5-acrd.11')
+
+
+class Antivirus(Base):
+    """An antivirus takes the builder away (Bitdefender, issue #231): said, with its place, not a general failure."""
+
+    def test_gone_as_soon_as_it_is_there(self):
+        data = b'MZ builder'
+        v = {'url': 'https://x/y', 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        for gone in (False, True):
+            real = os.replace
+
+            def replace(a, b):
+                real(a, b)
+                if gone:
+                    os.remove(b)
+            with mock.patch.dict(remix.VERSIONS, {'9.9': v}), mock.patch.object(remix, 'backend', return_value=None), \
+                    mock.patch('acr_daily.dlfolder.ready', return_value=None), mock.patch.object(remix, 'work_dir', return_value=self.tmp), \
+                    mock.patch('urllib.request.urlopen', return_value=io.BytesIO(data)), mock.patch.object(remix.os, 'replace', replace):
+                if not gone:
+                    self.assertTrue(os.path.isfile(remix.fetch('9.9')[0]))
+                    continue
+                with self.assertRaises(remix.RemixError) as e:
+                    remix.fetch('9.9')
+            self.assertIn('antivirus', e.exception.detail)
+            self.assertIn('stagegen-backend.exe', e.exception.detail)
+
+    def test_gone_or_barred_as_it_is_started(self):
+        with self.assertRaises(remix.RemixError) as e:
+            remix._run_now([os.path.join(self.tmp, 'stagegen-backend.exe')], ['build'], None, 9, 0)
+        self.assertIn('antivirus', e.exception.detail)
+        barred = OSError()
+        barred.winerror = 225
+        self.assertIn('antivirus', remix._taken(__file__, barred).detail)
+        self.assertIsNone(remix._taken(__file__))
 
 
 class EventsGone(Base):

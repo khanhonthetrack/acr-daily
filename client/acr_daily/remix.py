@@ -244,6 +244,15 @@ def backend(version=None):
     return None
 
 
+def _taken(path, e=None):
+    """The builder gone right after it was written, or Windows not letting it be opened (225: "contains a virus"): an antivirus
+    took it for one (Bitdefender, issue #231, 30 Dec 2026: the published file, unchanged). -> the RemixError that says so, or None."""
+    if getattr(e, 'winerror', None) in (225, 226) or not os.path.isfile(path):
+        return RemixError('backend', _('Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the '
+                                       'antivirus, then try again.') % path)
+    return None
+
+
 def fetch(version, progress=None):
     """The remixer `version` (VERSIONS) downloaded, checked and its backend taken out into the app's folder. -> its
     command line. Raises RemixError('backend')."""
@@ -277,11 +286,16 @@ def fetch(version, progress=None):
     exe = b''.join(parts)
     d = os.path.join(work_dir(), 'bin', version)
     os.makedirs(d, exist_ok=True)
-    tmp = os.path.join(d, 'stagegen-backend.tmp')
-    with open(tmp, 'wb') as f:
-        f.write(exe)
-    os.replace(tmp, os.path.join(d, 'stagegen-backend.exe'))
-    return [os.path.join(d, 'stagegen-backend.exe')]
+    tmp, path = os.path.join(d, 'stagegen-backend.tmp'), os.path.join(d, 'stagegen-backend.exe')
+    try:
+        with open(tmp, 'wb') as f:
+            f.write(exe)
+        os.replace(tmp, path)
+    except OSError as e:
+        raise _taken(tmp, e) or RemixError('backend', str(e)) from None
+    if _taken(path):
+        raise _taken(path)
+    return [path]
 
 
 def installer(cmd):
@@ -308,8 +322,11 @@ def _run(cmd, args, progress=None, timeout=1800, flags=0):
 
 def _run_now(cmd, args, progress, timeout, flags):
     env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
-    p = subprocess.Popen(list(cmd) + list(args), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, creationflags=NO_WINDOW | flags, env=env)
+    try:
+        p = subprocess.Popen(list(cmd) + list(args), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, creationflags=NO_WINDOW | flags, env=env)
+    except OSError as e:                                 # (it was there a moment ago: fetch)
+        raise _taken(str(cmd[0]), e) or RemixError('build', str(e)) from None
     out = []
     try:
         for raw in p.stdout:

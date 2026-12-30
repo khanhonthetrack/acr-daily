@@ -1,6 +1,7 @@
 """League events in the app: what DRIVE does with the game's save (set up, resume, set aside, put back), results still
 waiting to be sent, and the app following a driver through an event's stages (on made-up saves laid out as the
 game's, test_rallyweekend.fake_save)."""
+import contextlib
 import json
 import os
 import struct
@@ -40,6 +41,20 @@ B_IDS = ['WelesS4HafrenSouthFullReverse', 'WelesS3HafrenNorthFullForward']
 
 def running(done):
     return {'status': 'running', 'done': done, 'totalMs': 1000 * done, 'car': CAR['name'], 'reason': ''}
+
+
+_saved_at = [0]
+
+
+@contextlib.contextmanager
+def saving(path):
+    """The game's save written, by its time some seconds ago and each one later than the last: two in one tick of the PC's clock were
+    one to SaveWatch, and one a hair ahead of time.time()'s coarser clock was "just written" and not read. Half the runs of these
+    tests failed for it (30 Dec 2026)."""
+    with open(path, 'wb') as f:
+        yield f
+    _saved_at[0] = max(_saved_at[0] + 10 ** 7, time.time_ns() - 5 * 10 ** 9)
+    os.utime(path, ns=(_saved_at[0], _saved_at[0]))
 
 
 class TempDirs(unittest.TestCase):
@@ -601,7 +616,7 @@ class Following(TempDirs):
         a._follow(self.ev, CAR)
 
     def write(self, done=None, results=()):
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(self.cal, done=done, results=list(results)))
 
     def sent(self):
@@ -669,7 +684,7 @@ class Following(TempDirs):
         with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
                 mock.patch('acr_daily.settings.append_result'), \
                 mock.patch('acr_daily.ingamedrive.read_stop_save', return_value=ready):
-            with open(self.save, 'wb') as f:                          # the game's results save: no progress yet
+            with saving(self.save) as f:                          # the game's results save: no progress yet
                 f.write(fake_save(self.cal, results=result))
             a._league_check_official()
             self.assertNotIn('stage', [x['kind'] for x in self.sent()])  # (waiting for the mod's save)
@@ -693,7 +708,7 @@ class Following(TempDirs):
         run_['judge'].result = {'clockMs': 100000, 'startedAt': 1791482963.0}
         a._league_finished(run_)
         result = [entry(B_IDS[0], [run(CAR['id'], [50.0, 100.2], 12)], 1791482963.0 + 5)]
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(self.cal, results=result))
         with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
                 mock.patch('acr_daily.settings.append_result'), \
@@ -710,7 +725,7 @@ class Following(TempDirs):
         a._league_started(run_)
         run_['judge'].result = {'clockMs': 100000, 'startedAt': 1791482963.0}
         a._league_finished(run_)
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(self.cal, results=result))
         with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
                 mock.patch('acr_daily.settings.append_result'), \
@@ -726,7 +741,7 @@ class Following(TempDirs):
         setup = ingamedrive.setup_of(leagues.calendar(self.ev, 0), CAR['id'], self.ev.get('rules'))
         run_['ingame'] = {'setup': setup, 'first': 0}
         other = [(0, 'GreeceS3ElatiaCut2Forward', 57600.0, 'ServiceParkDefault')]   # (someone else's rally in the save)
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(other))
         st = setup['stages'][0]
         live = {'track': st['track'], 'weather': st['weather'], 'start': int(st['start']), 'speed': 0, 'wet': st['wet'],
@@ -739,7 +754,7 @@ class Following(TempDirs):
             run_['judge'].result = {'clockMs': 100000, 'startedAt': 1791482963.0}
             a._league_finished(run_)
         self.assertEqual(run_['wait']['ingameChanged'], [])
-        with open(self.save, 'wb') as f:                                  # (the first save after it: the result,
+        with saving(self.save) as f:                                  # (the first save after it: the result,
             f.write(fake_save(other, results=[entry(B_IDS[0], [run(CAR['id'], [50.0, 100.2], 12)], 1791482963.0 + 5)]))
         with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
                 mock.patch('acr_daily.settings.append_result'):        # the set-up before still in it)
@@ -755,7 +770,7 @@ class Following(TempDirs):
         a, run_ = self.a, self.a.league_run
         setup = ingamedrive.setup_of(leagues.calendar(self.ev, 0), CAR['id'], self.ev.get('rules'))
         run_['ingame'] = {'setup': setup, 'first': 0}
-        with open(self.save, 'wb') as f:                  # (someone else's rally in the save: judged on the game's own)
+        with saving(self.save) as f:                  # (someone else's rally in the save: judged on the game's own)
             f.write(fake_save([(0, 'GreeceS3ElatiaCut2Forward', 57600.0, 'ServiceParkDefault')]))
         st = setup['stages'][0]
         live = {'track': st['track'], 'weather': st['weather'], 'start': int(st['start']), 'speed': 0, 'wet': st['wet'],
@@ -895,7 +910,7 @@ class Following(TempDirs):
 
     def test_a_stage_outside_the_events_rally_does_not_count(self):
         a, run_ = self.a, self.a.league_run
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(THREE_DAYS))                            # another calendar in the game
         a._league_started(run_)
         self.assertIn('does not count', run_['ignore'])
@@ -907,7 +922,7 @@ class Following(TempDirs):
         """The event's own rally resumed (or set up) by hand in the game's menus: nothing sent, the same stage again,
         and its button says CONTINUE (21 Nov 2026)."""
         a, run_ = self.a, self.a.league_run
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
         a.set_up_here = lambda: False
         a._league_started(run_)
@@ -929,7 +944,7 @@ class Following(TempDirs):
         a._follow(self.ev, CAR)
         run_ = a.league_run
         self.assertEqual(run_['no'], 1)
-        with open(self.save, 'wb') as f:                              # (the event's rally, SS1 done; its Damage off)
+        with saving(self.save) as f:                              # (the event's rally, SS1 done; its Damage off)
             b = bytearray(fake_save(self.cal, done=1))
             b[rw.read_weekend(bytes(b))['data'] + rw.DAMAGE] = 0
             f.write(bytes(b))
@@ -963,7 +978,7 @@ class Following(TempDirs):
         """(2 Dec 2026: a driver's runs never reached the server, and why was only on their screen) The reason's code,
         its words and what was read go to the server; nothing goes into the event's queue."""
         a, run_ = self.a, self.a.league_run
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
         a.set_up_here = lambda: False
         got = self.reported(run_)
@@ -978,13 +993,13 @@ class Following(TempDirs):
         # another calendar in the game: 'rally'
         a._league_rearm(run_)
         a.set_up_here = lambda: True
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(THREE_DAYS))
         self.assertEqual(self.reported(run_)[-1][1]['code'], 'rally')
         # a run that counts: no report
         a._league_rearm(run_)
         a.api.league_ignored.reset_mock()
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
         self.assertEqual(self.reported(run_), [])
         self.assertEqual(self.sent()[-1]['kind'], 'start')
@@ -992,7 +1007,7 @@ class Following(TempDirs):
     def test_driving_aids_the_event_forbids_reported_with_what_the_mod_read(self):
         a, run_ = self.a, self.a.league_run
         self.ev['rules'] = dict(self.ev.get('rules') or {}, assists='off')
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
         a.settings_judged = lambda rules: ['starting handbrake assist']
         a.game_settings = lambda: {'penalty': 2, 'hardcore': 1}
@@ -1009,7 +1024,7 @@ class Following(TempDirs):
         a, run_ = self.a, self.a.league_run
         b = bytearray(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
         b[rw.read_weekend(bytes(b))['data'] + rw.DAMAGE] = 0
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(bytes(b))
         a._league_started(run_)                                       # SS1: it doesn't count, no entry
         self.assertIn('damage changed in the game', run_['ignore'])
@@ -1019,7 +1034,7 @@ class Following(TempDirs):
         run_['no'], run_['ignore'] = 1, None
         b2 = bytearray(fake_save(self.cal, done=1))
         b2[rw.read_weekend(bytes(b2))['data'] + rw.DAMAGE] = 0
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(bytes(b2))
         a._league_started(run_)
         self.assertEqual(self.sent()[-1]['kind'], 'dnf')
@@ -1035,7 +1050,7 @@ class Following(TempDirs):
         o = saveslot._fstring_at(bytes(b), w['data'] + rw.HEADER)[1] + 4 + 4    # SS1's day, then its stage id
         o = saveslot._fstring_at(bytes(b), o)[1]
         b[o + rw.W_TYPE] = rw.WEATHERS.index('WT_STORM')                        # what the game wrote: a storm
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(bytes(b))
         a._league_started(run_)
         self.assertIn('weather changed in the game', run_['ignore'])
@@ -1051,7 +1066,7 @@ class Following(TempDirs):
         self.assertEqual(ov[4], 'NOT COUNTED: weather changed in the game · DRIVE AGAIN on the event')
         self.assertIn('SS1 did not count', status)
         # the next start (set up again): the old reason goes
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
         a._league_started(run_)
         self.assertIsNone(run_['missed'])
@@ -1126,7 +1141,7 @@ class Following(TempDirs):
 
     def test_a_daily_sets_the_players_own_rally_aside_and_put_back_returns_it(self):
         a = self.a
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(THREE_DAYS, done=2))                    # a rally of their own: 2 of its 6 stages done
         with mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=True) as ask, \
                 mock.patch('acr_daily.saveslot.game_running', return_value=False):
@@ -1168,7 +1183,7 @@ class Following(TempDirs):
         a = self.a
         self.ev['entry'] = running(1)
         leagues.park_own(fake_save(self.cal, done=1))                 # set aside while the entry was a DNF
-        with open(self.save, 'wb') as f:                              # a daily's Rally Weekend in its place
+        with saving(self.save) as f:                              # a daily's Rally Weekend in its place
             f.write(rw.apply_weekend(fake_save(self.cal), 'AlsaceS4SaverneShort1Forward', 'Peugeot208Rally4', 57600, 'WT_CLEAR'))
         a.league_run = None
         a._render_strip = mock.Mock()
@@ -1193,7 +1208,7 @@ class Following(TempDirs):
         for s in ev['stages']:
             s['route'] = ROUTE
         a.league_events = [ev]
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(THREE_DAYS, done=1))
         a.league_run = None
         with mock.patch('acr_daily.saveslot.game_running', return_value=False), \
@@ -1227,7 +1242,7 @@ class Following(TempDirs):
         for s in ev['stages']:
             s['route'] = ROUTE
         a.league_events = [ev]
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(THREE_DAYS, done=3))                    # SS3 driven while the app was closed
         a.league_run = None
         with mock.patch('acr_daily.saveslot.game_running', return_value=False), \
@@ -1327,7 +1342,7 @@ class FollowingLegs(TempDirs):
         self.assertIn('Next: leg 2 · CONTINUE on the event', a._notify.call_args.args[2])
         self.assertIn('Next: leg 2 · CONTINUE on the event', a.offer_comment.call_args.args[1])
         # SS8 started with leg 1's calendar still in the game: not counted, CONTINUE asked for
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(as_saved(leagues.calendar(self.ev, 0))))
         a._league_started(run_)
         self.assertIn('starts leg 2', run_['ignore'])
@@ -1338,14 +1353,14 @@ class FollowingLegs(TempDirs):
         self.ev['entry'] = running(7)
         a._follow(self.ev, CAR)
         run_ = a.league_run
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(as_saved(leagues.calendar(self.ev, 1))))   # (CONTINUE set leg 2 up)
         run_['judge']._start_wall = 1791482963.0
         a._league_started(run_)
         self.assertIsNone(run_['ignore'])
         self.assertEqual(self.sent()[-1], {'kind': 'begin', 'eventId': 3, 'no': 7, 'at': 1791482963000})
         run_['no'], run_['judge']._start_wall = 8, 1791483163.0          # SS9: leg 2, 1 stage done in it
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(as_saved(leagues.calendar(self.ev, 1)), done=1))
         a._league_started(run_)
         self.assertEqual(self.sent()[-1]['no'], 8)
@@ -1385,7 +1400,7 @@ class LastStageReloaded(TempDirs):
         return [c.args[0] for c in self.a._league_send.call_args_list]
 
     def write(self, cal, done, results):
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(fake_save(cal, done=done, results=list(results)))
 
     def drive_ss4(self):
@@ -1437,7 +1452,7 @@ class LastStageReloaded(TempDirs):
         b = bytearray(fake_save(self.cal, done=4, results=self.done + [
             entry(self.B, [run(CAR['id'], [120.0, 250.705], 0)], self.T0 + 260)]))
         b[rw.read_weekend(bytes(b))['data'] + rw.DAMAGE] = 0
-        with open(self.save, 'wb') as f:
+        with saving(self.save) as f:
             f.write(bytes(b))
         with mock.patch('acr_daily.saveslot.game_running', return_value=True):
             a._league_check_official()
@@ -1485,7 +1500,7 @@ class LastStageReloaded(TempDirs):
                 mock.patch('acr_daily.settings.append_result'):
             w['leftAt'] = time.time() - 1
             a._league_check_official()                                  # (the save from before: read)
-            with open(self.save, 'wb') as f:
+            with saving(self.save) as f:
                 f.write(fake_save(self.cal, done=4, results=self.done + [
                     entry(self.B, [run(CAR['id'], [120.0, 250.705], 17)], self.T0 + 260)]))
             w['leftAt'] = time.time() - 3
