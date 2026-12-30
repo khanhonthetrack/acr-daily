@@ -20,6 +20,12 @@ jobs:
         run: |
           gh release download v0.2.33 -p ACR-Daily-Setup.exe -O "$env:RUNNER_TEMP\setup-0.2.33.exe"
           New-Item -ItemType Directory shots | Out-Null
+          # the app here must not find the site: 0.2.33 is older than the version it asks for (0.2.37 since 30 Dec 2026), so it fetched
+          # the real new one by itself and quit in the middle of the test: "not open" after four updates that had gone through
+          $sites = 'acrdaily.com', 'www.acrdaily.com', 'acr-daily.acr-daily-server.workers.dev'
+          Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" (@('') + ($sites | ForEach-Object { "127.0.0.1 $_"; "::1 $_" }))
+          Clear-DnsClientCache
+          foreach ($x in $sites) { if ([Net.Dns]::GetHostAddresses($x) | Where-Object { -not [Net.IPAddress]::IsLoopback($_) }) { throw "$x can still be found" } }
           # the new installer around 0.2.33's own files, called 0.2.99
           Start-Process "$env:RUNNER_TEMP\setup-0.2.33.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
           New-Item -ItemType Directory client\dist | Out-Null

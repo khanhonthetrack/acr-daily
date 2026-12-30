@@ -1,5 +1,6 @@
 # An update as the app does it (client/acr_daily/updater.py run_setup), on a real Windows: is ACR Daily open afterwards?
 #   powershell -File tools\updatetest\run.ps1 -Old <old Setup.exe> -New <new Setup.exe> [-Shots <folder>]
+# (-Old: not one older than the version the site asks for, unless the site can't be reached: it would update itself meanwhile)
 param([Parameter(Mandatory)][string]$Old, [Parameter(Mandatory)][string]$New, [string]$Shots = '.', [switch]$Report)
 $app = "$env:LOCALAPPDATA\Programs\ACR Daily"; $exe = "$app\ACR-Daily.exe"; $bad = 0
 function Apps { @(Get-Process -Name 'ACR-Daily' -ErrorAction SilentlyContinue) }
@@ -37,7 +38,7 @@ function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = 
     if ($updates -and $s.ExitCode -ne 0) { 'NOT UPDATED'; $ok = $false }
     "after: installer done $done, code $($s.ExitCode), version $(Ver), $(Files) files, $($r.Count) running -> $(if ($ok) { 'OPEN' } else { 'NOT OPEN' })"
     # (on GitHub: a note of the run, which can be read without signing in, as its log can't)
-    if ($env:GITHUB_ACTIONS) { "::$(if ($ok) { 'notice' } else { 'error' }) title=${name}::$(if ($ok) { 'open' } else { 'NOT OPEN' }) after $took s, installer done $done, code $($s.ExitCode), $($r.Count) running" }
+    if ($env:GITHUB_ACTIONS) { "::$(if ($ok) { 'notice' } else { 'error' }) title=${name}::$(if ($ok) { 'open' } else { 'NOT OPEN' }) after $took s, installer done $done, code $($s.ExitCode), version $(Ver), $($r.Count) running" }
     "left over: $(@(Get-ChildItem $app -Filter '*.old' -ErrorAction SilentlyContinue).Name -join ', ')"
     Shot ($name -replace '\W+', '-')
     if (-not $ok) { StopAll; Start-Process $exe -ErrorAction SilentlyContinue; Start-Sleep 10; $a = Apps
