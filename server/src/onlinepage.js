@@ -22,25 +22,25 @@ const CSS = `<style>${ONLINE_CSS}
 export function onlinePage(env) {
   return shell(`${esc(t('Stats'))} · ACR Daily`, `${CSS}<div class="stt"><div class="kick">${esc(t('Community'))}</div><h1>${esc(t('Stats'))}</h1>
   <h2>${esc(t('Online'))}</h2><div id="online"></div>
-  <div id="numbers" class="onl" hidden><h2>${esc(t('ACR Daily in numbers'))}</h2><div class="nums"></div><div id="growth"></div><div class="cts"></div></div></div>`, `account();
+  <div id="numbers" class="onl" hidden><h2>${esc(t('Totals'))}</h2><div class="nums"></div><div id="growth"></div><div class="cts"></div></div></div>`, `account();
 ${COUNTRY_JS()}
 ${onlineJs(tq, 'LOC')}
 (function(){var b=document.getElementById('online'),v=onlineView(b,{load:function(d){return fetch('/api/online?days='+d).then(function(r){if(!r.ok)throw new Error();return r.json()})},
-  failed:function(){if(!b.firstChild)b.textContent=${tq('The numbers could not be read. Try again in a moment.')}}});v.load();
+  failed:function(){if(!b.firstChild)b.textContent=${tq("Couldn't load. Try again.")}}});v.load();
   // (left open: the newest count by itself)
   setInterval(function(){if(!document.hidden)v.load()},300000)})();
 (function(){var box=document.getElementById('numbers'),N=null,wide=0;
   function n(x){return x.toLocaleString(LOC)}
-  function grow(){var g=document.getElementById('growth');g.innerHTML='';if(N.growth.length>1)statPlot(g,${tq('Players over time')},N.growth,1,86400000,365,LOC);wide=box.clientWidth}
+  function grow(){var g=document.getElementById('growth');g.innerHTML='';if(N.growth.length>1)statPlot(g,${tq('Total players')},N.growth,1,86400000,365,LOC);wide=box.clientWidth}
   function row(c){var r=el('div','ct');flag(r,c[0]);r.appendChild(el('span','nm',CNAME[c[0]]||c[0].toUpperCase()));var w=el('span','br'),i=el('i');i.style.width=100*c[1]/N.countries[0][1]+'%';w.appendChild(i);
     r.appendChild(w);r.appendChild(el('span','vl',n(c[1])));return r}
   fetch('/api/numbers').then(function(r){if(!r.ok)throw new Error();return r.json()}).then(function(j){N=j;box.hidden=false;var s=box.querySelector('.nums');
-    [[j.players,${tq('players in total')}],[j.newWeek,${tq('new in the last 7 days')}],[j.driversWeek,${tq('finished a stage in the last 7 days')}],[j.countries.length,${tq('countries')}],
-      [j.stages,${tq('stages finished')}],[j.hours,${tq('hours on the stages')}],[j.teams,${tq('teams')}]].forEach(function(x){var d=el('div','num');d.appendChild(el('b',null,n(x[0])));d.appendChild(el('span',null,x[1]));s.appendChild(d)});
+    [[j.players,${tq('players')}],[j.newWeek,${tq('new this week')}],[j.driversWeek,${tq('active this week')}],[j.countries.length,${tq('countries')}],
+      [j.stages,${tq('stages finished')}],[j.hours,${tq('hours driven')}],[j.teams,${tq('teams')}]].forEach(function(x){var d=el('div','num');d.appendChild(el('b',null,n(x[0])));d.appendChild(el('span',null,x[1]));s.appendChild(d)});
     grow();var c=box.querySelector('.cts');if(!j.countries.length){c.hidden=true;return}
-    c.appendChild(el('h3',null,${tq('Countries')}));c.appendChild(el('p',null,F(${tq('From the {0} players who have a flag.')},n(j.flags))));
+    c.appendChild(el('h3',null,${tq('Countries')}));c.appendChild(el('p',null,F(${tq('{0} players with a flag')},n(j.flags))));
     j.countries.slice(0,12).forEach(function(x){c.appendChild(row(x))});
     if(j.countries.length>12){var m=el('details');m.appendChild(el('summary',null,F(${tq('Show all {0}')},n(j.countries.length))));j.countries.slice(12).forEach(function(x){m.appendChild(row(x))});c.appendChild(m)}
   }).catch(function(){});
-  addEventListener('resize',function(){if(N&&box.clientWidth!==wide)grow()})})();`, env, { title: t('Stats'), desc: t('Players online, countries and more') });
+  addEventListener('resize',function(){if(N&&box.clientWidth!==wide)grow()})})();`, env, { title: t('Stats'), desc: t('Players, countries, stages') });
 }

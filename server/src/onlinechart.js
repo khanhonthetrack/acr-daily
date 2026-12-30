@@ -60,17 +60,17 @@ function onlineView(into,o){
   function at(t){return new Date(t).toLocaleString(LC,DAYS===365?{weekday:'short',day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
   function n(x){return x.toLocaleString(LC)}
   function load(){return o.load(DAYS).then(function(j){J=j;draw()}).catch(function(x){if(o.failed)o.failed(x)})}
-  function draw(){into.innerHTML='';into.appendChild(e('p','lead',${tq('How many players are online in ACR Daily, and how many of them are on a stage of a daily, a time trial or an event (not practice). Counted every 5 minutes, the highest count shown. Times are yours.')}));
+  function draw(){into.innerHTML='';into.appendChild(e('p','lead',${tq('Updated every 5 minutes. Practice not included.')}));
     var r=e('div','rng');RNG.forEach(function(g){var b=e('button',null,g[1]);b.type='button';b.setAttribute('aria-pressed',String(g[0]===DAYS));b.onclick=function(){DAYS=g[0];load()};r.appendChild(b)});into.appendChild(r);
     var s=e('div','nums'),k=J.peak;function num(v,w){s.appendChild(put(e('div','num'),e('b',null,n(v)),e('span',null,w)))}
-    num(J.now,${tq('online right now')});if(k){num(k.apps[0],${tq('most online')}+', '+at(k.apps[1]));num(k.driving[0],${tq('most on a stage')}+', '+at(k.driving[1]))}into.appendChild(s);
-    if(!J.points.length){into.appendChild(e('div','none',${tq('Nothing counted yet. The first count comes within 5 minutes.')}));return}
-    plot(1,${tq('Players online at the same time')});plot(2,${tq('Drivers on a stage at the same time')});
+    num(J.now,${tq('online now')});if(k){num(k.apps[0],${tq('peak online')}+', '+at(k.apps[1]));num(k.driving[0],${tq('peak on stage')}+', '+at(k.driving[1]))}into.appendChild(s);
+    if(!J.points.length){into.appendChild(e('div','none',${tq('No data yet.')}));return}
+    plot(1,${tq('Players online')});plot(2,${tq('Drivers on stage')});
     // (each day's highest: the same numbers to read)
     var days=[],by={};J.points.forEach(function(p){var d=new Date(p[0]).toLocaleDateString(LC,{weekday:'short',day:'numeric',month:'short'});
       if(!by[d]){by[d]=[d,0,0];days.push(by[d])}by[d][1]=Math.max(by[d][1],p[1]);by[d][2]=Math.max(by[d][2],p[2])});
-    var t=e('table');t.appendChild(put(e('tr'),e('th',null,${tq('Day')}),e('th',null,${tq('Most online')}),e('th',null,${tq('Most on a stage')})));
-    var f=e('details');f.open=FOLD;f.ontoggle=function(){FOLD=f.open};f.appendChild(e('summary',null,${tq('Day by day')}));days.reverse().slice(0,60).forEach(function(d){t.appendChild(put(e('tr'),e('td',null,d[0]),e('td',null,n(d[1])),e('td',null,n(d[2]))))});f.appendChild(t);into.appendChild(f)}
+    var t=e('table');t.appendChild(put(e('tr'),e('th',null,${tq('Day')}),e('th',null,${tq('Online')}),e('th',null,${tq('On stage')})));
+    var f=e('details');f.open=FOLD;f.ontoggle=function(){FOLD=f.open};f.appendChild(e('summary',null,${tq('Daily peaks')}));days.reverse().slice(0,60).forEach(function(d){t.appendChild(put(e('tr'),e('td',null,d[0]),e('td',null,n(d[1])),e('td',null,n(d[2]))))});f.appendChild(t);into.appendChild(f)}
   function plot(c,title){statPlot(into,title,J.points,c,J.stepMs,DAYS,LC)}
   var wide=0;addEventListener('resize',function(){if(J&&into.clientWidth&&into.clientWidth!==wide){wide=into.clientWidth;draw()}});
   return {load:load}}`;
