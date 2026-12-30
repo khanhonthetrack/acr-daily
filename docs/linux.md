@@ -14,9 +14,10 @@ Experimental), so [tell us](https://acrdaily.com/report) how it goes.
    protontricks-launch --appid 3917090 "/path/to/ACR-Daily-Setup.exe"
    ```
 
-4. Sign in. The sign-in page opens in your browser.
+4. The app may not open by itself after installing. Open it with the command below.
+5. Sign in. The sign-in page opens in your browser.
 
-To open the app again later:
+To open the app:
 
 ```sh
 protontricks-launch --appid 3917090 "<library>/steamapps/compatdata/3917090/pfx/drive_c/users/steamuser/AppData/Local/Programs/ACR Daily/ACR-Daily.exe"
