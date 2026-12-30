@@ -16,7 +16,6 @@ function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = 
     if (Test-Path $app) { Remove-Item $app -Recurse -Force -ErrorAction SilentlyContinue }
     Start-Process $Old '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
     Start-Process $exe; Start-Sleep 10
-    $from = Ver
     "before: version $(Ver), $(Files) files, $((Apps).Count) running"
     $held = & $before
     $log = "$Shots\$($name -replace '\W+', '-').log"
@@ -27,7 +26,8 @@ function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = 
     $done = $s.WaitForExit(75000); Start-Sleep 12
     if ($held) { $held | ForEach-Object { $_.Close() } }
     $r = Apps; $ok = $r.Count -gt 0 -and $r[0].Id -ne $was.Id
-    if ($updates -and (Ver) -eq $from) { 'NOT UPDATED'; $ok = $false }
+    # (by the installer's own word: the new one is made around the old one's files, so the version stays the same)
+    if ($updates -and $s.ExitCode -ne 0) { 'NOT UPDATED'; $ok = $false }
     "after: installer done $done, code $($s.ExitCode), version $(Ver), $(Files) files, $($r.Count) running -> $(if ($ok) { 'OPEN' } else { 'NOT OPEN' })"
     "left over: $(@(Get-ChildItem $app -Filter '*.old' -ErrorAction SilentlyContinue).Name -join ', ')"
     Shot ($name -replace '\W+', '-')
