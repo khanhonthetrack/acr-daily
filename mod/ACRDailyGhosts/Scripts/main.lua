@@ -1748,6 +1748,8 @@ local function write_camera(pc)
     if steer_now then line = line .. string.format(" T %s %d", steer_now, cam_seq) end
     -- the ghost cars shown at most, while there are fewer for the frame rate's sake: "G <n> <seq>" (LOAD)
     if LOAD.s.max then line = line .. string.format(" G %d %d", LOAD.s.max, cam_seq) end
+    -- the game's own replay or Photo Mode on screen (hud.lua say_replay): "R 1 <seq>". The clock is the replay's then (#226)
+    if rawget(_G, "ACRDAILY_REPLAY") then line = line .. string.format(" R 1 %d", cam_seq) end
     local shot = rawget(_G, "ACRDAILY_SHOT")
     if shot then line = line .. string.format(" W %s %d", shot, cam_seq) end
     -- the cars hidden in your car (near_hide, last frame): "H <id>... <seq>", so the app draws no name over them either

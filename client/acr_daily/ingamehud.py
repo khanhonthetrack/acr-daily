@@ -426,6 +426,7 @@ class ModPulse:
         self._penalty = None
         self._camera = None
         self._steering = None
+        self._replay = False
 
     def alive(self, now=None):
         now = time.monotonic() if now is None else now
@@ -448,6 +449,7 @@ class ModPulse:
                         self._codriver = self._digits(line, 'C', ('off',))
                         self._camera = self._digits(line, 'K', CAMERA)
                         self._steering = self._steering_of(line)
+                        self._replay = (self._digits(line, 'R', ('on',)) or {}).get('on') == 1
             except (OSError, ValueError):
                 self.close()
             if self.fh is not None and now - self.moved_at > ALIVE_S:
@@ -512,6 +514,10 @@ class ModPulse:
     def steering(self, now=None):
         """What the car is steered with now, as the game's controls say it (_steering_of)."""
         return self._steering if self.alive(now) else None
+
+    def replay(self, now=None):
+        """The game shows its own replay or Photo Mode now (main.lua's R group, from hud.lua say_replay; an older mod: never)."""
+        return self.alive(now) and self._replay
 
     def penalty(self, now=None):
         """The game's penalties on the loaded stage so far: (ms, disqualified), or None."""

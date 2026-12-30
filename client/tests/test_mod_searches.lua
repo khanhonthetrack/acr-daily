@@ -91,10 +91,22 @@ check(total() == n and asked == 1, "the controller known: no search at all while
 playing = true
 check(gp(230.0) == true, "a replay of the car moving")
 playing = false
+-- said to the app too, the displays on or not (issue #226: the clock is the replay's then)
+H._say_replay(230.5)
+check(ACRDAILY_REPLAY == false, "none on: said")
+playing = true
+H._say_replay(230.6)
+check(ACRDAILY_REPLAY == false, "not asked every frame")
+H._say_replay(230.8)
+check(ACRDAILY_REPLAY == true, "a replay: said")
+playing = false
+H._say_replay(231.0 - 0.01)
+H._say_replay(231.1)
+check(ACRDAILY_REPLAY == false, "over: said")
 rc.IsValid = function() return false end               -- (another stage loaded: looked for again, standing)
-check(gp(231.0) == false and asked == 1, "gone, not looked for while driving")
+check(gp(231.7) == false and asked == 1, "gone, not looked for while driving")
 SLOW.moving = false
-gp(232.0) gp(232.6) gp(233.2)
+gp(232.3) gp(232.9) gp(233.5)
 check(asked == 2, "looked for again, at most every SEARCH_S")
 FindFirstOf = nil
 

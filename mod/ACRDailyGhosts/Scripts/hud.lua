@@ -170,7 +170,7 @@ end
 -- after one, and while your car moves (main.lua's SLOW.moving: driving, or a replay of it) one class every MOVING_S.
 local PAGES = {"WB_ReplayPage_C", "WB_PhotomodePage_C", "WB_Photo_Page_C"}
 local page = {on = false, at = -1, said = nil, kept = {}, search_at = -1e9, SEARCH_S = 2.0,
-              MOVING_S = 5.0, turn = 0, rc = nil, rc_at = -1e9}
+              MOVING_S = 5.0, turn = 0, rc = nil, rc_at = -1e9, say_at = -1e9}
 -- A page of the game's found by a search, kept: the game may delete it any time after it is closed, and at the latest as a level
 -- loads; another object can then have its memory, which IsValid() still calls valid, and asking that one crashes the game (hudkit.lua
 -- textures, appui.lua new_world, 20 Nov 2026). So all are forgotten, never asked again, once the world is another, and one is
@@ -222,6 +222,15 @@ local function replaying(t, moving)
     return on
 end
 local forget_pages
+-- Said to the app at every moment, the displays on or not (main.lua's R group): the clock and the car it reads are the replay's
+-- then, and it took them for a restarted run (issue #226). 4 times a second; the search for the controller is replaying's own.
+local function say_replay(t)
+    if t - page.say_at < 0.25 then return end
+    page.say_at = t
+    if another_world() then forget_pages() end
+    local slow = rawget(_G, "SLOW")
+    rawset(_G, "ACRDAILY_REPLAY", replaying(t, slow and slow.moving) == true)
+end
 local function game_page(t)
     if t - page.at < 0.5 then return page.on end
     page.at = t
@@ -1690,6 +1699,7 @@ function tick(t)
     frame = frame + 1
     local dt = last_t and math.min(0.1, math.max(0, t - last_t)) or 0.016
     last_t = t
+    say_replay(t)
     local seq, when, panels = parse(read_file(t))
     if seq and seq ~= last_seq then
         -- (the first one read is only noted: a file left by an app that has since closed must not show for STALE_S as
@@ -1752,6 +1762,7 @@ end
 
 _G.ACRDAILY_GAME_PAGE = game_page                         -- (appui.lua GONE: its words off the game's replay)
 M._game_page = game_page                                -- (tests: test_mod_searches.lua)
+M._say_replay = say_replay
 M._setup_page = setup_page                              -- (tests: test_mod_searches.lua)
 M._results_up = results_up                              -- (tests: test_mod_results.lua)
 

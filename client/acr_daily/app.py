@@ -38,6 +38,7 @@ from .commentui import CommentUI
 from . import who
 from .names import norm, same_car, same_track
 from .recorder import RouteRecorder
+from .replayhold import ReplayHold
 from .standings import standing
 from .beside import Beside
 from .telemetry import PacketRate, ReplaySource, SharedMemory, steam_account
@@ -3386,7 +3387,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         except Exception:
             return False
         try:
-            f = self.shm.read() if getattr(self, 'shm', None) is not None else None
+            f = self._read_game() if getattr(self, 'shm', None) is not None else None
         except Exception:
             f = None
         if f is None or not f.track:
@@ -3399,7 +3400,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
     def _still_there(self, a):
         """Is the game still on the stage of the finished run a (its stage clock still stopped at the run's finish)?"""
         try:
-            f = self.shm.read() if getattr(self, 'shm', None) is not None else None
+            f = self._read_game() if getattr(self, 'shm', None) is not None else None
         except Exception:
             f = None
         return f is not None and f.clock_ms == (a.get('result') or {}).get('clockMs')
@@ -3940,11 +3941,24 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             traceback.print_exc()
         self.root.after(TICK_MS, self.tick)
 
-    def _tick(self):
+    def _read_game(self):
+        """The game's frame now, or None. While the game shows its own replay of the run: the run's last moment (replayhold.py,
+        issue #226)."""
         try:
             f = self.shm.read()
         except Exception:
             f = None
+        hold = getattr(self, '_replay_hold', None)
+        if hold is None:
+            hold = self._replay_hold = ReplayHold()
+        try:
+            p = self._pulse()
+            return hold.feed(f, p.replay(), p.alive())
+        except Exception:                             # (never the reason a run isn't judged)
+            return f
+
+    def _tick(self):
+        f = self._read_game()
         self.last_frame = f
         now = time.monotonic()
         roam = getattr(self, 'roam', None)            # (the school's FREE ROAM: its activities judged, roam.py)
