@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
-import { presenceApi, presenceCleanup, forgetCount, WINDOW_MS } from '../src/presence.js';
+import { adminOnline, countOnline, presenceApi, presenceCleanup, forgetCount, WINDOW_MS } from '../src/presence.js';
+import { adminPage } from '../src/adminpage.js';
 import { fakeD1 } from './faked1.mjs';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status });
@@ -51,4 +52,38 @@ test('through the Worker', async () => {
   const r = await worker.fetch(post({ id: id(9) }), env, { waitUntil() {} });
   assert.equal(r.status, 200);
   assert.equal((await r.json()).live, 1);
+});
+
+test('the cron keeps how many are online every 5 minutes; the admin reads a range, each point its highest', async () => {
+  forgetCount();
+  const { env, db } = fakeD1();
+  const t = Date.UTC(2026, 11, 30, 18, 0), app = db.prepare('INSERT OR REPLACE INTO app_presence (id, seen) VALUES (?, ?)');
+  assert.deepEqual(await adminOnline(env, '7', t), { days: 7, stepMs: 1800000, points: [], now: 0, peak: null });
+  for (let i = 1; i <= 3; i++) app.run(id(i), t - 60000);
+  app.run(id(4), t - WINDOW_MS - 1);                                            // (closed a while ago)
+  db.prepare("INSERT INTO live (steam_id, date, slot, x, z, progress, total_ms, resets, state, updated) VALUES ('a', 'd', 1, 0, 0, 0, 0, 0, 'live', ?)").run(t - 1000);
+  db.prepare("INSERT INTO tt_live (steam_id, week, slot, state, updated) VALUES ('a', 'w', 1, 'live', ?), ('b', 'w', 1, 'live', ?), ('c', 'w', 1, 'finished', ?)").run(t, t, t);
+  db.prepare("INSERT INTO event_live (event_id, steam_id, stage_no, state, updated) VALUES (1, 'e', 0, 'live', ?), (1, 'f', 0, 'live', ?)").run(t, t - 90000);
+  await countOnline(env, t + 7000).run();
+  await countOnline(env, t + 9000).run();                                       // (run twice: one row)
+  assert.deepEqual({ ...db.prepare('SELECT * FROM online_counts').get() }, { at: t, apps: 3, driving: 3 });   // (a, b and e: a once)
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM online_counts').get().n, 1);
+  const row = db.prepare('INSERT INTO online_counts (at, apps, driving) VALUES (?, ?, ?)');
+  row.run(t + 300000, 9, 1); row.run(t - 86400000 * 3, 5, 5); row.run(t - 86400000 * 20, 50, 7);
+  const now = t + 600000, week = await adminOnline(env, '7', now);
+  assert.deepEqual(week.points, [[t - 86400000 * 3, 5, 5], [t, 9, 3]]);
+  assert.deepEqual(week.peak, { apps: [9, t + 300000], driving: [5, t - 86400000 * 3] });
+  assert.deepEqual((await adminOnline(env, '1', now)).points, [[t, 3, 3], [t + 300000, 9, 1]]);
+  assert.equal((await adminOnline(env, '30', now)).peak.apps[0], 50);
+  assert.equal((await adminOnline(env, 'x; DROP', now)).days, 7);
+});
+
+test('the admin page: its script reads, the Online tab is there; the counts are the admin\'s alone', async () => {
+  const html = await (await adminPage({})).text?.() ?? adminPage({});
+  const js = String(html).match(/<script>([\s\S]*?)<\/script>/)[1];
+  assert.doesNotThrow(() => new Function(js));
+  assert.match(js, /\['online','Online'\]/);
+  const { env } = fakeD1();
+  const r = await worker.fetch(new Request('https://acrdaily.com/api/admin/online?days=7'), { ...env, ADMIN_KEY: 'k'.repeat(30) }, { waitUntil() {} });
+  assert.equal(r.status, 403);
 });

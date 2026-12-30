@@ -21,6 +21,7 @@ Security Policy, since a page holding the admin key must not run anyone's script
 | Teams | Close a team (an offensive name or tag). |
 | Banned | Everyone banned. |
 | Supporters | Buy Me a Coffee supporters, as the app's thank-you bar shows them. |
+| Online | How many have ACR Daily open and how many are on a stage, counted every 5 minutes: 24 hours, 7 days, 30 days or a year, and each day's highest. |
 | Twitch | Connect the channel for subs and alerts. |
 | Tools | Take a daily or time trial run off its board, put a lost daily DNF on the board, fix the coming 30 days' dailies now, run the Discord bot now. |
 

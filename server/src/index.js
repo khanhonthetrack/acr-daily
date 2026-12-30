@@ -132,7 +132,7 @@ import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
 import { wrsApi, wrsTick } from './wrsapi.js';
-import { presenceApi, presenceCleanup } from './presence.js';
+import { adminOnline, countOnline, presenceApi, presenceCleanup } from './presence.js';
 import { wrsPage, wrsRoundPage } from './wrspage.js';
 import { customApi, customEditPage, customGroupHookTick, customListPage, customPage, logoResponse } from './customevents.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
@@ -1627,6 +1627,8 @@ async function adminCall(req, env, path) {
   // the time or not"): the dailies' DNFs with a stage clock (the game lost the result: reinstate or keep), the times the
   // app stood in with (keep or take off), the championships' DNFs (a look: their event and the driver's report)
   if (path === '/api/admin/replays' && req.method === 'GET') return json({ replays: await adminReplays(env, Date.now()) });
+  // how many were online (src/presence.js): the Online tab's chart
+  if (path === '/api/admin/online' && req.method === 'GET') return json(await adminOnline(env, new URL(req.url).searchParams.get('days'), Date.now()));
   // the supporters' list by hand (src/supporters.js: the ones before Buy Me a Coffee's webhook was set up)
   if (path === '/api/admin/supporters' && req.method === 'GET') return json(await adminSupporters(env));
   if (path === '/api/admin/supporters' && req.method === 'POST') {
@@ -2558,6 +2560,7 @@ export default {
   // traces (trimTraces)
   async scheduled(event, env, ctx) {
     const t = event.scheduledTime, at = new Date(t);
+    ctx.waitUntil(countOnline(env, t).run().catch((e) => console.error('online count', e)));   // (every run: the admin's Online)
     await freshMods(env, ctx);
     // (the career's opening and its weeks' turns: a run of its own, the rest with the next one)
     if (careerOn(env, t) && careerAlone(env, t)) {

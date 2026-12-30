@@ -1952,6 +1952,12 @@ CREATE TABLE IF NOT EXISTS app_presence (
   seen INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS app_presence_seen ON app_presence (seen);
+-- how many were online, every 5 minutes (src/presence.js countOnline): the admin page's Online tab
+CREATE TABLE IF NOT EXISTS online_counts (
+  at      INTEGER PRIMARY KEY,           -- ms, a whole 5 minutes
+  apps    INTEGER NOT NULL,              -- the apps open (heard from in the 5 minutes before)
+  driving INTEGER NOT NULL               -- the drivers on a stage of a daily, a time trial or an event
+);
 -- FREE ROAM in SAPPORO TEINE RALLY SCHOOL (src/roam.js, migrations/0092): each driver's best on each activity's board.
 CREATE TABLE IF NOT EXISTS roam_scores (
   board TEXT NOT NULL,

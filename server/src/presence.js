@@ -38,3 +38,30 @@ export async function liveCount(env, now) {
 
 /** the cron's: rows of apps closed for an hour go */
 export const presenceCleanup = (env, now) => env.DB.prepare('DELETE FROM app_presence WHERE seen < ?').bind(now - 3600000);
+
+// ---- how many were online (the user, 30 Dec 2026: "a chart of how many simultaneous players"): the cron keeps the count
+// every COUNT_MS, the admin page's Online tab shows it (src/adminpage.js)
+export const COUNT_MS = 5 * 60000;
+const DRIVING_MS = 60000;                      // (a position this recent: on the stage)
+const LIVE_TABLES = ['live', 'tt_live', 'event_live'];
+
+/** the cron's: one row for this 5 minutes, the apps open and the drivers on a stage (each once). Run twice: one row. */
+export const countOnline = (env, now) => env.DB.prepare(`INSERT OR IGNORE INTO online_counts (at, apps, driving)
+  SELECT ?1, (SELECT COUNT(*) FROM app_presence WHERE seen >= ?2),
+    (SELECT COUNT(*) FROM (${LIVE_TABLES.map((t) => `SELECT steam_id FROM ${t} WHERE state = 'live' AND updated >= ?3`).join(' UNION ')}))`)
+  .bind(Math.floor(now / COUNT_MS) * COUNT_MS, now - WINDOW_MS, now - DRIVING_MS);
+
+/** The ranges the tab offers, in days, and how wide a point is in each: its highest count. */
+const RANGES = { 1: COUNT_MS, 7: 30 * 60000, 30: 2 * 3600000, 365: 86400000 };
+
+/** GET /api/admin/online?days=1|7|30|365 -> {days, stepMs, points: [[at, apps, driving]] (oldest first; a point's highest),
+ *  now (the apps open), peak: {apps: [count, at], driving: [count, at]} over the range, or null with nothing kept} */
+export async function adminOnline(env, days, now) {
+  const d = Object.hasOwn(RANGES, days) ? Number(days) : 7, stepMs = RANGES[d], from = now - d * 86400000;
+  const top = (c) => env.DB.prepare(`SELECT ${c} AS n, at FROM online_counts WHERE at >= ? ORDER BY ${c} DESC, at DESC LIMIT 1`).bind(from);
+  const [pts, apps, driving] = await env.DB.batch([env.DB.prepare(`SELECT CAST(at / ?2 AS INTEGER) * ?2 AS t, MAX(apps) AS apps, MAX(driving) AS driving
+    FROM online_counts WHERE at >= ?1 GROUP BY t ORDER BY t`).bind(from, stepMs), top('apps'), top('driving')]);
+  const p = (r) => (r.results[0] ? [r.results[0].n, r.results[0].at] : null);
+  return { days: d, stepMs, points: pts.results.map((r) => [r.t, r.apps, r.driving]), now: await liveCount(env, now),
+    peak: p(apps) && { apps: p(apps), driving: p(driving) } };
+}
