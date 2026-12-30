@@ -26,15 +26,16 @@ def status(it):
 
 
 def ids(**kw):
-    st = dict(tf.state(), **kw)
-    return [x['id'] for x in ITEMS if tf.match(x, st, status(x))]
+    off = kw.pop('off', ())
+    st = dict(tf.state(), **{k: [v] if k in tf.FIELDS and isinstance(v, str) else v for k, v in kw.items()})
+    return [x['id'] for x in ITEMS if tf.match(x, st, status(x), off=off)]
 
 
 class Filter(unittest.TestCase):
     def test_all_until_something_is_picked(self):
         self.assertEqual(len(ids()), len(ITEMS))
         self.assertFalse(tf.on(tf.state()))
-        self.assertTrue(tf.on(dict(tf.state(), author='x')))
+        self.assertTrue(tf.on(dict(tf.state(), author=['x'])))
         self.assertFalse(tf.on(dict(tf.state(), sort='top')), 'another order hides none')
 
     def test_by_country_author_surface_and_what_is_installed(self):
@@ -48,6 +49,38 @@ class Filter(unittest.TestCase):
         self.assertEqual(ids(here='update'), ['tossa'])
         self.assertEqual(ids(country='pt', here='no'), ['wrcg', 'demo'])
 
+    def test_several_of_one_kind(self):
+        self.assertEqual(ids(country=['pl', 'fr']), ['demo', 'gow'])         # (issue #198: any of them)
+        self.assertEqual(ids(country=['pt', 'es'], surface=['Tarmac', 'Snow']), ['tossa'])
+        self.assertEqual(ids(here=['no', 'update']), ['tossa', 'wrcg', 'demo', 'gow', 'draw'])
+
+    def test_the_ones_the_player_hid(self):
+        s = {}
+        tf.hide(s, 'wrcg')
+        tf.hide(s, 'tossa')
+        off = tf.hidden(s)
+        self.assertEqual(ids(off=off), ['lousa', 'demo', 'gow', 'draw'])
+        self.assertEqual(ids(off=off, find='fafe'), [], 'nor found by a word')
+        self.assertEqual(ids(off=off, here='hidden'), ['tossa', 'wrcg'])
+        self.assertEqual(ids(off=off, here=['hidden', 'yes']), ['lousa', 'tossa', 'wrcg'])
+        self.assertEqual(ids(off=off, here='update'), [], 'hidden is hidden, an update or not')
+        self.assertEqual(len(ids(off=off, all=True)), len(ITEMS), 'sent here by the game for one: all of them')
+        self.assertEqual([(v, n) for v, _w, n in tf.choices(ITEMS, tf.state(), 'here', status, off)], [('yes', 1), ('no', 3), ('hidden', 2)])
+        self.assertEqual({v: n for v, _w, n in tf.choices(ITEMS, tf.state(), 'country', status, off)}['es'], 0)
+        tf.hide(s, 'tossa', False)
+        self.assertEqual(s, {tf.HIDDEN: ['wrcg']})
+        self.assertEqual(tf.hidden({tf.HIDDEN: 'broken'}), set())
+
+    def test_kept_for_the_next_start(self):
+        s = {}
+        st = dict(tf.state(), country=['pl', 'pt'], here=['no'], sort='top', find='fafe')
+        self.assertTrue(tf.keep(s, 'tracks', st))
+        self.assertFalse(tf.keep(s, 'tracks', st))
+        self.assertEqual(tf.kept(s, 'tracks'), dict(st, find=''))
+        self.assertEqual(tf.kept(s, 'cars'), tf.state())
+        for broken in ({}, {tf.FILTERS: 3}, {tf.FILTERS: {'tracks': 'x'}}, {tf.FILTERS: {'tracks': {'country': 'pl', 'here': ['nonsense'], 'sort': 5}}}):
+            self.assertEqual(tf.kept(broken, 'tracks'), tf.state())
+
     def test_any_word_accents_or_not(self):
         self.assertEqual(ids(find='lousa'), ['lousa'])
         self.assertEqual(ids(find='LOUSÃ'), ['lousa'])
@@ -57,7 +90,7 @@ class Filter(unittest.TestCase):
         self.assertEqual(ids(find='nothing like it'), [])
 
     def test_a_menu_counts_what_it_would_leave(self):
-        st = dict(tf.state(), surface='Gravel', country='pt')
+        st = dict(tf.state(), surface=['Gravel'], country=['pt'])
         got = {v: n for v, _w, n in tf.choices(ITEMS, st, 'country', status)}
         self.assertEqual(got, {'pt': 3, 'es': 0, 'fr': 1, 'pl': 0, tf.NOWHERE: 1})
         self.assertEqual(tf.choices(ITEMS, tf.state(), 'country', status)[-1][0], tf.NOWHERE)       # (last)
@@ -83,7 +116,7 @@ class Page(unittest.TestCase):
     def page(self, st):
         p = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
         p.tab, p.filter, p.upto, p.rank = 'tracks', st, downloads.LV_PAGE, {}
-        p.app = NS(_items=lambda tab: ITEMS, _community_status=status, rating=lambda i: {'gow': {'votes': 3, 'stars': 4.0}}.get(i, {}))
+        p.app = NS(s={}, _items=lambda tab: ITEMS, _community_status=status, rating=lambda i: {'gow': {'votes': 3, 'stars': 4.0}}.get(i, {}))
         p.d = NS(status=lambda key: {'state': 'none'})
         return p
 
@@ -92,16 +125,49 @@ class Page(unittest.TestCase):
             p = self.page(tf.state())
             self.assertEqual(p.keys()[0][:2], [('school', 'uzu'), ('item', 'lousa')])
             self.assertIsNone(p._only())
-            p.filter['country'] = 'jp'
+            p.filter['country'] = ['jp']
             self.assertEqual(p.keys()[0], [('school', 'uzu')])
-            p.filter['country'] = 'pl'
+            p.filter['country'] = ['pl']
             self.assertEqual(p.keys()[0], [('item', 'gow')])
             self.assertEqual(p._only(), {('item', 'gow')})
+            # one hidden: INSTALL ALL leaves it out, with no filter on
+            p.filter.update(tf.state())
+            tf.hide(p.app.s, 'gow')
+            self.assertNotIn(('item', 'gow'), p.keys()[0])
+            self.assertEqual(p._only(), {('school', 'uzu')} | {('item', x['id']) for x in ITEMS if x['id'] != 'gow'})
+            tf.hide(p.app.s, 'gow', False)
             # in another order: all of them alike, the school too
             p.filter.update(tf.state(), sort='name')
             self.assertEqual([k[1] for k in p.keys()[0]], ['wrcg', 'gow', 'draw', 'demo', 'lousa', 'uzu', 'tossa'])
             p.filter['sort'] = 'top'
             self.assertEqual([k[1] for k in p.keys()[0]][:2], ['gow', 'uzu'])
+
+
+class Bar(unittest.TestCase):
+    def bar(self, st, s):
+        b = tf.TrackBar.__new__(tf.TrackBar)
+        b.st, b.items, b.status, b.off, b.said = st, lambda: ITEMS, status, lambda: tf.hidden(s), []
+        b.changed = lambda: b.said.append(1)
+        return b
+
+    def test_a_menu_ticks_several(self):
+        b = self.bar(tf.state(), {})
+        b.pick('country', 'pt')
+        b.pick('country', 'pl')
+        self.assertEqual(b.st['country'], ['pt', 'pl'])
+        self.assertEqual([w for w, _f, t in b.offers('country') if t], ['Poland (1)', 'Portugal (3)'])
+        self.assertEqual(b.offers('country')[0][0], 'All (6)')
+        b.pick('country', 'pt')
+        self.assertEqual(b.st['country'], ['pl'])
+        b.pick('country', '')
+        self.assertEqual((b.st['country'], b.offers('country')[0][2]), ([], True))
+        b.pick('sort', 'top')
+        self.assertEqual((b.st['sort'], len(b.said)), ('top', 5))
+
+    def test_any_pick_ends_all_of_them(self):
+        b = self.bar(dict(tf.state(), all=True), {tf.HIDDEN: ['gow']})
+        b.pick('surface', 'Snow')
+        self.assertNotIn('all', b.st)
 
 
 if __name__ == '__main__':

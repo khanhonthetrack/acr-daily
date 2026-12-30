@@ -4392,5 +4392,8 @@
  "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "Il tuo antivirus ha rimosso il generatore di prove (%s). È un falso allarme: consenti questo file nell'antivirus, poi riprova.",
  "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: rientri in %s al parco assistenza della PS%d. Una volta per rally.\n\nOgni prova saltata conta come il suo tempo più lento + %d minuti; sei classificato con chi arriva. L'auto arriva come l'ha lasciata il ritiro: le riparazioni al parco si pagano al minuto.\n\nVai?",
  "still working, %s on this step": "ancora al lavoro, %s in questo passaggio",
- "Waiting for Steam to start the game. If Steam shows a question or an update, answer it there.": "In attesa che Steam avvii il gioco. Se Steam mostra una domanda o un aggiornamento, rispondi lì."
+ "Waiting for Steam to start the game. If Steam shows a question or an update, answer it there.": "In attesa che Steam avvii il gioco. Se Steam mostra una domanda o un aggiornamento, rispondi lì.",
+ "%d hidden": ["%d nascosto", "%d nascosti"],
+ "Hidden by me": "Nascosti da me",
+ "Show again": "Mostra di nuovo"
 }

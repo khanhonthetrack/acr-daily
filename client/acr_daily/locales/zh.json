@@ -4334,5 +4334,8 @@
  "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "你的杀毒软件删除了赛段生成器（%s）。这是误报：请在杀毒软件中允许此文件，然后重试。",
  "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "超级拉力：在 SS%2$d 的维修区重新加入 %1$s。每场拉力一次。\n\n每个错过的赛段按该赛段最慢成绩 + %3$d 分钟计算；你与完赛车手一起排名。赛车保持退赛时的状态：维修区的修理按分钟付费。\n\n开始？",
  "still working, %s on this step": "仍在进行，此步骤已用 %s",
- "Waiting for Steam to start the game. If Steam shows a question or an update, answer it there.": "正在等待 Steam 启动游戏。如果 Steam 显示问题或更新，请在那里处理。"
+ "Waiting for Steam to start the game. If Steam shows a question or an update, answer it there.": "正在等待 Steam 启动游戏。如果 Steam 显示问题或更新，请在那里处理。",
+ "%d hidden": ["已隐藏 %d 个"],
+ "Hidden by me": "我隐藏的",
+ "Show again": "重新显示"
 }

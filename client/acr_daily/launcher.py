@@ -500,7 +500,7 @@ class Launcher:
             mine = {'tracks': self._dl_filter, 'cars': self._dl_cars}.get(tab)
             if mine:                                         # (sent here for a track: none hidden by an earlier filter)
                 from . import trackfilter
-                mine.update(trackfilter.state())
+                mine.update(trackfilter.state(), all=True)   # (nor one the player hid)
         if self.dl is not None:
             if tab and (self.dl.tab != tab or tab == 'tracks'):
                 self.dl.show(tab)

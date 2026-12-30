@@ -27,7 +27,7 @@ import time
 import tkinter as tk
 import webbrowser
 
-from . import dlfolder, photos, trackfilter
+from . import dlfolder, photos, settings, trackfilter
 from .i18n import _, n_
 from .stars import Stars, weight
 
@@ -734,9 +734,9 @@ class DownloadsPage:
         # TRACKS: what they are narrowed down to (trackfilter.py), and the ones whose credits are open
         # (CARS have theirs)
         if getattr(launcher, '_dl_filter', None) is None:
-            launcher._dl_filter = trackfilter.state()
+            launcher._dl_filter = trackfilter.kept(self.app.s, 'tracks')
         if getattr(launcher, '_dl_cars', None) is None:
-            launcher._dl_cars = trackfilter.state()
+            launcher._dl_cars = trackfilter.kept(self.app.s, 'cars')
         self.filter, self.tbar, self.wide = launcher._dl_filter, None, set()
         self.rank = {}                                       # (top rated, as it was when the list was opened: _rank)
         f = self.f = tk.Frame(parent, bg=BG)
@@ -934,7 +934,7 @@ class DownloadsPage:
             one.pack(fill='x')
             if tab in ITEM_TABS:                             # (ACR Launcher and one of your own shared: in the line that says how many there are)
                 self.filter = self.L._dl_filter if tab == 'tracks' else self.L._dl_cars
-                self.tbar = trackfilter.TrackBar(self, self.head, self.filter, self._list, self._track_status, self._refilter)
+                self.tbar = trackfilter.TrackBar(self, self.head, self.filter, self._list, self._track_status, self._refilter, self._off)
                 self.launcher_button(self.tbar.row).pack(side='right', padx=(8, 0))
                 self.L._button(self.tbar.row, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
                 self.every = self.L._button(self.tbar.row, _('INSTALL ALL'), lambda: self._press_all(tab), size=10)
@@ -985,14 +985,30 @@ class DownloadsPage:
             return {'ready': 'installed', 'update': 'update'}.get(self.d.status(it['_key'])['state'], '')
         return self.app._community_status(it)
 
+    def _off(self):
+        """The ids of the tracks and cars the player hid (trackfilter.HIDDEN)."""
+        return trackfilter.hidden(self.app.s)
+
+    def _hide(self, key, on):
+        trackfilter.hide(self.app.s, key[1], on)
+        settings.save(self.app.s)
+        if self.filter.get('all'):                           # (still on the list: its word turned round)
+            self._shown = None
+        self.draw()
+
     def _refilter(self):
+        if trackfilter.keep(self.app.s, self.tab, self.filter):
+            settings.save(self.app.s)
         self.rank = {}
         self._shown = None                                   # (another list: from its top)
         self.draw()
 
     def _only(self):
-        """INSTALL ALL's keys while the list is narrowed down, else None (all)."""
-        return set(self.keys()[0]) if self.tab in ITEM_TABS and trackfilter.on(self.filter) else None
+        """INSTALL ALL's keys while the list is narrowed down or some are hidden, else None (all)."""
+        if self.tab not in ITEM_TABS or not (trackfilter.on(self.filter) or self._off()):
+            return None
+        off = self._off()
+        return {self._track_key(x) for x in self._list() if trackfilter.match(x, self.filter, self._track_status(x), off=off)}
 
     def _found(self, words):
         if words.strip().lower() != self.find.strip().lower():
@@ -1102,7 +1118,8 @@ class DownloadsPage:
         if self.tab in ITEM_TABS:
             # (the catalogue's own, then the drivers' mods: mine that aren't up yet, the ones in the game, then the best rated, a page at a time)
             # (or by their stars or names, all of them alike)
-            shown = [x for x in self._list() if trackfilter.match(x, self.filter, self._track_status(x))]
+            off = self._off()
+            shown = [x for x in self._list() if trackfilter.match(x, self.filter, self._track_status(x), off=off)]
             how, rank = self.filter.get('sort'), lambda x: self._rank(x['id'], a.rating(x['id']))
             if how:
                 shown.sort(key=rank if how == 'top' else lambda x: trackfilter.plain(x.get('name')))
@@ -1280,7 +1297,8 @@ class DownloadsPage:
         if url:                                              # (its maker's own page: overtake.gg, Patreon, Ko-fi)
             links.append((name, lambda: webbrowser.open(url)))
         by = self._credits(key)
-        if links or by:
+        can = key[0] == 'item' and not own                   # (off this list: only here, trackfilter.py)
+        if links or by or can:
             low = tk.Frame(mid, bg=PANEL)
             low.pack(fill='x', pady=(2, 0))
 
@@ -1293,6 +1311,9 @@ class DownloadsPage:
                 return w
             for text, fn in links:
                 link(text + '  ›', fn)
+            if can:
+                gone = key[1] in self._off()
+                link(_('Show again') if gone else _('Hide'), lambda: self._hide(key, not gone))
             if by:                                           # (whole, a click away: five lines of them on every row made the list two
                 full = tk.Label(mid, text=by, bg=PANEL, fg=MUTED, font=(self.font, 8), anchor='w', justify='left')      # screens longer)
                 wide.append(full)

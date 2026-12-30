@@ -2179,7 +2179,9 @@ class CommunityUI:
         """The tracks INSTALL ALL puts in or updates: every one not in the game, or in it with an update out, that this
         PC can put in by itself (a package, Sando Rally's stages through his manager, WRC Generations' with the game
         found), in the list's order."""
-        items = self._items('tracks') if items is None else items
+        from . import trackfilter
+        off = trackfilter.hidden(self.s)
+        items = [x for x in (self._items('tracks') if items is None else items) if str(x['id']) not in off]
         out = []
         for x in items:
             st = (sts or {}).get(x['id']) or self._community_status(x)

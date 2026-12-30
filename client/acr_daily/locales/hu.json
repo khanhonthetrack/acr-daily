@@ -4334,5 +4334,8 @@
  "Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the antivirus, then try again.": "A vírusirtód törölte a szakaszkészítőt (%s). Ez téves riasztás: engedélyezd ezt a fájlt a vírusirtóban, majd próbáld újra.",
  "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: vissza a(z) %s versenybe a GY%d előtti szervizparkban. Ralinként egyszer.\n\nMinden kihagyott szakasz a leglassabb idő + %d perc; a célba érőkkel együtt értékelnek. Az autód úgy jön, ahogy a kiesés hagyta: a javítást a parkban percenként fizeted.\n\nMehet?",
  "still working, %s on this step": "még dolgozik, %s ennél a lépésnél",
- "Waiting for Steam to start the game. If Steam shows a question or an update, answer it there.": "Várakozás, hogy a Steam elindítsa a játékot. Ha a Steam kérdést vagy frissítést mutat, ott válaszolj rá."
+ "Waiting for Steam to start the game. If Steam shows a question or an update, answer it there.": "Várakozás, hogy a Steam elindítsa a játékot. Ha a Steam kérdést vagy frissítést mutat, ott válaszolj rá.",
+ "%d hidden": ["%d elrejtve"],
+ "Hidden by me": "Általam elrejtve",
+ "Show again": "Megjelenítés újra"
 }
