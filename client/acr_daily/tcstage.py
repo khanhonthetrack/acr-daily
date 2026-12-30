@@ -22,7 +22,7 @@ import threading
 import time
 import zipfile
 
-from . import community, dlfolder, setupprogress, stagelist
+from . import community, cpu, dlfolder, setupprogress, stagelist
 from .i18n import _
 
 RECORD = 'ACRDaily-tcacr.json'
@@ -398,6 +398,7 @@ class Build:
         stamp = os.path.join(self.legacy, 'made.json')
         if not self.linked:
             self.link(paks, stock)
+        cpu.plain_oodle(os.path.dirname(os.path.dirname(self.t['ref'])), os.path.join(self.vanilla, 'acr', 'Content', 'Paks'))
         try:
             with open(stamp, encoding='utf-8') as f:
                 if json.load(f) == mark:

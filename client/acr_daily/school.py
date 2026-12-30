@@ -590,6 +590,12 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None, tools_
                      STEPS.get(ev.get('id'), 0.12))
         if others_on(game):
             list_tools(game, tools_url, tell)
+        from . import stagelist
+        try:
+            mine = [os.path.dirname((stagelist.tools(None, game) or {}).get('retoc') or '')]
+        except Exception:
+            mine = []
+        cpu.plain_oodle(pkg, stagelist._paks(game), [d for d in mine if d])       # (issue #218)
         if _running():
             raise SchoolError('running')
         # (from here on the game's folder changes: no stopping half way, under a minute)
