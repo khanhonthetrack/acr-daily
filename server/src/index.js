@@ -95,6 +95,7 @@ import { EMBED_HEADERS, embedKind, embedPage } from './embeds.js';
 import { developersPage } from './developerspage.js';
 import { donatePage } from './donatepage.js';
 import { onlinePage } from './onlinepage.js';
+import { playerStats } from './playerstats.js';
 import { broadcastPage, BROADCAST_HEADERS } from './broadcast.js';
 import { dailiesOverlayPage } from './dailiesoverlay.js';
 import { betsAdmin, betsControl, betsCron, betsTick, betsView, keyOk as betsKeyOk } from './streambets.js';
@@ -2136,6 +2137,8 @@ async function route(req, env, ctx, L) {
       // (a year is up to 105,000 rows: its copy stays longer)
       return json(await cached(env, `online:${days}`, days === '365' ? 3600000 : 60000, () => adminOnline(env, days, Date.now())));
     }
+    // ACR Daily in numbers: players, countries, stages (src/playerstats.js): worked out once an hour
+    if (path === '/api/numbers' && req.method === 'GET') return json(await cached(env, 'numbers', 3600000, () => playerStats(env, Date.now())));
     if (path === '/api/presence') return presenceApi(req, env, Date.now(), { json, err });
     if (path === '/api/version') {
       // url / sha256: the apps' UPDATE (the one-file exe); download / downloadSha256: the website's (the installer's zip)

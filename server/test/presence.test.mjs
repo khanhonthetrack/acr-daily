@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 import { adminOnline, countOnline, presenceApi, presenceCleanup, forgetCount, WINDOW_MS } from '../src/presence.js';
 import { adminPage } from '../src/adminpage.js';
+import { playerStats } from '../src/playerstats.js';
 import { fakeD1 } from './faked1.mjs';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status });
@@ -104,4 +105,23 @@ test('COMMUNITY\'s Stats: the page in the header above Donate, its numbers for e
   db.prepare('UPDATE online_counts SET apps = 99').run();
   assert.equal((await (await get('/api/online?days=1')).json()).peak.apps[0], 12);     // (the copy)
   assert.equal((await (await get('/api/online?days=zzz')).json()).days, 7);
+});
+
+test('ACR Daily in numbers: players, countries, stages finished; nobody counted twice, no names', async () => {
+  const { env, db } = fakeD1(), now = Date.UTC(2026, 11, 30, 18), day = 86400000;
+  assert.deepEqual(await playerStats(env, now), { players: 0, newWeek: 0, drivers: 0, driversWeek: 0, stages: 0, hours: 0, teams: 0, flags: 0, countries: [], growth: [] });
+  const pl = db.prepare('INSERT INTO players (steam_id, name, created, banned, country) VALUES (?, ?, ?, ?, ?)');
+  pl.run('a', 'Ann', now - 20 * day, 0, 'pl'); pl.run('b', 'Bob', now - 20 * day, 0, 'gb-eng'); pl.run('c', 'Cy', now - day, 0, 'gb'); pl.run('d', 'Di', now - day, 0, null);
+  pl.run('x', 'Banned', now - day, 1, 'fr');
+  const run = db.prepare("INSERT INTO runs (date, slot, steam_id, track, car, status, clock_ms, total_ms, created) VALUES (?, 1, ?, 't', 'c', ?, 1800000, 1800000, ?)");
+  run.run('2026-12-10', 'a', 'finished', now - 20 * day); run.run('2026-12-11', 'a', 'dnf', now - day); run.run('2026-12-11', 'b', 'finished', now - 19 * day);
+  const st = db.prepare('INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, started, created, retired) VALUES (1, ?, ?, ?, 0, ?, ?, ?)');
+  st.run('a', 0, 3600000, now - 2 * day, now - 2 * day, null); st.run('c', 0, 0, now - day, now - day, 'dnf');
+  const s = await playerStats(env, now);
+  assert.deepEqual({ ...s, growth: s.growth.map((g) => g[1]) }, { players: 4, newWeek: 2, drivers: 2, driversWeek: 1, stages: 3, hours: 2, teams: 0,
+    flags: 3, countries: [['gb', 2], ['pl', 1]], growth: [...Array(19).fill(2), 4, 4] });
+  assert.equal(s.growth[0][0] % day, day / 2);
+  const r = await worker.fetch(new Request('https://acrdaily.com/api/numbers'), env, { waitUntil() {} });
+  assert.equal(r.status, 200);
+  assert.doesNotMatch(await r.text(), /Ann|Bob|"a"/);
 });
