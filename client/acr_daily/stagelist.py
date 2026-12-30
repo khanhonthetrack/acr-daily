@@ -30,7 +30,7 @@ player's mods into folders in ~mods. Agreed with its developer, 25 Dec 2026: wit
 AcrLauncherTables_998_P in ~mods itself, just under our list, with the stages of its folders; it never reads our lists, and
 has ours made again before it starts the game (rebuild.py). The sets are looked for in ~mods' folders too, and its tables
 are read as one more set, after them: they only add what no set brings (merge), and only while every stage they add is in
-the game (launcher_whole): a copy keeps the rows of a stage taken out since. Our list is made whenever they have stages in
+the game (launcher_gone): a copy keeps the rows of a stage taken out since. Our list is made whenever they have stages in
 them, with every stage table they have (needed, build).
 """
 import copy
@@ -354,15 +354,15 @@ def _levels_of(row):
     return {x.split('.')[0] for x in re.findall(r'"(/[A-Za-z0-9_][^"\\:]*)"', json.dumps(row)) if not x.startswith('/Script/')}
 
 
-def launcher_whole(game, rows, base):
-    """Every stage ACR Launcher's merged tables add (rows, base: DT_Levels' in them and in the game) is in the game: its
-    level's package in a container's index. One that isn't (or can't be told): they are from before a mod was taken out,
-    and nothing of them is read (the sets in the game are, each on its own)."""
+def launcher_gone(game, rows, base):
+    """The stages ACR Launcher's merged tables add that aren't in the game (rows, base: DT_Levels' in them and in the game): their
+    level's package in no container's index, or no package named. They are from before a mod was taken out: {row}. Until 0.2.37
+    one of them, and nothing of ACR Launcher's was read: its other tracks, there and "Installed", were missing in the game (7
+    players' logs, issue #235)."""
     have = {r['Name'] for r in base}
-    levels = [_levels_of(r) for r in rows if r['Name'] not in have]
-    if not all(levels):
-        return False
-    want = {package_id(p).to_bytes(8, 'little') + b'\x00\x00\x00\x01' for ps in levels for p in ps}
+    wants = {r['Name']: {package_id(p).to_bytes(8, 'little') + b'\x00\x00\x00\x01' for p in _levels_of(r)}
+             for r in rows if r['Name'] not in have}
+    want = set().union(*wants.values()) if wants else set()
     for d in _folders(game) if want else ():
         try:
             names = os.listdir(d)
@@ -376,7 +376,93 @@ def launcher_whole(game, rows, base):
                 except OSError:
                     continue
                 want = {i for i in want if i not in data}
-    return not want
+    return {n for n, ids in wants.items() if not ids or ids & want}
+
+
+def _refs(v):
+    """Every reference to another table's row in a row or a part of one: [(table, row)]."""
+    out = []
+    if isinstance(v, dict):
+        val = v.get('Value')
+        if isinstance(val, list):
+            named = {p.get('Name'): p.get('Value') for p in val if isinstance(p, dict)}
+            if set(named) == {'Table', 'Row'}:
+                return [(str(named['Table']), str(named['Row']))]
+            for x in val:
+                out += _refs(x)
+    return out
+
+
+def without(tables, bases, gone):
+    """ACR Launcher's tables without some stages (gone: DT_Levels' rows): their tracks and variants, the places and calendars left
+    with none of their own, and the pictures and data layers only they name. A place keeps its other tracks; a calendar with one
+    of them in it goes whole (open_calendars makes the place new ones). tables, bases: {table: its asset}, theirs changed in
+    place, and the game's own, whose rows are never dropped. -> tables."""
+    from . import stagecalendars as sc
+    if not gone:
+        return tables
+    stock = {t: {r['Name'] for r in _rows(b)} for t, b in bases.items() if b is not None}
+    short = {t: t.rsplit('/DT_', 1)[-1] for t in tables}
+    dead = {('Levels', n) for n in gone} | {('Tracks', n) for n in gone}   # (a track is named as its level, when it names none)
+
+    def own(t):
+        return [r for r in _rows(tables[t]) if r['Name'] not in stock.get(t, ())]
+
+    def prune(row, name):
+        """A row's list of references without the dead ones -> whether any is left (True: no such list, or none in it before)."""
+        p = sc._prop(row, name)
+        items = p.get('Value') if p else None
+        if not isinstance(items, list) or not items:
+            return True
+        keep = [x for x in items if not dead.intersection(_refs(x))]
+        if len(keep) != len(items):
+            for i, x in enumerate(keep):
+                x['Name'] = str(i)
+            p['Value'] = keep
+        return bool(keep)
+
+    variants = next((t for t in tables if t.endswith('/DT_TracksVariants')), None)
+    before = -1
+    while before != len(dead):
+        before = len(dead)
+        for r in own(TRACKS) if TRACKS in tables else ():
+            if any(x[0] == 'Levels' and x in dead for x in _refs(r)) or not prune(r, 'Variants'):
+                dead.add(('Tracks', r['Name']))
+        for r in own(variants) if variants else ():
+            if any(x[0] == 'Tracks' and x in dead for x in _refs(r)):
+                dead.add(('TracksVariants', r['Name']))
+        for r in _rows(tables[PLACES]) if PLACES in tables else ():
+            if not prune(r, 'Tracks') and r['Name'] not in stock.get(PLACES, ()):
+                dead.add(('TracksLocations', r['Name']))
+    names = {n for _t, n in dead}
+    first = {}                                           # (a place's stage shown first: one it still has)
+    for r in _rows(tables[TRACKS]) if TRACKS in tables else ():
+        ids = [x[1] for x in _refs(sc._prop(r, 'Variants') or {})]
+        if ids and ('Tracks', r['Name']) not in dead:
+            first[r['Name']] = ids[0]
+    for r in own(PLACES) if PLACES in tables else ():
+        p = sc._prop(r, 'DefaultVariant')
+        if p and dead.intersection(_refs(p)):
+            left = [first[x[1]] for x in _refs(sc._prop(r, 'Tracks') or {}) if x[1] in first]
+            if left:
+                sc._set_ref(p, left[0])
+                sc._name(tables[PLACES], left[0])
+    only, used = set(), set()                            # (rows of the other tables: named by the gone alone)
+    for t in tables:
+        for r in _rows(tables[t]):
+            (only if (short[t], r['Name']) in dead else used).update(_refs(r))
+    for t in tables:
+        mine = stock.get(t, ())
+
+        def goes(r, t=t, mine=mine):
+            key = (short[t], r['Name'])
+            if r['Name'] in mine:
+                return False
+            if t == CALENDARS:
+                return bool(dead.intersection(_refs(r)))
+            return key in dead or key in only - used or key not in used and r['Name'] in names
+        _rows(tables[t])[:] = [r for r in _rows(tables[t]) if not goes(r)]
+    return tables
 
 
 def _launcher_tables(game):
@@ -703,10 +789,11 @@ def _all_mappings():
 
 def notes():
     """What the last list made said of the sets: {'left': {set: why it was left out}, 'gaps': {set: [stages of it that
-    name something not there]}, 'converted': [sets made for an older build of the game]}."""
+    name something not there]}, 'converted': [sets made for an older build of the game], 'gone': {set: [its stages whose files
+    aren't in the game, left out of the list]}}."""
     n = settings.load().get(NOTES)
     n = n if isinstance(n, dict) else {}
-    return {'left': n.get('left') or {}, 'gaps': n.get('gaps') or {}, 'converted': n.get('converted') or []}
+    return {'left': n.get('left') or {}, 'gaps': n.get('gaps') or {}, 'converted': n.get('converted') or [], 'gone': n.get('gone') or {}}
 
 
 # ---------------------------------------------------------------------- the tables put together (UaTool's JSON)
@@ -1157,7 +1244,7 @@ def build(game, tool=None, run=None, tell=None):
         theirs_too = launcher_paks(game) if _launcher_tables(game) else []
         ph.phase(0.35, (1 + len(found) + len(theirs_too)) * len(FILTERS))
         _read(t, run, game, stock, os.path.join(work, 'stock'))
-        legacy, left, converted = [], {}, set()
+        legacy, left, converted, gone = [], {}, set(), {}
         found = _listed(found)                           # (ACR Remixer's above ours: left out, remixer_above)
         found = sorted(found, key=lambda x: FIRST.index(group_of(x[0])) if group_of(x[0]) in FIRST else len(FIRST))
         for i, (stem, _have) in enumerate(found):
@@ -1252,8 +1339,13 @@ def build(game, tool=None, run=None, tell=None):
                     if bad:
                         raise ListError('build', "%s's %s refers to other packages" % (bad, table.rsplit('/', 1)[-1]))
                 lv = TABLES.index(LEVELS)
-                if who == LAUNCHER_SET and not (lv in mine and launcher_whole(game, _rows(mine[lv]), _rows(bases[lv]))):
-                    raise ListError('build', "ACR Launcher's merged tables name stages that aren't in the game")
+                if who == LAUNCHER_SET:
+                    if lv not in mine:
+                        raise ListError('build', "ACR Launcher's merged tables name no levels")
+                    out_of_it = launcher_gone(game, _rows(mine[lv]), _rows(bases[lv]))
+                    if out_of_it:                        # (the rest of its list as it is: issue #235)
+                        without({TABLES[k]: a for k, a in mine.items()}, {TABLES[k]: bases[k] for k in mine}, out_of_it)
+                        gone[who] = sorted(set(gone.get(who, ())) | out_of_it)
             except ListError as e:
                 if e.kind == 'stock':
                     raise ListError('build', e.detail)
@@ -1325,7 +1417,7 @@ def build(game, tool=None, run=None, tell=None):
         holes = gaps({'rows': tracks[0], 'variants': variants, 'places': {r['Name'] for r in _rows(places)}}, tracks[1]) \
             if tracks and variants is not None and places else {}
         s = settings.load()
-        said = {k: v for k, v in (('left', left), ('gaps', holes), ('converted', sorted(converted - set(left)))) if v}
+        said = {k: v for k, v in (('left', left), ('gaps', holes), ('converted', sorted(converted - set(left))), ('gone', gone)) if v}
         if said:
             s[NOTES] = said
         else:

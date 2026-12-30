@@ -64,6 +64,65 @@ def calendars():
     return table(rows, ['Wales', 'WalesWeekendShort', 'WalesWeekendMedium', 'WalesWeekendLong'])
 
 
+class Without(unittest.TestCase):
+    """ACR Launcher's list without a stage whose mod was taken out: that stage's rows alone go (issue #235)."""
+    V, P, X = 'Database/Main/TrackSelection/DT_TracksVariants', sl.PLACES, 'Database/Main/TrackSelection/DT_TracksTextures'
+
+    def make(self, *stages):
+        """stages: (level, place). The game's own Wales, in both."""
+        def tables(stages):
+            def table(rows):
+                return globals()['table'](rows, [])
+
+            places = {}
+            for lv, at in stages:
+                places.setdefault(at, []).append(lv)
+            cal = [{'Name': at + 'Weekend', 'Value': [ref('TracksLocations', at, 'Location'), {'Name': 'CalendarDays', 'Value': [
+                {'Name': '0', 'Value': [{'Name': 'Entries', 'Value': [{'Name': str(i), 'Value': [ref('TracksVariants', lv + 'Fwd', 'Track')]}
+                                                                    for i, lv in enumerate(lvs)]}]}]}]} for at, lvs in places.items()]
+            tr = [dict(track(lv + 'Track', at, lv + 'Fwd')) for lv, at in stages]
+            for r, (lv, _at) in zip(tr, stages):
+                r['Value'].append(ref('Levels', lv, 'Asset'))
+                r['Value'][1]['Value'].append(ref('TracksVariants', lv + 'Rev', '1'))
+                r['Value'].append(ref('TracksTextures', lv + '_Map', 'Map'))
+                r['Value'].append(ref('TracksTextures', 'Shared', 'TrackImage'))
+            return {sl.LEVELS: table([{'Name': lv, 'Value': []} for lv, _at in stages]), sl.TRACKS: table(tr),
+                    self.V: table([{'Name': lv + d, 'Value': [ref('Tracks', lv + 'Track', 'Track')]} for lv, _at in stages for d in ('Fwd', 'Rev')]),
+                    self.P: table([{'Name': at, 'Value': [{'Name': 'Tracks', 'Value': [ref('Tracks', lv + 'Track', str(i)) for i, lv in enumerate(lvs)]},
+                                                          ref('TracksVariants', lvs[0] + 'Fwd', 'DefaultVariant')]} for at, lvs in places.items()]),
+                    self.X: table([{'Name': n, 'Value': []} for n in [lv + '_Map' for lv, _at in stages] + ['Shared']]), sl.CALENDARS: table(cal)}
+        return tables(stages), tables([('Wales', 'Wales')])
+
+    def names(self, t):
+        return {k.rsplit('/DT_', 1)[-1]: [r['Name'] for r in sl._rows(a)] for k, a in t.items()}
+
+    def test_only_what_is_the_gone_stages_own_goes(self):
+        t, base = self.make(('Wales', 'Wales'), ('Fafe', 'Portugal'), ('Gone', 'Portugal'), ('Lost', 'Nowhere'), ('Tossa', 'Spain'))
+        want, _b = self.make(('Wales', 'Wales'), ('Fafe', 'Portugal'), ('Tossa', 'Spain'))
+        got, want = self.names(sl.without(t, base, {'Gone', 'Lost'})), self.names(want)
+        self.assertNotIn('PortugalWeekend', got['RallyWeekendCalendarPreset'])
+        for k in want:
+            self.assertEqual([n for n in want[k] if n != 'PortugalWeekend'], got[k], k)     # (its calendar named the gone one: made anew)
+        place = next(r for r in sl._rows(t[self.P]) if r['Name'] == 'Portugal')
+        self.assertEqual([x['Name'] for x in place['Value'][0]['Value']], ['0'])
+
+    def test_a_place_whose_first_stage_went_shows_one_it_has(self):
+        t, base = self.make(('Gone', 'Portugal'), ('Fafe', 'Portugal'))
+        sl.without(t, base, {'Gone'})
+        self.assertEqual(sl._refs(sl._rows(t[self.P])[0]['Value'][1]), [('TracksVariants', 'FafeFwd')])
+
+    def test_the_games_own_places_keep_their_stages(self):
+        t, base = self.make(('Wales', 'Wales'), ('Gone', 'Wales'))
+        sl.without(t, base, {'Gone'})
+        place = sl._rows(t[self.P])[0]
+        self.assertEqual((place['Name'], sl._refs(place['Value'][0])), ('Wales', [('Tracks', 'WalesTrack')]))
+
+    def test_nothing_gone_nothing_changed(self):
+        t, base = self.make(('Fafe', 'Portugal'))
+        before = json.dumps(t)
+        self.assertEqual(json.dumps(sl.without(t, base, set())), before)
+
+
 class Ids(unittest.TestCase):
     def test_a_tables_package_id_is_the_games(self):
         # (as the game's own pakchunk1-Windows.utoc lists DT_Tracks: 59683ba08e4de735 0000 00 01)
@@ -775,7 +834,7 @@ class Built(unittest.TestCase):
         self.assertEqual(sl.build(self.game, self.tool, run=self.fake), {'acrdaily': 2})
         self.assertEqual([r['Name'] for r in sl._rows(self.written['DT_Tracks.uasset'])], ['Wales', 'AcrXsLn02r0'])
         self.assertEqual([r['Name'] for r in sl._rows(self.written['DT_StickersTrackLogos.uasset'])], ['Wales'])
-        self.assertIn('launcher', sl.notes()['left'])
+        self.assertEqual((sl.notes()['left'], sl.notes()['gone']), ({}, {'launcher': ['GoneStage']}))
         self.assertFalse(sl.stale(self.game))
         # theirs made again: ours too; theirs gone: one set shows its own
         with open(stem + '.ucas', 'ab') as f:
@@ -934,7 +993,7 @@ class Built(unittest.TestCase):
         self.assertEqual(sl.notes()['left'], {'lousa': 'reading DT_Tracks failed'})
         self.assertFalse(sl.stale(self.game), 'not made again at every start')
         sl.build(self.game, self.tool, run=self.fake)
-        self.assertEqual(sl.notes(), {'left': {}, 'gaps': {}, 'converted': []})
+        self.assertEqual(sl.notes(), {'left': {}, 'gaps': {}, 'converted': [], 'gone': {}})
 
     def test_a_set_of_an_older_build_is_read_with_its_mappings_and_written_as_the_game_has_them(self):
         old = self.sets['zz_acrxs_lousa_registry_P'][2]
