@@ -78,7 +78,7 @@ export const CHANGELOG = [
     version: '0.2.38', date: '2026-12-30', title: N_("Watching a replay no longer ends your rally"), photo: 'replay',
     changes: [
       FIX(N_("Pausing a stage to watch the game's replay no longer ends your run as \"restarted\". It counts as a pause, in rallies, dailies and ranked.")),
-      FIX(N_("Installed tracks that were missing in the game are back: from ACR Launcher, ACR Builder and other mod tools. The game waits until its track list is ready.")),
+      FIX(N_("Installed tracks and cars that were missing in the game are back: from ACR Launcher, ACR Builder and other mod tools. The game waits until its lists are ready.")),
       FIX(N_("The progress bar no longer stands at 99% for minutes. A step that takes longer than usual says so, with its time.")),
       BETTER(N_("Large pages in the game, like DAILIES, open with a much shorter freeze: a long list is filled in while you see its top.")),
       NEW(N_("MULTIPLAYER: your own championships are at the top of the list, with the open round and the time left in it.")),

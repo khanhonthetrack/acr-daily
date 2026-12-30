@@ -5242,7 +5242,7 @@ export default {
   "Dates in your language no longer cause an error on a Windows set to another language.": "在系统语言不同的 Windows 上，你所用语言的日期不会再出错。",
   "Watching a replay no longer ends your rally": "观看回放不会再结束你的拉力赛",
   "Pausing a stage to watch the game's replay no longer ends your run as \"restarted\". It counts as a pause, in rallies, dailies and ranked.": "暂停赛段观看游戏回放，不会再以“重新开始”结束你的成绩。在拉力赛、每日赛和排位赛中都算作暂停。",
-  "Installed tracks that were missing in the game are back: from ACR Launcher, ACR Builder and other mod tools. The game waits until its track list is ready.": "已安装却在游戏中缺失的赛道回来了：来自 ACR Launcher、ACR Builder 和其他模组工具。游戏会等到赛道列表准备好再启动。",
+  "Installed tracks and cars that were missing in the game are back: from ACR Launcher, ACR Builder and other mod tools. The game waits until its lists are ready.": "已安装却在游戏中缺失的赛道和车辆回来了：来自 ACR Launcher、ACR Builder 和其他模组工具。游戏会等到列表准备好再启动。",
   "Large pages in the game, like DAILIES, open with a much shorter freeze: a long list is filled in while you see its top.": "游戏内的大页面（如 DAILIES）打开时的卡顿大大缩短：长列表会在你看到开头时继续补全。",
   "MULTIPLAYER: your own championships are at the top of the list, with the open round and the time left in it.": "MULTIPLAYER：你参加的锦标赛排在列表最上方，并显示开放的轮次和剩余时间。",
   "Licences: DRIVE asks first only when the game has to restart.": "执照：只有游戏需要重启时，DRIVE 才会先询问。",

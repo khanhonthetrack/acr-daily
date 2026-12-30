@@ -5242,7 +5242,7 @@ export default {
   "Dates in your language no longer cause an error on a Windows set to another language.": "Windowsの言語が違うPCで、自分の言語の日付がエラーになる問題を修正しました。",
   "Watching a replay no longer ends your rally": "リプレイを見てもラリーが終わらなくなりました",
   "Pausing a stage to watch the game's replay no longer ends your run as \"restarted\". It counts as a pause, in rallies, dailies and ranked.": "ステージを一時停止してゲームのリプレイを見ても、「リスタート」扱いで終わらなくなりました。ラリー、デイリー、ランクのすべてで一時停止として扱われます。",
-  "Installed tracks that were missing in the game are back: from ACR Launcher, ACR Builder and other mod tools. The game waits until its track list is ready.": "インストール済みなのにゲームに出なかったコースが戻りました。ACR Launcher、ACR Builder、その他の MOD ツールのコースです。ゲームはコース一覧の準備ができるまで待ちます。",
+  "Installed tracks and cars that were missing in the game are back: from ACR Launcher, ACR Builder and other mod tools. The game waits until its lists are ready.": "インストール済みなのにゲームに出なかったコースと車が戻りました。ACR Launcher、ACR Builder、その他の MOD ツールのものです。ゲームは一覧の準備ができるまで待ちます。",
   "Large pages in the game, like DAILIES, open with a much shorter freeze: a long list is filled in while you see its top.": "DAILIESなど、ゲーム内の大きなページを開くときの停止がずっと短くなりました。長いリストは、先頭を表示しながら残りを読み込みます。",
   "MULTIPLAYER: your own championships are at the top of the list, with the open round and the time left in it.": "MULTIPLAYER：参加中の選手権がリストの一番上に表示され、開催中のラウンドと残り時間がわかります。",
   "Licences: DRIVE asks first only when the game has to restart.": "ライセンス：DRIVEの確認は、ゲームの再起動が必要なときだけになりました。",
