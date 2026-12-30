@@ -75,7 +75,7 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    version: '0.2.39', date: '2026-12-31', title: N_("Updates that go through, and names you can hide"), photo: 'greece',
+    version: '0.2.39', date: '2026-12-30', title: N_("Updates that go through, and names you can hide"), photo: 'greece',
     changes: [
       FIX(N_("Updating no longer fails with \"one of its files is in use\" because the game or another program still has one of our files open.")),
       FIX(N_("The app no longer freezes for a while after a stage when your wheel's driver fails in the background.")),
