@@ -160,6 +160,10 @@ test('the share of the players on Steam: Steam\'s count kept beside ours, nothin
   forgetCount();
   const { env, db } = fakeD1(), t = Date.UTC(2026, 11, 31, 18), m5 = 300000, says = (x, ok = true) => async () => ({ ok, json: async () => ({ response: x }) });
   assert.equal(await countSteam(env, t + 9000, says({ player_count: 2000, result: 1 })), 2000);
+  const asked = [];
+  for (const k of [2, 3]) await countSteam(env, t + k * m5, async (u) => { asked.push(u); return { ok: false }; });
+  assert.notEqual(asked[0], asked[1]);                                         // (never the kept copy of the last one)
+  assert.match(asked[0], /appid=3917090&at=\d+$/);
   assert.equal(await countSteam(env, t + 20000, says({ player_count: 1, result: 1 })), null);           // (Steam down for its Tuesday)
   assert.equal(await countSteam(env, t + m5, says({ result: 42 })), null);
   assert.equal(await countSteam(env, t + m5, says({}, false)), null);

@@ -58,7 +58,8 @@ const STEAM_FRESH_MS = 20 * 60000;
 
 /** the cron's, beside countOnline. Steam away or odd: no row, and the chart has a break there. */
 export async function countSteam(env, now, get = fetch) {
-  const r = await get(STEAM_URL, { signal: AbortSignal.timeout(8000) });
+  // (another address each time: the plain one's kept copy said the same 1539 for over 20 minutes while Steam was at 1457, 30 Dec 2026)
+  const r = await get(`${STEAM_URL}&at=${Math.floor(now / COUNT_MS)}`, { signal: AbortSignal.timeout(8000) });
   const x = r.ok ? (await r.json()).response : null, n = x && x.result === 1 ? Number(x.player_count) : 0;
   if (!Number.isInteger(n) || n < STEAM_LEAST) return null;
   await env.DB.prepare('INSERT OR IGNORE INTO steam_counts (at, players) VALUES (?, ?)').bind(Math.floor(now / COUNT_MS) * COUNT_MS, n).run();
