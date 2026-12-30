@@ -426,6 +426,10 @@ def sheet(lines, rows, sid, pinned=None):
     return col(body, pinned)
 
 
+MOST_ROWS = 100                         # a board's rows in the game at first: four hundred on a page were most of what it cost there
+WHOLE = set()                           # the boards (their sid) all of whose rows were asked for: 'whole:<sid>' (InGameApp.click)
+
+
 def board(b, me, rows=12, title=None, sid='board'):
     """A timing sheet: its title, then every time in a list that scrolls (my own row pinned under it when I'm further
     down than it shows at first). b: the server's board ({'entries': [{name, steamId, totalMs}]}), None while
@@ -440,8 +444,11 @@ def board(b, me, rows=12, title=None, sid='board'):
     # (n_: "1 DRIVERS" on a board of one, seen in the game 14 Dec 2026)
     head = row(kicker(title), sp(fill=1), kicker(n_('%d driver', '%d drivers', len(entries)) % len(entries)), pad=[0, 0, 0, 6])
     lines, pinned = [], None
+    most = len(entries) if sid in WHOLE or len(entries) <= MOST_ROWS + 10 else MOST_ROWS
     for pos, e in enumerate(entries, 1):
         is_me = e.get('steamId') == me
+        if pos > most and not is_me:
+            continue
         fg = WHITE if is_me else SOFT
         extra = []
         if e.get('icon'):
@@ -453,9 +460,13 @@ def board(b, me, rows=12, title=None, sid='board'):
                    txt(shown_name(e), 17, 'bold' if is_me else 'semi', fg, fill=1),
                    *extra,
                    txt(fmt_ms(e['totalMs']), 17, 'semi', fg, j=2), va='c')
-        lines.append(line_row(line, is_me, fid='%s:%d' % (sid, pos)))
+        if pos <= most:
+            lines.append(line_row(line, is_me, fid='%s:%d' % (sid, pos)))
         if is_me and pos > rows:
             pinned = line_row(line, True, fid='%s:me' % sid)
+    if most < len(entries):
+        lines.append(size(btn('whole:' + sid, c=row(txt(_('SHOW ALL') + '  (%d)' % len(entries), 16, 'semi', FG2, va='c'), va='c'), bg='-', hov=PANEL2,
+                              foc=FOCUS, p=[8, 3, 8, 3], r=2), h=ROW_H))
     return col(head, sheet(lines, rows, sid, pinned))
 
 

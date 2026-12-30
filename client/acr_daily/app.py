@@ -19,7 +19,7 @@ from .judge import Judge, fmt_ms
 from . import (assists, autodrive, commentator, community, drivermods, gamelog, gamewatch, ghostui, ingamedrive, ingamehud,
                leagues, liverally, modprint, notify, modinstall, nextcard, photos, setupprogress,
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
-from .ghosts import GhostSet
+from .ghosts import GhostSet, load as load_ghost
 from .copilot import CP_SLOT
 from .party import PT_SLOT
 from .homeui import HomeUI
@@ -2816,20 +2816,20 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 def load(rid=rid, name=e['name']):
                     try:
                         tr = self.api.run_trace(rid)
-                        ui(self.root, gs.add, rid, name, tr.get('trace'))
+                        ui(self.root, gs.put, rid, gs.make(name, tr.get('trace')))
                     except ApiError:
                         pass
                     finally:
                         d['ghost_loading'].discard(rid)
-                threading.Thread(target=load, daemon=True).start()
+                load_ghost(load)
         target = entries[0] if entries else None
         if target and d.get('judge') and target['runId'] != d['ghost_for']:
             d['ghost_for'] = target['runId']
 
             def go():
                 try:
-                    tr = self.api.run_trace(target['runId'])
-                    ui(self.root, self._set_ghost, slot, tr, target)
+                    tr, j = self.api.run_trace(target['runId']), d['judge']
+                    ui(self.root, self._set_ghost, slot, tr, target, (j, j.make_ghost((tr or {}).get('trace'))))
                 except ApiError:
                     d['ghost_for'] = None
             threading.Thread(target=go, daemon=True).start()
@@ -2842,10 +2842,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         else:
             box.pack(fill='x', before=self._view_end)
 
-    def _set_ghost(self, slot, tr, target):
+    def _set_ghost(self, slot, tr, target, made=(None, None)):
         d = self.dailies.get(slot)
         if d and d.get('judge') and tr and tr.get('trace'):
-            d['judge'].set_ghost(tr['trace'])
+            d['judge'].set_ghost(tr['trace'], made[1] if made[0] is d['judge'] else None)
             d['ghost_name'] = shown_name(target)
 
     def learn_remixers(self):

@@ -543,6 +543,20 @@ def _launcher_tables(game):
     return have if have.intersection(LISTING) else set()
 
 
+_tables_of = {}                  # a container's index -> (its size and time, the tables in it)
+
+
+def _tables_in(p):
+    """The stage list's tables in a container, by its index; read again only when it changed. Raises OSError."""
+    st = os.stat(p)
+    key = (st.st_size, st.st_mtime_ns)
+    if _tables_of.get(p, (None,))[0] != key:
+        with open(p, 'rb') as f:
+            data = f.read()
+        _tables_of[p] = (key, [t for t in TABLES if _CHUNKS[t] in data])
+    return list(_tables_of[p][1])
+
+
 def _carrying(game):
     from . import stageswitch
     stageswitch.learn(game)                              # (group_of, for each of them: whose it is)
@@ -559,11 +573,9 @@ def _carrying(game):
             if _STOCK.match(stem) or MENU.match(stem) or stem.lower() in (NAME.lower(), *(o.lower() for o in OLD_NAMES)):
                 continue
             try:
-                with open(os.path.join(d, n), 'rb') as f:
-                    data = f.read()
+                have = _tables_in(os.path.join(d, n))
             except OSError:
                 continue
-            have = [t for t in TABLES if _CHUNKS[t] in data]
             if have:
                 out.append((os.path.join(d, stem), have))
     out.sort(key=lambda c: (pak_order(c[0]), c[0].lower()))

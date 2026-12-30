@@ -42,6 +42,7 @@ FILE = 'ingame-app.txt'
 EVENTS_FILE = 'ingame-app-events.txt'
 ALIVE_S = 1.0                           # written at least this often: the mod takes the app for gone after 4 s
 TICK_MS = 100
+UNSEEN_S = 2.0                          # how old the page may be that the mod has ready while the pages are put away
 FLASH_S = 2.0                           # InGameApp.flash: how long it stays
 NAV_MS = 30                             # the wheel / pad looked at this often while the pages are on screen
 KEY_LATER_MS = 60                       # a wheel's arrow sent as a key this long after its press (appui.lua focus_guard)
@@ -471,8 +472,19 @@ class InGameApp:
             # the game gone (closed for a restart, crashed) with the pages on: they are not, and the app's questions go
             # to its window again (a review, 21 Nov 2026: they went to pages nobody saw and the set-up stopped)
             self.shown = False
-        body = json.dumps(self.state(), ensure_ascii=False, separators=(',', ':'))
+        # (the pages put away: looked at again every UNSEEN_S, not ten times a second for nobody, which went on with the game closed too)
+        t = time.monotonic()
+        seen = self.shown or self.ask_open or bool(self.dialog)
+        self._reuse = not seen and self._last_page is not None and 0 <= t - self._page_at < UNSEEN_S
+        if not self._reuse:
+            self._page_at = t
+        try:
+            body = json.dumps(self.state(), ensure_ascii=False, separators=(',', ':'))
+        finally:
+            self._reuse = False
         self.writer.write(body, now)
+
+    _reuse, _page_at = False, -1e9
 
     def event(self, what, rest):
         if what == 'ghosts':                         # (their key pressed on the stage: cardbuttons.ghost_key)
@@ -705,6 +717,9 @@ class InGameApp:
                 self.run(fn)                      # (a question it asks: in the game too)
         elif kind == 'cancel':
             self.dialog = None
+        elif kind == 'whole':                     # (a long board's SHOW ALL: ingamekit.board)
+            from . import ingamekit
+            ingamekit.WHOLE.add(arg)
         elif kind == 'quiz':                      # the questionnaire after a run (questionnaire.py)
             from . import questionnaire
             what, _sep2, n = arg.partition(':')
@@ -1041,7 +1056,7 @@ class InGameApp:
         # mod read and compared the whole page (85 KB) on the game's own thread ten times a second while WATCH ran, and
         # the app made it on the thread that moves the ghost cars (the user, 21 Nov 2026: "it is still laggy").
         if self.shown or self.ask_open or self.dialog or not self._on_a_stage():
-            page = self._last_page = self.page()
+            page = self._last_page = self._last_page if self._reuse else self.page()
         else:
             page = None
         return {'tile': {'label': 'ACR DAILY', 'img': tile_picture()},

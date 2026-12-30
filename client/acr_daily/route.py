@@ -33,16 +33,16 @@ class Route:
         best, bd = 0, float('inf')
         if hint is not None:
             lo, hi = max(0, hint - window[0]), min(len(pts) - 1, hint + window[1])
-            for i in range(lo, hi + 1):
-                d = (pts[i][0] - x) ** 2 + (pts[i][1] - z) ** 2
-                if d < bd:
-                    best, bd = i, d
+            near = [(a - x) * (a - x) + (b - z) * (b - z) for a, b in pts[lo:hi + 1]]
+            if near:
+                bd = min(near)
+                best = lo + near.index(bd)
             if bd <= 60 * 60:
                 return best, math.sqrt(bd)
-        for i, p in enumerate(pts):
-            d = (p[0] - x) ** 2 + (p[1] - z) ** 2
-            if d < bd:
-                best, bd = i, d
+        far = [(a - x) * (a - x) + (b - z) * (b - z) for a, b in pts]
+        if far and min(far) < bd:
+            bd = min(far)
+            best = far.index(bd)
         return best, math.sqrt(bd)
 
 

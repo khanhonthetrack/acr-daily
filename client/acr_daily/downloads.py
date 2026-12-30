@@ -20,6 +20,7 @@ for goes at once, beside the line (beside()), and is seen here too.
 Where they are kept: the player's to pick (FOLDERS; dlfolder.py), what is here already moved along with it, in the
 background, nothing else started meanwhile.
 """
+import contextlib
 import os
 import shutil
 import threading
@@ -30,6 +31,7 @@ import webbrowser
 from . import dlfolder, photos, settings, setupprogress, trackfilter
 from .i18n import _, n_
 from .stars import Stars, weight
+from .trackfilter import put
 
 BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
@@ -730,6 +732,9 @@ def _size(n):
 
 # ---------------------------------------------------------------------- the page
 class DownloadsPage:
+    SLICE_S = 0.03               # a long list is made this long at a time, the window answering in between; None: all at once
+    FIRST = 7                    # ... after these rows, more than fit in the window
+
     def __init__(self, launcher, parent):
         self.L, self.app, self.d = launcher, launcher.app, launcher.app.downloads
         self.font, self.cond = launcher._fonts()
@@ -738,6 +743,8 @@ class DownloadsPage:
         self.find, self.upto = '', LV_PAGE
         self.car, self.sort = getattr(launcher, '_dl_car', ''), 'top'    # LIVERIES: '' the cars, 'here' the installed ones
         self.rows, self._shown, self._slow = {}, None, -1e9
+        self._todo, self._making, self._grid, self._end = [], None, None, None     # (rows still to be made: _more_rows)
+        self._drawing = None                                 # (the pictures' next turn: _pictures)
         # TRACKS: what they are narrowed down to (trackfilter.py), and the ones whose credits are open
         # (CARS have theirs)
         if getattr(launcher, '_dl_filter', None) is None:
@@ -1017,6 +1024,84 @@ class DownloadsPage:
         off = self._off()
         return {self._track_key(x) for x in self._list() if trackfilter.match(x, self.filter, self._track_status(x), off=off)}
 
+    def close(self):
+        """The page put away: gone from the window at once, its rows after that (a third of a second for a full list)."""
+        self._stop_making()
+        self.f.place_forget()
+        self._drop([self.f])
+
+    def _drop(self, old):
+        """Widgets off the window, let go bit by bit."""
+        root = self.app.root
+        for w in old:
+            w.pack_forget()
+        left = [x for w in old for x in w.winfo_children() if not isinstance(x, tk.Menu)] if self.SLICE_S else []
+
+        def some():
+            end = time.monotonic() + 0.01
+            try:
+                while left and time.monotonic() < end:
+                    w = left.pop()
+                    kids = w.winfo_children()
+                    if len(kids) > 6:
+                        left.extend([w, *kids])
+                    else:
+                        w.destroy()
+                if left:
+                    root.after(5, some)
+                    return
+                for w in old:
+                    w.destroy()
+            except tk.TclError:                              # (the window closed)
+                pass
+        some() if not self.SLICE_S else root.after(5, some)
+
+    def _stop_making(self):
+        self._todo = []
+        for what in ('_making', '_drawing'):
+            if getattr(self, what) is not None:
+                self.app.root.after_cancel(getattr(self, what))
+                setattr(self, what, None)
+
+    def _more_rows(self):
+        """The rows not made yet, for SLICE_S; the end of the list after them."""
+        self._making = None
+        if not self.f.winfo_exists():
+            return
+        end, new = time.monotonic() + (self.SLICE_S or 1e9), []
+        while self._todo and time.monotonic() < end:
+            key = self._todo.pop(0)
+            r = self.rows[key] = self._row(key) if self._grid is None else self._tile(self._grid, key, len(self.rows))
+            self._look(key, r)
+            new.append(r)
+        self._even()
+        if self._todo:
+            self._making = self.app.root.after(1, self._more_rows)
+        else:
+            if self._end:
+                self._end()
+                self._end = None
+            if self._drawing is None:
+                self._drawing = self.app.root.after(1, self._pictures)
+
+    def _look(self, key, r):
+        if key[0] != 'car':
+            self._fill(key, r)
+
+    def _pictures(self, left=None):
+        """The pictures not on their rows yet, a few at a time (one can take 50 ms to be cut to size), those in sight first."""
+        self._drawing = None
+        if not self.f.winfo_exists():
+            return
+        left = [(k, r) for k, r in self.rows.items() if r['pic'] is not None and r['key'] is None] if left is None else left
+        end = time.monotonic() + (self.SLICE_S or 1e9)
+        while left and time.monotonic() < end:
+            key, r = left.pop(0)
+            if self.rows.get(key) is r and r['key'] is None:
+                self._picture(key, r)
+        if left:
+            self._drawing = self.app.root.after(5, self._pictures, left)
+
     def _found(self, words):
         if words.strip().lower() != self.find.strip().lower():
             self.find, self.upto = words, LV_PAGE
@@ -1149,6 +1234,11 @@ class DownloadsPage:
 
     def draw(self):
         """The page as it is now (every half second, launcher._refresh_downloads)."""
+        kept = getattr(type(self.app), 'statuses_kept', None)
+        with kept(self.app) if kept else contextlib.nullcontext():
+            self._draw()
+
+    def _draw(self):
         if self.pane is not None:
             self.pane.draw()
             self._foot()
@@ -1162,22 +1252,25 @@ class DownloadsPage:
         if sig != self._shown:
             if self.tab == 'liveries':
                 self._lv_fill()
-            if self._shown is None or keys[:1] != list(self._shown[1][:1]):
+            top = self._shown is None or keys[:1] != list(self._shown[1][:1])
+            if top:
                 self.area.cv.yview_moveto(0)                 # (another list: from its top)
             self._shown = sig
-            for w in self.area.inner.winfo_children():
-                w.destroy()
-            self.rows = {}
+            self._stop_making()
+            self._drop(self.area.inner.winfo_children())
+            self.rows, self._grid, self._end = {}, None, None
             if self.tab == 'liveries' and keys:
-                grid = tk.Frame(self.area.inner, bg=BG)
+                grid = self._grid = tk.Frame(self.area.inner, bg=BG)
                 grid.pack(fill='x')
                 for c in range(TILES):                   # (the cards' columns alike, whatever one holds: #155)
                     grid.columnconfigure(c, uniform='tile')
-                for i, key in enumerate(keys):
-                    self.rows[key] = self._tile(grid, key, i)
-            else:
-                for key in keys:
-                    self.rows[key] = self._row(key)
+            # (the ones in sight at once, the others in slices; a list that keeps its place has to be whole for it)
+            now = len(keys) if not (top and self.SLICE_S) else 2 * TILES if self._grid is not None else self.FIRST
+            for i, key in enumerate(keys[:now]):
+                self.rows[key] = self._row(key) if self._grid is None else self._tile(self._grid, key, i)
+            self._todo = list(keys[now:])
+            if self._todo:
+                self._making = self.app.root.after(1, self._more_rows)
             if not keys:
                 a = self.app
                 text = {'tracks': a.community_msg or (_('Nothing found.') if a._items('tracks') else
@@ -1193,16 +1286,25 @@ class DownloadsPage:
                 def on():
                     self.upto += LV_PAGE
                     self.draw()
-                self.L._button(self.area.inner, _('SHOW MORE') + '  (%d)' % more, on).pack(anchor='w', pady=(4, 16))
+
+
+                def last():
+                    self.L._button(self.area.inner, _('SHOW MORE') + '  (%d)' % more, on).pack(anchor='w', pady=(4, 16))
+                if self._todo:
+                    self._end = last
+                else:
+                    last()
         for key, r in self.rows.items():
-            if key[0] != 'car':
-                self._fill(key, r)
-            elif r['key'] is None:
-                self._picture(key, r)
+            self._look(key, r)
+        if self._drawing is None:
+            if self.SLICE_S:
+                self._drawing = self.app.root.after(1, self._pictures)
+            else:
+                self._pictures()
         self._even()
         if self.every is not None:
             n = len(self.d.todo(self.tab, self._only()))
-            self.every.configure(text=_('INSTALL ALL') + '  (%d)' % n)
+            put(self.every, text=_('INSTALL ALL') + '  (%d)' % n)
             if n > 1 and not self.every.winfo_manager():
                 self.every.pack(side='right', padx=(8, 0))
             elif n < 2 and self.every.winfo_manager():
@@ -1421,6 +1523,12 @@ class DownloadsPage:
     def _fill(self, key, r):
         st = self.d.status(key)
         state = st['state']
+        # (as it was when it was last looked at: left alone, but for a picture on its way)
+        waits = key[0] == 'item' and state == 'waiting' and key[1] in getattr(self.app, '_community_paging', ())
+        sig = (dict(st), dict(self._rating(key) or {})) if r.get('stars') is not None else (dict(st), None)
+        if state != 'busy' and not waits and r.get('zone') is None and r.get('sig') == sig:
+            return
+        r['sig'] = sig
         words = st['words']
         if state == 'busy':
             left = self.d.left(key, st['frac'])
@@ -1450,10 +1558,7 @@ class DownloadsPage:
         # (a bar for each one going on: empty but moving while it isn't known how far)
         self.L._show_bar(r['bar'], (st['frac'] or 0.0) if state == 'busy' else 0.0 if state == 'queued' else None, side='bottom')
         r['bar'].still = state == 'queued'
-        if r['pic'] is not None and r['key'] is None:
-            self._picture(key, r)
         # its zip comes from a web page and the app waits for it: a place to drop it, on this row alone
-        waits = key[0] == 'item' and state == 'waiting' and key[1] in getattr(self.app, '_community_paging', ())
         if waits and r.get('zone') is None:
             from .modsui import DropZone
             r['zone'] = DropZone(self, r['mid'], key[1])
@@ -1495,7 +1600,7 @@ class DownloadsPage:
         tip = {'tracks': _('Install as many as you like, they go one after another. Your new tracks are in the game\'s rally menu.'),
                'cars': _('Install as many as you like, they go one after another.'),
                'liveries': _('Install as many as you like, they go one after another.')}.get(self.tab, '')
-        self.where.configure(text=gone or said or tip, fg=BAD if gone or not well else SOFT if said else MUTED)
+        put(self.where, text=gone or said or tip, fg=BAD if gone or not well else SOFT if said else MUTED)
         if c is None:
             self.low.pack_forget()
         else:
@@ -1513,7 +1618,7 @@ class DownloadsPage:
         self.L._show_bar(self.bar, (c[2] or 0.0) if c else None, padx=16, pady=(0, 14))
         for tab, (w, _line, label) in self.tabs.items():
             n = self._going(tab)
-            w.configure(text=label + ('  %d' % n if n else ''))
+            put(w, text=label + ('  %d' % n if n else ''))
         now = time.monotonic()
         if now - self._slow > 5:
             self._slow = now

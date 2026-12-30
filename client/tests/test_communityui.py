@@ -101,7 +101,16 @@ class Now(object):
         self.target()
 
 
+def whole_lists(case):
+    """DOWNLOADS' lists made all at once, not in slices with the window answering in between."""
+    from acr_daily import downloads
+    p = mock.patch.object(downloads.DownloadsPage, 'SLICE_S', None)
+    p.start()
+    case.addCleanup(p.stop)
+
+
 class Community(Harness):
+
     def setUp(self):
         super().setUp()
         a = self.a
@@ -702,6 +711,7 @@ class DriversMods(ToolsHarness):
         a.api.mod_flag.assert_called_once_with(7, 'changed')
 
     def test_its_row_in_downloads(self):
+        whole_lists(self)
         from acr_daily import downloads, launcher
         a = self.a
         a.s, a.licences, a.liveries_data, a.downloads = {}, mock.Mock(data=None, batch=None, phase='idle'), None, None
@@ -756,6 +766,7 @@ class DriversMods(ToolsHarness):
 
     def test_what_acr_launcher_says_of_its_own(self):
         """A card of its library: its words, whose they are, and what we say of it (server: poolmods.THEIRS); without them, as before."""
+        whole_lists(self)
         from acr_daily import downloads, launcher
         a = self.a
         a.s, a.licences, a.liveries_data, a.downloads = {}, mock.Mock(data=None, batch=None, phase='idle'), None, None
@@ -2010,6 +2021,7 @@ class GameRunningAndCancel(Harness):
     def test_launcher_downloads_page(self):
         """One DOWNLOADS in the place of COMMUNITY and LICENCES (the user, 16 Dec 2026): a tab each, a row and a bar for each
         thing, what goes on now under all of them; the window wider for it, and back."""
+        whole_lists(self)
         from acr_daily import app as app_mod, commentator, launcher, liveries as lvs
         from acr_daily.app import App
         a = self.a

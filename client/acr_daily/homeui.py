@@ -96,7 +96,7 @@ class HomeUI:
         box's own, which grows with them once the view scrolls)."""
         if h is None:
             h = self._view_room_h() if hasattr(self, '_view_room_h') else self.home_box.winfo_height()
-        if h < 50:
+        if h < 50 or self._home_covered():
             return
         big, small = round((h - 32) * 0.58), round((h - 32) * 0.42)   # (less the rows' gaps, borders, the view's end)
         for key, t in self._home_tiles.items():
@@ -106,8 +106,15 @@ class HomeUI:
                 if t.spec is not None:
                     t.render(t.spec, t._w or None)
 
+    def _home_covered(self):
+        """The launcher over all of the window: HOME's pictures are drawn once it is put away (launcher.hide), not at each new size of
+        the launcher's and every few seconds for nobody (half of the app's start, 30 Dec 2026)."""
+        lc = getattr(self, 'launcher', None)
+        on = getattr(self, 'start_hidden', False) if lc is None else getattr(lc, 'on', False)
+        return on is True
+
     def _render_home(self):
-        if self.home_box is None or not self.home_view:
+        if self.home_box is None or not self.home_view or self._home_covered():
             return
         self._home_drawn = time.monotonic()
         for key, t in self._home_tiles.items():

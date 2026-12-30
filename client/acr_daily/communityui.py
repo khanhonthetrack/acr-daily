@@ -24,6 +24,7 @@ rated, newest, most downloaded); each a card with its preview, who painted it, t
 vote of 1 to 5 stars, signed in), and INSTALL (its zip downloaded and unzipped into the game's liveries folder; REMOVE
 takes it out) or DOWNLOAD (a link to a page: the browser). The game's liveries folder opens from here too.
 """
+import contextlib
 import os
 import threading
 from threading import Event as _Event
@@ -678,6 +679,7 @@ class CommunityUI:
                 env = stageexport.environment(s.get(stageexport.SETTING), search=not getattr(self, '_export_searched', False),
                                               wrcg=s.get(stageexport.WRCG_SETTING))
                 self._export_searched = True             # (the PC looked through once a session, unless shown)
+            self._list_current(game)                     # (the mods' files read here once: the window asks again and has it at once)
             _c().ui(self.root, self._set_community, data, mans, msg, game, build, gone, packs, env, switch, parked)
             try:
                 lv, lmsg = self.api.liveries(), ''
@@ -853,7 +855,26 @@ class CommunityUI:
         self._community_fill(t, pick)
         self._community_table(page, items, pick['id'])
 
+    # each item's status while the list is drawn: asked for five times over, worked out once (statuses_kept)
+    _status_kept = None
+
+    @contextlib.contextmanager
+    def statuses_kept(self):
+        was, self._status_kept = self._status_kept, {} if self._status_kept is None else self._status_kept
+        try:
+            yield
+        finally:
+            self._status_kept = was
+
     def _community_status(self, it):
+        kept = self._status_kept
+        if kept is None:
+            return self._status_now(it)
+        if it['id'] not in kept:
+            kept[it['id']] = self._status_now(it)
+        return kept[it['id']]
+
+    def _status_now(self, it):
         man = (self._community_man or {}).get(it['id'])
         st = community.status(it, man, self._community_game, self._community_build, self._community_packs,
                               getattr(self, '_export_env', None))

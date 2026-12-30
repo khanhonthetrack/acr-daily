@@ -4,8 +4,14 @@ Each ghost knows its total time (clock + penalties) at every point of the route,
   gap      = your time now - the ghost's time when it was where you are   (+ = you are slower)
   position = where the ghost was on the route after the same time as you
 """
+import threading
+
+from .few import Few
 from .judge import Ghost
 from .i18n import _
+
+
+load = Few(2).put             # (a run fetched and worked out: two at a time, few.py)
 
 
 class GhostRun:
@@ -38,6 +44,18 @@ class GhostSet:
     def __init__(self, route, penalty_ms):
         self.route, self.penalty_ms = route, penalty_ms
         self.runs = {}                               # runId -> GhostRun
+
+    _one = threading.Lock()
+
+    def make(self, name, trace, kind='field'):
+        """(a thread) A run worked out along the route, for put(): a quarter of a second for a long one, and forty of them as the app
+        starts stood its window still for three (30 Dec 2026). One at a time."""
+        with GhostSet._one:
+            return GhostRun(name, kind, trace, self.route, self.penalty_ms) if trace else None
+
+    def put(self, run_id, run):
+        if run is not None:
+            self.runs.setdefault(run_id, run)
 
     def add(self, run_id, name, trace, kind='field'):
         if run_id not in self.runs and trace:

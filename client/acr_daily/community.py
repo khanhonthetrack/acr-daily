@@ -133,6 +133,49 @@ def installed(game):
         return {}
 
 
+_kept = {}                       # game -> [the record's (time, size), what it says] (record); its ~mods -> [folders' times, when, sizes]
+SIZES_S = 2.0
+
+
+def record(game):
+    """installed(), read again only when its file changed. Only to be looked at: DOWNLOADS asks for every row twice a second."""
+    try:
+        st = os.stat(os.path.join(mods_dir(game), INSTALLED))
+        key = (st.st_mtime_ns, st.st_size, st.st_ino)
+    except OSError:
+        key = None
+    k = _kept.get(game)
+    if k is None or k[0] != key:
+        k = _kept[game] = [key, installed(game)]
+    return k[1]
+
+
+def _sizes(game, fresh=True):
+    """{a container's name in small letters: the sizes it has under ~mods}. fresh False: as looked at up to SIZES_S ago, unless a
+    folder changed since (the window looked through ~mods for every track of the list, each time it drew it: 0.3 s, 30 Dec 2026)."""
+    top, now = mods_dir(game), time.monotonic()
+
+    def times(folders):
+        try:
+            return [os.stat(d).st_mtime_ns for d in folders]
+        except OSError:
+            return None
+    k = _kept.get(top)
+    if not fresh and k and now - k[2] < SIZES_S and times(k[0]) == k[1]:
+        return k[3]
+    folders, out = [], {}
+    for d, _dirs, files in os.walk(top):
+        folders.append(d)
+        for n in files:
+            if n.lower().endswith('.ucas'):
+                try:
+                    out.setdefault(n.lower(), set()).add(os.path.getsize(os.path.join(d, n)))
+                except OSError:
+                    pass
+    _kept[top] = (folders, times(folders), now, out)
+    return out
+
+
 def _save_installed(game, d):
     path = os.path.join(mods_dir(game), INSTALLED)
     if not d:
@@ -223,7 +266,7 @@ def status(item, man, game, build=None, packs=None, env=None):
     if man and man.get('tcacr'):
         from . import tcstage
         return tcstage.status(game, item['id'], man, build)
-    have = installed(game).get(item['id'])
+    have = record(game).get(item['id'])
     if not man:
         return 'installed' if have else 'unavailable'
     if man.get('assemble') and not ASSEMBLES:
@@ -233,7 +276,7 @@ def status(item, man, game, build=None, packs=None, env=None):
         return 'installed'
     # (another version of the same car in the game, the player's choice of the two (`swap`): INSTALL changes to this one)
     old = replaced(game, man) and not (man.get('replaces') or {}).get('swap')
-    if fits and not have and not old and copy_in(game, man):     # (the very same files, put in by another tool or by hand)
+    if fits and not have and not old and copy_in(game, man, fresh=False):     # (the very same files, put in by another tool or by hand)
         return 'installed'
     return ('update' if have or old else 'install') if fits else 'wait'
 
@@ -255,20 +298,14 @@ def replaced(game, man):
     return [i for i in ids if i in have]
 
 
-def copy_in(game, man):
+def copy_in(game, man, fresh=True):
     """Whether the package is in the game without us: its very containers (name and size) in a folder of ~mods, as ACR
     Launcher keeps its mods (Semetín 0.9.0, its "Barum Rally Zlín", 30 Dec 2026). Put in by us too, the game would have it twice."""
     want = {str(f['name']).lower(): int(f.get('size') or 0) for f in (man or {}).get('files') or () if str(f.get('name')).lower().endswith('.ucas')}
     if not game or not want or not all(want.values()):
         return False
-    for d, _dirs, files in os.walk(mods_dir(game)):
-        for n in files:
-            try:
-                if want.get(n.lower()) == os.path.getsize(os.path.join(d, n)):
-                    del want[n.lower()]
-            except (KeyError, OSError):
-                pass
-    return not want
+    there = _sizes(game, fresh)
+    return all(size in there.get(n, ()) for n, size in want.items())
 
 
 def older_files(game, man):

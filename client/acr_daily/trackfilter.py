@@ -113,6 +113,14 @@ def on(st):
     return bool(st['find'].strip()) or any(st[f] for f in FIELDS)
 
 
+def put(w, **o):
+    """w.configure(**o), only when it is another than last time: Tk draws and measures a label again whatever it is given, and a
+    page that is looked at twice a second drew itself anew each time."""
+    if getattr(w, '_put', None) != o:
+        w._put = o
+        w.configure(**o)
+
+
 class TrackBar:
     """items() -> the tracks (or cars) as they come; status(item) -> how each is; changed(): another list. every: the
     page's INSTALL ALL, made in the line under the menus (row), beside how many are shown."""
@@ -213,20 +221,20 @@ class TrackBar:
             words += '  ▾'
             if b['text'] != words:
                 b.configure(text=words)
-            b.configure(highlightbackground=WHITE if self.st[f] else LINE2)
+            put(b, highlightbackground=WHITE if self.st[f] else LINE2)
             if have and not b.winfo_manager():       # (no menu for what no track says: an older server's countries)
                 b.pack(side='left', padx=(0, 8))
             elif not have and b.winfo_manager():
                 b.pack_forget()
         cars = self.page.tab == 'cars'
-        self.count.configure(text='' if not of else (_('%d of %d cars') if cars else _('%d of %d tracks')) % (shown, of) if on(self.st) else (
+        put(self.count, text='' if not of else (_('%d of %d cars') if cars else _('%d of %d tracks')) % (shown, of) if on(self.st) else (
             (_('%d car') if of == 1 else _('%d cars')) if cars else n_('%d track', '%d tracks', of)) % of)
         if on(self.st) and not self.all.winfo_manager():
             self.all.pack(side='left', padx=(12, 0))
         elif not on(self.st) and self.all.winfo_manager():
             self.all.pack_forget()
         n = sum(str(it.get('id')) in off for it in items) if 'hidden' not in self.st['here'] else 0
-        self.gone.configure(text=n_('%d hidden', '%d hidden', n) % n if n else '')
+        put(self.gone, text=n_('%d hidden', '%d hidden', n) % n if n else '')
         if n and not self.gone.winfo_manager():
             self.gone.pack(side='left', padx=(12, 0))
         elif not n and self.gone.winfo_manager():

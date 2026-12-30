@@ -29,7 +29,7 @@ from tkinter import messagebox
 
 from . import autodrive, nextcard, photos, rallyweekend, saveslot, settings, tiles, waiting, who, widgets
 from .api import TOO_OLD, ApiError, refused
-from .ghosts import GhostSet
+from .ghosts import GhostSet, load as load_ghost
 from .judge import Judge, fmt_ms
 from .leagueui import _left
 from .standings import standing
@@ -422,28 +422,28 @@ class TimeTrialUI:
                 def load(rid=rid, name=e['name']):
                     try:
                         tr = self.api.tt_trace(rid)
-                        _c().ui(self.root, gs.add, rid, name, tr.get('trace'))
+                        _c().ui(self.root, gs.put, rid, gs.make(name, tr.get('trace')))
                     except ApiError:
                         pass
                     finally:
                         t['ghost_loading'].discard(rid)
-                threading.Thread(target=load, daemon=True).start()
+                load_ghost(load)
         target = entries[0] if entries else None      # the live gap: against the leader (my own best when it's me)
         if target and t.get('judge') and target['runId'] != t['ghost_for']:
             t['ghost_for'] = target['runId']
 
             def go():
                 try:
-                    tr = self.api.tt_trace(target['runId'])
-                    _c().ui(self.root, self._set_tt_ghost, slot, tr, target)
+                    tr, j = self.api.tt_trace(target['runId']), t['judge']
+                    _c().ui(self.root, self._set_tt_ghost, slot, tr, target, (j, j.make_ghost((tr or {}).get('trace'))))
                 except ApiError:
                     t['ghost_for'] = None
             threading.Thread(target=go, daemon=True).start()
 
-    def _set_tt_ghost(self, slot, tr, target):
+    def _set_tt_ghost(self, slot, tr, target, made=(None, None)):
         t = self.tt.get(slot)
         if t and t.get('judge') and tr and tr.get('trace'):
-            t['judge'].set_ghost(tr['trace'])
+            t['judge'].set_ghost(tr['trace'], made[1] if made[0] is t['judge'] else None)
             t['ghost_name'] = _('your best') if target.get('steamId') == self.s.get('steamId') else _c().shown_name(target)
 
     # -------------------------------------------------------------- DRIVE

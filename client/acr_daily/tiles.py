@@ -12,6 +12,7 @@ The lock-up (a white box and an italic word, like a series' logo), outlined chip
 button in the corner: white on a dark card, black on the red one. Everything but the button, the links and the car
 picker is drawn on the canvas, so the card can be redrawn as the window is resized (its road fits the new size).
 """
+import time
 import tkinter as tk
 from tkinter import font as tkfont
 
@@ -169,6 +170,7 @@ class Tile:
         self._look = DARK
         self._c = c
         self.cv.bind('<Configure>', self._resized)
+        self.cv.bind('<Destroy>', lambda _e: Tile.late.discard(self), add='+')
         if on_click:
             self.cv.bind('<Button-1>', lambda _e: on_click())
             self.cv.bind('<Enter>', lambda _e: self._hover(True))
@@ -188,9 +190,26 @@ class Tile:
         w = self.cv.winfo_width()
         return w if w > 1 else round(460 * self.k)    # (not on screen yet: redrawn at its width once it is)
 
+    covered = staticmethod(lambda: False)      # is something over the whole window (the launcher sets it)?
+    late = set()                               # the cards whose new width came while it was: drawn once they are seen (uncover)
+
     def _resized(self, e):
         if self.spec is not None and abs(e.width - self._w) > 1:
+            if Tile.covered():
+                Tile.late.add(self)
+                return
+            Tile.late.discard(self)
             self.render(self.spec, e.width)
+
+    @classmethod
+    def uncover(cls):
+        for t in list(cls.late):
+            cls.late.discard(t)
+            try:
+                if t.spec is not None and t.cv.winfo_exists() and abs(t.cv.winfo_width() - t._w) > 1:
+                    t.render(t.spec)
+            except tk.TclError:
+                pass
 
     def _hover(self, on):
         self.frame.configure(highlightbackground=self._look['hover'] if on else self._look['edge'])
@@ -474,6 +493,7 @@ class ScrollArea:
     has more to show scrolls, never two at once (a list that scrolls itself, a Treeview, is left to do so)."""
 
     _areas = {}                       # each area's canvas (its Tk name) -> the area, for the wheel's handler
+    wheeled_at = -1e9                 # the last turn of the wheel or drag of a bar: what draws a page again now and then waits for its end
 
     def __init__(self, parent, bg, fill=False):
         self.fill = fill
@@ -564,13 +584,14 @@ class ScrollArea:
 
     @staticmethod
     def _wheel_any(e):
+        ScrollArea.wheeled_at = time.monotonic()
         try:
             under = e.widget.winfo_containing(e.x_root, e.y_root)
         except (tk.TclError, AttributeError, KeyError):
             return None
         area = ScrollArea.area_at(under)
         if area is not None:
-            area.cv.yview_scroll(ScrollArea._steps(e) * 3, 'units')
+            area.cv.yview_scroll(ScrollArea._steps(e) * 5, 'units')            # (100 px, as a browser's: 60 felt slow)
         return None
 
     @staticmethod

@@ -167,8 +167,12 @@ class Judge:
     def progress(self):
         return self.route.cum[self._max_idx] / self.route.length if self.route.length else 0.0
 
-    def set_ghost(self, trace):
-        self.ghost = Ghost(trace, self.route, self.penalty_ms) if trace else None
+    def set_ghost(self, trace, made=None):
+        """made: the Ghost of it, worked out before (make_ghost, in a thread: the window doesn't wait for it)."""
+        self.ghost = made or (Ghost(trace, self.route, self.penalty_ms) if trace else None)
+
+    def make_ghost(self, trace):
+        return Ghost(trace, self.route, self.penalty_ms) if trace else None
 
     def set_ghost_splits(self, splits_ms, total_ms):
         """The live gap against a run known by its splits only (a crew's board: the leader's)."""

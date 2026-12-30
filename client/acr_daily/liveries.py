@@ -132,6 +132,22 @@ def installed():
     return {k: v for k, v in d.items() if isinstance(v, dict) and any(os.path.isdir(p) for p in v.get('dirs') or [])}
 
 
+_kept = [None, -1e9, {}]
+
+
+def _installed_soon():
+    """installed(), as looked at up to 2 s ago unless its file changed: asked for each card on the page. Only to be looked at."""
+    try:
+        st = os.stat(_installed_path())
+        key = (_installed_path(), st.st_mtime_ns, st.st_size)
+    except OSError:
+        key = None
+    now = time.monotonic()
+    if key != _kept[0] or not 0 <= now - _kept[1] < 2.0:
+        _kept[:] = [key, now, installed()]
+    return _kept[2]
+
+
 def _save(d):
     os.makedirs(settings.DIR, exist_ok=True)
     path = _installed_path()
@@ -147,7 +163,7 @@ def status(lv):
       'page'       its link is a page (Overtake.gg, MEGA...): DOWNLOAD opens it in the browser
       'showonly'   no link: its author shows it only
     """
-    if str(lv.get('id')) in installed():
+    if str(lv.get('id')) in _installed_soon():
         return 'installed'
     if not lv.get('go'):
         return 'showonly'

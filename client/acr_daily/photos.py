@@ -21,6 +21,8 @@ try:
 except ImportError:          # (an app built without Pillow: flat cards)
     Image = None
 
+from .few import Few  # noqa: E402
+
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photos')
 SERIES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'series')   # the ranked series' logos (series/README.md)
 
@@ -157,8 +159,11 @@ def fetch(url, then=None):
             _busy.discard(key)
         if _raw.get(key) and then is not None:
             then()
-    threading.Thread(target=go, daemon=True).start()
+    _few.put(go)                                 # (four at a time: few.py)
     return None
+
+
+_few = Few(4)
 
 
 def thumb(widget, key, w, h):
@@ -170,7 +175,7 @@ def thumb(widget, key, w, h):
     ck = (id(widget.tk), 'thumb', key, w, h)
     if ck not in _cache:
         k = max(w / src.width, h / src.height)
-        img = src.resize((max(w, round(src.width * k)), max(h, round(src.height * k))), Image.LANCZOS)
+        img = src.resize((max(w, round(src.width * k)), max(h, round(src.height * k))), Image.LANCZOS, reducing_gap=2.0)
         left, top = (img.width - w) // 2, (img.height - h) // 2
         _cache[ck] = ImageTk.PhotoImage(img.crop((left, top, left + w, top + h)), master=widget)
         while len(_cache) > KEEP:

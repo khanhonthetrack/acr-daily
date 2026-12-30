@@ -11,6 +11,7 @@ desktop-only things (a file to pick) put it away for a moment (hide)."""
 import ctypes
 import os
 import re
+import time
 import tkinter as tk
 
 from . import ghostui, proton, saveslot
@@ -200,6 +201,8 @@ class Launcher:
             self._min = a.root.minsize()
             self._zoomed = a.root.state() == 'zoomed'
         self.on = True
+        from .tiles import Tile
+        Tile.covered = staticmethod(lambda: self.on)
         self.f.place(x=0, y=0, relwidth=1, relheight=1)
         self.f.lift()
         if getattr(a, '_gate', None) is not None:          # (the window's own sign-in screen: the launcher has its own)
@@ -242,6 +245,10 @@ class Launcher:
                 r.geometry(self._geom)
         if getattr(self, '_zoomed', False):
             r.state('zoomed')
+        from .tiles import Tile
+        for late in (Tile.uncover, getattr(self.app, '_home_sized', None), getattr(self.app, '_render_home', None)):
+            if callable(late):                               # (what wasn't drawn behind the launcher)
+                r.after_idle(late)
 
     def open_legacy(self):
         """LEGACY MENU: the app's whole window, as the launcher's COMMUNITY opened it before 0.2.19 (6d09b2cd put
@@ -340,7 +347,7 @@ class Launcher:
         self.live_l.pack(side='left')
         # the supporters on Buy Me a Coffee rolling by, with SUPPORT (supporters.py), over those buttons
         from .supporters import SupportBar
-        self.bar = SupportBar(f, a, font, cond, is_on=lambda: self.on)
+        self.bar = SupportBar(f, a, font, cond, is_on=self._names_roll)
         self.bar.f.pack(side='bottom', fill='x', padx=28, pady=(0, 16))
 
     def mods_progress(self, frac):
@@ -404,6 +411,9 @@ class Launcher:
             self._show_team(None)
             if not self.signin.winfo_ismapped():
                 self.signin.pack(side='left')
+        if self._running != running:                         # (behind the game nobody sees them roll: _names_roll)
+            self._running = running
+            self.bar.roll()
         self.play.configure(text=_('TO THE GAME') if running else _('PLAY'))
         busy = getattr(a, 'update_busy', '') or next(iter((getattr(a, '_community_busy', None) or {}).values()), '')
         if not busy and getattr(a, '_community_closing', False):
@@ -520,17 +530,30 @@ class Launcher:
 
     def close_downloads(self):
         if self.dl is not None:
-            self.dl.f.destroy()
+            self.dl.close()
         self.dl = None
         if self.on:
             self._fit()
+            self.bar.roll()
 
     def _refresh_downloads(self):
         if self.dl is None or not self.on:
             return
+        from .tiles import ScrollArea
+        now = time.monotonic()
+        if now - ScrollArea.wheeled_at < 0.3 and now - self._dl_drawn < 3.0:       # (while it is scrolled: once that is over)
+            self.app.root.after(100, self._refresh_downloads)
+            return
+        self._dl_drawn = now
         self.app.look_mods()                                 # (one I sent in on the website a moment ago: communityui.py)
         self.dl.draw()
         self.app.root.after(DL_EVERY_MS, self._refresh_downloads)
+
+    _dl_drawn, _running = -1e9, False
+
+    def _names_roll(self):
+        """The supporters' names roll by while they can be seen: not under DOWNLOADS, nor while the game runs."""
+        return self.on and self.dl is None and not self._running
 
     def _fit(self):
         """The window as big as what is on it."""

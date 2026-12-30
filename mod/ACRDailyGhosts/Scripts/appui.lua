@@ -835,7 +835,9 @@ function LATER.go(P, all)
         local l = P.later[1]
         local b0 = #P.buttons
         local c = l.kids[l.i]
+        P.g, P.gi = l.g, l.g and l.g.h and l.i or nil
         local cw = build(P, c)
+        P.g, P.gi = nil, nil
         if cw then place("scroll", l.sc, cw, c) end
         if P.asked then                                  -- (behind a question: out of the arrows' reach, as the others)
             for i = b0 + 1, #P.buttons do pcall(function() P.buttons[i].btn:SetIsFocusable(false) end) end
@@ -847,6 +849,69 @@ function LATER.go(P, all)
     if P.later and not P.later[1] then LATER.done(P) end
 end
 M._later = LATER                                         -- (tests: test_mod_longlist.lua)
+
+-- Which of a page's buttons the mouse or the keys can be on. Each row of a results list is a button, and the game was asked about every
+-- one of them, several times every third frame: DAILIES' 850 took 4 ms of each frame and stopped it for 30-55 ms now and then (measured
+-- 30 Dec 2026). Now: the page's own buttons; those of a list only while the mouse is over it, and of one whose rows are all as tall as
+-- each other (a sheet's) only the ones in sight; the one with the focus; and those lit or held down until they are not.
+LATER.WHEEL = 3.0                                        -- (one turn of the wheel: three rows. It was less than one: 32 units of 36)
+function LATER.group(P, sc, kids, room)
+    local h = #kids > 0 and type(kids[1]) == "table" and kids[1].t == "size" and kids[1].h or nil
+    for _, c in ipairs(kids) do
+        if h and (type(c) ~= "table" or c.t ~= "size" or c.h ~= h or c.pad) then h = nil end
+    end
+    local g = {sc = sc, h = h, room = room, list = {}, at = {}}
+    P.groups[#P.groups + 1] = g
+    return g
+end
+function LATER.add(P, b)
+    local g = P.g or P.top
+    if not g then return end
+    g.list[#g.list + 1] = b
+    if P.gi then b.g, b.gi = g, P.gi g.at[P.gi] = b end
+end
+-- the page's button with the focus, or nil: the one that had it, its neighbours (an arrow's step), then all of them
+function LATER.focused(P)
+    local function has(b) return b ~= nil and b.btn:IsValid() and b.btn:HasKeyboardFocus() end
+    local b = P.f
+    if has(b) then return b end
+    if b and b.g then
+        for _, d in ipairs({1, -1}) do
+            if has(b.g.at[b.gi + d]) then P.f = b.g.at[b.gi + d] return P.f end
+        end
+    end
+    for _, x in ipairs(P.buttons) do
+        if has(x) then P.f = x return x end
+    end
+    P.f = nil
+    return nil
+end
+function LATER.near(P)
+    local out, seen = {}, {}
+    local function take(b)
+        if b and not seen[b] then seen[b] = true out[#out + 1] = b end
+    end
+    for _, g in ipairs(P.groups or {}) do
+        local over = true
+        if g.sc and #g.list > 8 then
+            local ok, h = pcall(function() return g.sc:IsValid() and g.sc:IsHovered() end)
+            over = not ok or h == true
+        end
+        if over then
+            local ok, o = false, nil
+            if g.h then ok, o = pcall(function() return g.sc:GetScrollOffset() end) end
+            if ok and type(o) == "number" then
+                local first = math.floor(o / g.h)
+                for i = first, first + math.ceil((g.room or LATER.SCREEN) / g.h) + 2 do take(g.at[i]) end
+            else
+                for _, b in ipairs(g.list) do take(b) end
+            end
+        end
+    end
+    take(P.f)
+    for _, b in ipairs(P.lit or {}) do take(b) end
+    return out
+end
 
 local build_raw
 function build(P, n)
@@ -929,6 +994,9 @@ function build_raw(P, n)
         -- the wheel's / pad's arrows move the focus down a list: the list follows it (EScrollWhenFocusChanges
         -- InstantScroll; the user, 21 Nov 2026)
         pcall(function() sc:SetScrollWhenFocusChanges(1) end)
+        if not pcall(function() sc:SetWheelScrollMultiplier(LATER.WHEEL) end) then
+            pcall(function() sc.WheelScrollMultiplier = LATER.WHEEL end)
+        end
         -- a thin, dark bar, not the engine's wide white one (a review, 22 Nov 2026); each part on its own: never an error
         if not pcall(function() sc:SetScrollbarThickness({X = 4.0, Y = 4.0}) end) then
             pcall(function() sc.ScrollbarThickness = {X = 4.0, Y = 4.0} end)
@@ -944,12 +1012,16 @@ function build_raw(P, n)
         local room, kids = P.room, n.c or {}
         P.room = nil
         local cut = LATER.cut(P, n, room)
+        local g, gi = P.g, P.gi                          -- (the list this one is in, if any)
+        P.g = P.groups and LATER.group(P, sc, kids, room) or nil
+        local mine = P.g
         for i = 1, cut and cut - 1 or #kids do
+            P.gi = mine and mine.h and i or nil
             local cw = build(P, kids[i])
             if cw then place("scroll", sc, cw, kids[i]) end
         end
-        P.room = room
-        if cut then P.later[#P.later + 1] = {sc = sc, kids = kids, i = cut} end
+        P.room, P.g, P.gi = room, g, gi
+        if cut then P.later[#P.later + 1] = {sc = sc, kids = kids, i = cut, g = mine} end
         if n.id then P.scrolls[n.id] = sc end
         if n.bottom then                                 -- (a chat: kept at its newest line, at the bottom)
             P.bottoms = P.bottoms or {}
@@ -1006,6 +1078,7 @@ function build_raw(P, n)
         P.buttons[#P.buttons + 1] = {btn = btn, box = b, id = n.id, fid = n.fid, foc = n.foc, look = 0,
                                      bg = n.bg or "-", a = n.a, hov = n.hov or n.bg or "-",
                                      fg = n.fg or "F4F4F5", hfg = n.hfg, texts = texts, hover = false, pressed = false, n = n}
+        LATER.add(P, P.buttons[#P.buttons])
         if n.w or n.h then return K.size(tree, btn, n.w, n.h) end
         return btn
     end
@@ -1021,8 +1094,9 @@ local function make_page(data, offsets)            -- (offsets: how far each lis
     local canvas = K.new("CanvasPanel", tree)
     tree.RootWidget = canvas
     w:AddToViewport(Z)
-    local P = {w = w, tree = tree, canvas = canvas, buttons = {}, scrolls = {}, edits = {}, texts = {}, lives = {},
+    local P = {w = w, tree = tree, canvas = canvas, buttons = {}, scrolls = {}, edits = {}, texts = {}, lives = {}, groups = {{list = {}, at = {}}},
                later = {}, of = data, offsets = offsets, asked = data.dialog ~= nil}
+    P.top = P.groups[1]
     -- the backdrop: the game's scene behind, darkened and blurred
     local blur = K.new("BackgroundBlur", tree)
     pcall(function() blur:SetBlurStrength(8.0) end)
@@ -1597,20 +1671,20 @@ local function mouse_moved()
     return moved
 end
 
-local function one_highlight()
+local function one_highlight(near)
     if mouse_moved() then
         menu.mouse_on = true
-        for _, b in ipairs(page.buttons) do                -- (the focus onto what the mouse is over: Enter acts on it)
+        for _, b in ipairs(near) do                        -- (the focus onto what the mouse is over: Enter acts on it)
             if b.btn:IsValid() and b.btn:IsHovered() then
-                if not b.btn:HasKeyboardFocus() then pcall(function() b.btn:SetKeyboardFocus() end) end
+                if not b.btn:HasKeyboardFocus() then
+                    pcall(function() b.btn:SetKeyboardFocus() end)
+                    page.f = b
+                end
                 break
             end
         end
     end
-    local f = nil
-    for _, b in ipairs(page.buttons) do
-        if b.btn:IsValid() and b.btn:HasKeyboardFocus() then f = b break end
-    end
+    local f = LATER.focused(page)
     if f ~= menu.last_focus then
         if f and not f.btn:IsHovered() then menu.mouse_on = false end   -- (moved by the keys / wheel / pad)
         menu.last_focus = f
@@ -1621,15 +1695,21 @@ local function buttons(t)
     -- hover looks and clicks: a press let go over the button (or with the keyboard on it) is a click
     if not page then return end
     local poll_all = frame % 3 == 0
-    if poll_all then pcall(one_highlight) end
+    local near = page.lit or {}
+    if poll_all then
+        local was = LATER.focused(page)
+        near = LATER.near(page)
+        pcall(one_highlight, near)
+        if page.f ~= was then near[#near + 1] = page.f end   -- (moved onto the one under the mouse just now)
+    end
     if frame % 6 == 0 then                               -- (where the keyboard / wheel / pad is: told to the app, which
-        local f = ""                                     -- moves it across a page's columns: ingameapp.nav_tick)
-        for _, b in ipairs(page.buttons) do
-            if b.btn:IsValid() and b.btn:HasKeyboardFocus() then f = b.id or b.fid or "" end
-        end
+        local b = LATER.focused(page)                    -- moves it across a page's columns: ingameapp.nav_tick)
+        local f = b and (b.id or b.fid) or ""
         if f ~= menu.told_focus then menu.told_focus = f tell("focus", f) end
     end
-    for _, b in ipairs(page.buttons) do
+    local lit = {}
+    page.lit = lit
+    for _, b in ipairs(near) do
         if b.btn:IsValid() then
             if poll_all or b.hover or b.pressed then
                 -- under the mouse: its hover colour; the keyboard / wheel / pad on it: its focus colour (foc: a list's
@@ -1658,6 +1738,7 @@ local function buttons(t)
                     b.pressed = p
                 end
             end
+            if b.hover or b.pressed or b.look ~= 0 then lit[#lit + 1] = b end
         end
     end
 end
