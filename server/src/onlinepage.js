@@ -1,4 +1,4 @@
-// /stats: COMMUNITY's Stats: how many are online and on a stage (src/onlinechart.js), then ACR Daily in numbers: players, countries, stages
+// /stats: COMMUNITY's Stats: how many are online (src/onlinechart.js), then ACR Daily in numbers: players, countries, stages
 // (src/playerstats.js). The user, 30 Dec 2026. GET /api/online?days=1|7|30|0 (src/presence.js adminOnline) and /api/numbers: no names in them.
 
 import { shell } from './leaguepages.js';

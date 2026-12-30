@@ -97,6 +97,7 @@ test('COMMUNITY\'s Stats: the page in the header above Donate, its numbers for e
   const page = await (await get('/stats')).text();
   assert.ok(page.indexOf('data-k="stats"') > 0 && page.indexOf('data-k="stats"') < page.indexOf('data-k="donate"'));
   assert.match(page, /onlineView/);
+  assert.doesNotMatch(page, /on stage/i);                                       // ("a bit useless": players online is enough)
   for (const [, js] of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(js));
   const r = await get('/api/online?days=1');
   assert.equal(r.status, 200);

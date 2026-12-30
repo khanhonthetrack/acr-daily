@@ -1,5 +1,5 @@
 // How many are online, drawn (src/presence.js countOnline keeps the numbers, a count every 5 minutes): the ranges to pick, how many
-// now and the most, two charts to point at, each day's highest as a table to unfold. For the admin page's Online tab and COMMUNITY's Stats
+// now and the most, a chart to point at, each day's highest as a table to unfold. For the admin page's Online tab and COMMUNITY's Stats
 // (/stats, src/onlinepage.js; the user, 30 Dec 2026: "You can also put this in the community tab (stats), just above donate").
 
 export const ONLINE_CSS = `.onl .lead{color:var(--fg2);font-size:15px;line-height:1.5;max-width:80ch;margin:0 0 14px}
@@ -61,17 +61,18 @@ function onlineView(into,o){
   function at(t){return new Date(t).toLocaleString(LC,!DAYS?{weekday:'short',day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
   function n(x){return x.toLocaleString(LC)}
   function load(){return o.load(DAYS).then(function(j){J=j;draw()}).catch(function(x){if(o.failed)o.failed(x)})}
-  function draw(){into.innerHTML='';into.appendChild(e('p','lead',${tq('Updated every 5 minutes. Practice not included.')}+(J.since&&J.points.length&&J.points[0][0]<J.since-J.stepMs?' '+${tq('Before {0}: estimates.')}.replace('{0}',new Date(J.since).toLocaleDateString(LC,{day:'numeric',month:'short',year:'numeric'})):'')));
+  function draw(){into.innerHTML='';J.points=J.points.filter(function(p){return p[1]!=null});   // (the days before LIVE NOW have no number)
+    into.appendChild(e('p','lead',${tq('Updated every 5 minutes.')}+(J.since&&J.points.length&&J.points[0][0]<J.since-J.stepMs?' '+${tq('Before {0}: estimates.')}.replace('{0}',new Date(J.since).toLocaleDateString(LC,{day:'numeric',month:'short',year:'numeric'})):'')));
     var r=e('div','rng');RNG.forEach(function(g){var b=e('button',null,g[1]);b.type='button';b.setAttribute('aria-pressed',String(g[0]===DAYS));b.onclick=function(){DAYS=g[0];load()};r.appendChild(b)});into.appendChild(r);
     var s=e('div','nums'),k=J.peak;function num(v,w,about){s.appendChild(put(e('div','num'),e('b',null,(about?'~':'')+n(v)),e('span',null,w)))}
-    num(J.now,${tq('online now')});if(k){if(k.apps)num(k.apps[0],${tq('peak online')}+', '+at(k.apps[1]),k.apps[2]);num(k.driving[0],${tq('peak on stage')}+', '+at(k.driving[1]))}into.appendChild(s);
+    num(J.now,${tq('online now')});if(k){if(k.apps)num(k.apps[0],${tq('peak online')}+', '+at(k.apps[1]),k.apps[2])}into.appendChild(s);
     if(!J.points.length){into.appendChild(e('div','none',${tq('No data yet.')}));return}
-    plot(1,${tq('Players online')});plot(2,${tq('Drivers on stage')});
+    plot(1,${tq('Players online')});
     // (each day's highest: the same numbers to read)
     var days=[],by={};J.points.forEach(function(p){var d=new Date(p[0]).toLocaleDateString(LC,{weekday:'short',day:'numeric',month:'short',year:DAYS?undefined:'numeric'});
-      if(!by[d]){by[d]=[d,null,0];days.push(by[d])}if(p[1]!=null)by[d][1]=Math.max(by[d][1]||0,p[1]);by[d][2]=Math.max(by[d][2],p[2])});
-    var t=e('table');t.appendChild(put(e('tr'),e('th',null,${tq('Day')}),e('th',null,${tq('Online')}),e('th',null,${tq('On stage')})));
-    var f=e('details');f.open=FOLD;f.ontoggle=function(){FOLD=f.open};f.appendChild(e('summary',null,${tq('Daily peaks')}));days.reverse().forEach(function(d){t.appendChild(put(e('tr'),e('td',null,d[0]),e('td',null,d[1]==null?'\\u2013':n(d[1])),e('td',null,n(d[2]))))});f.appendChild(t);into.appendChild(f)}
+      if(!by[d]){by[d]=[d,null];days.push(by[d])}if(p[1]!=null)by[d][1]=Math.max(by[d][1]||0,p[1]);});
+    var t=e('table');t.appendChild(put(e('tr'),e('th',null,${tq('Day')}),e('th',null,${tq('Online')})));
+    var f=e('details');f.open=FOLD;f.ontoggle=function(){FOLD=f.open};f.appendChild(e('summary',null,${tq('Daily peaks')}));days.reverse().forEach(function(d){t.appendChild(put(e('tr'),e('td',null,d[0]),e('td',null,d[1]==null?'\\u2013':n(d[1]))))});f.appendChild(t);into.appendChild(f)}
   function plot(c,title){statPlot(into,title,J.points,c,J.stepMs,DAYS,LC)}
   var wide=0;addEventListener('resize',function(){if(J&&into.clientWidth&&into.clientWidth!==wide){wide=into.clientWidth;draw()}});
   return {load:load}}`;
