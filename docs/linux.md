@@ -1,8 +1,8 @@
 # Linux
 
 Assetto Corsa Rally runs on Linux through Proton, and ACR Daily runs next to it: in the game's own Proton prefix, where it
-sees the game as on Windows. This is a first version. It was tested with the real game on one PC (Arch Linux, Proton
-Experimental), so [tell us](https://acrdaily.com/report) how it goes.
+sees the game as on Windows. This is a first version. Testing has been limited to Arch Linux with Proton Experimental,
+so [tell us](https://acrdaily.com/report) how it goes.
 
 ## Installing
 
