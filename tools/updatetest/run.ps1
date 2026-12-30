@@ -9,12 +9,14 @@ function Ver { if (Test-Path $exe) { (Get-Item $exe).VersionInfo.ProductVersion 
 function Shot($n) { try { Add-Type -AssemblyName System.Windows.Forms, System.Drawing
     $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object Drawing.Bitmap $b.Width, $b.Height
     ([Drawing.Graphics]::FromImage($i)).CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$Shots\$n.png") } catch { "no picture: $_" } }
-function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = $true) {
+Add-Type 'using System; using System.Runtime.InteropServices; public class K { [DllImport("kernel32", CharSet = CharSet.Unicode)] public static extern IntPtr LoadLibraryW(string p); [DllImport("kernel32")] public static extern bool FreeLibrary(IntPtr h); }'
+function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = $true, [bool]$updates = $false) {
     "", "=== $name"
     StopAll
     if (Test-Path $app) { Remove-Item $app -Recurse -Force -ErrorAction SilentlyContinue }
     Start-Process $Old '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
     Start-Process $exe; Start-Sleep 10
+    $from = Ver
     "before: version $(Ver), $(Files) files, $((Apps).Count) running"
     $held = & $before
     $log = "$Shots\$($name -replace '\W+', '-').log"
@@ -25,6 +27,7 @@ function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = 
     $done = $s.WaitForExit(75000); Start-Sleep 12
     if ($held) { $held | ForEach-Object { $_.Close() } }
     $r = Apps; $ok = $r.Count -gt 0 -and $r[0].Id -ne $was.Id
+    if ($updates -and (Ver) -eq $from) { 'NOT UPDATED'; $ok = $false }
     "after: installer done $done, code $($s.ExitCode), version $(Ver), $(Files) files, $($r.Count) running -> $(if ($ok) { 'OPEN' } else { 'NOT OPEN' })"
     "left over: $(@(Get-ChildItem $app -Filter '*.old' -ErrorAction SilentlyContinue).Name -join ', ')"
     Shot ($name -replace '\W+', '-')
@@ -37,10 +40,14 @@ $lock = { $f = Get-ChildItem "$app\_internal" -Recurse -Filter '*.pyd' | Select-
 Case 'plain' { $null } { }
 Case 'a file in use for 8 s' $lock { param($h) Start-Sleep 8; $h | ForEach-Object { $_.Close() } }
 Case 'a file in use all along' $lock { }
+# (a program that loaded one of our DLLs, as the game did: issue #224. The update goes through all the same, twice in a row)
+$loaded = { $h = [K]::LoadLibraryW("$app\_internal\VCRUNTIME140.dll"); if ($h -eq [IntPtr]::Zero) { throw 'the DLL was not loaded' }
+    $o = [pscustomobject]@{ H = $h }; $o | Add-Member ScriptMethod Close { [void][K]::FreeLibrary($this.H) }; ,@($o) }
+Case 'a program has one of our DLLs' $loaded { } $true $true
 Case 'the old app does not quit' { $null } { } $false
 # (its exe in use: found only as the new one is written, the old version put aside by then and brought back)
 Case 'the exe in use' { ,@([IO.File]::Open($exe, 'Open', 'Read', 'Read')) } { }
-"", "$bad of 5 left without ACR Daily open"
+"", "$bad of 6 left without ACR Daily open"
 if (Test-Path "$env:APPDATA\ACR Daily\logs") { Get-ChildItem "$env:APPDATA\ACR Daily\logs"; Get-Content "$env:APPDATA\ACR Daily\logs\crash.txt" -Tail 30 -ErrorAction SilentlyContinue }
 if ($bad -and -not $Report) { exit 1 }
 exit 0

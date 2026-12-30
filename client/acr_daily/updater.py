@@ -110,6 +110,11 @@ def cleanup_old():
     """Delete the previous version left behind by an update (it may still be closing: retry a little)."""
     if not can_self_update():
         return
+    import glob
+    import shutil
+    # (the old version's folder with a file another program had open as the installer was done: gone once that is closed)
+    for d in glob.glob(os.path.join(glob.escape(os.path.dirname(exe_path())), '_internal.old*')):
+        shutil.rmtree(d, ignore_errors=True)
     for p in (exe_path() + '.old', exe_path() + '.new'):
         for _i in range(10):
             try:
