@@ -5311,4 +5311,10 @@ export default {
   "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "Ha hiányzik az ACR DAILY csempe a játékból, az app ablaka most megmondja, miért, és mit tegyél.",
   "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "A NÉZD oldal jelzi, ha versenyzők egy olyan ralin vannak, amely elrejti a szakaszait, és nem tűnik üresnek.",
   "Updated every 5 minutes.": "5 percenként frissül.",
+  "A much faster app, in and out of the game": "Sokkal gyorsabb app, a játékban és azon kívül",
+  "DOWNLOADS opens almost at once and no longer freezes twice a second while it is open, so scrolling is smooth.": "A LETÖLTÉSEK oldal szinte azonnal megnyílik, és már nem fagy le másodpercenként kétszer, így a görgetés folyamatos.",
+  "The app freezes far less in the first seconds after you start it.": "Az app sokkal kevesebbet fagy az indítás utáni első másodpercekben.",
+  "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "A játékban a hosszú eredménylistás oldalak sokkal kevesebb képkockába kerülnek. A NAPI SZAKASZOK oldal már nem okoz rendszeres akadásokat.",
+  "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "Az egérgörgő a játékban fordulatonként körülbelül három sort görget egy helyett, és az app ablakában is többet.",
+  "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "A játékban a hosszú táblázatok az első 100 versenyzőt mutatják, alattuk: MIND MUTATÁSA. A saját időd látható marad.",
 };

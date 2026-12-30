@@ -5311,4 +5311,10 @@ export default {
   "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "ゲームに ACR DAILY のタイルがない場合、アプリのウィンドウが理由と対処法を表示します。",
   "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "ステージを非公開にしているラリーをドライバーが走行中のとき、観戦画面が空に見えるのではなく、その旨を表示します。",
   "Updated every 5 minutes.": "5分ごとに更新。",
+  "A much faster app, in and out of the game": "ゲーム内外でアプリが大幅に高速化",
+  "DOWNLOADS opens almost at once and no longer freezes twice a second while it is open, so scrolling is smooth.": "ダウンロードがほぼすぐに開き、1秒に2回固まることもなくなったため、スクロールが滑らかです。",
+  "The app freezes far less in the first seconds after you start it.": "起動直後の数秒間にアプリが固まることが大幅に減りました。",
+  "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "ゲーム内で、長い結果一覧のあるページがフレームレートに与える影響が大幅に減りました。デイリーで定期的なカクつきが起きなくなりました。",
+  "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "マウスホイール1目盛りで、ゲーム内では1行ではなく約3行スクロールし、アプリのウィンドウでもより大きく動きます。",
+  "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "ゲーム内の長いランキングは最初の100人を表示し、その下に「すべて表示」があります。自分のタイムは常に見えます。",
 };

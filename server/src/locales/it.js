@@ -5347,4 +5347,10 @@ export default {
   "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "Se nel gioco manca il riquadro ACR DAILY, la finestra dell'app ora dice perché e cosa fare.",
   "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "GUARDA lo dice quando ci sono piloti in un rally che nasconde le prove, invece di sembrare vuoto.",
   "Updated every 5 minutes.": "Aggiornato ogni 5 minuti.",
+  "A much faster app, in and out of the game": "Un'app molto più veloce, dentro e fuori dal gioco",
+  "DOWNLOADS opens almost at once and no longer freezes twice a second while it is open, so scrolling is smooth.": "DOWNLOAD si apre quasi subito e non si blocca più due volte al secondo, quindi lo scorrimento è fluido.",
+  "The app freezes far less in the first seconds after you start it.": "L'app si blocca molto meno nei primi secondi dopo l'avvio.",
+  "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "Nel gioco, le pagine con lunghe liste di risultati tolgono molti meno FPS. La pagina PROVE DEL GIORNO non causa più scatti regolari.",
+  "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "La rotellina scorre circa tre righe per scatto nel gioco, non una, e di più nella finestra dell'app.",
+  "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "Le classifiche lunghe nel gioco mostrano i primi 100 piloti, con MOSTRA TUTTI sotto. Il tuo tempo resta visibile.",
 };

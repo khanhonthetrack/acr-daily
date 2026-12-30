@@ -75,6 +75,16 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.40', date: '2026-12-31', title: N_("A much faster app, in and out of the game"), photo: 'dailies',
+    changes: [
+      BETTER(N_("DOWNLOADS opens almost at once and no longer freezes twice a second while it is open, so scrolling is smooth.")),
+      BETTER(N_("The app freezes far less in the first seconds after you start it.")),
+      BETTER(N_("In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.")),
+      BETTER(N_("The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.")),
+      NEW(N_("Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.")),
+    ],
+  },
+  {
     version: '0.2.39', date: '2026-12-30', title: N_("Updates that go through, and names you can hide"), photo: 'greece',
     changes: [
       FIX(N_("Updating no longer fails with \"one of its files is in use\" because the game or another program still has one of our files open.")),

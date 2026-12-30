@@ -5311,4 +5311,10 @@ export default {
   "If the ACR DAILY tile is missing in the game, the app's window now says why and what to do.": "如果游戏中没有 ACR DAILY 磁贴，应用窗口现在会说明原因和解决办法。",
   "WATCH says when drivers are on a rally that hides its stages, instead of looking empty.": "当车手正在隐藏赛段的拉力赛中行驶时，观战页面会说明这一点，而不再显得空无一人。",
   "Updated every 5 minutes.": "每 5 分钟更新一次。",
+  "A much faster app, in and out of the game": "应用大幅提速，游戏内外皆然",
+  "DOWNLOADS opens almost at once and no longer freezes twice a second while it is open, so scrolling is smooth.": "下载几乎立即打开，不再每秒卡顿两次，滚动更流畅。",
+  "The app freezes far less in the first seconds after you start it.": "应用在启动后的最初几秒内卡顿大幅减少。",
+  "In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.": "在游戏中，带有长成绩列表的页面对帧率的影响大幅降低。每日赛段不再造成规律性卡顿。",
+  "The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.": "在游戏中，鼠标滚轮每格滚动约三行，而不是一行；在应用窗口中也滚动得更远。",
+  "Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.": "游戏中的长榜单先显示前 100 名车手，下方有“显示全部”。你自己的成绩始终可见。",
 };
