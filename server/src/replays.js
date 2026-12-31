@@ -851,20 +851,12 @@ export async function stageNames(env) {
     `SELECT DISTINCT r.track AS game, s.track AS stage FROM replay_runs r
        JOIN schedule s ON s.date || '/' || s.slot = r.ref WHERE r.kind = 'daily'`).all();
   for (const r of daily) add(r.game, r.stage);
+  // (one question for all events, not one for each: 3,247 of them took a minute and a half, or an error; 31 Dec 2026)
   const { results: ev } = await env.DB.prepare(
-    "SELECT DISTINCT track AS game, ref FROM replay_runs WHERE kind = 'event'").all();
-  const stagesOf = new Map();
-  for (const r of ev) {
-    const m = /^event:(\d+):(\d+)$/.exec(r.ref || '');
-    if (!m) continue;
-    if (!stagesOf.has(m[1])) {
-      const e = await env.DB.prepare('SELECT stages FROM league_events WHERE id = ?').bind(Number(m[1])).first();
-      let st = [];
-      try { st = JSON.parse(e?.stages || '[]'); } catch { st = []; }
-      stagesOf.set(m[1], Array.isArray(st) ? st : []);
-    }
-    add(r.game, stagesOf.get(m[1])[Number(m[2])]?.track);
-  }
+    `SELECT DISTINCT r.game, json_extract(e.stages, '$[' || CAST(substr(r.at, instr(r.at, ':') + 1) AS INTEGER) || '].track') AS stage
+       FROM (SELECT DISTINCT track AS game, substr(ref, 7) AS at FROM replay_runs WHERE kind = 'event' AND ref GLOB 'event:[0-9]*:[0-9]*') r
+       JOIN league_events e ON e.id = CAST(r.at AS INTEGER) WHERE json_valid(e.stages)`).all();
+  for (const r of ev) add(r.game, r.stage);
   // (nor a game name that is a stage's own: the game says 'Alsace Forêt' for Forêt de Munster too, 11 Dec 2026)
   const { results: own } = await env.DB.prepare('SELECT track FROM routes').all();
   const stage = new Set(own.map((r) => r.track));

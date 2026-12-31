@@ -260,6 +260,7 @@ test('the game\'s names for each stage, learned from the replays: one name on tw
   run('Galles', 'daily', '2026-12-01/1');
   run('Galles', 'daily', '2026-12-02/1');                      // (the same name on two stages: not known)
   run('Gales Afon Biga', 'event', `event:${done}:0`);
+  for (const ref of [`event:${done}:99`, 'event:999999:0', 'event:x:0', `event:${done}`]) run('Nirgendwo', 'event', ref);   // (no such stage or event: nothing)
   run('Wales Cwmbiga', 'daily', '2026-12-01/1');               // (a stage's own name: never another's)            // (an event's stage, by its index)
   const r = await get(env, '/api/stagenames');
   assert.equal(r.status, 200);

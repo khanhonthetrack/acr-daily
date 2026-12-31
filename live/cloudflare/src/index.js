@@ -45,8 +45,8 @@ export class LiveRelay {
     this.namesAt = Date.now();
     try {
       const r = await this.env.SITE.fetch('https://site/stagenames');
-      const { names } = r.ok ? await r.json() : {};
-      if (names && Object.keys(names).length) this.relay.setStageNames(names);
+      if (!r.ok) throw new Error(`${r.status}`);
+      this.relay.setStageNames((await r.json()).names);
     } catch (e) {                        // (the site away: the names as they were, asked again in 5 minutes)
       this.namesAt = Date.now() - NAMES_MS + 300e3;
       console.log('stage names not loaded:', String(e));
