@@ -1136,8 +1136,8 @@ class DownloadsPage:
         e.bind('<KeyRelease>', lambda _e: self._found(e.get()))
         two.pack(fill='x', pady=(8, 0))
         self.hint = tk.Label(two, text=_('Pick your car.'), bg=BG, fg=FG2, font=(self.font, 10))
-        self.every = tk.Label(two, text='', bg=BG, fg=WHITE, font=(self.font, 10), cursor='hand2')
-        self.every.bind('<Button-1>', lambda _e: self.pick_car(EVERY))
+        self.all_lv = tk.Label(two, text='', bg=BG, fg=WHITE, font=(self.font, 10), cursor='hand2')
+        self.all_lv.bind('<Button-1>', lambda _e: self.pick_car(EVERY))
         self.sorts = {}
         from .communityui import LV_SORTS
         for key, label in LV_SORTS:
@@ -1195,12 +1195,12 @@ class DownloadsPage:
             name = _('All liveries (%d)') % len(xs)
         self.carname.configure(text=(name or _('All cars (%d)') % len(xs)) + '  ▾')
         tiles = not self.car and not self.find.strip()
-        for w in (self.hint, self.every, *self.sorts.values()):
+        for w in (self.hint, self.all_lv, *self.sorts.values()):
             w.pack_forget()
         if tiles:
             self.hint.pack(side='left')
-            self.every.configure(text=_('All liveries (%d)') % len(xs) + '  ›')
-            self.every.pack(side='left', padx=(18, 0))
+            self.all_lv.configure(text=_('All liveries (%d)') % len(xs) + '  ›')
+            self.all_lv.pack(side='left', padx=(18, 0))
         else:
             for key, w in self.sorts.items():
                 w.configure(fg=WHITE if key == self.sort else MUTED)
