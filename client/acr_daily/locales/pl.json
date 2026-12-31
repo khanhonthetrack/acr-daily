@@ -4405,5 +4405,10 @@
  "The entry fee for TT%d is %d credits, and you have %d.\n\nYou earn credits each day and by finishing SS1.": "Wpisowe do TT%d to %d kredytów, a masz %d.\n\nKredyty otrzymujesz codziennie i za ukończenie SS1.",
  "Enter TT%d (%s) for %d credits?%s\n\nYou can drive it any number of times until %s, and your best time counts. The faster half of the drivers share the pot according to their position. If you set no time, the fee is refunded.": "Zgłosić się do TT%d (%s) za %d kredytów?%s\n\nMożesz jechać dowolną liczbę razy do %s, liczy się najlepszy czas. Szybsza połowa kierowców dzieli pulę według zajętych miejsc. Jeśli nie ustanowisz czasu, wpisowe zostanie zwrócone.",
  "DRIVER COMMENTS": "KOMENTARZE KIEROWCÓW",
- "CONTINUE": "KONTYNUUJ"
+ "CONTINUE": "KONTYNUUJ",
+ "your antivirus blocked the new version (%s). It is a false alarm: allow this file in the antivirus, then try again": "antywirus zablokował nową wersję (%s). To fałszywy alarm: zezwól na ten plik w antywirusie i spróbuj ponownie",
+ "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "Przez 4 sekundy łagodnie przechyla fotel na boki, a potem do przodu i do tyłu.",
+ "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "Port UDP %d jest używany przez %s. Tylko ten program odbiera dane. Jeśli fotel się nie rusza, przekaż dane z tego programu do programu platformy ruchu.",
+ "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "Żaden program nie nasłuchuje na porcie UDP %d. Uruchom program do platformy ruchu i ustaw w nim DiRT Rally 2.0.",
+ "Test": "Test"
 }

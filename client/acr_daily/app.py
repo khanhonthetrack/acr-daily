@@ -3149,7 +3149,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                     self, 'update_busy', _('DOWNLOADING %s  ·  %d %%') % (info['version'], p * 100)))
                 self.update_busy = _('INSTALLING %s ...') % info['version']
                 self.root.after(0, lambda: self._install_update(new))
-            except updater.UpdateError as e:
+            except Exception as e:                    # (not UpdateError alone: anything else ended this thread, the window at "100 %" for good)
                 said = _('Update failed: %s') % e     # (Python drops e as the except block ends: the popup comes later)
                 self.update_busy = ''
                 self.root.after(0, lambda: messagebox.showerror('ACR Daily', said))
@@ -3162,7 +3162,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return
         try:
             (updater.run_setup if updater.installed() else updater.install_and_restart)(new)
-        except updater.UpdateError as e:
+        except (updater.UpdateError, OSError) as e:
             self.update_busy = ''
             messagebox.showerror('ACR Daily', _('Update failed: %s') % e)
             return
@@ -5166,6 +5166,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
 
 
 _crash_file = None
+START_HANG_S = 45        # a start without its window for this long: what every thread was at goes into crash.txt
 
 
 def record_crashes():
@@ -5185,6 +5186,8 @@ def record_crashes():
                                                              os.getpid()))
         _crash_file.flush()
         faulthandler.enable(_crash_file, all_threads=True)
+        # (standing still before the window is there, watch_hang's first tick: #829 went so on 30 Dec 2026, without a word)
+        faulthandler.dump_traceback_later(START_HANG_S, file=_crash_file)
     except Exception:
         pass
 

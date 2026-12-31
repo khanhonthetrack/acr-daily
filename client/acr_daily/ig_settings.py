@@ -214,8 +214,16 @@ def motion_panel(a):
               'software to DiRT Rally 2.0 while you watch (UDP port %d).') % o['port']
     if o['on'] and motion.sending():
         words += ' ' + _('Sending now.')
+    got = getattr(a, '_motion_test', None)           # (TEST pressed: who had the port then)
+    test = _('Tilts the seat gently to both sides, then forward and back, for 4 seconds.')
+    if got:
+        test = _('UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from '
+                 'this program to your motion software.') % (o['port'], ', '.join(got))
+    elif got is not None:
+        test = _('No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.') % o['port']
     return panel(_('Motion rig'),
                  setting(_('Motion in WATCH and COPILOT'), words, switch('mot_on', o['on'])),
+                 setting(_('Test'), test, choice('mot_test', '', _('TEST'), False)),
                  setting(_('When'), _('WATCH only moves the seat with the camera in the car, or always. COPILOT always.'),
                          under=choices('mot_when', [('incar', _('CAMERA IN THE CAR')), ('always', _('ALWAYS'))],
                                        o['when'])),
@@ -620,6 +628,10 @@ def click(ig, action, arg):
             flips = [f for f in (mo.get('flip') or []) if f in motion.FLIPS]
             mo['flip'] = [f for f in flips if f != arg] if arg in flips else flips + [arg] if arg in motion.FLIPS else flips
         a.save_settings()
+    elif action == 'mot_test':
+        from . import motion
+        motion.test(a)
+        a._motion_test = motion.receivers(motion.opts(a.s)['port'])
     elif action == 'stream':                         # (broadcastfeed.py: the overlay for OBS)
         from . import broadcastfeed
         a.s['streamOverlay'] = on

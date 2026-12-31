@@ -4295,5 +4295,10 @@
  "The entry fee for TT%d is %d credits, and you have %d.\n\nYou earn credits each day and by finishing SS1.": "A TT%d nevezési díja %d kredit, neked %d van.\n\nKreditet naponta és az SS1 teljesítéséért kapsz.",
  "Enter TT%d (%s) for %d credits?%s\n\nYou can drive it any number of times until %s, and your best time counts. The faster half of the drivers share the pot according to their position. If you set no time, the fee is refunded.": "Nevezel a TT%d (%s) időfutamra %d kreditért?%s\n\nEddig bármennyiszer mehetsz: %s, és a legjobb időd számít. A versenyzők gyorsabbik fele a helyezése szerint osztozik a közös kasszán. Ha nem futsz időt, a díj visszajár.",
  "DRIVER COMMENTS": "VERSENYZŐI KOMMENTÁROK",
- "CONTINUE": "FOLYTATÁS"
+ "CONTINUE": "FOLYTATÁS",
+ "your antivirus blocked the new version (%s). It is a false alarm: allow this file in the antivirus, then try again": "a vírusirtód letiltotta az új verziót (%s). Ez téves riasztás: engedélyezd ezt a fájlt a vírusirtóban, majd próbáld újra",
+ "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "4 másodpercig finoman megdönti az ülést mindkét oldalra, majd előre és hátra.",
+ "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "A(z) %d UDP-portot ez használja: %s. Csak ez a program kapja meg az adatokat. Ha az ülés nem mozog, továbbítsd az adatokat ebből a programból a mozgatószoftverednek.",
+ "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "Egyetlen program sem figyeli a(z) %d UDP-portot. Indítsd el a mozgatószoftveredet, és állítsd DiRT Rally 2.0-ra.",
+ "Test": "Teszt"
 }

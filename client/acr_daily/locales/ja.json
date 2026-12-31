@@ -4295,5 +4295,10 @@
  "The entry fee for TT%d is %d credits, and you have %d.\n\nYou earn credits each day and by finishing SS1.": "TT%d の参加費は %d クレジットで、所持クレジットは %d です。\n\nクレジットは毎日、また SS1 の完走で獲得できます。",
  "Enter TT%d (%s) for %d credits?%s\n\nYou can drive it any number of times until %s, and your best time counts. The faster half of the drivers share the pot according to their position. If you set no time, the fee is refunded.": "TT%d (%s) に %d クレジットで参加しますか？%s\n\n%s まで何度でも走行でき、ベストタイムが記録されます。速い方の半数のドライバーが、順位に応じて賞金を分け合います。タイムを記録しなかった場合、参加費は返金されます。",
  "DRIVER COMMENTS": "ドライバーのコメント",
- "CONTINUE": "続ける"
+ "CONTINUE": "続ける",
+ "your antivirus blocked the new version (%s). It is a false alarm: allow this file in the antivirus, then try again": "ウイルス対策ソフトが新しいバージョン（%s）をブロックしました。これは誤検出です。このファイルを許可してから、もう一度お試しください",
+ "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "4 秒間、シートを左右に、続いて前後にゆっくり傾けます。",
+ "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "UDP ポート %d は %s が使用しています。データを受信できるのはこのプログラムだけです。シートが動かない場合は、このプログラムからモーションソフトへデータを転送してください。",
+ "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "UDP ポート %d で受信しているプログラムはありません。モーションソフトを起動し、DiRT Rally 2.0 に設定してください。",
+ "Test": "テスト"
 }

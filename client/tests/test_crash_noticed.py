@@ -56,8 +56,8 @@ class AppGone(unittest.TestCase):
         open(p, 'w').close()
         os.utime(p, (self.now - alive, self.now - alive))
 
-    def gone(self, up=9999, game=True):
-        return gamelog.vanished(self.now, up, game)
+    def gone(self, up=9999, game=True, version='0.2.36'):
+        return gamelog.vanished(self.now, up, game, version)
 
     START, CLOSED = '\n== 0.2.36 started 2026-12-29 10:05:37 (pid 1)\n', '== closed 2026-12-29 10:09:00 (pid 1)\n'
 
@@ -78,6 +78,33 @@ class AppGone(unittest.TestCase):
         self.assertIsNone(self.gone(game=False))             # the game gone too
         self.files(self.START, alive=3 * 3600)
         self.assertIsNone(self.gone())                       # long ago
+
+    def test_a_newer_version_put_in_is_no_crash(self):
+        """Reports #834 (0.2.28 to 0.2.39) and #839 (0.2.38 to 0.2.40): the driver ran the new version's file, the old one ended."""
+        self.files(self.START + self.CLOSED + self.START)
+        self.assertIsNone(self.gone(version='0.2.39'))
+        self.assertTrue(self.gone(version='0.2.36'))
+
+
+class NoWindowYet(unittest.TestCase):
+    def test_a_start_that_stands_still_leaves_its_stack(self):
+        import faulthandler
+        was = faulthandler.is_enabled()
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(settings, 'DIR', d), \
+                mock.patch.object(app_mod, '_crash_file', None), mock.patch.object(app_mod, 'START_HANG_S', 0.2):
+            try:
+                app_mod.record_crashes()
+                time.sleep(0.6)
+            finally:
+                faulthandler.cancel_dump_traceback_later()
+                faulthandler.disable()
+                if was:
+                    faulthandler.enable()
+                app_mod._crash_file.close()
+            with open(os.path.join(d, 'logs', 'crash.txt'), encoding='utf-8') as f:
+                text = f.read()
+        self.assertEqual(text.count('Timeout ('), 1, text)
+        self.assertIn('test_a_start_that_stands_still_leaves_its_stack', text)
 
 
 class WindowStoodStill(unittest.TestCase):

@@ -4353,5 +4353,10 @@
  "The entry fee for TT%d is %d credits, and you have %d.\n\nYou earn credits each day and by finishing SS1.": "La quota d’iscrizione al TT%d è di %d crediti e tu ne hai %d.\n\nGuadagni crediti ogni giorno e completando la SS1.",
  "Enter TT%d (%s) for %d credits?%s\n\nYou can drive it any number of times until %s, and your best time counts. The faster half of the drivers share the pot according to their position. If you set no time, the fee is refunded.": "Iscriverti al TT%d (%s) per %d crediti?%s\n\nPuoi percorrerlo quante volte vuoi fino a %s e conta il tuo miglior tempo. La metà più veloce dei piloti si divide il montepremi in base alla posizione. Se non fai segnare un tempo, la quota viene rimborsata.",
  "DRIVER COMMENTS": "COMMENTI DEI PILOTI",
- "CONTINUE": "CONTINUA"
+ "CONTINUE": "CONTINUA",
+ "your antivirus blocked the new version (%s). It is a false alarm: allow this file in the antivirus, then try again": "il tuo antivirus ha bloccato la nuova versione (%s). È un falso allarme: consenti questo file nell'antivirus, poi riprova",
+ "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "Inclina dolcemente il sedile sui due lati, poi in avanti e indietro, per 4 secondi.",
+ "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "La porta UDP %d è usata da %s. Solo questo programma riceve i dati. Se il sedile non si muove, inoltra i dati da questo programma al tuo software di movimento.",
+ "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "Nessun programma è in ascolto sulla porta UDP %d. Avvia il tuo software di movimento e impostalo su DiRT Rally 2.0.",
+ "Test": "Test"
 }

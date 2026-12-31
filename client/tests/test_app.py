@@ -337,6 +337,13 @@ class UpdateFailed(unittest.TestCase):
 
     def test_said_in_a_popup(self):
         from acr_daily import updater
+        self.failing(updater.UpdateError('the checksum does not match'))
+
+    def test_any_other_error_too(self):
+        """Report #835: anything but an UpdateError ended the thread, the window at "100 %" for good."""
+        self.failing(OSError('gone'))
+
+    def failing(self, error):
         later = []                                 # what the download's thread hands to the Tk thread
         a = App.__new__(App)
         a.root = mock.Mock()
@@ -344,14 +351,14 @@ class UpdateFailed(unittest.TestCase):
         a.update_info, a.update_busy, a._pending_update = {'version': '0.0.25', 'url': 'https://x/ACR-Daily.exe'}, '', None
         a._driving = lambda: False
         with mock.patch('acr_daily.updater.can_self_update', return_value=True), \
-                mock.patch('acr_daily.updater.download', side_effect=updater.UpdateError('the checksum does not match')), \
+                mock.patch('acr_daily.updater.download', side_effect=error), \
                 mock.patch('acr_daily.app.threading.Thread', side_effect=lambda target, daemon: mock.Mock(start=target)), \
                 mock.patch('acr_daily.app.messagebox.showerror') as err:
             a.do_update()
             self.assertEqual(a.update_busy, '')
             for fn in later:                       # (on the Tk thread, after the thread's except block has ended)
                 fn()
-        err.assert_called_once_with('ACR Daily', 'Update failed: the checksum does not match')
+        err.assert_called_once_with('ACR Daily', 'Update failed: %s' % error)
 
 
 class WhatsNew(unittest.TestCase):

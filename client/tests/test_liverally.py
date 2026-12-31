@@ -407,7 +407,7 @@ class Page(Harness):
         a.api.live_rallies.assert_called_once_with()
         words = self.page()
         for w in ('RANKED', 'SERIES', 'RESULTS', 'RALLY2', 'REGISTER  ›', 'This week  Wales   ·   next week  Alsace',
-                  'OPENS 09:30', liverally.hm(H), 'Starts in 10:00 · 1 registered', 'VW Polo GTI R5   ▾'):
+                  'OPENS ' + liverally.hm(H + 90 * 60000), liverally.hm(H), 'Starts in 10:00 · 1 registered', 'VW Polo GTI R5   ▾'):
             self.assertIn(w, words)
         # (not registered: no session of mine on it, and the series are the sessions to come: no list of them besides)
         for w in ('Y O U R   S E S S I O N', 'U P C O M I N G   S E S S I O N S', 'START LIST'):

@@ -147,6 +147,31 @@ class UpdaterTest(unittest.TestCase):
             self.assertEqual(f.read(), b'MZ old version')
         popen.assert_not_called()
 
+    def test_the_new_version_taken_by_an_antivirus(self):
+        """Report #835: the download stood at "100 %" for good, its thread ended by an error nobody expected."""
+        real = open
+
+        def taken(p, mode='r', *a, **k):
+            if p == self.exe + '.new' and mode == 'rb':
+                os.remove(p)
+            return real(p, mode, *a, **k)
+        with mock.patch.object(updater, 'open', taken, create=True):
+            with self.assertRaisesRegex(updater.UpdateError, 'antivirus'):
+                updater.download(self.base + 'ACR-Daily.exe')
+            with self.assertRaises(updater.UpdateError) as e:       # (its checksum wrong: no word of a false alarm)
+                updater.download(self.base + 'bad.exe')
+        self.assertNotIn('antivirus', str(e.exception))
+
+    def test_a_new_version_that_may_not_start_leaves_the_old_one(self):
+        new = updater.download(self.base + 'ACR-Daily.exe')
+        no = OSError(22, 'contains a virus', None, 225)
+        with mock.patch.object(updater.subprocess, 'Popen', side_effect=no):
+            with self.assertRaisesRegex(updater.UpdateError, 'antivirus'):
+                updater.install_and_restart(new)
+            with open(self.exe, 'rb') as f:
+                self.assertEqual(f.read(), b'MZ old version')
+            self.assertRaises(updater.UpdateError, updater.run_setup, 'setup.exe')
+
 
 if __name__ == '__main__':
     unittest.main()

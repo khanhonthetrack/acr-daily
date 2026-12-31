@@ -186,6 +186,50 @@ class MotionSafety(unittest.TestCase):
         self.assertEqual(rig.mode, 'idle')
 
 
+
+class Test(unittest.TestCase):
+    """SETTINGS' TEST (issue #220: the software said "connected", the seat didn't move)."""
+
+    def test_swells_from_still_and_back(self):
+        rig, now, out = FakeRig(), 100.0, []
+        rig._start = lambda wanted: None
+        self.assertTrue(rig.test(motion.opts({}), now))
+        while (pkt := rig.frame(now, DT)) is not None:
+            out.append(floats(pkt))
+            now += DT
+        self.assertAlmostEqual(len(out) * DT, motion.TEST_S, delta=0.1)
+        self.assertEqual((rig.mode, rig.test_at), ('stop', None))
+        self.assertGreater(max(x[34] for x in out), 0.1)             # to both sides, forward and back
+        self.assertLess(min(x[34] for x in out), -0.1)
+        self.assertGreater(max(x[35] for x in out), 0.1)
+        for a, b in zip(out, out[1:]):                               # (never a jolt)
+            self.assertLess(abs(b[34] - a[34]) + abs(b[35] - a[35]), 0.05)
+            self.assertLess(abs(b[7] - a[7]) / DT, motion.SLEW_MPS2 + 0.1)
+        self.assertLess(abs(out[-1][7]) + abs(out[-1][34]) + abs(out[-1][35]), 0.02)
+
+    def test_not_over_a_car_and_gives_way_to_one(self):
+        d, now = driver(straight()), time.monotonic()
+        rig = FakeRig()
+        rig._start = lambda wanted: None
+        rig.test(rig.o, now)
+        rig.frame(now, DT)
+        rig.point(d, 5000.0, now + DT)
+        self.assertIsNotNone(rig.frame(now + DT, DT))
+        self.assertEqual((rig.mode, rig.test_at), ('in', None))
+        self.assertFalse(rig.test(rig.o, now))
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows')
+    def test_who_has_the_port(self):
+        import socket
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.bind(('127.0.0.1', 0))
+            port = s.getsockname()[1]
+            got = motion.receivers(port)
+        self.assertEqual(len(got), 1)
+        self.assertIn('python', got[0].lower())
+        self.assertEqual(motion.receivers(port), [])
+
+
 class Picking(unittest.TestCase):
     class W:
         def __init__(self, fol, cam='cockpit', shot=None, copilot=False):

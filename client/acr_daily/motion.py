@@ -53,6 +53,7 @@ CLOCK_SKIP_MS = 250.0                # the car's clock this far from where it sh
 TAU_PULL_S, TAU_HEAVE_S = 0.05, 0.03 # (eased: the pull of braking and cornering, the bumps)
 BUMP_LEAK_S = 0.3                    # (the bumps' rises and falls, let go of over this: the seat never drifts)
 SUSP_MM_PER_G = 25.0
+TEST_S, TEST_TILT, TEST_G, TEST_MPS = 4.0, math.radians(6), 0.25, 5.0   # (TEST: how long, how far, the pull, the speed it swells to)
 FLOATS = 66                          # (DiRT Rally 2.0's packet, extradata 3: 264 bytes)
 
 
@@ -186,6 +187,17 @@ def _turn(a, b, most):
     return livelink._wrap(a + max(-most, min(most, d)))
 
 
+def test_raw(t, dist=0.0):
+    """TEST's motion t seconds in (issue #220): the car leans to one side and the other, then nose down and up, swelling from
+    still and back to it, so that no program feels a jolt."""
+    half = TEST_S / 2
+    side, u = t < half, (t % half) / half
+    s = math.sin(2 * math.pi * u) * math.sin(math.pi * u)
+    return {'ms': t * 1000.0, 'pos': (0.0, 0.0, dist), 'h': 0.0, 'vel': (0.0, 0.0, TEST_MPS * math.sin(math.pi * t / TEST_S) ** 2),
+            'pitch': 0.0 if side else TEST_TILT * s, 'roll': TEST_TILT * s if side else 0.0,
+            'lat': TEST_G * s if side else 0.0, 'lon': 0.0 if side else TEST_G * s, 'vert': 0.0, 'bumps': False}
+
+
 class Rig:
     """What the seat is sent, frame by frame (frame()); the thread and socket around it (start())."""
 
@@ -204,13 +216,25 @@ class Rig:
         self.t0 = None
         self.dist = 0.0
         self.susp = None
+        self.test_at = None          # (TEST pressed: since when)
         self._thread, self._sock = None, None
         self._lock = threading.Lock()
 
     def set(self, snap, o):
         with self._lock:
             self.snap, self.o = snap, o
-        if (snap is not None or self.mode != 'stop') and self._thread is None:
+        self._start(snap is not None or self.mode != 'stop')
+
+    def test(self, o, now=None):
+        """TEST: the seat tilted gently for TEST_S. -> False while a car's motion is being sent."""
+        if self.mode not in ('stop', 'idle', 'test'):
+            return False
+        self.o, self.test_at = o, time.monotonic() if now is None else now
+        self._start(True)
+        return True
+
+    def _start(self, wanted):
+        if wanted and self._thread is None:
             self._thread = threading.Thread(target=self._run, daemon=True, name='motion')
             self._thread.start()
 
@@ -240,6 +264,14 @@ class Rig:
         """One frame: -> the packet (bytes) to send, or None (nothing sent)."""
         tgt = self._target(now)
         key, r, dash = tgt if tgt is not None else (None, None, None)
+        if self.test_at is not None:
+            t = now - self.test_at
+            if r is None and t < TEST_S:
+                self.mode, self.gain, self.raw = 'test', 1.0, test_raw(max(0.0, t), self.dist)
+                self.vel, self.head, self.dash = self.raw['vel'], 0.0, {}
+                return self._packet(now, dt)
+            self.test_at, self.mode, self.gain = None, 'stop', 0.0      # (over, or a car to follow: from still)
+            self.vel = self.raw = self.key = self.pull = self.heave = None
         m = self.mode
         if m in ('in', 'on') and (r is None or key != self.key or self._jumped(r, dt)):
             m = 'out'                                    # (raw held as it was: the seat eases back to still)
@@ -288,7 +320,7 @@ class Rig:
     def _packet(self, now, dt):
         o = self.o
         r = self.raw or {}
-        k = self.gain * o['strength'] / 100.0 if self.mode in ('in', 'on', 'out') else 0.0
+        k = self.gain * o['strength'] / 100.0 if self.mode in ('in', 'on', 'out', 'test') else 0.0
         flip = o['flip']
         sign = lambda name: -1.0 if name in flip else 1.0
         pitch = r.get('pitch', 0.0) * k * sign('pitch')
@@ -333,6 +365,7 @@ class Rig:
         x[34], x[35] = lat, lon
         x[37] = float(rpm) / 10.0                        # (DiRT Rally 2.0 sends revs / 10)
         x[39] = 1.0
+        x[60], x[61] = 1.0, 10000.0                      # (one lap, the stage's length: 0 says no stage is on)
         x[63], x[64], x[65] = 800.0, 90.0, 6.0
         x = [v if math.isfinite(v) else 0.0 for v in x]
         return struct.pack('<%df' % FLOATS, *x)
@@ -351,7 +384,7 @@ class Rig:
             if pkt is not None:
                 self._send(pkt)
             with self._lock:
-                quiet = self.snap is None and self.mode == 'stop'
+                quiet = self.snap is None and self.mode == 'stop' and self.test_at is None
             time.sleep(0.2 if quiet else max(0.001, 1.0 / HZ - (time.monotonic() - now)))
 
     def _send(self, pkt):
@@ -375,6 +408,43 @@ def rig():
     if _rig is None:
         _rig = Rig()
     return _rig
+
+
+def test(app):
+    """SETTINGS' TEST. -> False while a car's motion is being sent."""
+    return rig().test(opts(getattr(app, 's', None)))
+
+
+def receivers(port):
+    """The programs that listen on UDP `port` of this PC (issue #220: SimHub beside the seat's own software, and only one of them gets
+    what is sent there). -> their files' names, [] when there is none, or None when Windows doesn't say."""
+    try:
+        import ctypes
+        from .gamewatch import _Win
+        get = ctypes.WinDLL('iphlpapi').GetExtendedUdpTable
+        w, pids = _Win(), set()
+        for family, row, at in ((2, 12, 4), (23, 28, 20)):               # (IPv4; IPv6, whose sockets may take IPv4 too)
+            size = ctypes.c_ulong(0)
+            get(None, ctypes.byref(size), False, family, 1, 0)           # UDP_TABLE_OWNER_PID
+            buf = ctypes.create_string_buffer(size.value + 4096)
+            size = ctypes.c_ulong(len(buf))
+            if get(buf, ctypes.byref(size), False, family, 1, 0):
+                return None
+            for i in range(struct.unpack_from('<I', buf.raw)[0]):
+                p, pid = struct.unpack_from('!H2x', buf.raw, 4 + i * row + at)[0], struct.unpack_from('<I', buf.raw, 4 + i * row + at + 4)[0]
+                if p == port:
+                    pids.add(pid)
+        names = set()
+        for pid in pids:
+            h = w.k.OpenProcess(0x1000, False, pid)                      # PROCESS_QUERY_LIMITED_INFORMATION
+            try:
+                names.add(((w.image(h) if h else None) or 'PID %d' % pid).rsplit('\\', 1)[-1])
+            finally:
+                if h:
+                    w.k.CloseHandle(h)
+        return sorted(names)
+    except Exception:
+        return None
 
 
 def tick(app, now=None):

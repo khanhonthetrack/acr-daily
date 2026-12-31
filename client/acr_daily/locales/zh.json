@@ -4295,5 +4295,10 @@
  "The entry fee for TT%d is %d credits, and you have %d.\n\nYou earn credits each day and by finishing SS1.": "TT%d 的报名费为 %d 积分，你有 %d 积分。\n\n每天以及完成 SS1 均可获得积分。",
  "Enter TT%d (%s) for %d credits?%s\n\nYou can drive it any number of times until %s, and your best time counts. The faster half of the drivers share the pot according to their position. If you set no time, the fee is refunded.": "报名参加 TT%d（%s），花费 %d 积分？%s\n\n在 %s 之前可不限次数驾驶，以最佳成绩为准。较快的一半车手按名次分享奖池。如果没有成绩，报名费将退还。",
  "DRIVER COMMENTS": "车手评论",
- "CONTINUE": "继续"
+ "CONTINUE": "继续",
+ "your antivirus blocked the new version (%s). It is a false alarm: allow this file in the antivirus, then try again": "你的杀毒软件拦截了新版本（%s）。这是误报：请在杀毒软件中允许此文件，然后重试",
+ "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "座椅会先向两侧、再向前后轻轻倾斜，持续 4 秒。",
+ "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "UDP 端口 %d 正由 %s 使用。只有该程序能接收数据。如果座椅不动，请从该程序将数据转发到你的动感软件。",
+ "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "没有程序在监听 UDP 端口 %d。请启动你的动感软件，并将其设置为 DiRT Rally 2.0。",
+ "Test": "测试"
 }

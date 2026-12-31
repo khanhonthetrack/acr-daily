@@ -598,12 +598,13 @@ def manual_report(text, context, save=None, events=(), crashes=(), folders=(), t
 VANISHED_S = 30 * 60                # the app gone by itself this long ago at most: asked about (vanished)
 
 
-def vanished(now=None, up_s=None, game=None):
+def vanished(now=None, up_s=None, game=None, version=__version__):
     """Did the app go away by itself while the game ran on (issue #209: closed after a stage, "about every other stage", and
     no word of it ever came)? Read as it starts, before it writes its own start (app.record_crashes): crash.txt's last
     start has no close, the app was alive until not long ago (it writes ingame-app.txt each second), Windows hasn't been
     started since, and the game is still there. -> when it was last alive (time.time()), or None. up_s: how long Windows has
-    been up; game: whether the game runs (both looked up)."""
+    been up; game: whether the game runs (both looked up). Another version of the app now than then: the driver put it in, and its
+    installer or they themselves ended the old one (reports #834 and #839 told of a crash there had not been, 31 Dec 2026)."""
     now = time.time() if now is None else now
     try:
         with open(os.path.join(settings.DIR, 'logs', 'crash.txt'), 'rb') as f:
@@ -614,6 +615,9 @@ def vanished(now=None, up_s=None, game=None):
     except OSError:
         return None
     if '\n== closed ' in text[max(0, text.rfind(' started ')):] or ' started ' not in text or not 0 <= now - alive <= VANISHED_S:
+        return None
+    was = re.findall(r'(?m)^== (\S+) started ', text)
+    if was and was[-1] != version:
         return None
     try:
         if up_s is None:

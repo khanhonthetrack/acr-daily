@@ -109,10 +109,9 @@ def run_setup(path):
                           '/DIR=' + os.path.dirname(exe_path())],
                          close_fds=True, creationflags=0x00000008 | 0x00000200)
     except OSError as e:
-        if not kept:
-            raise
-        keeper.put_back(exe_path())
-        raise UpdateError(_('could not replace the app (%s)') % e) from None
+        if kept:
+            keeper.put_back(exe_path())
+        raise _blocked(path, e) from None
 
 
 def cleanup_old():
@@ -180,15 +179,28 @@ def _fetch_checked(url, dst, progress=None):
         _remove(dst)
         raise UpdateError(_('download failed (%s)') % getattr(e, 'reason', e)) from None
 
-    with open(dst, 'rb') as f:
-        head = f.read(2)
-    if head != b'MZ' or os.path.getsize(dst) < MIN_SIZE:
+    try:
+        with open(dst, 'rb') as f:
+            head = f.read(2)
+        size = os.path.getsize(dst)
+    except OSError as e:                 # (report #835, 31 Dec 2026: the window stood at "100 %" for good)
+        raise _blocked(dst, e, h.hexdigest() == want) from None
+    if head != b'MZ' or size < MIN_SIZE:
         _remove(dst)
         raise UpdateError(_('the download is not a Windows program'))
     if h.hexdigest() != want:
         _remove(dst)
         raise UpdateError(_('the download is damaged (checksum mismatch); try again'))
     return dst
+
+
+def _blocked(path, e, ours=True):
+    """The new version gone right after it was written, or Windows not letting it be opened or started (225: "contains a virus"): an
+    antivirus (issue #245). ours: its checksum was the release's, so it is a false alarm. -> the UpdateError to raise."""
+    if ours and (not os.path.exists(path) or getattr(e, 'winerror', None) in (225, 226)):
+        return UpdateError(_('your antivirus blocked the new version (%s). It is a false alarm: allow this file in the antivirus, '
+                             'then try again') % path)
+    return UpdateError(_('could not replace the app (%s)') % e)
 
 
 def install_and_restart(new):
@@ -210,8 +222,14 @@ def install_and_restart(new):
         _remove(new)
         raise UpdateError(_('could not replace the app (%s)') % e) from None
     env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT='1')   # a fresh one-file app, not a child of this one
-    subprocess.Popen([exe, '--updated'], cwd=os.path.dirname(exe), env=env, close_fds=True,
-                     creationflags=0x00000008 | 0x00000200)   # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
+    try:
+        subprocess.Popen([exe, '--updated'], cwd=os.path.dirname(exe), env=env, close_fds=True,
+                         creationflags=0x00000008 | 0x00000200)   # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
+    except OSError as e:                 # (not let to start: this version stays, or the driver is left without an app)
+        said = _blocked(exe, e)
+        _remove(exe)
+        os.replace(old, exe)
+        raise said from None
 
 
 def _remove(p):
