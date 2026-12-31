@@ -10,6 +10,16 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
   `stagegen-backend.exe` and publishes it as release `remixer-v<version>`; the app fetches it by its SHA-256
   (remix.VERSIONS). A published version is never rebuilt: change VERSION for any change here.
 
+## 0.4.5-acrd.21 (31 Dec 2026): another mod's stage list that can't be read no longer stops every stage
+
+"only 60 of 70 rows found": the topmost copy of a stage table in the game was a mod's whose rows can't be told apart, and both making a stage
+(its rows are tried as it is built) and putting it in failed on it, for every stage of a licence.
+
+44. **Such a copy is left out with a note, and the next one is used** (`top_readable` in build/tables.py), as a versioned one already was. With
+    nothing to fall back to, the error keeps the reason.
+
+The roads are acrd.19's: a licence stage made with either is the same test, so the app (0.3.1) keeps the ones made with acrd.19 (client remix.MADE_BY).
+
 ## 0.4.5-acrd.20 (29 Dec 2026): no wall across the road behind a join
 
 Event 405's SS7 (Bollene, seed 420488, 4300 m; ACR DAILY issue #127): "a wall appears on the road", a DNF for everyone. Built
