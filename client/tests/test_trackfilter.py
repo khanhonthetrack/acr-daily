@@ -141,6 +141,13 @@ class Page(unittest.TestCase):
             self.assertEqual([k[1] for k in p.keys()[0]], ['wrcg', 'gow', 'draw', 'demo', 'lousa', 'uzu', 'tossa'])
             p.filter['sort'] = 'top'
             self.assertEqual([k[1] for k in p.keys()[0]][:2], ['gow', 'uzu'])
+            # by when they came and were last updated (issue #239): one without a date after those with one, by name
+            dated = [dict(x, **{'lousa': {'added': 10, 'updated': 50}, 'gow': {'added': 30, 'updated': 30}, 'tossa': {'added': 20}}.get(x['id'], {})) for x in ITEMS]
+            p.app._items = lambda tab: dated
+            p.filter['sort'] = 'new'
+            self.assertEqual([k[1] for k in p.keys()[0]], ['gow', 'tossa', 'lousa', 'wrcg', 'draw', 'demo', 'uzu'])
+            p.filter['sort'] = 'upd'
+            self.assertEqual([k[1] for k in p.keys()[0]][:3], ['lousa', 'gow', 'tossa'])
 
 
 class Bar(unittest.TestCase):

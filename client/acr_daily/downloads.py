@@ -43,6 +43,7 @@ ITEM_TABS = ('tracks', 'cars')
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
+EVERY = '*'                     # LIVERIES: every car's in one list
 SIZES_S = 30                    # what the downloads' folder and the game's ~mods hold: measured again at most this often
 TILE, TILES = (268, 151), 3     # LIVERIES: a picture's size, how many beside each other
 THUMB = (112, 63)
@@ -176,6 +177,9 @@ class Downloads:
         size = _size((man.get('zip') or {}).get('size') or 0)
         words = '  ·  '.join(x for x in (_(SHORT.get(st, st)), size if st in ('install', 'update') else '',
                                        _('free sign-up on %s') % it['signup'] if it.get('signup') and st in ('install', 'update') else '') if x)
+        has, new = self._version(i) if st in ('installed', 'update') else '', str(man.get('version') or '')
+        if has:                                          # (which one is here, and which one is to be had)
+            words += '  ·  ' + _('version %s') % (has if st == 'installed' or not new or new == has else '%s → %s' % (has, new))
         act = action(a, it, st)
         label = EXPORT_BUTTON.get(st) if act and act[0] == 'window' else act[0].rstrip(' ›') if act else None
         theirs = it.get('install') == 'launcher'         # (in the game, but not by this app: it takes nothing of it out)
@@ -205,6 +209,15 @@ class Downloads:
             words = '  ·  '.join(x for x in (words, self._to_drive(it, here=False)) if x)
         return {'state': {'installed': 'ready', 'update': 'update'}.get(st, 'none' if label else 'no'), 'words': words, 'button': label,
                 'remove': st == 'update' and not it.get('install')}      # (older items it takes the place of go this way too)
+
+    def _version(self, ident):
+        """The version of an item the app put in, as its package calls it, or ''."""
+        from . import community, tcstage
+        game = getattr(self.app, '_community_game', None)
+        if not game:
+            return ''
+        rec = community.record(game).get(ident) or next(iter(tcstage.of_item(game, ident).values()), None) or {}
+        return str(rec.get('version') or '')
 
     @staticmethod
     def _to_drive(it, here=True):
@@ -741,7 +754,7 @@ class DownloadsPage:
         self.k = launcher.app.root.winfo_fpixels('1i') / 96
         self.tab = getattr(launcher, '_dl_tab', TABS[0][0])
         self.find, self.upto = '', LV_PAGE
-        self.car, self.sort = getattr(launcher, '_dl_car', ''), 'top'    # LIVERIES: '' the cars, 'here' the installed ones
+        self.car, self.sort = getattr(launcher, '_dl_car', ''), 'top'    # LIVERIES: '' the cars, 'here' the installed ones, EVERY
         self.rows, self._shown, self._slow = {}, None, -1e9
         self._todo, self._making, self._grid, self._end = [], None, None, None     # (rows still to be made: _more_rows)
         self._drawing = None                                 # (the pictures' next turn: _pictures)
@@ -1125,6 +1138,8 @@ class DownloadsPage:
         e.bind('<KeyRelease>', lambda _e: self._found(e.get()))
         two.pack(fill='x', pady=(8, 0))
         self.hint = tk.Label(two, text=_('Pick your car.'), bg=BG, fg=FG2, font=(self.font, 10))
+        self.every = tk.Label(two, text='', bg=BG, fg=WHITE, font=(self.font, 10), cursor='hand2')
+        self.every.bind('<Button-1>', lambda _e: self.pick_car(EVERY))
         self.sorts = {}
         from .communityui import LV_SORTS
         for key, label in LV_SORTS:
@@ -1150,19 +1165,22 @@ class DownloadsPage:
         return {str(i) for i in liveries.installed()}
 
     def pick_car(self, car):
+        if car == EVERY and self.car != EVERY:               # (the whole list is opened to see what is new)
+            self.sort = 'new'
         self.car = self.L._dl_car = car
         self.upto, self.find, self.rank = LV_PAGE, '', {}
         self.entry.delete(0, 'end')
         self.draw()
 
     def _step_car(self, by):
-        ids = [''] + [c[0] for c in self.cars()]
+        ids = ['', EVERY] + [c[0] for c in self.cars()]
         self.pick_car(ids[((ids.index(self.car) if self.car in ids else 0) + by) % len(ids)])
 
     def _car_menu(self):
         m = tk.Menu(self.f, tearoff=0, bg=PANEL2, fg=SOFT, activebackground=ACC, activeforeground=WHITE, bd=0,
                     font=(self.font, 10))
         m.add_command(label=_('All cars (%d)') % len((self.app.liveries_data or {}).get('liveries') or []), command=lambda: self.pick_car(''))
+        m.add_command(label=_('All liveries (%d)') % len((self.app.liveries_data or {}).get('liveries') or []), command=lambda: self.pick_car(EVERY))
         m.add_command(label='%s (%d)' % (_('Installed'), len(self._here())), command=lambda: self.pick_car('here'))
         m.add_separator()
         for i, name, n, _shot in self.cars():
@@ -1175,12 +1193,16 @@ class DownloadsPage:
         name = next(('%s (%d)' % (c[1], c[2]) for c in self.cars() if c[0] == self.car), None)
         if self.car == 'here':
             name = '%s (%d)' % (_('Installed'), len(self._here()))
+        if self.car == EVERY:
+            name = _('All liveries (%d)') % len(xs)
         self.carname.configure(text=(name or _('All cars (%d)') % len(xs)) + '  ▾')
         tiles = not self.car and not self.find.strip()
-        for w in (self.hint, *self.sorts.values()):
+        for w in (self.hint, self.every, *self.sorts.values()):
             w.pack_forget()
         if tiles:
             self.hint.pack(side='left')
+            self.every.configure(text=_('All liveries (%d)') % len(xs) + '  ›')
+            self.every.pack(side='left', padx=(18, 0))
         else:
             for key, w in self.sorts.items():
                 w.configure(fg=WHITE if key == self.sort else MUTED)
@@ -1209,12 +1231,12 @@ class DownloadsPage:
             return ks, 0
         if self.tab in ITEM_TABS:
             # (the catalogue's own, then the drivers' mods: mine that aren't up yet, the ones in the game, then the best rated, a page at a time)
-            # (or by their stars or names, all of them alike)
+            # (or by their stars, dates or names, all of them alike)
             off = self._off()
             shown = [x for x in self._list() if trackfilter.match(x, self.filter, self._track_status(x), off=off)]
             how, rank = self.filter.get('sort'), lambda x: self._rank(x['id'], a.rating(x['id']))
             if how:
-                shown.sort(key=rank if how == 'top' else lambda x: trackfilter.plain(x.get('name')))
+                shown.sort(key=trackfilter.order(how, rank))
                 return [self._track_key(x) for x in shown[:self.upto]], max(0, len(shown) - self.upto)
             mods = [x for x in shown if x.get('mod')]
             mods.sort(key=lambda x: (not x['mod'].get('test'), a._community_status(x) not in ('installed', 'update', 'off'), rank(x)))
@@ -1225,9 +1247,9 @@ class DownloadsPage:
         want = self.find.strip().lower().split()
         if not self.car and not want:                        # (the cars first, not one long list)
             return [('car', c[0]) for c in self.cars()], 0
-        here = self._here() if self.car == 'here' else None
+        here, every = self._here() if self.car == 'here' else None, self.car in ('', EVERY)
         xs = [x for x in (a.liveries_data or {}).get('liveries') or []
-              if (not self.car or (str(x['id']) in here if here is not None else (x.get('car') or x.get('carName') or '') == self.car))
+              if (every or (str(x['id']) in here if here is not None else (x.get('car') or x.get('carName') or '') == self.car))
               and all(w in ' '.join(str(x.get(k) or '') for k in ('title', 'carName', 'author')).lower() for w in want)]
         ks = [('livery', str(x['id'])) for x in self._sorted(xs, self.sort)]
         return ks[:self.upto], max(0, len(ks) - self.upto)
@@ -1504,7 +1526,7 @@ class DownloadsPage:
             return r
         x = self.d.livery(key[1]) or {}
         words(self.d.name(key), WHITE, (self.cond, 12), pady=(6, 0))
-        car = (x.get('carName') or x.get('car') or '') if self.car in ('', 'here') else ''
+        car = (x.get('carName') or x.get('car') or '') if self.car in ('', 'here', EVERY) else ''
         words('  ·  '.join(t for t in (car, _('by %s') % x.get('author', ''), x.get('hostName') or '') if t), FG2, (self.font, 9))
         from .launcher import Bar
         r['bar'] = Bar(box, h=6)

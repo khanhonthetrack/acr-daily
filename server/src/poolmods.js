@@ -115,7 +115,7 @@ export function poolItem(r) {
   return {
     id, kind: r.kind, name: r.title, subtitle: [lib && LAUNCHER.name, r.location, r.surface && r.surface.toLowerCase()].filter(Boolean).join(' · ') || null,
     description: POOL_WORDS[r.access === 'members' ? 'members' : lib ? 'library' : 'found'],
-    author: r.author, location: r.location || null, surface: r.surface || null, stages: r.stages, image: (theirs && r.image) || null, group: id, minApp: was.length ? GIVEN_APP : MODS_APP,
+    author: r.author, location: r.location || null, surface: r.surface || null, stages: r.stages, image: (theirs && r.image) || null, group: id, added: r.created || null, updated: r.updated || null, minApp: was.length ? GIVEN_APP : MODS_APP,
     ...(was.length ? { was } : {}),
     ...(theirs && r.about ? { about: r.about } : {}), ...(theirs && (r.image || r.about) ? { credits: POOL_WORDS.theirs } : {}),
     install: 'launcher', library: lib, ...(r.access === 'members' ? { members: true } : {}), version: r.version || null,

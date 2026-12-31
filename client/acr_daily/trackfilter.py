@@ -17,7 +17,7 @@ NOWHERE = '-'                    # country: a track drawn by hand, in none
 HERE = {'yes': lambda: _('Installed'), 'no': lambda: _('Not installed'), 'update': lambda: _('Update ready'), 'hidden': lambda: _('Hidden by me')}
 HIDDEN, FILTERS = 'hiddenItems', 'itemFilters'     # settings: [item ids]; {tab: what is picked}
 FIELDS = ('country', 'author', 'surface', 'here')
-SORTS = {'': lambda: _('Sort'), 'top': lambda: _('Top rated'), 'name': lambda: _('Name')}
+SORTS = {'': lambda: _('Sort'), 'top': lambda: _('Top rated'), 'new': lambda: _('Newest'), 'upd': lambda: _('Last updated'), 'name': lambda: _('Name')}
 
 
 def state():
@@ -59,6 +59,13 @@ def plain(s):
     """Small letters, no accents."""
     s = unicodedata.normalize('NFKD', str(s or '').replace('ł', 'l').replace('Ł', 'L'))
     return ''.join(c for c in s if not unicodedata.combining(c)).lower().strip()
+
+
+def order(how, rank):
+    """What a list sorts by as picked (SORTS). rank(item): its stars'. One the site has no date for comes after those with one, by name."""
+    def when(x):
+        return -((x.get('updated') if how == 'upd' else 0) or x.get('added') or 0), plain(x.get('name'))
+    return rank if how == 'top' else when if how in ('new', 'upd') else lambda x: plain(x.get('name'))
 
 
 def values(item, field, status='', off=()):

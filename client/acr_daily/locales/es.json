@@ -4410,5 +4410,7 @@
  "Assetto Corsa Rally is on this PC twice: the game that runs now is in %(run)s, and ACR DAILY's game mod is in %(mod)s. Start the other one, or remove the copy you don't use.": "Assetto Corsa Rally está dos veces en este PC: el juego abierto está en %(run)s y el mod de juego de ACR DAILY en %(mod)s. Abre el otro o quita la copia que no uses.",
  "Files of ACR DAILY's game mod are gone from the game's folder, maybe taken away by an antivirus. Allow them there, close the game and start it again.": "Faltan archivos del mod de juego de ACR DAILY en la carpeta del juego; quizá los quitó un antivirus. Permítelos en el antivirus, cierra el juego y vuelve a abrirlo.",
  "ACR DAILY's game mod isn't running in the game. Close Assetto Corsa Rally and start it again with PLAY. If that doesn't help: LEGACY MENU › SETTINGS › Send diagnostics.": "El mod de juego de ACR DAILY no está funcionando en el juego. Cierra Assetto Corsa Rally y ábrelo de nuevo con JUGAR. Si no ayuda: MENÚ CLÁSICO › AJUSTES › Enviar diagnóstico.",
- "This replay needs %s, a mod that isn't in your game. Look for it in DOWNLOADS.": "Esta repetición necesita %s, un mod que no está en tu juego. Búscalo en DESCARGAS."
+ "This replay needs %s, a mod that isn't in your game. Look for it in DOWNLOADS.": "Esta repetición necesita %s, un mod que no está en tu juego. Búscalo en DESCARGAS.",
+ "Last updated": "Últimas actualizaciones",
+ "All liveries (%d)": "Todas las decoraciones (%d)"
 }

@@ -245,6 +245,8 @@ export function itemOf(r, f = fieldsOf(r)) {
   return {
     id, kind: f.kind, name: f.title, subtitle: [f.author, f.location, f.surface && f.surface.toLowerCase()].filter(Boolean).join(' · '),
     description: f.description || '', author: f.author, location: f.location, surface: f.surface, stages: f.stages,
+    // (when it came to the site and when it last changed, for DOWNLOADS' order; one with a version waiting: that one isn't up yet)
+    added: r.published || null, updated: (r.next ? r.published : r.updated) || null,
     image: r.shot_v ? `/api/mods/${r.id}/shot?v=${r.shot_v}` : null, group: id, minApp: needsNewApp(f.stages) ? ENTRY_APP : MODS_APP, ...(f.access === 'members' ? { members: true } : {}),
     // (its author's own page: where it is from, and where the browser gets it, unless the file is kept here)
     support: f.link ? { name: HOSTS[host] || host, url: f.link } : null, page: f.link,

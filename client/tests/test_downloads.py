@@ -116,6 +116,30 @@ class Line(unittest.TestCase):
         self.assertFalse(d.active())
         self.assertIsNone(d.current())
 
+    def test_a_row_says_which_version_is_here(self):
+        """Issue #239: the installed one, and the new one beside it."""
+        self.a.st, self.a._community_game = {'london': 'installed', 'lousa': 'update'}, 'G'
+        self.a._community_man['lousa'] = {'version': '1.1', 'zip': {'size': 5_000_000}}
+        self.a._list_missing = lambda it: None
+        with mock.patch.object(community, 'record', return_value={'london': {'version': '2'}, 'lousa': {'version': '1.0'}}), \
+                mock.patch('acr_daily.tcstage.of_item', return_value={}):
+            self.assertEqual(self.st('item', 'london')['words'], 'Installed  ·  version 2')
+            self.assertTrue(self.st('item', 'lousa')['words'].endswith('  ·  version 1.0 → 1.1'))
+        with mock.patch.object(community, 'record', return_value={}), mock.patch('acr_daily.tcstage.of_item', return_value={}):
+            self.assertEqual(self.st('item', 'london')['words'], 'Installed')       # (put in by hand: nobody knows)
+
+    def test_all_liveries_in_one_list(self):
+        """Issue #239: the newest of every car, without picking one."""
+        p = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
+        xs = [{'id': i, 'title': 'L%d' % i, 'carName': c, 'published': w} for i, c, w in ((1, 'Stratos', 5), (2, '037', 9), (3, 'Stratos', 7))]
+        p.app, p.tab, p.car, p.sort, p.find, p.upto, p.rank = NS(liveries_data={'liveries': xs}), 'liv', '', 'top', '', 30, {}
+        p.L, p.entry, p.draw, p._rating = NS(), mock.Mock(), lambda: None, lambda k: {}
+        self.assertEqual([k[0] for k in p.keys()[0]], ['car', 'car'])
+        p.pick_car(downloads.EVERY)
+        self.assertEqual((p.sort, [k[1] for k in p.keys()[0]]), ('new', ['2', '3', '1']))
+        p.pick_car('Stratos')
+        self.assertEqual([k[1] for k in p.keys()[0]], ['3', '1'])
+
     def test_a_tracks_row_links_its_makers_own_page(self):
         # (vbrdjgreg's Giraglia, 25 Dec 2026: "Put credits and link to overtake page")
         page = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
