@@ -275,7 +275,8 @@ class LeaguesUI:
         self.league_sel = None         # its id
         self.drive_target = 'daily'    # what the game's frames are judged for: 'daily' or 'league'
         self.league_msg = ''
-        self._league_lock = threading.Lock()
+        self._league_lock = threading.Lock()       # the file of what waits: held only to read or write it (Tk takes it too)
+        self._league_sending = threading.Lock()    # one sender at a time, through its requests: never taken on the Tk thread
         self._league_at = 0.0
         self._route_cache = {}         # track -> route of the league stages fetched so far
         # league stages left waiting for the game's official result when the app last closed (_league_check_restored)
@@ -2723,13 +2724,13 @@ class LeaguesUI:
         """Send what waits, oldest first; stop at the first network failure (the order matters)."""
         if not self.s.get('token'):
             return
-        with self._league_lock:
-            everyone = leagues.pending()
-            q = [x for x in everyone if who.sendable(x, self.s)]
-            others = [x for x in everyone if not who.sendable(x, self.s)]    # (another driver's: kept for them)
-            sent_any = False
-            while q:
-                it = q[0]
+        sent_any = False
+        with self._league_sending:                   # (not _league_lock: held here, the window stood still for as long as the
+            while True:                              # server took, and for good once ui() waited for it: #246)
+                with self._league_lock:
+                    it = next((x for x in leagues.pending() if who.sendable(x, self.s)), None)   # (another driver's: kept)
+                if it is None:
+                    break
                 try:
                     live = {'server_at': it['serverAt']} if it.get('serverAt') is not None else {}   # (a ranked rally's)
                     if it['kind'] == 'start':
@@ -2764,9 +2765,14 @@ class LeaguesUI:
                     if e.code == TOO_OLD:
                         _c().ui(self.root, self.check_update)
                     _c().ui(self.root, self.sub_l.configure, {'text': _('League: %s') % e})
-                q.pop(0)
+                with self._league_lock:              # (read again: a stage may have ended meanwhile)
+                    q = leagues.pending()
+                    if it in q:
+                        q.remove(it)
+                        leagues.save_pending(q)
+                    elif not q:                      # (it couldn't be read just now: the same one again and again else)
+                        break
                 sent_any = True
-                leagues.save_pending(others + q)
         if sent_any:
             _c().ui(self.root, self.refresh_leagues)
             if hasattr(self, '_replay_poll'):        # (a DNF among them its replay may take back: replayui.py)

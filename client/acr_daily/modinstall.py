@@ -170,6 +170,38 @@ def _processes(k):
     return out
 
 
+def loaded_modules(pid):
+    """The paths of the DLLs a process has loaded (the diagnostics: did the game take our dwmapi.dll, or Windows' own?). None: Windows
+    doesn't say (the game runs as administrator, or it isn't Windows)."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class Entry(ctypes.Structure):                                  # MODULEENTRY32W
+            _fields_ = [('dwSize', wintypes.DWORD), ('th32ModuleID', wintypes.DWORD), ('th32ProcessID', wintypes.DWORD),
+                        ('GlblcntUsage', wintypes.DWORD), ('ProccntUsage', wintypes.DWORD), ('modBaseAddr', ctypes.c_void_p),
+                        ('modBaseSize', wintypes.DWORD), ('hModule', ctypes.c_void_p), ('szModule', ctypes.c_wchar * 256),
+                        ('szExePath', ctypes.c_wchar * 260)]
+        k = _kernel32()
+        k.Module32FirstW.argtypes = k.Module32NextW.argtypes = (wintypes.HANDLE, ctypes.c_void_p)
+        snap = k.CreateToolhelp32Snapshot(0x8 | 0x10, pid)              # TH32CS_SNAPMODULE, and its 32-bit ones
+        if not snap or snap == ctypes.c_void_p(-1).value:
+            return None
+        out = []
+        try:
+            e = Entry()
+            e.dwSize = ctypes.sizeof(Entry)
+            ok = k.Module32FirstW(snap, ctypes.byref(e))
+            while ok:
+                out.append(e.szExePath)
+                ok = k.Module32NextW(snap, ctypes.byref(e))
+        finally:
+            k.CloseHandle(snap)
+        return out or None
+    except Exception:
+        return None
+
+
 def _game_pids(k, exe=None):
     """The running game's process ids, or another program's (exe: its file's name)."""
     from .saveslot import GAME_EXE

@@ -28,7 +28,7 @@ import subprocess
 import threading
 import time
 
-from . import __version__, cpu, gamewatch, proton, rallyweekend, saveslot, settings, waiting
+from . import __version__, cpu, gamewatch, modstart, proton, rallyweekend, saveslot, settings, waiting
 from .judge import fmt_ms
 
 LOGS = os.path.join(os.environ.get('LOCALAPPDATA') or '', 'acr', 'Saved', 'Logs')
@@ -560,7 +560,8 @@ def app_trace(since):
     except Exception:
         events = []
     return (['', "== The app's own starts, closes and crashes (crash.txt; a start with no close: it went away by itself) =="] +
-            [crash_text() or '(none)'] + ['', "== Windows' records of the app =="] + (events or ['(none)']) + install_logs())
+            [crash_text() or '(none)'] + ['', "== Windows' records of the app =="] + (events or ['(none)']) +
+            ['', '== The game mod in the game\'s folder =='] + [scrub(x) for x in modstart.describe()] + install_logs())
 
 
 def log_tail(limit):

@@ -137,7 +137,8 @@ class Api:
 
     def __init__(self, s):
         self.s = s
-        self.lock = threading.Lock()
+        self.lock = threading.Lock()               # pending.json: held only to read or write it (the window takes it too)
+        self._flushing = threading.Lock()          # one flush at a time, through its requests
         self._sending = []     # the runs being sent right now, as pending.json holds them (submit)
 
     @property
@@ -569,30 +570,34 @@ class Api:
             self._pending_n = n = self._mine(self._pending())
             return n
         sent = 0
-        with self.lock:
-            q, left = self._pending(), []
-            if not q:                             # nothing waiting: nothing to send, no file to write
-                self._pending_n = 0
-                return 0
+        with self._flushing:                      # (not self.lock: the window waited for it as long as the server took, #246)
+            with self.lock:
+                q = self._pending()
+                if not q:                         # nothing waiting: nothing to send, no file to write
+                    self._pending_n = 0
+                    return 0
             for body in q:
                 if not who.sendable(body, self.s) or self._in_flight(body):
-                    left.append(body)
                     continue
                 try:
                     self._req('POST', run_path(body), body, auth=True, seat=body.get('seat'))
                     sent += 1
                     waiting.note('%s: sent (it was waiting)' % self._what(body))
                 except ApiError as e:
-                    if 'too late' in str(e) or 'invalid' in str(e).lower() or e.code == TOO_OLD:
-                        waiting.note('%s: not taken by the server, dropped (%s): %s' % (self._what(body), e.code, e))
-                        continue   # the server will never take it, drop it
-                    left.append(body)
-            with open(settings.PENDING, 'w', encoding='utf-8') as f:
-                json.dump(left, f)
-            self._pending_n = self._mine(left)
+                    if not ('too late' in str(e) or 'invalid' in str(e).lower() or e.code == TOO_OLD):
+                        continue
+                    # the server will never take it, drop it
+                    waiting.note('%s: not taken by the server, dropped (%s): %s' % (self._what(body), e.code, e))
+                with self.lock:                   # (read again: a run may have ended meanwhile)
+                    now = self._pending()
+                    if body in now:
+                        now.remove(body)
+                        self._save_pending(now)
+            with self.lock:
+                self._pending_n = left = self._mine(self._pending())
         if sent and on_sent:
             on_sent()
-        return self._pending_n
+        return left
 
     # ---------------------------------------------------------------- the time trial (server src/timetrial.js)
 

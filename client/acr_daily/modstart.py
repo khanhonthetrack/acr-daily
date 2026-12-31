@@ -66,6 +66,72 @@ def why_missing(game, running=None):
              'doesn\'t help: LEGACY MENU › SETTINGS › Send diagnostics.')
 
 
+def _at(p):
+    st = os.stat(p)
+    return '%d bytes, %s UTC' % (st.st_size, time.strftime('%Y-%m-%d %H:%M', time.gmtime(st.st_mtime)))
+
+
+def describe(game=None, running=None, pids=None):
+    """The diagnostics' lines about the game mod: is it in the game's folder, is it ours, did UE4SS start it, and what has the running
+    game loaded ("(none)" said none of it: reports #837 and #838, issue #237). For us, so in English. Never raises."""
+    from . import modinstall
+    out = []
+    try:
+        game = game or modinstall.game_dir(running=False)
+        running = running or modinstall._running_game_dir()
+        out.append('Game folder (from Steam): %s' % (game or 'not found'))
+        if running and (not game or os.path.normcase(os.path.normpath(running)) != os.path.normcase(os.path.normpath(game))):
+            out.append('THE RUNNING GAME IS IN ANOTHER FOLDER: %s' % running)
+        folder = game or running
+        if not folder:
+            return out
+        win64 = os.path.join(folder, 'acr', 'Binaries', 'Win64')
+        out.append('Game mod: %s (none: not there; ours: put in by the app; theirs: the player\'s own UE4SS; clash: another dwmapi.dll)'
+                   % modinstall.state(folder))
+        put = (modinstall._manifest(win64) or {}).get('files') or {}
+        ours = 'ue4ss/Mods/%s/' % modinstall.MOD
+        for n in [*modinstall.UE4SS_FILES.values(), *sorted(k for k in put if k.startswith(ours))] or [ours + 'Scripts/main.lua']:
+            p = os.path.join(win64, n)
+            if not os.path.isfile(p):
+                out.append('  %s: MISSING' % n)
+            elif put.get(n) and modinstall._sha(modinstall._read(p) or b'') != put[n]:
+                out.append('  %s: CHANGED since the app put it there (%s)' % (n, _at(p)))
+            elif n.endswith('.dll') or n.endswith('main.lua'):
+                out.append('  %s: %s' % (n, _at(p)))
+        lists = modinstall._list_text(modinstall._read(os.path.join(win64, 'ue4ss', 'Mods', 'mods.txt')))
+        line = next((x.strip() for x in lists.splitlines() if x.split(':')[0].strip() == modinstall.MOD), None)
+        out.append('mods.txt: %s; other mods: %s' % (line or 'OUR LINE IS NOT IN IT', ', '.join(modinstall._other_mods(win64)) or 'none'))
+        try:
+            out.append('UE4SS.log: ' + _at(log_path(folder)))
+            with open(log_path(folder), 'rb') as f:
+                head = f.read(TAIL)
+                f.seek(max(0, os.path.getsize(log_path(folder)) - TAIL))
+                text = head + f.read()
+            out.append('  %s; %s' % ('a mod was started' if STARTED in text else 'NO MOD WAS STARTED', 'UE4SS GAVE UP (post-initialization)'
+                                     if FATAL in text else 'no fatal error'))
+        except OSError:
+            out.append('UE4SS.log: NOT THERE (UE4SS never ran in this folder, or its log was cleared)')
+        try:
+            loose = sorted(n for n in os.listdir(win64) if n.lower().endswith(('.dll', '.asi', '.exe')))
+            out.append('Programs beside the game: ' + ', '.join(loose[:30]))
+        except OSError as e:
+            out.append('The folder can\'t be read: %s' % e.__class__.__name__)
+        if pids is None:
+            pids = modinstall._game_pids(modinstall._kernel32()) if os.name == 'nt' else []
+        started = saveslot.game_started_at() if pids else None
+        out.append('The game runs now: %s' % ('yes%s' % (', for %d s' % (time.time() - started) if started else '') if pids else 'no'))
+        for pid in pids[:2]:
+            mods = modinstall.loaded_modules(pid)
+            ls = [m for m in mods or [] if os.path.basename(m).lower() in ('dwmapi.dll', 'ue4ss.dll', 'acrnative.dll')]
+            out.append('  loaded in it: ' + ('Windows doesn\'t say (is the game run as administrator?)' if mods is None else
+                                            '; '.join(ls) or 'none of dwmapi.dll, UE4SS.dll, acrnative.dll'))
+        if running or pids:
+            out.append('What the window would say if it were missing: ' + why_missing(game, running))
+    except Exception as e:                               # (the rest of the diagnostics still goes)
+        out.append('(stopped: %s)' % e.__class__.__name__)
+    return out
+
+
 class Watch:
     def __init__(self, app, game_dir=None):
         self.app = app

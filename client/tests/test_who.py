@@ -137,7 +137,7 @@ class Leagues(Case):
             a = self.api()
             begun = []
             a.league_begin = lambda ev, no, at: begun.append((a.s['steamId'], ev)) or {}
-            x = types.SimpleNamespace(api=a, s=a.s, root=None, _league_lock=threading.Lock(), refresh_leagues=lambda: None)
+            x = types.SimpleNamespace(api=a, s=a.s, root=None, _league_lock=threading.Lock(), _league_sending=threading.Lock(), refresh_leagues=lambda: None)
             for ev, sid in ((1, ANNA), (2, JO), (3, ANNA)):
                 leagues.save_pending(leagues.pending() + [{'kind': 'begin', 'eventId': ev, 'no': 0, 'driver': sid}])
             with mock.patch.object(leagueui, '_c', lambda: types.SimpleNamespace(ui=lambda root, fn, *k: None)):
