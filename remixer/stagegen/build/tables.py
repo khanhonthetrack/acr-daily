@@ -347,7 +347,9 @@ def build_tables(fs, stages: list[dict]) -> tuple[dict, list[str]]:
 def top_readable(fs, path: str):
     """The copy of a table the game would use (the last loaded) if it can be read, else the last one that can: a mod's
     versioned copy (JAnVi Sim Tech's stages, zen.VersionedPackage) is left out, its rows with it (ACR DAILY 13 Dec
-    2026: with JAnVi in the game every REMIX and licence stage failed). -> (container, package bytes, notes)."""
+    2026: with JAnVi in the game every REMIX and licence stage failed). So is a mod's copy whose rows can't be told
+    apart ("only 60 of 70 rows found", 31 Dec 2026: every stage of a licence failed the same way), as _merge_mods does
+    with the copies under it. -> (container, package bytes, notes)."""
     import os
 
     from ..extract.zen import is_versioned
@@ -356,11 +358,16 @@ def top_readable(fs, path: str):
     notes = []
     for c in reversed(versions):
         data = c.read(path)
-        if not is_versioned(data):
-            return c, data, notes
+        why = "a versioned package" if is_versioned(data) else ""
+        if not why:
+            try:
+                Table(Package(data))
+                return c, data, notes
+            except ValueError as e:
+                why = str(e)
         table = path.rsplit("/", 1)[-1].removesuffix(".uasset")
-        notes.append(f"{table} of {os.path.basename(c.utoc)} not read (a versioned package): its rows left out")
-    raise ValueError(f"{path}: no copy that can be read")
+        notes.append(f"{table} of {os.path.basename(c.utoc)} not read ({why}): its rows left out")
+    raise ValueError(f"{path}: no copy that can be read" + (f" ({notes[-1]})" if notes else ""))
 
 
 def _merge_mods(fs, path: str, t: Table, winner=None) -> list[str]:
