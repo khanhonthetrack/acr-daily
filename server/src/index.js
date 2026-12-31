@@ -1317,6 +1317,7 @@ export function sameStage(b, routes) {
   const near = (p, q, m) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= m;
   const hits = routes.filter((r) => {
     const rp = JSON.parse(r.points);
+    if (rp.length < 2) return false;                     // (one stored without its road: it threw, and nobody's new stage came in, 31 Dec 2026)
     return near(pts[0], rp[0], 60) && near(pts[pts.length - 1], rp[rp.length - 1], 400) && Math.abs(r.length - len) <= 0.15 * r.length;
   });
   return hits.find((r) => b.stageId && r.stage_id === b.stageId) || hits[0] || null;
@@ -1342,6 +1343,7 @@ const segDist = (p, a, b) => {
  *  that misses, and only a few times. -> null, or why not. */
 export function followsRoute(pts, est) {
   const near = (p, q, m) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= m;
+  if (est.length < 2) return 'no road is stored for it';
   if (!near(pts[0], est[0], 60)) return 'it starts elsewhere';
   if (!near(pts[pts.length - 1], est[est.length - 1], 400)) return 'it ends elsewhere';
   const len = routeInfo(pts).length, estLen = routeInfo(est).length;

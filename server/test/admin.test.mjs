@@ -83,6 +83,8 @@ test('a route reported under another name finds its stage by start and finish', 
   assert.equal(sameStage({ points: shifted }, routes).track, 'Alsace Obersteigen (guess)');
   assert.equal(sameStage({ points: [...shifted].reverse() }, routes).track, 'Alsace La Mossig');
   assert.equal(sameStage({ points: shifted.map(([x, z]) => [x + 500, z]) }, routes), null);   // somewhere else
+  // a stored one without its road (REMIX's old stages): passed over. It threw, and nobody's new stage came in (31 Dec 2026)
+  assert.equal(sameStage({ points: shifted }, [{ track: 'Wales X · remix 1 · 4.5 km', points: '[]', length: 4500 }, ...routes]).track, 'Alsace Obersteigen (guess)');
   // a stale stage id from the save never moves a run to another stage
   assert.equal(sameStage({ points: [...shifted].reverse(), stageId: 'AlsaceS4SaverneShort1Forward' }, routes).track, 'Alsace La Mossig');
 });
