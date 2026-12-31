@@ -65,7 +65,10 @@ LISTING = ('Database/Main/Common/DT_Levels', 'Database/Main/Common/DT_RallyWeeke
 # ... and two more a set's stages may need, put together the same way (22 Dec 2026): the data layers its variants load
 # (Balti Racing's Fafe and Ouninpohja, JAnVi's demo: without its own rows a stage has no start, finish or marshals, and
 # only one set's copy of the table loads), and the rally plates. A mod with only these is no set of stages (sets).
-TABLES = LISTING + ('Database/Main/Common/DT_DataLayers', 'Database/Main/Customization/DT_StickersTrackLogos')
+# (and which AI cars drive a stage: ACR Map Generator's stages bring a row of theirs. ACR Launcher's merged tables have the table too, without it,
+# and win: Rally de Côja crashed the game as it loaded, address 0x38, 31 Dec 2026)
+AI_CARS = 'Database/Main/AI/DT_AITrackVariantsCarsData'
+TABLES = LISTING + ('Database/Main/Common/DT_DataLayers', 'Database/Main/Customization/DT_StickersTrackLogos', AI_CARS)
 FILTERS = ('Database/Main/', '/DT_LoadingScreen.')  # (retoc's: parts of the paths of the files it reads)
 # the game builds whose tables Sando's mappings (acr_stage.usmap) read right; a build with mappings of its own in the
 # app (MAPPINGS\<build>.usmap) is read with those instead. On another the list isn't made (the sets then show one at a
@@ -1535,9 +1538,10 @@ def _build(game, tool, run, tell, skip):
                     if bad:
                         raise ListError('build', "%s's %s refers to other packages" % (bad, table.rsplit('/', 1)[-1]))
                 lv = TABLES.index(LEVELS)
-                if who == LAUNCHER_SET and lv not in mine:
+                # (it may keep them in two containers, one with no stage list's table in it: its AI cars alone, 31 Dec 2026)
+                if who == LAUNCHER_SET and lv not in mine and any(TABLES[k] in LISTING for k in mine):
                     raise ListError('build', "ACR Launcher's merged tables name no levels")
-                if who == LAUNCHER_SET or who in merged and lv in mine:
+                if lv in mine and (who == LAUNCHER_SET or who in merged):
                     out_of_it = launcher_gone(game, _rows(mine[lv]), _rows(bases[lv]))
                     if out_of_it:                        # (the rest of its list as it is: issue #235)
                         without({TABLES[k]: a for k, a in mine.items()}, {TABLES[k]: bases[k] for k in mine}, out_of_it)

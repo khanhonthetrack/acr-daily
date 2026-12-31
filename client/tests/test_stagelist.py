@@ -1032,6 +1032,20 @@ class Built(unittest.TestCase):
         self.assertEqual(sl.why(b'one\ntwo\nthree\n'), 'two / three')
         self.assertEqual(sl.why(b''), '')
 
+    def test_which_ai_cars_drive_a_stage_is_merged_too(self):
+        """Rally de Côja (31 Dec 2026) crashed the game as it loaded: it brings its row, ACR Launcher's tables have the table without it and
+        win. In the launcher's second container it is the only table: nothing to complain of."""
+        self.only('zz_acrxs_registry_P')
+        self.sets['zz_acrmg_menu_coja_P'] = (self.mods, [LEVELS, sl.AI_CARS], 'AcrMgCoja')
+        self.put(self.mods, 'zz_acrmg_menu_coja_P', index(LEVELS, sl.AI_CARS))
+        self.launcher(sl.AI_CARS, n=9, stage='Mikolajki')
+        self.launcher(LEVELS)
+        self.level('GoneStage')
+        with mock.patch.object(sl, 'open_sets', return_value=({}, {})):
+            sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual(self.rows('DT_AITrackVariantsCarsData'), ['Wales', 'AcrMgCoja', 'Mikolajki'])
+        self.assertEqual(sl.notes()['left'], {})
+
     def test_one_that_cant_be_written_is_left_out_and_the_others_stay(self):
         """Issue #243: one bad stage took every other out of the game."""
         def bad(*together):
