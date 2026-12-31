@@ -5396,5 +5396,18 @@ export default {
  "Ghost cars and WATCH are back": "Vuelven los coches fantasma y VER",
  "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "Los coches fantasma y VER funcionan de nuevo: nuestro servidor en directo no estaba disponible y se ha mudado. Tu aplicación lo encuentra sola.",
  "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER: la voz que pasa por nuestro servidor ya no pierde palabras cuando se dice mucho a la vez.",
- "Send diagnostics now also says whether the app reached our live server, and if not, why.": "El diagnóstico ahora también dice si la aplicación llegó a nuestro servidor en directo y, si no, por qué."
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "El diagnóstico ahora también dice si la aplicación llegó a nuestro servidor en directo y, si no, por qué.",
+ "Drivers keep the class of their first round for the whole season.": "Los pilotos mantienen la clase de su primera ronda durante toda la temporada.",
+ "Each driver's class": "Clase de cada piloto",
+ "Any class, in every round": "Cualquier clase en cada ronda",
+ "The class of their first round, all season": "La clase de su primera ronda, toda la temporada",
+ "With a fixed class, every round needs the same classes. Drivers can still change cars within their class.": "Con una clase fija, todas las rondas necesitan las mismas clases. Los pilotos pueden seguir cambiando de coche dentro de su clase.",
+ "Your class this season": "Tu clase esta temporada",
+ "your class in this season is {0}: pick a car of that class": "tu clase en esta temporada es {0}: elige un coche de esa clase",
+ "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "con la clase fija, todas las rondas de la temporada necesitan las mismas clases: {0} tiene {1}, {2} tiene {3}",
+ "Fixed classes for championships": "Clases fijas para campeonatos",
+ "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "Campeonatos: una temporada ya puede fijar la clase de cada piloto. La clase de su primera ronda se aplica entonces toda la temporada.",
+ "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Asientos de movimiento: PROBAR en AJUSTES inclina el asiento durante 4 segundos y muestra qué programa recibe los datos.",
+ "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Una actualización bloqueada por un antivirus ya no se queda en el 100 %. La aplicación indica qué archivo hay que permitir.",
+ "The app no longer asks about a crash after you have installed a newer version.": "La aplicación ya no pregunta por un fallo después de instalar una versión más reciente."
 };

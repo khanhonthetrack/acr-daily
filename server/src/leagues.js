@@ -514,7 +514,8 @@ export function describeSeason(s) {
   if (s.power && s.power.length) out += `; Power Stage (each event's last stage): ${s.power.join('-')} bonus points`;
   if (s.drop) out += `; each driver's ${s.drop === 1 ? 'worst round is' : `${s.drop} worst rounds are`} dropped${s.power && s.power.length ? ', Power Stage points included' : ''}`;
   return out + (s.points.retired === false ? '. A DNF or DSQ scores nothing.'
-    : '. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.');
+    : '. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.')
+    + (s.classLock ? ' Drivers keep the class of their first round for the whole season.' : '');
 }
 
 // ------------------------------------------------------------------ penalties

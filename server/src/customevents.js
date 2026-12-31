@@ -26,6 +26,7 @@
 import { anyCar } from './cars.js';
 import { stageParts } from './conditions.js';
 import { menuName } from './stages.js';
+import { classesBar } from './classlock.js';
 import { carsForm, LIMITS, newCode, normCode, showCode, sniffImage, text } from './leagues.js';
 import { checkForm, eventsRows, routesRows } from './leaguesapi.js';
 import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, holderStmt, phaseOf, timesOf } from './liverallies.js';
@@ -313,6 +314,8 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     if (ch) v.public = ch.public;                      // (seen and entered as its championship is: champBars)
     const sp = await checkSpec(env, b.event, v, now);
     if (sp.error) return err(sp.error);
+    const odd = ch && await classesBar(env, ch.seasonId, [{ name: v.name, ...sp.value }]);   // (the season's class lock)
+    if (odd) return err(odd.error, 409);
     const gap = spacedError(v.starts, g.value.more, v.openMs, now, CUSTOM.aheadDays);
     if (gap) return err(gap);
     const several = g.value.more.length > 0, code = newCode();
@@ -401,6 +404,8 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     }
     const sp = await checkSpec(env, b.event, v, now);
     if (sp.error) return err(sp.error);
+    const odd = s.champ && await classesBar(env, seasonId, [{ name: v.name, ...sp.value }], { exceptLive: id });
+    if (odd) return err(odd.error, 409);
     // (one of an event's sessions, src/customgroups.js: what changes goes to every session still to come; once one has
     // run, its stages and how the starts count stay as they are: everyone's starts are counted alike)
     let others = [], mode = row.count_mode, dnfMs = row.dnf_ms;

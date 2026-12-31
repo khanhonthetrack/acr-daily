@@ -50,6 +50,7 @@ import { modCar } from './modset.js';
 import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
 import { withTeams } from './drivers.js';
+import { classBar } from './classlock.js';
 import { carsForm, catalog, checkEvent, classInEvent, DEFAULT_RULES, eventCars, siteCatalog, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
 import { eventOut, eventsRows, holderMemberStmt, matchRows, routesRows } from './leaguesapi.js';
 import { drawWeather } from './officialleagues.js';
@@ -1397,6 +1398,8 @@ async function customAction(env, s, starts, me, action, b, now) {
       const c = s.car ? anyCar(s.car) : carOfSeries(s, b.car);
       if (!c) return { error: s.car ? 'unknown car' : pickWords(s), status: 422 };
       car = c.name;
+      const why = s.champ && await classBar(env, { ...s.spec, season_id: s.champ.seasonId }, sid, car);   // (the season's class lock)
+      if (why) return { error: why.error, status: 409 };
       // (a championship's live round: its driver a member of the championship, as by driving one of its events)
       stmts.push(...(s.champ ? [] : [holderStmt(env, s, now)]), holderMemberStmt(env, s.holder, sid, now));
     }

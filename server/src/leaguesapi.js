@@ -81,6 +81,7 @@ import { badWord } from './wordfilter.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
 import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
+import { classBar, classesBar, classLocks, narrowCars } from './classlock.js';
 import { careerDnf, careerForEvents, careerRepairs, careerShakedown, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
 
 const json = (data, status = 200) => new Response(jsonText(data), {
@@ -227,7 +228,7 @@ const leagueRow = (env, id) => env.DB.prepare('SELECT * FROM leagues WHERE id = 
 const rallyEventId = async (env, holder) => ((await env.DB.prepare('SELECT id FROM league_events WHERE league_id = ? ORDER BY id LIMIT 1')
   .bind(holder).first()) || {}).id || null;
 const seasonOut = (s) => ({ id: s.id, name: s.name, points: JSON.parse(s.points), power: JSON.parse(s.power), drop: s.drop_worst,
-  budget: budgetOf(s) });
+  budget: budgetOf(s), classLock: !!s.class_lock });
 
 /** Someone's place in a league: 'owner', 'admin', 'member' or null. */
 async function roleIn(env, l, me) {
@@ -744,10 +745,15 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const bc = seasonBudgetField(b);
     if (bc.error) return err(bc.error);
     if (!bc.keep && bc.value && !(sl && sl.teams)) return err('a team budget needs teams: turn the league\'s teams on first', 409);
+    const classLock = 'classLock' in b ? (b.classLock ? 1 : 0) : s.class_lock || 0;   // (issue #190: src/classlock.js)
+    if (classLock && !s.class_lock) {
+      const why = await classesBar(env, s.id, [], { lock: true });
+      if (why) return err(why.error, 409);
+    }
     // (its budget: set or changed any time, the ledger kept; taken off once credits were spent, the ledger stays too)
-    await env.DB.prepare('UPDATE league_seasons SET name = ?, points = ?, power = ?, drop_worst = ?, team_champ = ?, budget = ? WHERE id = ?')
+    await env.DB.prepare('UPDATE league_seasons SET name = ?, points = ?, power = ?, drop_worst = ?, team_champ = ?, budget = ?, class_lock = ? WHERE id = ?')
       .bind(c.value.name, JSON.stringify(c.value.points), JSON.stringify(c.value.power), c.value.drop, tc.keep ? s.team_champ : tc.value,
-        bc.keep ? s.budget : bc.value, s.id).run();
+        bc.keep ? s.budget : bc.value, classLock, s.id).run();
     return json({ ok: true });
   }
 
@@ -809,6 +815,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const sids = [...new Set(evs.filter((ev) => ev.season_id && ev.league_kind === 'league').map((ev) => ev.season_id))];
     const budgeted = new Map(sids.length ? (await env.DB.prepare(`SELECT * FROM league_seasons WHERE budget IS NOT NULL AND id IN
       (SELECT value FROM json_each(?))`).bind(JSON.stringify(sids)).all()).results.map((s) => [s.id, { season: s, budget: budgetOf(s) }]) : []);
+    const locks = await classLocks(env, me.steam_id, sids);   // (seasons with a class lock: my class there)
     // CAREER's rounds and side events (src/careerhooks.js): the money to spend, the career car and its damage
     const careerOf = await careerForEvents(env, me.steam_id, evs, mine, now);
     for (const ev of evs) {
@@ -851,6 +858,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         // (a stage begun and not finished: started again it is a DNF, so the app asks before DRIVE, issue #202)
         ...(entry.status === 'running' && entry.on_stage != null ? { onStage: entry.on_stage } : {}),
         ...(superOffer(ev, entry, now) ? { superrallyOffer: superOffer(ev, entry, now) } : {}) } : null;
+      if (!entry) narrowCars(o, locks.get(ev.season_id));
       if (budgeted.has(ev.season_id)) {
         o.budget = await budgetForApp(env, { id: ev.league_id, kind: ev.league_kind, teams: ev.league_teams }, ev, entry || null,
           me.steam_id, budgeted.get(ev.season_id));
@@ -1138,9 +1146,9 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     const bc = seasonBudgetField(b);
     if (bc.error) return err(bc.error);
     if (!bc.keep && bc.value && !l.teams) return err('a team budget needs teams: turn the league\'s teams on first', 409);
-    const r = await env.DB.prepare(`INSERT INTO league_seasons (league_id, name, points, power, drop_worst, created, team_champ, budget)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(l.id, c.value.name, JSON.stringify(c.value.points), JSON.stringify(c.value.power),
-      c.value.drop, now, tc.keep ? null : tc.value, bc.keep ? null : bc.value).run();
+    const r = await env.DB.prepare(`INSERT INTO league_seasons (league_id, name, points, power, drop_worst, created, team_champ, budget, class_lock)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(l.id, c.value.name, JSON.stringify(c.value.points), JSON.stringify(c.value.power),
+      c.value.drop, now, tc.keep ? null : tc.value, bc.keep ? null : bc.value, b.classLock ? 1 : 0).run();
     return json({ id: r.meta.last_row_id });
   }
   if (action === 'events') {                              // a new event
@@ -1151,6 +1159,8 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     const se = await seasonFor(env, l, b.seasonId, now);
     if (se.error) return err(se.error);
     const v = c.value;
+    const odd = await classesBar(env, se.id, [v]);
+    if (odd) return err(odd.error, 409);
     const r = await env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, car_classes, rules,
       stages, opens, closes, created, hide, cars, one_table) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(l.id, se.id, v.name, v.rally, v.car, v.car_class,
       v.car_classes ? JSON.stringify(v.car_classes) : null, JSON.stringify(v.rules), JSON.stringify(v.stages), v.opens, v.closes, now,
@@ -1175,6 +1185,8 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     for (const key of [...new Set(checked.map((c) => c.key))].sort((a, b2) => (a === 'new') - (b2 === 'new'))) {
       const se = await seasonFor(env, l, key === '' ? null : key, now);
       if (se.error) return err(se.error);
+      const odd = await classesBar(env, se.id, checked.filter((c) => c.key === key).map((c) => c.v));
+      if (odd) return err(odd.error, 409);
       season.set(key, se.id);
     }
     const out = await env.DB.batch(checked.map((c) => env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class,
@@ -1300,6 +1312,8 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
     : entryDecisions.filter((d) => d.stage_no == null || d.stage_no < seen || d.op === 'cancel' || d.op === 'uncancel'));
   const td = l.kind === 'league' ? await leagueTeamData(env, l, now) : null;
   const mine = me && st.rows.find((r) => r.steamId === me.steam_id);
+  // (its season's class lock: the class a driver not in this round yet is locked to)
+  if (me && season && season.class_lock && !mine) o.classLock = ((await classLocks(env, me.steam_id, [season.id])).get(season.id) || {}).cls;
   // a hidden event (src/hidden.js): its set-up and the results kept from whoever may not see them yet
   const h = activeHide(ev, l.kind, now);
   const who = h && me ? await viewerOf(env, me.steam_id, [ev.id]) : null;
@@ -1688,6 +1702,8 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       if (!(closes >= ev.closes) || closes - ev.opens > LIMITS.windowDays * 86400000) {
         return err('drivers have started it: only its name and season can change, and it can only close later');
       }
+      const odd = seasonId === ev.season_id ? null : await classesBar(env, seasonId, [ev], { except: ev.id });
+      if (odd) return err(odd.error, 409);
       // ... and what it hides may be shown now (never more hidden: some have driven it knowing less was), so a
       // maker who hid it by mistake can show it (Timo, 21 Nov 2026)
       let hide = hideOf(ev);
@@ -1704,6 +1720,8 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const c = await checkForm(env, b, now, { shakedown: true, roads: true });
     if (c.error) return err(c.error);
     const v = c.value;
+    const odd = await classesBar(env, seasonId, [v], { except: ev.id });
+    if (odd) return err(odd.error, 409);
     const hide = 'hide' in b ? v.hide : hideOf(ev);     // (left out of the form: as it was)
     await env.DB.prepare(`UPDATE league_events SET name = ?, rally = ?, car = ?, car_class = ?, car_classes = ?, rules = ?, stages = ?,
       opens = ?, closes = ?, season_id = ?, hide = ?, cars = ?, one_table = ? WHERE id = ?`).bind(v.name, v.rally, v.car, v.car_class, v.car_classes ? JSON.stringify(v.car_classes) : null,
@@ -1793,7 +1811,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     await env.DB.prepare('INSERT OR IGNORE INTO event_reveals (event_id, steam_id, at) VALUES (?, ?, ?)').bind(ev.id, me.steam_id, now).run();
     const o = maskEvent(eventOut(ev, await routesRows(env), now), hide, null);
     o.kind = l.kind;
-    return json(o);
+    return json(entry ? o : narrowCars(o, (await classLocks(env, me.steam_id, [ev.season_id])).get(ev.season_id)));
   }
   // Each stage's first start counts, as a daily's: a stage started a second time without finishing it (the app
   // closed during it, then the stage driven again) ends the entry. The app (from 0.0.28) sends when the start was
@@ -1823,6 +1841,8 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (entry) return json({ error: 'already started: the first start counts', entry: { status: entry.status, done: entry.done } }, 409);
     const car = anyCar(ev.car && modCar(ev.car) ? ev.car : b.car) || CARS.find((c) => c.id === b.car);
     if (!carFits(ev, car)) return err('not a car of this event', 422);
+    const other = await classBar(env, ev, me.steam_id, car.name);   // (the season's class lock; no entry made: the app says why, as for a team budget)
+    if (other) return json({ status: 'dnf', reason: other.error, budget: true });
     if (isLiveEvent(ev, l.kind)) {                      // a live rally: out of it for missing SS1's start too often
       const why = await liveRefused(env, ev, me.steam_id, b, now);
       if (why) return json({ status: 'dnf', reason: why });
@@ -1874,6 +1894,8 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     }
     const car = anyCar(ev.car && modCar(ev.car) ? ev.car : b.car) || CARS.find((c) => c.id === b.car);
     if (!carFits(ev, car)) return err('not a car of this event', 422);
+    const other = await classBar(env, ev, me.steam_id, car.name);
+    if (other) return err(other.error, 409);
     if (publicRally) {
       const r = await addMember(env, l.id, me.steam_id, now);
       if (!r.ok) return r;

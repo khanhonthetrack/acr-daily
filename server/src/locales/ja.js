@@ -5360,5 +5360,18 @@ export default {
  "Ghost cars and WATCH are back": "ゴーストカーと「観戦」が復活",
  "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "ゴーストカーと「観戦」がまた使えます。停止していたライブサーバーを新しい場所に移しました。アプリが自動で接続します。",
  "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER：サーバー経由の音声で、一度にたくさん話しても言葉が途切れなくなりました。",
- "Send diagnostics now also says whether the app reached our live server, and if not, why.": "診断に、アプリがライブサーバーに接続できたか、できなかった場合はその理由も表示されるようになりました。"
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "診断に、アプリがライブサーバーに接続できたか、できなかった場合はその理由も表示されるようになりました。",
+ "Drivers keep the class of their first round for the whole season.": "ドライバーは、最初に参加したラウンドのクラスをシーズン中ずっと維持します。",
+ "Each driver's class": "各ドライバーのクラス",
+ "Any class, in every round": "すべてのラウンドで自由",
+ "The class of their first round, all season": "最初のラウンドのクラスをシーズン中維持",
+ "With a fixed class, every round needs the same classes. Drivers can still change cars within their class.": "クラスを固定する場合、すべてのラウンドに同じクラスが必要です。同じクラス内での車両変更は可能です。",
+ "Your class this season": "今シーズンのあなたのクラス",
+ "your class in this season is {0}: pick a car of that class": "今シーズンのあなたのクラスは {0} です。このクラスの車両を選択してください",
+ "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "クラスを固定する場合、シーズンのすべてのラウンドに同じクラスが必要です：{0} は {1}、{2} は {3}",
+ "Fixed classes for championships": "選手権のクラス固定",
+ "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "選手権：シーズンごとに各ドライバーのクラスを固定できるようになりました。最初に参加したラウンドのクラスがシーズン全体に適用されます。",
+ "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "モーションシート：設定の「テスト」でシートを 4 秒間傾け、データを受信しているプログラムを表示します。",
+ "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "ウイルス対策ソフトにブロックされた更新が 100 % で止まらなくなりました。許可が必要なファイルをアプリが表示します。",
+ "The app no longer asks about a crash after you have installed a newer version.": "新しいバージョンをインストールした後に、クラッシュについて尋ねることはなくなりました。"
 };

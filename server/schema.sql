@@ -288,7 +288,8 @@ CREATE TABLE IF NOT EXISTS league_seasons (
   drop_worst INTEGER NOT NULL DEFAULT 0, -- each driver's worst rounds that don't count
   created    INTEGER NOT NULL,
   team_champ TEXT,                      -- JSON: its team championship (src/teamscore.js checkTeamChamp), NULL: none (0042)
-  budget     TEXT                       -- JSON {start, fee, perMin}: its team budget (src/teambudget.js), NULL: none (0071)
+  budget     TEXT,                      -- JSON {start, fee, perMin}: its team budget (src/teambudget.js), NULL: none (0071)
+  class_lock INTEGER NOT NULL DEFAULT 0 -- 1: a driver keeps the class of their first round (src/classlock.js; 0127)
 );
 CREATE INDEX IF NOT EXISTS league_seasons_league ON league_seasons (league_id);
 

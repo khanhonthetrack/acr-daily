@@ -5360,5 +5360,18 @@ export default {
  "Ghost cars and WATCH are back": "Visszatértek a szellemautók és a NÉZD",
  "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "A szellemautók és a NÉZD újra működnek: az élő szerverünk nem volt elérhető, és új helyre költözött. Az app magától megtalálja.",
  "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER: a szerverünkön átmenő hangból már nem vesznek el szavak, ha egyszerre sok minden hangzik el.",
- "Send diagnostics now also says whether the app reached our live server, and if not, why.": "A diagnosztika most már azt is megmondja, hogy az app elérte-e az élő szerverünket, és ha nem, miért nem."
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "A diagnosztika most már azt is megmondja, hogy az app elérte-e az élő szerverünket, és ha nem, miért nem.",
+ "Drivers keep the class of their first round for the whole season.": "A versenyzők az első fordulójuk kategóriáját tartják meg az egész szezonban.",
+ "Each driver's class": "A versenyzők kategóriája",
+ "Any class, in every round": "Bármelyik kategória, minden fordulóban",
+ "The class of their first round, all season": "Az első forduló kategóriája, egész szezonban",
+ "With a fixed class, every round needs the same classes. Drivers can still change cars within their class.": "Rögzített kategóriánál minden fordulóban ugyanazoknak a kategóriáknak kell lenniük. A versenyzők a kategóriájukon belül továbbra is válthatnak autót.",
+ "Your class this season": "A kategóriád ebben a szezonban",
+ "your class in this season is {0}: pick a car of that class": "a kategóriád ebben a szezonban {0}: válassz egy autót ebből a kategóriából",
+ "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "rögzített kategóriánál a szezon minden fordulójában ugyanazoknak a kategóriáknak kell lenniük: {0}: {1}, {2}: {3}",
+ "Fixed classes for championships": "Rögzített kategóriák a bajnokságokban",
+ "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "Bajnokságok: egy szezon mostantól rögzítheti a versenyzők kategóriáját. Ilyenkor a versenyző első fordulójának kategóriája az egész szezonra érvényes.",
+ "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Mozgó ülések: a TESZT a BEÁLLÍTÁSOKBAN 4 másodpercig dönti az ülést, és megmutatja, melyik program kapja az adatokat.",
+ "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "A vírusirtó által letiltott frissítés már nem áll meg 100 %-nál. Az alkalmazás megadja, melyik fájlt kell engedélyezni.",
+ "The app no longer asks about a crash after you have installed a newer version.": "Az alkalmazás már nem kérdez összeomlásról, miután újabb verziót telepítettél."
 };

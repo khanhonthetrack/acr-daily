@@ -5396,5 +5396,18 @@ export default {
  "Ghost cars and WATCH are back": "Les voitures fantômes et REGARDER sont de retour",
  "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "Les voitures fantômes et REGARDER fonctionnent à nouveau : notre serveur du direct était hors ligne et a déménagé. Ton appli le trouve toute seule.",
  "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER : la voix qui passe par notre serveur ne perd plus de mots quand on en dit beaucoup à la fois.",
- "Send diagnostics now also says whether the app reached our live server, and if not, why.": "Le diagnostic dit maintenant aussi si l'appli a joint notre serveur du direct et, sinon, pourquoi."
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "Le diagnostic dit maintenant aussi si l'appli a joint notre serveur du direct et, sinon, pourquoi.",
+ "Drivers keep the class of their first round for the whole season.": "Les pilotes gardent la catégorie de leur première manche pendant toute la saison.",
+ "Each driver's class": "Catégorie de chaque pilote",
+ "Any class, in every round": "N'importe quelle catégorie, à chaque manche",
+ "The class of their first round, all season": "La catégorie de leur première manche, toute la saison",
+ "With a fixed class, every round needs the same classes. Drivers can still change cars within their class.": "Avec une catégorie fixe, toutes les manches doivent avoir les mêmes catégories. Les pilotes peuvent toujours changer de voiture dans leur catégorie.",
+ "Your class this season": "Ta catégorie cette saison",
+ "your class in this season is {0}: pick a car of that class": "ta catégorie cette saison est {0} : choisis une voiture de cette catégorie",
+ "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "avec une catégorie fixe, toutes les manches de la saison doivent avoir les mêmes catégories : {0} a {1}, {2} a {3}",
+ "Fixed classes for championships": "Catégories fixes pour les championnats",
+ "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "Championnats : une saison peut désormais fixer la catégorie de chaque pilote. La catégorie de sa première manche s'applique alors toute la saison.",
+ "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Sièges dynamiques : TESTER dans les PARAMÈTRES incline le siège pendant 4 secondes et indique quel programme reçoit les données.",
+ "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Une mise à jour bloquée par un antivirus ne reste plus à 100 %. L'application indique le fichier à autoriser.",
+ "The app no longer asks about a crash after you have installed a newer version.": "L'application ne signale plus de plantage après l'installation d'une version plus récente."
 };

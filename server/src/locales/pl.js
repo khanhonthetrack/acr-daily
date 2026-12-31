@@ -5432,5 +5432,18 @@ export default {
  "Ghost cars and WATCH are back": "Auta-duchy i OGLĄDAJ wracają",
  "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "Auta-duchy i OGLĄDAJ znów działają: nasz serwer na żywo nie działał i ma teraz nowe miejsce. Aplikacja sama go znajdzie.",
  "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER: głos idący przez nasz serwer nie gubi już słów, gdy mówi się dużo naraz.",
- "Send diagnostics now also says whether the app reached our live server, and if not, why.": "Diagnostyka mówi teraz też, czy aplikacja połączyła się z naszym serwerem na żywo, a jeśli nie, to dlaczego."
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "Diagnostyka mówi teraz też, czy aplikacja połączyła się z naszym serwerem na żywo, a jeśli nie, to dlaczego.",
+ "Drivers keep the class of their first round for the whole season.": "Kierowcy zachowują klasę ze swojej pierwszej rundy przez cały sezon.",
+ "Each driver's class": "Klasa każdego kierowcy",
+ "Any class, in every round": "Dowolna klasa w każdej rundzie",
+ "The class of their first round, all season": "Klasa z pierwszej rundy przez cały sezon",
+ "With a fixed class, every round needs the same classes. Drivers can still change cars within their class.": "Przy stałej klasie każda runda musi mieć te same klasy. W swojej klasie kierowcy nadal mogą zmieniać auta.",
+ "Your class this season": "Twoja klasa w tym sezonie",
+ "your class in this season is {0}: pick a car of that class": "twoja klasa w tym sezonie to {0}: wybierz auto tej klasy",
+ "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "przy stałej klasie w sezonie każda runda musi mieć te same klasy: {0} ma {1}, a {2} ma {3}",
+ "Fixed classes for championships": "Stałe klasy w mistrzostwach",
+ "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "Mistrzostwa: w sezonie można teraz ustalić stałą klasę każdego kierowcy. Klasa z pierwszej rundy kierowcy obowiązuje wtedy przez cały sezon.",
+ "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Platformy ruchu: TEST w USTAWIENIACH przechyla fotel przez 4 sekundy i pokazuje, który program odbiera dane.",
+ "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Aktualizacja zablokowana przez antywirus nie zatrzymuje się już na 100 %. Aplikacja podaje, na który plik trzeba zezwolić.",
+ "The app no longer asks about a crash after you have installed a newer version.": "Aplikacja nie pyta już o awarię po zainstalowaniu nowszej wersji."
 };

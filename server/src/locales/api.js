@@ -59,6 +59,8 @@ export const API_MESSAGES = [
   "too long",
   "these pacenotes are no longer available",
   "CASUAL is off on this server",
+  "your class in this season is {0}: pick a car of that class",
+  "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}",
   "too late to comment on that daily",
   "drive that daily first",
   "too late to comment on that time trial",

@@ -75,6 +75,15 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.3.2', date: '2027-01-02', title: N_("Fixed classes for championships"), photo: 'wales',
+    changes: [
+      NEW(N_("Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.")),
+      NEW(N_("Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.")),
+      FIX(N_("An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.")),
+      FIX(N_("The app no longer asks about a crash after you have installed a newer version.")),
+    ],
+  },
+  {
     version: '0.3.1', date: '2027-01-01', title: N_("Ghost cars and WATCH are back"), photo: 'greece',
     changes: [
       FIX(N_("Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.")),
