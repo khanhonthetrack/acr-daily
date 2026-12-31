@@ -3839,9 +3839,13 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """For such a report: what of the app was on (the game mod, auto-drive, the timer window)."""
         s = getattr(self, 's', None) or {}
         g, o = s.get('ghostCars') or {}, s.get('overlay') or {}
-        return 'App %s: ghost cars %s, auto-drive %s, timer in the game %s.' % (
+        live = getattr(getattr(self, 'ghostcars', None), 'live', None)
+        state = getattr(live, 'state', 'not in use')
+        if state == 'offline' and live.why:          # (issue #248: "nobody to watch", and nothing said why)
+            state += ' (%s)' % live.why
+        return 'App %s: ghost cars %s, auto-drive %s, timer in the game %s. Live server: %s.' % (
             __version__, ('on, in the game (UE4SS)' if g.get('ingame', True) else 'on, drawn over it') if g.get('on')
-            else 'off', 'on' if s.get('autoDrive') else 'off', 'shown' if o.get('visible', True) else 'hidden')
+            else 'off', 'on' if s.get('autoDrive') else 'off', 'shown' if o.get('visible', True) else 'hidden', state)
 
     def _game_log_sent(self, report_id):
         """(the report's thread) Its log went: the driver is told, and where to follow it."""

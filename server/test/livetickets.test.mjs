@@ -1,9 +1,9 @@
-// Live relay tickets (src/livetickets.js): the app's driver, signed for the relay; the relay (live/relay.py) checks
+// Live relay tickets (src/livetickets.js): the app's driver, signed for the relay; the relay (live/cloudflare/, live/relay.py) checks
 // them with liveKey. node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
-import worker from '../src/index.js';
+import worker, { liveInternal } from '../src/index.js';
 import { LIVE_TICKET_MS, liveKey, liveTicket, readLiveTicket } from '../src/livetickets.js';
 import { fakeD1, sid } from './faked1.mjs';
 
@@ -47,4 +47,19 @@ test('POST /api/live/ticket: signed-in drivers only, not banned ones', async () 
   const j = await r.json();
   assert.equal(j.name, 'Khanh');
   assert.equal((await readLiveTicket(ENV, j.ticket)).s, sid(1));
+});
+
+test('the ticket says where the relay is, when that is set to a safe address', async () => {
+  const p = { steam_id: sid(1), name: 'Ana' };
+  assert.equal((await liveTicket({ ...ENV, LIVE_SERVER: 'wss://live.example/live' }, p)).server, 'wss://live.example/live');
+  for (const LIVE_SERVER of [undefined, '', 'ws://live.example/live']) assert.ok(!('server' in await liveTicket({ ...ENV, LIVE_SERVER }, p)));
+});
+
+test('the relay\'s Worker gets its key and the stage names from an entry the internet hasn\'t', async () => {
+  const { env } = fakeD1(ENV), ask = (path) => liveInternal.fetch(new Request('https://site' + path), env);
+  assert.equal(await (await ask('/key')).text(), Buffer.from(await liveKey(ENV)).toString('hex'));
+  assert.deepEqual(await (await ask('/stagenames')).json(), { names: {} });
+  assert.equal((await ask('/x')).status, 404);
+  const r = await worker.fetch(new Request('https://acrdaily.com/key'), env, { waitUntil() {} });
+  assert.ok(r.status !== 200 || !(await r.text()).includes(Buffer.from(await liveKey(ENV)).toString('hex')));
 });

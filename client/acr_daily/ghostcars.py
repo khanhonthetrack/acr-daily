@@ -39,7 +39,23 @@ ROOT_DEFAULT = (-0.13, -0.57)
 ACTOR_FROM_CONTACTS = (0.04, -0.10)
 FALLBACK_CAR = 'SkodaFabiaRSRally2'
 ADJUST = ('fwd', 'up', 'side', 'tilt', 'fov')      # your own fine-tuning of a view, on top of the game's camera
-LIVE_SERVER = 'wss://immich.tail0d617f.ts.net:10000/live'   # the live relay (live/relay.py on the Raspberry Pi)
+LIVE_SERVER = 'wss://live.acrdaily.com/live'         # the live relay (live/cloudflare/)
+OLD_LIVE_SERVERS = ('wss://immich.tail0d617f.ts.net:10000/live',)    # where it was before 0.3.1: kept in every driver's settings
+_told = None                                         # where the ACR Daily server says it is now (told_server)
+
+
+def told_server(url):
+    """The relay's address as the ACR Daily server gives it with each ticket (from 0.3.1), so it can move without a new app."""
+    global _told
+    if isinstance(url, str) and url.startswith('wss://'):
+        _told = url
+
+
+def live_server(url):
+    """Where to connect for the address in the settings: ours means wherever the server says ours is now; a driver's own stays."""
+    return (_told or LIVE_SERVER) if url in (LIVE_SERVER,) + OLD_LIVE_SERVERS else url
+
+
 DEFAULTS = dict(on=True, view='bonnet', follow=True, adjust={}, always=False, mirror=False, liveServer=LIVE_SERVER,
                 ingame=True,    # (real cars: the app puts the game mod in when ghost cars go on, modinstall.py)
                 glass=True,     # (a ghost near your car in see-through glass, main.lua SEE; off: fewer FPS lost)

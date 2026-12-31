@@ -1,0 +1,21 @@
+# The live relay (ghost cars, WATCH) on Cloudflare: README.md says how it is deployed. `npx wrangler deploy` here, after the site's.
+name = "acr-daily-live"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+routes = [{ pattern = "live.acrdaily.com", custom_domain = true }]
+workers_dev = false
+
+[[durable_objects.bindings]]
+name = "RELAY"
+class_name = "LiveRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LiveRelay"]
+
+# The site, for the tickets' key and the stages' names: its `liveInternal` entry has no address on the internet, only this binding reaches it
+# (server/src/index.js). So the site is deployed first.
+[[services]]
+binding = "SITE"
+service = "acr-daily"
+entrypoint = "liveInternal"

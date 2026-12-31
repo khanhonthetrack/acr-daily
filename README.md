@@ -65,7 +65,7 @@ Releases are built by GitHub Actions from this repository. Each one lists its SH
 │          ▲  text files in %APPDATA%      │               └──────────────────────────────┘
 │          ▼                               │
 │ ACR Daily app  (client/)                 │   WebSocket   ┌──────────────────────────────┐
-│   reads the telemetry and the save,      │ ◄───────────► │ Live relay  (live/relay.py)  │
+│   reads the telemetry and the save,      │ ◄───────────► │ Live relay (live/cloudflare/)│
 │   judges runs, talks to the server       │               │   ghost cars, WATCH, voice   │
 └──────────────────────────────────────────┘               └──────────────────────────────┘
 ```
@@ -128,7 +128,8 @@ server/            the Cloudflare Worker
                      leaguepages.js...), locales/ for the website's translations
   test/              node --test unit tests, e2e*.py against a local wrangler dev
   schema.sql         the full schema for a new database; migrations/ upgrade an existing one
-live/              the live relay (standard-library Python WebSocket server) and its systemd unit
+live/              the live relay: cloudflare/ (the official one, a Worker of its own), and relay.py (standard-library Python,
+                   for a machine of yours) with its systemd unit
 remixer/           ACR Daily's build of ACR Remixer (GPL-3.0-or-later, a separate program the app downloads)
 tools/             admin.py (the admin command line), i18n/ (translation checks), gamefiles/ (routes, pace notes and
                    stage data read from the game's files), commentary/ (the TV commentary packs), bugbot/ (Discord bug

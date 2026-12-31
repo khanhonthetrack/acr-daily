@@ -112,8 +112,8 @@ CONNECT TWITCH again.
 **A reports-only key**, for someone (or an agent) who should read and answer bug reports and nothing else:
 `npx wrangler secret put REPORTS_KEY` (24 characters or more), sent as the header `X-Reports-Key`.
 
-**The live relay** (ghost cars, WATCH, CODRIVER's voice fallback) runs on a machine of its own. See
-[live/README.md](live/README.md). Its key is derived from `ADMIN_KEY`, so changing one means updating the other.
+**The live relay** (ghost cars, WATCH, CODRIVER's voice fallback) is a second Worker, in `live/cloudflare/`, or runs on a
+machine of yours. See [live/README.md](live/README.md). `LIVE_SERVER` in `server/wrangler.toml` is the address the apps are told.
 
 ## 5. Your own app
 

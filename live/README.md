@@ -1,5 +1,11 @@
 # The live relay
 
+There are two, and the app can't tell them apart:
+
+- **[`cloudflare/`](cloudflare/README.md)**: a Cloudflare Worker, the official relay from 0.3.1 on.
+- **`relay.py`**: the same in Python, for a machine of your own. It was the official one before. The rest of this page is
+  about it, and "How it behaves" holds for both, but for the slow connections' queues.
+
 `relay.py` passes each driver's position on to everyone else on the same stage, so the app can show them where they
 are right now: ghost cars, WATCH, and the voice fallback for CODRIVER crews. It's a small WebSocket server in
 standard-library Python (3.9 or newer) that stores nothing. The protocol is described at the top of `relay.py`; the
@@ -15,8 +21,8 @@ python3 relay.py --key-file ~/acr-live/live.key --host 127.0.0.1 --port 8765
 ```
 
 Apps connect to `ws://<host>:8765/live` (or `wss://` behind a TLS proxy). `GET /` answers with how many drivers are
-connected. The address the app uses is `LIVE_SERVER` in `client/acr_daily/ghostcars.py`; a player can override it in
-SETTINGS, and `ACR_DAILY_LIVE_SERVER` overrides it while developing.
+connected. The address the app uses is the one the server gives it with its ticket (`LIVE_SERVER` in
+`server/wrangler.toml`), else `LIVE_SERVER` in `client/acr_daily/ghostcars.py`; a player can override it in SETTINGS, and `ACR_DAILY_LIVE_SERVER` overrides it while developing.
 
 **Names are checked.** Before connecting, the app gets a ticket from the ACR Daily server (`POST /api/live/ticket`):
 its driver's Steam id and name, signed, valid for six hours (`server/src/livetickets.js`). The relay checks the
@@ -44,7 +50,7 @@ sudo loginctl enable-linger "$USER"     # keeps it running without anyone logged
 
 After updating `relay.py`: `systemctl --user restart acr-live.service`.
 
-The official relay runs on a Raspberry Pi and is published over HTTPS with Tailscale Funnel
+The official relay ran on a Raspberry Pi until 0.3.0, published over HTTPS with Tailscale Funnel
 (`sudo tailscale funnel --bg --https=10000 http://127.0.0.1:8765`). Any TLS reverse proxy works the same way.
 
 ## How it behaves

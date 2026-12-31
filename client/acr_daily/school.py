@@ -899,7 +899,7 @@ class School:
             return
         from . import ghostcars
         url = ((self.app.s.get('ghostCars') or {}).get('liveServer') or ghostcars.LIVE_SERVER)
-        url = os.environ.get('ACR_DAILY_LIVE_SERVER') or url
+        url = os.environ.get('ACR_DAILY_LIVE_SERVER') or ghostcars.live_server(url)
         if not url.startswith(('ws://', 'wss://')):
             return
         self.who_at, self._asking = now, True

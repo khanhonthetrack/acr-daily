@@ -209,11 +209,16 @@ def make_ticket(sid, name, exp_ms=None, key=KEY):
 
 class Relay(unittest.TestCase):
     KEY = None
+    ELSEWHERE = 'ACR_TEST_LIVE'     # a relay already running, to test it with the app's own link: live/cloudflare/README.md
 
     @classmethod
     def setUpClass(cls):
         import gc
         gc.collect()        # (what earlier tests left of Tk freed on the main thread, not in the relay's: Tcl would abort)
+        cls.url = os.environ.get(cls.ELSEWHERE)
+        if cls.url:
+            cls.port, cls.loop = int(cls.url.split(':')[2].split('/')[0]), None
+            return
         cls.port = free_port()
         cls.loop = asyncio.new_event_loop()
         started = threading.Event()
@@ -232,6 +237,9 @@ class Relay(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        if cls.loop is None:
+            return
+
         async def stop():
             cls.server.close()
             await cls.server.wait_closed()
@@ -693,6 +701,7 @@ class Relay(unittest.TestCase):
 class CheckedNames(Relay):
     """The relay as it runs for everyone: only drivers with the server's ticket, under the ticket's name."""
     KEY = KEY
+    ELSEWHERE = 'ACR_TEST_LIVE_CHECKED'     # (one with this KEY)
 
     def test_health(self):
         pass

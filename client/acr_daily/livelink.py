@@ -1,4 +1,4 @@
-"""Live ghost cars: your car's position sent to the live relay (live/relay.py) while your stage clock runs, and the
+"""Live ghost cars: your car's position sent to the live relay (live/) while your stage clock runs, and the
 other drivers on the same stage received from it, to be drawn where they are right now.
 
 A small WebSocket client of its own (standard library), on its own thread: it never holds up the overlay. Positions
@@ -965,6 +965,7 @@ class LiveLink:
             self._ticket = None
         if self._ticket:
             self.name = self._ticket.get('name') or self.name
+            gc.told_server(self._ticket.get('server'))
         return bool(self._ticket)
 
     def _got(self, m, direct=False):
@@ -1051,7 +1052,7 @@ class LiveLink:
                 self.state = 'connecting'
                 self._refused = False
                 self._get_ticket()                   # (none: the relay says whether it wants one)
-                ws = self._ws = WebSocket(self.url)
+                ws = self._ws = WebSocket(gc.live_server(self.url))
                 ws.sock.settimeout(30.0)             # (only a message's rest is waited for: ready() waits for data)
                 self._joined = None                  # (told again on this connection)
                 ws.send(json.dumps(self._hello()))
@@ -1076,8 +1077,8 @@ class LiveLink:
                         continue
                     if isinstance(m, dict):
                         self._got(m)
-            except Exception:
-                pass
+            except Exception as e:
+                self.why = '%s: %s' % (type(e).__name__, str(e)[:120])      # (the diagnostics: why there is no live server)
             finally:
                 self.state = 'signin' if getattr(self, '_refused', False) else 'offline'
                 if self._ws is not None:
@@ -1090,6 +1091,7 @@ class LiveLink:
             time.sleep(RETRY_S[min(tries, len(RETRY_S) - 1)])
             tries += 1
 
+    why = None                            # why the connection last ended or was not made
     writer_beat, writer_err = 0.0, None   # (watch.log: the writer's last turn, and why it last stopped)
 
     def _writer(self, ws):

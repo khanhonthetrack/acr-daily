@@ -55,7 +55,7 @@ import { sections, tempProfile, timesAt } from './realism.js';
 import { sitePage } from './site.js';
 import { inLang, langTag, localized, pickLang, t as tr } from './i18n.js';
 import { viewerPage } from './viewer.js';
-import { liveTicket } from './livetickets.js';
+import { liveKey, liveTicket } from './livetickets.js';
 import { liveTiming } from './glide.js';
 import { statsPage } from './statspage.js';
 import { dailyStats, toFinish, runProfile } from './stats.js';
@@ -2553,6 +2553,17 @@ async function route(req, env, ctx, L) {
     return err('server error', 500);
   }
 }
+
+/** For the live relay's Worker alone (live/cloudflare/wrangler.toml, its SITE binding): this entry has no address on the internet.
+ *  GET /key: the key it checks the apps' tickets with; GET /stagenames: as /api/stagenames. */
+export const liveInternal = {
+  async fetch(req, env) {
+    const { pathname } = new URL(req.url);
+    if (pathname === '/key') return new Response([...await liveKey(env)].map((b) => b.toString(16).padStart(2, '0')).join(''));
+    if (pathname === '/stagenames') return json({ names: await stageNames(env) });
+    return err('not found', 404);
+  },
+};
 
 export default {
   async fetch(req, env, ctx) {

@@ -136,6 +136,8 @@ def config(s):
         cfg['on'], cfg['nowOn'] = True, True       # before was the old default as a rule, not told apart from a choice)
     for k, v in gc.DEFAULTS.items():
         cfg.setdefault(k, v if not isinstance(v, dict) else dict(v))
+    if cfg['liveServer'] in gc.OLD_LIVE_SERVERS:      # (ours, moved: only a driver's own address is a choice)
+        cfg['liveServer'] = gc.LIVE_SERVER
     cfg['ingame'] = True           # (real cars in the game, always: the game mod is always in, app.IN_GAME; the boxes
     return cfg                     # over the game only until it runs)
 
