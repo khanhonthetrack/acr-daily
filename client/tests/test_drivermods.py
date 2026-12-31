@@ -79,6 +79,36 @@ class InAndOut(Mod):
         self.assertEqual(os.listdir(self.mods), [])
         self.assertFalse(os.path.exists(os.path.join(self.game, 'acr', 'Content', dm.WORK)))
 
+    def test_sent_again_as_a_new_mod(self):
+        """Issue #243: its maker took 0.1 off the site and sent 1.0 as a new one; the file has the same name."""
+        one, two = self.zip('sasso.zip', 'Sasso_P'), self.zip('sasso10.zip', 'Sasso_P', 'SassoTables_P')
+        old, new = item(7, one, version='0.1'), item(28, two)
+
+        def put(ids):
+            cm.install(self.game, cm.manifest(new), two, ids=ids)
+        self.install(old, one)
+        for ids in (None, {'mod-7', 'mod-28'}):              # (the site's list isn't here, or still has the old one: as before)
+            with self.assertRaises(cm.CommunityError) as e:
+                put(ids)
+            self.assertIn('Sasso_P', e.exception.detail)
+            self.assertEqual(list(cm.installed(self.game)), ['mod-7'])
+        d = cm.installed(self.game)
+        d['mod-7']['about']['stages'].append('Another')      # (it has a stage the new one hasn't: nobody loses it unasked)
+        cm._save_installed(self.game, d)
+        with self.assertRaises(cm.CommunityError):
+            put({'mod-28'})
+        d['mod-7']['about']['stages'].pop()
+        cm._save_installed(self.game, d)
+        put({'mod-28'})
+        self.assertEqual(list(cm.installed(self.game)), ['mod-28'])
+        self.assertEqual(self.mine(), sorted('%s.%s' % (n, x) for n in ('Sasso_P', 'SassoTables_P') for x in addmod.EXTS))
+        # a file nobody here put in stays, and is said
+        cm.remove(self.game, new)
+        for x in addmod.EXTS:
+            write(os.path.join(self.mods, 'Sasso_P.' + x), b'x')
+        with self.assertRaises(cm.CommunityError):
+            put({'mod-28'})
+
     def test_how_far_the_unpacking_is(self):
         """Its own percents, not 0 % until the end (28 Dec 2026: 3 GB, taken for stuck)."""
         with mock.patch.object(cm, 'CHUNK', 16):

@@ -186,6 +186,14 @@ class ListError(Exception):
         self.kind, self.detail = kind, detail
 
 
+class _Unwritable(ListError):
+    """A table can't be written because of these sets' rows (bad: {set: why}): the list is made without them (build)."""
+
+    def __init__(self, bad):
+        super().__init__('build', ' / '.join(bad.values()))
+        self.bad = bad
+
+
 # ---------------------------------------------------------------------- which containers carry the tables
 
 _M = (1 << 64) - 1
@@ -1236,12 +1244,22 @@ def _names(stock, asset):
 
 # ---------------------------------------------------------------------- made on the PC
 
+def why(out):
+    """What a tool's output says is wrong. A .NET program ends with its stack ("   at Program.<Main>$..."), the reason is above it:
+    the last two of these lines only said where, never what (issue #243)."""
+    said = [x.strip() for x in out.decode('utf-8', 'replace').splitlines() if x.strip()]
+    words = [x for x in said if not re.match(r'at \S|--- End of ', x)]
+    at = next((x for x in said if re.match(r'at \S', x)), '')
+    first = next((i for i, x in enumerate(words) if 'xception' in x), None)
+    words = words[-2:] if first is None else words[first:first + 2]
+    return ' / '.join(x[:300] for x in words + [at] if x)
+
+
 def _run(args, what):
     r = subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                        creationflags=0x08000000 if os.name == 'nt' else 0, timeout=900)
     if r.returncode != 0:
-        tail = r.stdout.decode('utf-8', 'replace').strip().splitlines()[-2:]
-        raise ListError('build', '%s failed: %s' % (what, ' / '.join(tail) or 'exit %d' % r.returncode))
+        raise ListError('build', '%s failed: %s' % (what, why(r.stdout) or 'exit %d' % r.returncode))
 
 
 def work_dir(game):
@@ -1351,7 +1369,41 @@ def _entries(t, run, game, built, work, copies, base_of, load, left):
     return out
 
 
+def _culprits(t, run, table, stock, theirs, converted, work):
+    """A table with everybody's rows couldn't be written: written again with one set more each time, over the game's own (stock: its
+    JSON's file), and the sets it can't be written with are left out: one bad by itself, or beside another. theirs: [(set, its
+    copy)]. -> {set: why}, empty when none of them can be written (then it isn't theirs: the tool, or the game's build)."""
+    good, bad = [], {}
+    for n, who in enumerate(dict.fromkeys(w for w, _a in theirs)):
+        try:
+            with open(stock, encoding='utf-8') as f:
+                some = merge(json.load(f), [(w, copy.deepcopy(a)) for w, a in theirs if w == who or w in good], converted)[0]
+            jp = os.path.join(work, 'json', 'some-%d.json' % n)
+            with open(jp, 'w', encoding='utf-8') as f:
+                json.dump(some, f)
+            dst = os.path.join(work, 'some', table.rsplit('/', 1)[-1] + '.uasset')
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            run([t['uatool'], 'fromjson', jp, t['usmap'], dst], 'writing %s' % table.rsplit('/', 1)[-1])
+            good.append(who)
+        except (ListError, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e:
+            bad[who] = str(e)
+    return bad if good else {}
+
+
 def build(game, tool=None, run=None, tell=None):
+    """_build, and once more without the sets whose rows can't be written (each is said in the notes' `left`): one bad stage took
+    every other out of the game (issue #243)."""
+    skip = {}
+    while True:
+        try:
+            return _build(game, tool, run, tell, skip)
+        except _Unwritable as e:
+            if not set(e.bad) - set(skip):
+                raise ListError('build', e.detail)
+            skip.update(e.bad)
+
+
+def _build(game, tool, run, tell, skip):
     """The list made for the sets in the game now and put in ~mods (None: fewer than two sets, and any list of ours
     taken out). -> {set: number of rows it brought}. Raises ListError ('tools', 'build'): then no list of ours is
     left in the game, save one made from these very sets before (still right: a forced remake that failed).
@@ -1387,8 +1439,8 @@ def build(game, tool=None, run=None, tell=None):
         merged = {group_of(s) for s, _t in found if os.path.basename(s).lower() in lowered()}   # (it may name stages gone since)
         ph.phase(0.35, (1 + len(found) + len(theirs_too)) * len(FILTERS))
         _read(t, run, game, stock, os.path.join(work, 'stock'))
-        legacy, left, converted, gone = [], {}, set(), {}
-        found = _listed(found)                           # (ACR Remixer's above ours: left out, remixer_above)
+        legacy, left, converted, gone = [], dict(skip), set(), {}
+        found = [c for c in _listed(found) if group_of(c[0]) not in skip]   # (ACR Remixer's above ours: left out, remixer_above)
         found = sorted(found, key=lambda x: FIRST.index(group_of(x[0])) if group_of(x[0]) in FIRST else len(FIRST))
         for i, (stem, _have) in enumerate(found):
             out = os.path.join(work, 'c%d' % i)
@@ -1459,7 +1511,7 @@ def build(game, tool=None, run=None, tell=None):
 
         # every set's tables read first: one that can't be is left out whole, the others go on
         bases, copies = {}, {}
-        built = stageentry.stages(game)
+        built = [(s, i) for s, i in stageentry.stages(game) if group_of(s) not in skip]
         jobs = [(root, table, 'c%d-%d-0' % (i, k)) for i, (_w, root, _r) in enumerate(legacy) for k, table in enumerate(TABLES)] \
             + [(os.path.join(work, 'stock'), table, 'stock-%d' % k) for k, table in enumerate(TABLES)
                if any(table in have for _s, have in found + theirs_too) or built and table in stageentry.TABLES]
@@ -1555,7 +1607,15 @@ def build(game, tool=None, run=None, tell=None):
                 json.dump(merged, f)
             dst = os.path.join(mod, 'acr', 'Content', 'Data', *table.split('/')) + '.uasset'
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            run([t['uatool'], 'fromjson', jp, t['usmap'], dst], 'writing %s' % table.rsplit('/', 1)[-1])
+            try:
+                run([t['uatool'], 'fromjson', jp, t['usmap'], dst], 'writing %s' % table.rsplit('/', 1)[-1])
+            except (ListError, subprocess.SubprocessError):
+                bad = _culprits(t, run, table, os.path.join(work, 'json', 'stock-%d.json' % k), theirs, converted, work)
+                if not bad:
+                    raise
+                raise _Unwritable(bad)
+        if not wants:                                    # (nothing left of it to write)
+            raise ListError('build', ' / '.join(left.values()))
         out = os.path.join(work, 'out')
         os.makedirs(out)
         ph.phase(1.0, 1 + len(FILTERS) + len(wants))

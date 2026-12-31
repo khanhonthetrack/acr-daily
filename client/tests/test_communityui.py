@@ -199,7 +199,7 @@ class Community(Harness):
 
         during = []
 
-        def install(game, man, path, force=False, progress=None, cancel=None):
+        def install(game, man, path, force=False, progress=None, cancel=None, ids=None):
             seen.append((game, man['id'], path, force))
             self.assertFalse(cancel())
             ev = a._community_cancel['acrdaily-london']
@@ -237,7 +237,7 @@ class Community(Harness):
         th.Thread.assert_not_called()                        # (no: nothing done)
         seen = []
 
-        def install(game, man, path, force=False, progress=None, cancel=None):
+        def install(game, man, path, force=False, progress=None, cancel=None, ids=None):
             seen.append((game, man['id'], path, force))
             self.status = 'installed'
         with mock.patch.object(communityui.community, 'game_running', return_value=True), \
@@ -1883,7 +1883,7 @@ class GameRunningAndCancel(Harness):
                 mock.patch.object(a.root, 'after', side_effect=lambda ms, fn: after_jobs.append(fn) or len(after_jobs)), \
                 mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)), \
                 mock.patch.object(communityui.community, 'install',
-                                  side_effect=lambda g, m, p, force=False, progress=None, cancel=None: installed.append((g, m['id'], p))), \
+                                  side_effect=lambda g, m, p, force=False, progress=None, cancel=None, ids=None: installed.append((g, m['id'], p))), \
                 mock.patch.object(communityui.messagebox, 'showinfo'):
             a._community_poll_game()
             self.assertEqual(len(after_jobs), 1)

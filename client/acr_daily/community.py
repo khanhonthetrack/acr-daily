@@ -1410,13 +1410,13 @@ def kit_calendars(game, pkg, reg, cal, work):
     return True
 
 
-def install(game, man, zip_path, force=False, say=None, progress=None, cancel=None):
+def install(game, man, zip_path, force=False, say=None, progress=None, cancel=None, ids=None):
     """The item's files from its zip into ~mods (each checked), and listed as ours. Every file is taken out and
     checked first (as .part files beside them); only then do an older version of it and the packages in the way go and
     the new files take their place, so a zip that fails (damaged, the disk full) leaves the game as it was.
     A package built on this PC (manifest 'assemble') is built first (assemble()), its files then taken from there.
     progress(step, 0..1): how far it is, step 'build' (building it here) then 'install' (into ~mods). cancel() -> True stops
-    a driver's mod's while it is being unpacked ('download', 'cancelled').
+    a driver's mod's while it is being unpacked ('download', 'cancelled'). ids: what the catalogue has now (drivermods.older).
     Raises CommunityError: 'running' (close the game), 'build' (made for another build), 'clash' (other packages
     in the way: force=True replaces them), 'files' (the zip doesn't hold what the manifest says), and assemble()'s."""
     tell = progress or (lambda _s, _f: None)
@@ -1429,7 +1429,7 @@ def install(game, man, zip_path, force=False, say=None, progress=None, cancel=No
         raise CommunityError('build', 'made for ACR build %s; yours is %s' % (man['acrBuild'], build))
     from . import drivermods
     if man.get('mod'):
-        return drivermods.install(game, man, zip_path, say, tell, cancel)
+        return drivermods.install(game, man, zip_path, say, tell, cancel, ids)
     if man.get('tcacr'):
         return build_stage(game, man, zip_path, say, tell)
     theirs = drivermods.in_the_way(game, man)

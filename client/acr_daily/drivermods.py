@@ -212,20 +212,37 @@ def in_the_way(game, man):
     return None
 
 
+def older(game, man, stems, ids):
+    """The driver's mods in the game that the site has no more (ids: the site's; None: not known, so none) and this package is
+    the new one of: the same file in both, and nothing in the old one that isn't in this (its stages; without any, its files).
+    A maker took PS Sassorosso 0.1 off the site and sent 1.0 as a new mod: it said a file was in the way, of a mod no page
+    showed (issue #243). -> {id: record}."""
+    if ids is None:
+        return {}
+    names, new, out = {s.lower() for s in stems}, set((man.get('about') or {}).get('stages') or ()), {}
+    for k, r in orphans(game, ids).items():
+        its = {str(n).rsplit('.', 1)[0].lower() for n in r.get('files') or ()}
+        about = r.get('about') or {}
+        had = set(about.get('stages') or ())
+        if k != man['id'] and not about.get('test') and its & names and (had <= new if had else its <= names):
+            out[k] = r
+    return out
+
+
 _one = threading.Lock()                  # (one at a time: they share the work folder)
 UNPACKED = 0.95                          # (how far along it is once unpacked: the rest is a moment)
 
 
-def install(game, man, path, say=None, tell=None, cancel=None):
+def install(game, man, path, say=None, tell=None, cancel=None, ids=None):
     """The mod's download put into the game, an older version of it out. The game is closed and the file is the approved one
     (community.install, community.download). cancel() -> True stops it while it is being unpacked: nothing is in the game yet.
-    -> the files put in. Raises CommunityError."""
+    ids: the mods the site has now (older). -> the files put in. Raises CommunityError."""
     say, tell, cancel = say or (lambda _w: None), tell or (lambda _s, _f: None), cancel or (lambda: False)
     with _one:                                           # (INSTALL again right after CANCEL: once that one has stopped)
-        return _install(game, man, path, say, tell, cancel)
+        return _install(game, man, path, say, tell, cancel, ids)
 
 
-def _install(game, man, path, say, tell, cancel):
+def _install(game, man, path, say, tell, cancel, ids):
     work = os.path.join(game, 'acr', 'Content', WORK)
     shutil.rmtree(work, ignore_errors=True)
     try:
@@ -242,7 +259,7 @@ def _install(game, man, path, say, tell, cancel):
         if stages:
             out = _build(game, man, stages[0], say, tell)
         elif sets:
-            out = _put(game, man, sets, say, tell)
+            out = _put(game, man, sets, say, tell, ids)
         else:
             raise addmod.AddError(_('No mod for the game in it: it holds no .pak, .ucas or .utoc files, and no .tcacr stage.'))
     except addmod.Stopped:
@@ -264,13 +281,14 @@ def _sha(man):
     return str(man['zip'].get('sha256') or '').lower()
 
 
-def _put(game, man, sets, say, tell):
+def _put(game, man, sets, say, tell, ids=None):
     """Its containers into ~mods (sets: addmod._collect's), listed as ours before the last step, so whatever went in can be
     taken out."""
     mods = community.mods_dir(game)
     os.makedirs(mods, exist_ok=True)
     old = community.installed(game).get(man['id']) or {}
-    mine = {str(n).lower() for n in old.get('files') or ()}
+    gone = older(game, man, sets, ids)
+    mine = {str(n).lower() for r in (old, *gone.values()) for n in r.get('files') or ()}
     addmod.check(sets, {n.lower() for d in (mods, os.path.dirname(mods)) for n in os.listdir(d)}, mine)
     say(_('Installing…'))
     parts = []
@@ -285,6 +303,8 @@ def _put(game, man, sets, say, tell):
             raise community.CommunityError('running', 'close the game first: it keeps its packages open')
         if old or tcstage.of_item(game, man['id']):      # (all of the new one is here: its older version out)
             community.uninstall(game, man['id'])
+        for k in gone:
+            community.uninstall(game, k)
         d = community.installed(game)
         d[man['id']] = {'version': str(man['version']), 'acrBuild': str(man.get('acrBuild') or ''), 'files': [n for _p, n in parts],
                         'at': int(time.time()), 'mod': True, 'sha256': _sha(man), 'about': man.get('about') or {}}

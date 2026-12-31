@@ -419,6 +419,7 @@ class TestCommunity(Base):
         beside it; another version of it under the same names is asked about and goes; REMOVE takes out what it shows."""
         man, own = cm.manifest(self.item), os.path.join(cm.mods_dir(self.game), 'Stages', 'Barum')
         def put(more=b''):
+            cm._kept.clear()                             # (the folders' sizes are kept for SIZES_S)
             os.makedirs(own, exist_ok=True)
             for n, data in self.files.items():
                 self.write(own, n, data + more)

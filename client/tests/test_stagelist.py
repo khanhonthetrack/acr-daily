@@ -1012,10 +1012,49 @@ class Built(unittest.TestCase):
             self.assertEqual(len(asked), n)
         for x in sl.EXTS:
             os.remove(os.path.join(self.mods, has + '.' + x))
-        # and one that can't be made is said, the others go on
+        # and one that can't be made is said (alone there is nothing to pack: its reason, not "packing failed"), the others go on
         with mock.patch.object(stageentry, 'host', return_value=None), mock.patch.object(sl, '_levels_of', return_value={'/Game/Levels/W'}):
+            with self.assertRaises(sl.ListError) as e:
+                sl.build(self.game, self.tool, run=self.fake)
+            self.assertIn("AcrbHillRoad: the game's level it was built on isn't known", str(e.exception))
+            self.sets[has] = (self.mods, [stageentry.VARIANTS, LEVELS], [row('Wales', 'W'), row('OtherFullForward', 'its own')])
+            self.put(self.mods, has, index(stageentry.VARIANTS, LEVELS))
             sl.build(self.game, self.tool, run=self.fake)
         self.assertIn('AcrbHillRoad', sl.notes()['left']['mod-7'])
+
+    def test_what_a_tool_says_is_wrong_not_where(self):
+        # (issue #243: a player's card said only "at Program.<<Main>$>g__Run|0_0(...) / at Program.<Main>$(String[] args)")
+        out = (b"Unhandled exception. System.FormatException: The name 'X' isn't in the name map\r\n"
+               b"   at UAssetAPI.AssetBinaryWriter.Write(FName name)\r\n   at Program.<<Main>$>g__Run|0_0(String cmd)\r\n"
+               b"   at Program.<Main>$(String[] args)\r\n")
+        self.assertEqual(sl.why(out), "Unhandled exception. System.FormatException: The name 'X' isn't in the name map / "
+                                      'at UAssetAPI.AssetBinaryWriter.Write(FName name)')
+        self.assertEqual(sl.why(b'one\ntwo\nthree\n'), 'two / three')
+        self.assertEqual(sl.why(b''), '')
+
+    def test_one_that_cant_be_written_is_left_out_and_the_others_stay(self):
+        """Issue #243: one bad stage took every other out of the game."""
+        def bad(*together):
+            def run(args, what):
+                if args[1] == 'fromjson' and args[-1].endswith('DT_Tracks.uasset'):
+                    with open(args[2], encoding='utf-8') as f:
+                        have = {r['Name'] for r in sl._rows(json.load(f))}
+                    if set(together) <= have:
+                        raise sl.ListError('build', 'writing DT_Tracks failed: why')
+                self.fake(args, what)
+            return run
+        self.assertEqual(sl.build(self.game, self.tool, run=bad('AcrXsPtLousa')), {'wrcg': 2, 'acrdaily': 2, 'sando': 2})
+        self.assertEqual(sl.notes()['left'], {'lousa': 'writing DT_Tracks failed: why'})
+        self.assertEqual(self.rows('DT_Tracks'), ['Wales', 'AcrXsLn02r0', 'WrcgKeSS1', 'SandoChlBio'])
+        self.assertTrue(sl.present(self.game) and not sl.stale(self.game), 'not made again each time the app starts')
+        # two that are fine alone, not together: the later one is out
+        self.assertEqual(sl.build(self.game, self.tool, run=bad('WrcgKeSS1', 'SandoChlBio')), {'wrcg': 2, 'lousa': 1, 'acrdaily': 2})
+        self.assertEqual(list(sl.notes()['left']), ['sando'])
+        # and nothing can be written: said as before
+        with self.assertRaises(sl.ListError) as e:
+            sl.build(self.game, self.tool, run=bad('Wales'))
+        self.assertIn('why', str(e.exception))
+        self.assertFalse(os.path.exists(self.work))
 
     def test_a_sets_own_row_stays_over_acr_launchers_copy(self):
         names = ['DT_TracksLocations', 'Coast']

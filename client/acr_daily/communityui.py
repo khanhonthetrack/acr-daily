@@ -774,6 +774,11 @@ class CommunityUI:
                 return c.get('items', [])
         return []
 
+    def _ids_now(self):
+        """The ids of all the site's list has, or None while it isn't here (drivermods.older)."""
+        cats = (self.community_data or {}).get('categories')
+        return {x.get('id') for c in cats for x in c.get('items') or ()} if cats else None
+
     # -------------------------------------------------------------- drawing
     def _render_community(self):
         if self.community_box is None or not self.community_view:
@@ -1191,6 +1196,7 @@ class CommunityUI:
                 say(2, _('building it on your PC'), frac)
             else:
                 say(steps, _('putting it into the game'), frac)
+        ids = self._ids_now()
 
         def go():
             try:
@@ -1198,7 +1204,7 @@ class CommunityUI:
                 if community.game_running() and not quiet:
                     ui(self.root, self._community_downloaded, it, man, path, force, quiet)
                     return
-                community.install(game, man, path, force=force, progress=step, cancel=cancel_ev.is_set)
+                community.install(game, man, path, force=force, progress=step, cancel=cancel_ev.is_set, ids=ids)
                 ui(self.root, self._community_done, it, None)
             except community.CommunityError as e:
                 if e.kind == 'download' and e.detail == 'cancelled':
@@ -1308,10 +1314,12 @@ class CommunityUI:
             else:
                 say(steps, _('putting it into the game'), frac)
 
+        ids = self._ids_now()
+
         def go():
             err = None
             try:
-                community.install(game, man, path, force=force, progress=step)
+                community.install(game, man, path, force=force, progress=step, ids=ids)
             except community.CommunityError as e:
                 err = e
             except Exception as e:

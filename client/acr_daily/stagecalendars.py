@@ -278,8 +278,8 @@ def _run(args, what):
     r = subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                        creationflags=0x08000000 if os.name == 'nt' else 0, timeout=900)
     if r.returncode != 0:
-        tail = r.stdout.decode('utf-8', 'replace').strip().splitlines()[-2:]
-        raise CalendarError('build', '%s failed: %s' % (what, ' / '.join(tail) or 'exit %d' % r.returncode))
+        from .stagelist import why
+        raise CalendarError('build', '%s failed: %s' % (what, why(r.stdout) or 'exit %d' % r.returncode))
 
 
 def work_dir(game):
