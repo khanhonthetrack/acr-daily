@@ -152,10 +152,15 @@ jobs:
             exit 1
           }
 
+      # (our own bootloader: the ready one makes antivirus programs suspicious, issue #245)
+      - name: PyInstaller
+        shell: pwsh
+        run: ./tools/avcheck/own_bootloader.ps1 -Version $env:PYINSTALLER_VERSION | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+
       - name: Build
         shell: cmd
         run: |
-          python -m pip install --quiet pyinstaller==%PYINSTALLER_VERSION% pillow==%PILLOW_VERSION% truststore==%TRUSTSTORE_VERSION%
+          python -m pip install --quiet pillow==%PILLOW_VERSION% truststore==%TRUSTSTORE_VERSION%
           cd client && call build.bat %SERVER_URL%
 
       # Authenticode (tools/signing/sign.ps1): with the certificate in the secrets SIGN_PFX_BASE64 / SIGN_PFX_PASSWORD,
@@ -215,6 +220,11 @@ jobs:
             [IO.File]::WriteAllText("$PWD/client/dist/$f.sha256", $h)
             "SHA-256 $($f): $h" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
           }
+
+      # what Microsoft Defender says of them today, before a player hears it (a warning on the run's page, with the name to report)
+      - name: Antivirus
+        shell: pwsh
+        run: ./tools/avcheck/scan.ps1 -Path client/dist/ACR-Daily.exe, client/dist/ACR-Daily-Setup.exe, client/dist/ACR-Daily
 
       - name: Build attestation
         uses: actions/attest-build-provenance@v4

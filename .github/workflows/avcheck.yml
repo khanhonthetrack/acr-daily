@@ -1,0 +1,33 @@
+# What Microsoft Defender says today of what players download now (tools/avcheck/scan.ps1): the release out, and the stage builder the app fetches. Its
+# definitions change several times a day, so a file that was clean when it was made can be flagged the next morning (issues #231, #245). A find fails the
+# run, with the name Defender gives it on the run's page: report it to Microsoft that day, it is usually cleared in one to three.
+name: antivirus check
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/avcheck.yml', 'tools/avcheck/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $d = "$env:RUNNER_TEMP\files"; New-Item -ItemType Directory $d | Out-Null
+          $tag = gh release view --json tagName --jq .tagName          # (the newest that isn't a test build)
+          if ($LASTEXITCODE -or $tag -notmatch '^v\d+\.\d+\.\d+$') { throw "the release out now: '$tag'?" }
+          "Release $tag" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+          gh release download $tag -p '*.exe' -p 'ACR-Daily-*.zip' -D $d
+          if ($LASTEXITCODE) { throw 'the release could not be fetched' }
+          $m = Select-String -Path client/acr_daily/remix.py -Pattern "^INSTALLER = '(.+)'"
+          gh release download "remixer-v$($m.Matches[0].Groups[1].Value)" -p 'stagegen-backend.exe' -D $d
+          if ($LASTEXITCODE) { throw 'the stage builder could not be fetched' }
+          ./tools/avcheck/scan.ps1 -Fail -Path (Get-ChildItem $d -File | Select-Object -ExpandProperty FullName)
