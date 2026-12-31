@@ -135,3 +135,29 @@ test('the page says when the round closes, and leads to the form and the templat
   for (const x of ['href="/mods/new"', '/mods/template/stage.zip', '/mods/template/car.zip', String(roundOf(Date.now()).closes)]) assert.ok(page.includes(x), x);
   assert.ok((await call('/mods')).data.includes('href="/mods/submit"'));
 });
+
+test("the mods' roads are kept, and right again after each change; a picture comes from the database once", async () => {
+  const { call, site, env } = world(), id = (await call('/api/mods', { me: 1, body: TRACK })).data.id, asked = [], db = env.DB;
+  env.DB = { ...db, prepare: (q) => { asked.push(q); return db.prepare(q); }, batch: (l) => db.batch(l) };
+  const count = (word) => asked.filter((q) => q.includes(word)).length;
+  await publish(call, id);
+  const cards = async (n) => { for (let i = 0; i < n; i++) await site(id); };
+  await cards(1); asked.length = 0; await cards(5);
+  assert.equal(count('NOT EXISTS (SELECT 1 FROM mod_runs'), 0, 'worked out once, not for each visitor');
+  assert.equal((await site(id)).stages[0].line, undefined);
+  await call('/api/routes/contribute', { me: 2, body: { track: 'GB Hill Road', stageId: ID, points: road, clockMs: 260000 } });
+  assert.ok((await site(id)).stages[0].line.length > 5, 'its road at once');
+  const box = new Map(), shot = new URL((await site(id)).shot, 'https://acrdaily.com'), path = shot.pathname + shot.search;
+  globalThis.caches = { default: { match: async (k) => box.get(k)?.clone(), put: async (k, r) => { box.set(k, r); } } };
+  try {
+    asked.length = 0;
+    const get = () => worker.fetch(new Request('https://acrdaily.com' + path), env, { waitUntil() {} });
+    const a = await get(), b = await get(), bytes = [Buffer.from(await a.arrayBuffer()), Buffer.from(await b.arrayBuffer())];
+    assert.deepEqual([a.status, b.status, bytes[0].equals(bytes[1]), bytes[0].length > 5], [200, 200, true, true]);
+    assert.equal(count('FROM mod_shots'), 1);
+    assert.deepEqual([a, b].map((x) => [x.headers.get('Content-Type'), x.headers.get('Cache-Control')]), Array(2).fill(['image/jpeg', 'public, max-age=31536000, immutable']));
+    assert.equal(box.get([...box.keys()][0]).headers.get('Cache-Control'), 'public, max-age=3600', 'one taken off is gone from there within the hour');
+    assert.equal((await worker.fetch(new Request('https://acrdaily.com/api/mods/999/shot?v=x'), env, { waitUntil() {} })).status, 404);
+    assert.equal(box.size, 1, 'what is not there is not kept');
+  } finally { delete globalThis.caches; }
+});

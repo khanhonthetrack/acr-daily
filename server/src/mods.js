@@ -277,7 +277,7 @@ export function itemOf(r, f = fieldsOf(r)) {
 
 // ------------------------------------------------------------------ the set the rest of the server reads (src/modset.js)
 
-const ITEM_CATS = ['tracks', 'cars'], KEY = 'mods2', SHELF_KEY = 'modshelf2', KEEP_MS = 5 * 60000, FRESH_MS = 60000;
+const ITEM_CATS = ['tracks', 'cars'], KEY = 'mods2', SHELF_KEY = 'modshelf2', ROADS_KEY = 'modroads', KEEP_MS = 5 * 60000, FRESH_MS = 60000;
 /** Every mod that was ever published as the catalogue's items, the pool's that the app doesn't install after them (src/poolmods.js:
  *  ACR Launcher's library...), and the tracks of the ones with a route. */
 async function buildMods(env) {
@@ -293,6 +293,20 @@ async function buildMods(env) {
   // ("Checked", as modOut says it on the site)
   own.forEach((it, i) => { it.mod.checked = it.mod.live && !(results[i].spoilt >= ENOUGH) && (it.kind === 'track' ? it.stages.length > 0 && it.stages.every((s) => known.has(low(s.stageId))) : !!it.mod.car); });
   return { items, tracks };
+}
+/** Every road of the mods that are up, thinned, for the page's cards: their senders' runs, and the stages somebody else opened once they were up. The
+ *  same for everybody, and it reads whole roads: kept (modsChanged lets go of it). Worked out anew for each visitor it was one of the heaviest
+ *  things the database did (85 ms, 800 times an hour, 31 Dec 2026), and more with every mod. */
+async function modRoads(env) {
+  const [driven, opened] = await env.DB.batch([
+    env.DB.prepare(`SELECT x.mod_id, x.stage, x.track, x.length, x.line FROM mod_runs x JOIN mods m ON m.id = x.mod_id AND m.sha256 = x.sha256
+      WHERE m.status = 'published' AND x.line IS NOT NULL`),
+    env.DB.prepare(`SELECT m.id AS mod_id, r.stage_id AS stage, r.track, r.length, r.points, r.contributed_by AS by FROM mods m, json_each(m.stages) s
+        JOIN routes r ON lower(r.stage_id) = lower(json_extract(s.value, '$.stageId'))
+      WHERE m.status = 'published' AND m.kind = 'track'
+        AND NOT EXISTS (SELECT 1 FROM mod_runs x WHERE x.mod_id = m.id AND x.sha256 = m.sha256 AND lower(x.stage) = lower(r.stage_id))`),
+  ]);
+  return [...driven.results, ...opened.results.map(({ points, by, ...x }) => ({ ...x, line: JSON.stringify(thinLine(parse(points, []))), ...(by === 'game-files' ? { by } : {}) }))];
 }
 /** The stages and cars the site has had all along (src/community.js: Neyte's, Oxmod's, ACR DAILY London...), as the /mods page
  *  shows them after the drivers' own: with the lengths and thinned lines of the ones whose route is in. In no language. */
@@ -316,7 +330,7 @@ export async function loadMods(env, now = Date.now()) {
   setMods(await cached(env, KEY, KEEP_MS, () => buildMods(env)), now);
 }
 export async function modsChanged(env, now = Date.now()) {
-  await dropCached(env, [KEY, SHELF_KEY]);
+  await dropCached(env, [KEY, SHELF_KEY, ROADS_KEY]);
   await loadMods(env, now);
 }
 let going = null;
@@ -561,21 +575,14 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
 
   if (path === '/api/mods' && !post) {
     const kind = url.searchParams.get('kind');
-    const [list, votes, roads, opened] = await env.DB.batch([
+    const [list, votes] = await env.DB.batch([
       env.DB.prepare(`SELECT ${COLS} FROM mods m LEFT JOIN players p ON p.steam_id = m.steam_id
         WHERE m.status = 'published' AND (?1 IS NULL OR m.kind = ?1) ORDER BY m.published DESC LIMIT 2000`).bind(KINDS.includes(kind) ? kind : null),
       env.DB.prepare('SELECT mod_id, stars, body FROM mod_votes WHERE steam_id = ?').bind(me ? me.steam_id : ''),
-      env.DB.prepare(`SELECT x.mod_id, x.stage, x.track, x.length, x.line FROM mod_runs x JOIN mods m ON m.id = x.mod_id AND m.sha256 = x.sha256
-        WHERE m.status = 'published' AND x.line IS NOT NULL`),
-      // (the stages somebody else opened, once it was up)
-      env.DB.prepare(`SELECT m.id AS mod_id, r.stage_id AS stage, r.track, r.length, r.points, r.contributed_by AS by FROM mods m, json_each(m.stages) s
-          JOIN routes r ON lower(r.stage_id) = lower(json_extract(s.value, '$.stageId'))
-        WHERE m.status = 'published' AND m.kind = 'track'
-          AND NOT EXISTS (SELECT 1 FROM mod_runs x WHERE x.mod_id = m.id AND x.sha256 = m.sha256 AND lower(x.stage) = lower(r.stage_id))`),
     ]);
+    const lines = await cached(env, ROADS_KEY, 600000, () => modRoads(env));
     const roadsOf = new Map();
-    for (const x of opened.results) x.line = JSON.stringify(thinLine(parse(x.points, [])));
-    for (const x of [...roads.results, ...opened.results]) (roadsOf.get(x.mod_id) || roadsOf.set(x.mod_id, []).get(x.mod_id)).push(x);
+    for (const x of lines) (roadsOf.get(x.mod_id) || roadsOf.set(x.mod_id, []).get(x.mod_id)).push(x);
     const mine = new Map(votes.results.map((v) => [v.mod_id, v])), rated = await ratings(env, me);
     return json({ mods: list.results.map((r) => modOut(r, origin, mine.get(r.id), roadsOf.get(r.id) || [])), signedIn: !!me, build: GAME_BUILD,
       // (their stars aren't kept with the rest of them: src/ratings.js)
@@ -583,7 +590,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
   }
 
   const sm = path.match(/^\/api\/mods\/(\d+)\/shot$/);
-  if (sm && !post) return shotResponse(env, +sm[1], { err, me });
+  if (sm && !post) return shotResponse(env, +sm[1], { err, me, url });
 
   const gm = path.match(/^\/api\/mods\/(\d+)\/go$/);
   if (gm && !post) {
@@ -809,13 +816,20 @@ async function eventsOn(env, rows, now) {
 }
 
 /** A mod's preview: published ones for everyone (kept by browsers: its address has its version), any for the admin and its sender. */
-async function shotResponse(env, id, { err, any = false, waiting = 0, me = null }) {
+async function shotResponse(env, id, { err, any = false, waiting = 0, me = null, url = null }) {
+  // (published ones out of Cloudflare's own cache: 7,900 an hour came out of the database, up to 1 MB each, 31 Dec 2026. By its whole address, so
+  // a new picture has a new one; for an hour, so one that was taken off goes from there too)
+  const v = url && !any && url.searchParams.get('v'), cache = v && typeof caches !== 'undefined' ? caches.default : null, key = cache && `${url.origin}/api/mods/${id}/shot?v=${encodeURIComponent(v)}`;
+  const head = (type, keep) => ({ 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': keep, 'Access-Control-Allow-Origin': '*' }), LONG = 'public, max-age=31536000, immutable';
+  const hit = cache && await cache.match(key).catch(() => null);
+  if (hit) return new Response(hit.body, { headers: head(hit.headers.get('Content-Type'), LONG) });
   const r = await env.DB.prepare(`SELECT s.type, s.data, m.status, m.steam_id FROM mod_shots s JOIN mods m ON m.id = s.mod_id
     WHERE s.mod_id = ? AND s.waiting = ?`).bind(id, waiting).first();
   const up = !!r && r.status === 'published';
   if (!r || !(up || any || (me && me.steam_id === r.steam_id))) return err('no such mod', 404);
-  return new Response(bytesOf(r.data), { headers: { 'Content-Type': r.type, 'X-Content-Type-Options': 'nosniff',
-    'Cache-Control': any || !up ? 'no-store' : 'public, max-age=31536000, immutable', 'Access-Control-Allow-Origin': '*' } });
+  const bytes = bytesOf(r.data);
+  if (cache && up) await cache.put(key, new Response(bytes, { headers: head(r.type, 'public, max-age=3600') })).catch(() => {});
+  return new Response(bytes, { headers: head(r.type, any || !up ? 'no-store' : LONG) });
 }
 
 async function adminMods(req, env, path, url, now, { json, err }) {
