@@ -305,6 +305,16 @@ class TwoVersions(unittest.TestCase):
         self.assertEqual([n for n in os.listdir(cm.mods_dir(self.game)) if n.startswith('Puma')], [])
         self.assertEqual((self.status('puma'), self.status('puma-nocam')), ('install', 'install'))
 
+    def test_in_and_out_within_one_tick_of_the_clock(self):
+        """The folder's time the same before and after (GitHub's build, 31 Dec 2026): its button read INSTALLED after REMOVE."""
+        mods, puma = cm.mods_dir(self.game), self.items['puma']
+        cm.install(self.game, cm.manifest(puma), puma['zip'])
+        self.assertEqual((self.status('puma'), self.status('puma-nocam')), ('installed', 'install'))   # (the other one's looks at the files)
+        t = os.stat(mods).st_mtime_ns
+        cm.remove(self.game, puma)
+        os.utime(mods, ns=(t, t))
+        self.assertEqual(self.status('puma'), 'install')
+
     def test_install_all_takes_one_of_the_two(self):
         from types import SimpleNamespace as NS
         from acr_daily.downloads import Downloads

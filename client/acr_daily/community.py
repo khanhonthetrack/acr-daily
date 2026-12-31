@@ -43,6 +43,7 @@ show at a time (Sando's and Stage Exporter's notes say so); pack_groups() names 
 the game, and the page warns when there are more than one. Nothing here moves another tool's files.
 """
 import contextlib
+import functools
 import glob
 import hashlib
 import json
@@ -176,6 +177,21 @@ def _sizes(game, fresh=True):
     return out
 
 
+def changes_mods(fn):
+    """A function(game, ...) that puts files into ~mods or takes them out: what was looked at before it is forgotten. By the folder's time alone a
+    file that came and went within one tick of the clock was still there for SIZES_S (the build of 31 Dec 2026)."""
+    @functools.wraps(fn)
+    def done(game, *a, **k):
+        try:
+            return fn(game, *a, **k)
+        finally:
+            _kept.pop(game, None)
+            if game:
+                _kept.pop(mods_dir(game), None)
+    return done
+
+
+@changes_mods
 def _save_installed(game, d):
     path = os.path.join(mods_dir(game), INSTALLED)
     if not d:
@@ -1410,6 +1426,7 @@ def kit_calendars(game, pkg, reg, cal, work):
     return True
 
 
+@changes_mods
 def install(game, man, zip_path, force=False, say=None, progress=None, cancel=None, ids=None):
     """The item's files from its zip into ~mods (each checked), and listed as ours. Every file is taken out and
     checked first (as .part files beside them); only then do an older version of it and the packages in the way go and
@@ -1594,6 +1611,7 @@ def _install(game, man, zip_path, clash, say, tell):
     return written
 
 
+@changes_mods
 def remove(game, item):
     """REMOVE on an item: its files, and those of the older items it takes the place of (no longer listed themselves)."""
     man = item.get('package') if isinstance(item.get('package'), dict) else None
@@ -1649,6 +1667,7 @@ def build_stage(game, man, zip_path, say=None, tell=None):
         shutil.rmtree(work, ignore_errors=True)
 
 
+@changes_mods
 def uninstall(game, item_id):
     """The item's files out of ~mods (only what we put there). Raises CommunityError('running')."""
     if game_running():
