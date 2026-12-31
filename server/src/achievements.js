@@ -15,7 +15,7 @@ import { N_, registerData, t } from './i18n.js';
 const RAIN = ['LightRain', 'HeavyRain', 'Storm'], SNOW = ['LightSnow', 'HeavySnow', 'Blizzard'], FOG = ['LightFog', 'HeavyFog'];
 export const JUMP_M = { big: 15, flying: 25 };      // metres in the air in one jump (take-off speed x airtime)
 
-/** Every achievement: id, name, what it takes, tier, its icon (GLYPHS) and a figure on the tile; got(stats) -> bool. */
+/** Every achievement: id, name, what it takes, tier, its icon (ACH_GLYPHS) and a figure on the tile; got(stats) -> bool. */
 export const ACHIEVEMENTS = [
   { id: 'first-finish', name: N_('First finish'), desc: N_('Finish a daily.'), tier: 'bronze', glyph: 'flag', got: (s) => s.finishes >= 1 },
   { id: 'podium', name: N_('Podium'), desc: N_('Finish a daily in the top three.'), tier: 'silver', glyph: 'podium', got: (s) => s.podiums >= 1 },
@@ -75,13 +75,13 @@ registerData(/^\/api\/drivers\/[^/]+$/, (j) => {
 // ------------------------------------------------------------------ the icons
 
 // tiers: the tile's gradient (top, bottom) and its rim
-const TIERS = {
+const ACH_TIERS = {
   bronze: ['#D9955A', '#7A4A22', '#F0B98A'], silver: ['#D5DBE3', '#6B727D', '#F2F5F8'],
   gold: ['#FFD86B', '#A26F00', '#FFE9A6'], platinum: ['#A9E4FA', '#2F6380', '#D9F4FF'],
 };
-const LOCKED = ['#3A3A42', '#202024', '#4A4A52'];
+const ACH_LOCKED = ['#3A3A42', '#202024', '#4A4A52'];
 // each glyph on a 24 x 24 grid: [path, 'fill' | 'stroke', fill-rule evenodd?]
-const GLYPHS = {
+const ACH_GLYPHS = {
   flag: [['M5 3h1.7v18H5z', 'fill'], ['M6.7 4h12v8h-12zM9.7 4h3v2h-3zM15.7 4h3v2h-3zM6.7 6h3v2h-3zM12.7 6h3v2h-3zM9.7 8h3v2h-3zM15.7 8h3v2h-3zM6.7 10h3v2h-3zM12.7 10h3v2h-3z', 'fill', true]],
   podium: [['M2 13h6v8H2zM9 8h6v13H9zM16 15h6v6h-6z', 'fill'], ['M11.3 10.5l1.4-1v4.3', 'dark']],
   trophy: [['M7 3h10v1.5h3.5V8a4 4 0 0 1-4 4h-.6A5 5 0 0 1 13 14.8V18h3v3H8v-3h3v-3.2A5 5 0 0 1 8.1 12h-.6a4 4 0 0 1-4-4V4.5H7zM5.4 6.3V8a2 2 0 0 0 1.9 2A9 9 0 0 1 7 7.6V6.3zM17 6.3v1.3a9 9 0 0 1-.3 2.4A2 2 0 0 0 18.6 8V6.3z', 'fill', true]],
@@ -111,14 +111,14 @@ const GLYPHS = {
   wheel: [['M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm0 2.6a6.9 6.9 0 0 0-6.7 5.3h13.4A6.9 6.9 0 0 0 12 5.1zM5.2 12.8a6.9 6.9 0 0 0 5.4 6V14.6L8.6 12.8zm13.6 0l-2 1.8v4.2a6.9 6.9 0 0 0 2-6z', 'fill', true]],
 };
 
-const LOCK = 'M44 47.5h10v8H44zM46 47.5v-2.5a3 3 0 0 1 6 0v2.5h-1.6V45a1.4 1.4 0 0 0-2.8 0v2.5z';
+const ACH_LOCK = 'M44 47.5h10v8H44zM46 47.5v-2.5a3 3 0 0 1 6 0v2.5h-1.6V45a1.4 1.4 0 0 0-2.8 0v2.5z';
 
 /** An achievement's tile as SVG (64 x 64): its tier's gradient (grey with a lock while locked), the glyph in white with
  *  a shadow, its figure. Only our own markup: safe as HTML. */
 export function achievementIcon(a, unlocked = true, size = 64) {
-  const [top, bottom, rim] = unlocked ? TIERS[a.tier] : LOCKED;
+  const [top, bottom, rim] = unlocked ? ACH_TIERS[a.tier] : ACH_LOCKED;
   const gid = `ach-${a.id}-${unlocked ? 1 : 0}`, ink = unlocked ? '#FFFFFF' : '#77777F';
-  const parts = (GLYPHS[a.glyph] || GLYPHS.star).map(([d, how, odd]) => {
+  const parts = (ACH_GLYPHS[a.glyph] || ACH_GLYPHS.star).map(([d, how, odd]) => {
     const rule = odd ? ' fill-rule="evenodd"' : '';
     if (how === 'stroke' || how === 'dash') {
       return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"${how === 'dash' ? ' stroke-dasharray="1.5 2.2"' : ''}/>`;
@@ -137,14 +137,16 @@ export function achievementIcon(a, unlocked = true, size = 64) {
     `<g transform="translate(14 ${a.label ? 9 : 14}) scale(1.5)"><g transform="translate(0 .7)">${shadow}</g>${parts}</g>` +
     (a.label ? `<text x="32" y="58" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="12" fill="${ink}" ` +
       `stroke="${unlocked ? bottom : '#202024'}" stroke-width="2.5" paint-order="stroke">${a.label}</text>` : '') +
-    (unlocked ? '' : `<path d="${LOCK}" fill="#9A9AA2"/>`) + '</svg>';
+    (unlocked ? '' : `<path d="${ACH_LOCK}" fill="#9A9AA2"/>`) + '</svg>';
 }
 
 /** For a page's script: ACH (every achievement, no icons) and achievementIcon itself, with what it draws from, so the
  *  browser draws the same tiles (a few kB instead of every icon twice). */
+// (names of their own: packed for the server, a name two files have is numbered in one of them, and a function put into a page as its text
+// then asks for TIERS2, which the page hasn't got: every driver's page stood empty below the rating on 30 Dec 2026. test/bundle.test.mjs looks)
 export const ACH_PAGE_JS = () => `var ACH=${JSON.stringify(ACHIEVEMENTS.map((a) => ({ id: a.id, name: achName(a), desc: achDesc(a), tier: a.tier, glyph: a.glyph, label: a.label })))
   .replace(/</g, '\\u003c')};
-var TIERS=${JSON.stringify(TIERS)},LOCKED=${JSON.stringify(LOCKED)},GLYPHS=${JSON.stringify(GLYPHS)},LOCK=${JSON.stringify(LOCK)};
+var ACH_TIERS=${JSON.stringify(ACH_TIERS)},ACH_LOCKED=${JSON.stringify(ACH_LOCKED)},ACH_GLYPHS=${JSON.stringify(ACH_GLYPHS)},ACH_LOCK=${JSON.stringify(ACH_LOCK)};
 ${achievementIcon.toString()}
 `;
 
