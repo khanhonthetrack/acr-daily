@@ -39,15 +39,20 @@ from .i18n import _
 # .github/workflows/remixer.yml, with GitHub's own SHA-256 of it. (Twenty older ones were listed here until 29 Dec 2026; every app
 # the server still takes runs has this one.) A newer one is learnt from the server (learn).
 VERSIONS = {
-    '0.4.5-acrd.19': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.19/'
+    '0.4.5-acrd.21': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.21/'
                               'stagegen-backend.exe',
-                      'size': 58314881, 'sha256': '8eef809644866e370b454ce6af2e51e3e78f4339b72d0b0a5071ea3f00438b7f',
+                      'size': 59563212, 'sha256': '5ef939570ef46c6324a1e6fc333af5b48e4670f1efd7e8a9c69ca2c751bde081',
                       'bare': True},
 }
 # What makes the stages puts them into the game too, and takes them out (install / uninstall / tables: the stage's files copied, the
 # game's stage tables merged with every set's). Older ones broke those tables: the game hung or crashed as it started (issue #140).
-INSTALLER = '0.4.5-acrd.19'
-TABLES_AS = frozenset({'0.4.5-acrd.16', '0.4.5-acrd.17', '0.4.5-acrd.18'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
+INSTALLER = '0.4.5-acrd.21'
+TABLES_AS = frozenset({'0.4.5-acrd.16', '0.4.5-acrd.17', '0.4.5-acrd.18', '0.4.5-acrd.19'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
+
+# The build a stage is asked for with (the server's LC.build) -> the one that makes it now: the same roads, so a stage made with acrd.19 is kept
+# and stays 'made with 0.4.5-acrd.19' (75 of them are 90 GB). acrd.19 stops at a mod's stage list it can't read ("only 60 of 70 rows
+# found", 31 Dec 2026), as it makes a stage and as it puts it in.
+MADE_BY = {'0.4.5-acrd.19': '0.4.5-acrd.21'}
 
 # ---------------------------------------------------------------------- versions the server lists (no app update)
 # The server lists ACR DAILY's remixer builds (server src/remixers.js, GET /api/remixers) with their size and SHA-256:
@@ -115,7 +120,7 @@ def load_learned():
 def known():
     """The versions this app can fetch now, for X-ACR-Remixers: 'v1,v2,...'. (acrd.11 is only a word, no download: a server from
     before 29 Dec 2026 shows JAnVi's stages, Touquet and Ouninpohja to an app that names it.)"""
-    return ','.join(sorted({'0.4.5-acrd.11', *VERSIONS}))
+    return ','.join(sorted({'0.4.5-acrd.11', *MADE_BY, *VERSIONS}))
 
 
 CREDIT ='ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
@@ -237,6 +242,7 @@ def backend(version=None):
     own = os.environ.get('ACR_DAILY_REMIXER')
     if own:
         return shlex.split(own, posix=False)
+    version = MADE_BY.get(version, version)
     if version:
         exe = os.path.join(work_dir(), 'bin', version, 'stagegen-backend.exe')
         if os.path.isfile(exe):
@@ -256,6 +262,7 @@ def _taken(path, e=None):
 def fetch(version, progress=None):
     """The remixer `version` (VERSIONS) downloaded, checked and its backend taken out into the app's folder. -> its
     command line. Raises RemixError('backend')."""
+    version = MADE_BY.get(version, version)
     have = backend(version)
     if have:
         return have

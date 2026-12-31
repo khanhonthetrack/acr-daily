@@ -176,12 +176,14 @@ class InstallAll(unittest.TestCase):
         self.assertTrue(drive)
 
     def test_one_download_builds_and_puts_in(self):
-        # (the version the server's licences are made with, LC.build: acrd.19 since 16 Dec 2026, its own maker)
-        self.assertEqual(remix.INSTALLER, '0.4.5-acrd.19')
+        # (acrd.21 makes what the server asks for as acrd.19, LC.build, and puts it in: MADE_BY)
+        self.assertEqual(remix.INSTALLER, '0.4.5-acrd.21')
         os.makedirs(remix.work_dir(), exist_ok=True)
         open(os.path.join(remix.mods(self.game), remix.REMIXER_TABLES + '.utoc'), 'w').close()
         remix._put({'installed': [], 'at': {}, remix.TABLES_BY: '0.4.5-acrd.16', remix.TABLES_FROM: remix.FROM_LIST})
         self.assertFalse(remix.tables_due(self.game), "acrd.16's tables are acrd.19's")
+        remix._put({'installed': [], 'at': {}, remix.TABLES_BY: '0.4.5-acrd.19', remix.TABLES_FROM: remix.FROM_LIST})
+        self.assertFalse(remix.tables_due(self.game), "acrd.19's are not made again for acrd.21's number")
 
     def test_a_full_drive_says_so_and_leaves_no_half_stage(self):
         for n in ('SGNA1', 'SGNA2'):

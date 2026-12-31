@@ -25,6 +25,8 @@ in [remixer/ACRDAILY.md](../remixer/ACRDAILY.md).
   `/api/remixers`, downloading each from this repository's releases and checking its size and SHA-256. A new remixer
   reaches players without an app update.
 - The server decides which version builds the licence tests (`LC.build` in `server/src/licences.js`).
+  A newer build that makes the same roads can take its place in the app alone (`remix.MADE_BY`: from app 0.3.1 on, acrd.21
+  makes the stages asked for as acrd.19), so the stages players already have are kept.
 - BUILD ALL makes up to three stages at once, as many as the PC's threads and free memory allow (`remix.at_once`).
 - Licence stages stay installed, all 75 if a player builds them (`remix.LC_KEEP`, about 90 GB). Their big files are only in
   the game's `~mods`; the app keeps each one's layout and offset (`remix._once`). ✕ in the launcher's DOWNLOADS takes a

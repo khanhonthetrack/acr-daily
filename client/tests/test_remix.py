@@ -76,6 +76,23 @@ class Remix(Base):
         with self.assertRaises(remix.RemixError):
             remix.fetch('0.4.5-acrd.11')
 
+    def test_a_stage_asked_for_as_acrd_19_is_made_with_acrd_21_and_one_already_made_is_kept(self):
+        """acrd.19 stopped at a mod's stage list it couldn't read, for every stage of a licence ("only 60 of 70 rows found", 31 Dec 2026).
+        The roads are the same: 75 stages already made with it, 90 GB, are not made again."""
+        self.assertIn('0.4.5-acrd.19', remix.known().split(','), 'or the server shows this app no licence')
+        exe = os.path.join(remix.work_dir(), 'bin', '0.4.5-acrd.21', 'stagegen-backend.exe')
+        os.makedirs(os.path.dirname(exe), exist_ok=True)
+        with open(exe, 'wb') as f:
+            f.write(b'MZ')
+        self.assertEqual(remix.fetch('0.4.5-acrd.19'), [exe])
+        self.assertEqual(remix.fetch(remix.INSTALLER), [exe], 'one program, fetched once')
+        d = os.path.join(remix.work_dir(), 'SGNR1HafrenSouth')
+        os.makedirs(d)
+        for n, x in (('layout.json', {}), ('offset.json', {'version': '0.4.5-acrd.19'})):
+            with open(os.path.join(d, n), 'w', encoding='utf-8') as f:
+                json.dump(x, f)
+        self.assertEqual(remix.built('SGNR1HafrenSouth', '0.4.5-acrd.19'), d)
+
 
 class Antivirus(Base):
     """An antivirus takes the builder away (Bitdefender, issue #231): said, with its place, not a general failure."""
@@ -152,7 +169,7 @@ class EventsGone(Base):
             remix.mark_installed(n, when=1000.0)
         # (one made and never put in; a program only those used; somebody's own remixed stage, not the app's)
         self._build('SG7L4000Munster', [[0, 0, 0]] * 12, [0, 0, 0])
-        for v in ('0.4.3', '0.4.5-acrd.17', '0.4.5-acrd.19'):
+        for v in ('0.4.3', '0.4.5-acrd.17', '0.4.5-acrd.21'):
             os.makedirs(os.path.join(remix.work_dir(), 'bin', v))
         self.program = os.path.join(remix.work_dir(), 'bin', remix.INSTALLER, 'stagegen-backend.exe')
         open(self.program, 'w').close()
@@ -167,7 +184,7 @@ class EventsGone(Base):
         mods, made, programs = self.left()
         self.assertEqual({x.split('_')[0] for x in mods}, {'pakchunk99-SGN3FBC50FHafrenSouth', 'pakchunk99-SG55L5000Elatia'})
         self.assertEqual([x for x in made if x.startswith('SG')], ['SGN3FBC50FHafrenSouth'])
-        self.assertEqual(programs, ['0.4.5-acrd.19'])
+        self.assertEqual(programs, ['0.4.5-acrd.21'])
         self.assertIsNone(remix.installed_at('SG418302L6000Elatia'))
         self.assertEqual(remix.installed_at('SGN3FBC50FHafrenSouth'), 1000.0)
         self.assertEqual(remix.drop_events(self.game), [], 'once')
