@@ -59,8 +59,8 @@ const CSS = `<style>
 // (the words of a special event's card and page, in the reader's language)
 N_('SPECIAL EVENT'); N_('Register ›'); N_('Registration open'); N_('{0} registered'); N_('Under way'); N_('Results ›');
 N_('Watch it live ›'); N_('Free entry'); N_('{0} credits for every driver who finishes'); N_('{0} stages of {1}');
-N_('a secret car, drawn at the start'); N_('The {0} badge for every driver who finishes');
-N_('The stages, the weather and the time of day are drawn at the start: nobody can prepare them.');
+N_('car drawn at the start'); N_('The {0} badge for every driver who finishes');
+N_('The stages, the weather and the time of day are drawn at the start.');
 N_('3 days, 6 stages, SS6 the power stage'); N_('Hardcore · no ABS · no TC'); N_('Six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.');
 
 /** A special event's card (the RANKED page's top, the home page's strip), drawn by the page's script from
@@ -68,7 +68,7 @@ N_('3 days, 6 stages, SS6 the power stage'); N_('Hardcore · no ABS · no TC'); 
 const specialJs = () => `
   var SW={sp:${tq('SPECIAL EVENT')},reg:${tq('Register ›')},open:${tq('Registration open')},n:${tq('{0} registered')},run:${tq('Under way')},
     res:${tq('Results ›')},free:${tq('Free entry')},prize:${tq('{0} credits for every driver who finishes')},st:${tq('{0} stages of {1}')},
-    secret:${tq('a secret car, drawn at the start')},award:${tq('The {0} badge for every driver who finishes')}};
+    secret:${tq('car drawn at the start')},award:${tq('The {0} badge for every driver who finishes')}};
   function spWhen(ms){var d=new Date(ms);return d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})+' · '+
     d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
   function spCard(s){var a=el('a','sphero');a.href='/ranked/'+s.key;var i=el('img');i.src='/series/'+s.key+'-banner.webp';i.alt=s.name;add(a,i);
@@ -152,7 +152,7 @@ export function rankedPage(env) {
 // (/broadcast/ranked/<key>) and its results.
 
 N_('When'); N_('Rally'); N_('Stages'); N_('Car'); N_('Entry'); N_('Prize'); N_('Format'); N_('Register'); N_('Withdraw');
-N_('You are registered.'); N_('Sign in with Steam to register'); N_('Registered drivers'); N_('Nobody yet: be the first.');
+N_('You are registered.'); N_('Sign in with Steam to register'); N_('Registered drivers'); N_('No drivers registered yet.');
 N_('Starts in {0}'); N_('One car at a time, as a real rally: 20 s to start on your turn, the start list by rating.');
 N_('On the day: start the game with the ACR DAILY app; at the start DRIVE takes you to SS1.');
 N_('Standings'); N_('Start list'); N_('SS{0} queue'); N_('Full results ›'); N_('For streamers: the live overlay ›');
@@ -185,7 +185,7 @@ export function specialPage(env, key) {
   <img class="ban" src="/series/${esc(s.key)}-banner.webp" alt="${esc(s.name)}">
   <div class="facts" id="facts"></div>
   <div class="reg" id="reg"><span class="note">${esc(t('Loading…'))}</span></div>
-  <p class="note">${esc(t('The stages, the weather and the time of day are drawn at the start: nobody can prepare them.'))}
+  <p class="note">${esc(t('The stages, the weather and the time of day are drawn at the start.'))}
     ${esc(t('One car at a time, as a real rally: 20 s to start on your turn, the start list by rating.'))}
     ${esc(t('On the day: start the game with the ACR DAILY app; at the start DRIVE takes you to SS1.'))}</p>
   <div id="rally"></div>
@@ -198,9 +198,9 @@ export function specialPage(env, key) {
     mystery: !!s.mystery, award: s.award ? { badge: (itemOf(s.award) || {}).badge || '', name: t((itemOf(s.award) || {}).name || '') } : null }).replace(/</g, '\\u003c')};
   var W={when:${tq('When')},rally:${tq('Rally')},stages:${tq('Stages')},car:${tq('Car')},entry:${tq('Entry')},prize:${tq('Prize')},
     free:${tq('Free entry')},each:${tq('{0} credits for every driver who finishes')},drawn:${tq('drawn at the start')},
-    secret:${tq('a secret car, drawn at the start')},award:${tq('The {0} badge for every driver who finishes')},
+    secret:${tq('car drawn at the start')},award:${tq('The {0} badge for every driver who finishes')},
     reg:${tq('Register')},wd:${tq('Withdraw')},youre:${tq('You are registered.')},signin:${tq('Sign in with Steam to register')},
-    none:${tq('Nobody yet: be the first.')},starts:${tq('Starts in {0}')},uk:${tq('{0} UK time')},rating:${tq('Rating')},rank:${tq('World rank')},
+    none:${tq('No drivers registered yet.')},starts:${tq('Starts in {0}')},uk:${tq('{0} UK time')},rating:${tq('Rating')},rank:${tq('World rank')},
     driver:${tq('DRIVER')},stand:${tq('Standings')},sl:${tq('Start list')},q:${tq('SS{0} queue')},res:${tq('Full results ›')},
     bc:${tq('For streamers: the live overlay ›')},run:${tq('Under way')},open:${tq('Registration open')},n:${tq('{0} registered')},
     st:{driving:${tq('Driving')},done:${tq('Done')},turn:${tq('On turn')},waiting:${tq('Waiting')},'break':${tq('Break')},dnf:'DNF',dns:'DNS',retired:${tq('Out')}}};

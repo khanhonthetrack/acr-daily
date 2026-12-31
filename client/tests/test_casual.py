@@ -109,7 +109,7 @@ class Lobby(unittest.TestCase):
         cs._take_lobby(lobby('2', 'finished', n=2))
         a.watch.stop.assert_called_once()
         self.assertEqual(ig.cmd, {'n': 4, 'do': 'menu'}, 'the game back to its main menu')
-        self.assertIn('host left', cs.msg)
+        self.assertIn('host has left', cs.msg)
         self.assertEqual(ig.mem('copilot')['mode'], 'casual')
         # the host's own leave is not "the host left"
         a.watch.stop.reset_mock()

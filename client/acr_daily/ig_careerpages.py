@@ -363,7 +363,7 @@ def about(ig, d):
         (_('the off weeks'), _('Between the rallies there are side events in historic cars. Each event\'s car is picked at random, and each tier gets its own. Use yours, or borrow it for up to %s per event in Rookie. They pay money, no points.')
          % eur(rents[0] if rents else 1400)),
         (_('new cars, packs and used cars'), _('The dealer sells a limited number of new cars each season. A pack can contain a car, discounts, cash or a better sponsor contract. At the auction house you buy used cars and sell your own.')),
-        (_('licences pay'), _('Every licence medal pays once, including those you already have: bronze %s, silver %s, gold %s. Higher licences pay more.')
+        (_('licence bonuses'), _('Every licence medal pays once, including those you already have: bronze %s, silver %s, gold %s. Higher licences pay more.')
          % tuple(eur(medals.get(k)) for k in ('bronze', 'silver', 'gold'))),
         (_('interviews'), _('After a rally you can answer three questions. The answers are public and change your sponsor money at the next rally.')),
     ]
@@ -457,7 +457,7 @@ def preseason(ig, d, cr):
         return ' · '.join('P%d %s' % (p, eur(at(t, p))) for p in (1, 2, 3)) + ' … P%d %s' % (n, eur(at(t, n)))
     # (the finish, then each bonus by place spelled out, and an example: the user, 21 Dec 2026, "could be explained more
     # clearly. how much is finish. and then how much is bonus")
-    pays = _panel(_head(_('what it pays'), fg=ACC_TEXT),
+    pays = _panel(_head(_('payouts'), fg=ACC_TEXT),
                   row(txt(_('Finish the rally'), 17, 'semi', SOFT, fill=1), txt(eur(pay.get('finish')), 22, 'bold', WHITE), va='c'),
                   txt(_('Bonus for your overall place'), 17, 'semi', SOFT, pad=[0, 14, 0, 2]),
                   txt(ladder(top), 18, 'bold', WHITE),
@@ -850,7 +850,7 @@ def _side_cards(ig, d, cr, now):
                                         14, 'bold', SOFT, sp=80, sh=True), pad=[14, 12, 14, 12], al='f', va='f')), w=cw, h=ph, clip=True)
         res, fg = _side_res(x)
         tw = (x.get('twist') or {}).get('key')
-        lines = [txt(_('TWIST: %s') % TWIST_LABEL.get(tw, ''), 14, 'bold', SLOW, pad=[0, 0, 0, 2]) if tw else None,
+        lines = [txt(_('SPECIAL RULE: %s') % TWIST_LABEL.get(tw, ''), 14, 'bold', SLOW, pad=[0, 0, 0, 2]) if tw else None,
                  txt(TWIST_ABOUT.get(tw, ''), 14, 'medium', SOFT, wrap=True, pad=[0, 0, 0, 6]) if tw else None,
                  txt(x.get('about') or '', 14, 'medium', FG2, wrap=True),
                  txt(x.get('pay') or '', 14, 'bold', GOOD, wrap=True, pad=[0, 6, 0, 0])]
@@ -1315,7 +1315,7 @@ def auctions(ig, d, cr, m):
     left = _filter_col('af', groups, af, counts)
     results = [_sort_bar('aus', AU_SORTS, sort, _n(len(shown), _('%d car'), _('%d cars')))]
     results += [_lot_row(d, x, now, RES_W, watched) for x in shown] or \
-        [_panel(empty(_('No cars match. Take a filter off.') if any(af.values()) else _('No cars here now. New ones come every week.')), w=RES_W)]
+        [_panel(empty(_('No cars match these filters.') if any(af.values()) else _('No cars here now. New ones come every week.')), w=RES_W)]
     return col(head, bar, row(col(left, sp(h=14), _recent(d, FILTER_W, 5, more=True)), sp(GAP), size(col(*results), w=RES_W), va='t'))
 
 
@@ -1345,7 +1345,7 @@ def _sold_page(d):
                  txt(_chassis(r), 14, 'bold', MUTED, sp=40), sp(20), size(txt(_('est. %s - %s') % (eur(r.get('lo')), eur(r.get('hi'))), 14, 'bold', MUTED, j=2), w=230),
                  size(txt(eur(r.get('price')), 18, 'bold', GOOD if (r.get('price') or 0) >= (r.get('hi') or 0) else WHITE, j=2), w=130),
                  va='c', pad=[0, 0 if i == 0 else 10, 0, 0]) for i, r in enumerate(recent)]
-    left = _panel(_head(_('the last sales')), *(lines or [empty(_('No sales yet.'))]), w=LEFT_W)
+    left = _panel(_head(_('recent sales')), *(lines or [empty(_('No sales yet.'))]), w=LEFT_W)
     by = sorted((au.get('soldBy') or {}).items(), key=lambda kv: -((kv[1] or {}).get('last') or 0))
     rows = [row(txt(_model(d, car), 15, 'bold', SOFT, fill=1), txt(_('%d sold') % (s.get('n') or 0), 13, 'bold', MUTED), sp(12),
                 size(txt(eur(s.get('avg')), 16, 'bold', WHITE, j=2), w=110), va='c', pad=[0, 0 if i == 0 else 4, 0, 0]) for i, (car, s) in enumerate(by)]
@@ -1430,8 +1430,8 @@ def lot_page(ig, d, cr, m, x, now, watched):
     story = [_spec(_('seller'), _origin(x), i=0),
              _spec(_('built'), _chassis(x) or '-'),
              _spec(_('its rallies'), _story(x) if (x.get('rounds') or st.get('wins') or st.get('podiums')) else _('Never raced')),
-             _spec(_('races in'), champs or _('No championship of yours: for a collection'), WHITE if champs else MUTED)]
-    about = _panel(_head(_('its story')), *story, w=LEFT_W, pad=[0, 14, 0, 0])
+             _spec(_('races in'), champs or _('Not eligible for your championship: collection only'), WHITE if champs else MUTED)]
+    about = _panel(_head(_('history')), *story, w=LEFT_W, pad=[0, 14, 0, 0])
     bids = detail.get('bids')
     if bids is None:
         hist = [empty(_('Loading the bids…'))]
@@ -1460,7 +1460,8 @@ def lot_page(ig, d, cr, m, x, now, watched):
                  txt(_when(x.get('closes'), '%a %d %b %H:%M'), 14, 'bold', MUTED, sp=40),
                  row(_lot_act(x, 16), pad=[0, 18, 0, 0]),
                  txt(_('Free to bid: %s.') % eur(max(0, free)), 15, 'semi', SOFT if free > 0 else BAD, pad=[0, 12, 0, 0]) if not x.get('mine') else None,
-                 row(_watch(car, car in watched, 15), sp(12), txt(_('Hear when it gets bids and ends soon, and when another is listed.'), 13, 'medium', MUTED, wrap=True, fill=1),
+                 row(_watch(car, car in watched, 15), sp(12), txt(_('Get a message about new bids, the end of the '
+                                                                    'auction and new listings.'), 13, 'medium', MUTED, wrap=True, fill=1),
                      va='c', pad=[0, 16, 0, 0]),
                  txt(_('A bid in the last %d minutes extends the auction.') % ((rules.get('snipeMs') or 300000) // 60000), 13, 'medium', MUTED, wrap=True,
                      pad=[0, 12, 0, 0]),
@@ -1478,7 +1479,7 @@ def lot_page(ig, d, cr, m, x, now, watched):
     elif sold is None and not by.get('n'):
         lines.append(empty(_('Loading…')))
     if not lines:
-        lines.append(empty(_('None sold lately.')))
+        lines.append(empty(_('No recent sales.')))
     past = _panel(_head(_('recently sold: %s') % name), *lines, w=RIGHT_W, pad=[0, 14, 0, 0])
     return col(back, row(col(top, cond, about, history), sp(GAP), col(buy, past), va='t'))
 
@@ -1613,7 +1614,7 @@ def calendar(ig, d, cr):
     rows_ = [row(size(txt(lab, 13, 'bold', GOOD if lab in (_('OPEN'), _('LIVE')) else MUTED, sp=100), w=110),
                  size(txt(name, 17, 'bold', WHITE, wrap=True), w=358), sp(12), size(txt(when, 15, 'semi', SOFT), w=280), sp(10),
                  size(txt(tail, 13, 'bold', MUTED, wrap=True, j=2), w=LEFT_W - 44 - 110 - 370 - 290), va='c', pad=[0, 0 if i == 0 else 10, 0, 0]) for i, (_at, lab, name, when, tail) in enumerate(items)]
-    upcoming = _panel(_head(_('coming up  ·  your times')), *(rows_ or [empty(_('Nothing more this season.'))]), w=LEFT_W, pad=[0, 14, 0, 0])
+    upcoming = _panel(_head(_('coming up  ·  your times')), *(rows_ or [empty(_('No further events this season.'))]), w=LEFT_W, pad=[0, 14, 0, 0])
     links = d.get('calendarLinks') or {}
     sync = _panel(kicker(_('add to your calendar'), fg=WHITE),
                   txt(_('Your rallies, side events and the Finale. It updates when you change tier.'), 16, 'semi', SOFT, wrap=True, pad=[0, 8, 0, 12]),
@@ -1639,7 +1640,8 @@ def press(ig, d, cr, m):
                      or [txt(_('No answers yet.'), 14, 'semi', MUTED)]), w=RIGHT_W)
     if not pr:
         return row(_panel(txt(_('NO INTERVIEW NOW'), 40, 'bold', WHITE),
-                          txt(_('There is an interview after each rally and before each season. Your answers are public. If you call out a rival, they are told.'),
+                          txt(_('There is an interview after each rally and before each season. Your answers are '
+                                'public. If you challenge a rival, the rival is notified.'),
                               17, 'medium', FG2, wrap=True, pad=[0, 8, 0, 0]), w=LEFT_W), sp(GAP), likes, va='t')
     qs = pr.get('questions') or []
     store = m.setdefault('answers', {}).setdefault(str(pr['id']), [None] * len(qs))
@@ -1659,7 +1661,7 @@ def press(ig, d, cr, m):
         on = store[k] == i
         chips = []
         if a.get('rival'):
-            chips.append(size(row(chip(_('CALLS OUT A RIVAL'), bg=BAD)), pad=[0, 0, 0, 4]))
+            chips.append(size(row(chip(_('CHALLENGES A RIVAL'), bg=BAD)), pad=[0, 0, 0, 4]))
         e = a.get('effect') or {}
         pct = e.get('pct') or 0
         if e.get('on') == 'sure':
@@ -1820,7 +1822,7 @@ def dealer(ig, d, cr, m):
     grid = [row(*[size(x, pad=[0 if j == 0 else GAP, 0, 0, 0]) for j, x in enumerate(cards[i:i + n])], va='t', pad=[0, 0 if i == 0 else GAP, 0, 0])
             for i in range(0, len(cards), n)]
     results = [_sort_bar('ds', DL_SORTS, sort, _n(len(shown), _('%d car'), _('%d cars'))), _compare(d, cmp, RES_W, free)]
-    results += grid or [_panel(empty(_('No cars match. Take a filter off.') if any(df.values()) else _('No new cars at the dealer now.')), w=RES_W)]
+    results += grid or [_panel(empty(_('No cars match these filters.') if any(df.values()) else _('No new cars at the dealer now.')), w=RES_W)]
     return col(head, row(_filter_col('df', groups, df, counts), sp(GAP), size(col(*results), w=RES_W), va='t'))
 
 
@@ -1870,7 +1872,8 @@ def car_page(ig, d, cr, m, c, watched, free, cmp):
                  row(_buy_btn(c, free, 17), sp(10), quiet(tab_id(TAB, 'borrow', c['car']), _('BORROW  ·  %s') % eur(c.get('rent')), sz=15) if hist else None,
                      va='c', pad=[0, 18, 0, 0]),
                  txt(_('You can\'t race it in your championship.'), 15, 'semi', SLOW, wrap=True, pad=[0, 10, 0, 0]) if not fits and not hist else None,
-                 row(_watch(c['car'], c['car'] in watched, 15), sp(12), txt(_('Hear when the dealer runs low or has new ones, and when one is at auction.'),
+                 row(_watch(c['car'], c['car'] in watched, 15), sp(12), txt(_('Get a message about dealer stock and auctions of '
+                                                                              'this model.'),
                                                                           13, 'medium', MUTED, wrap=True, fill=1), va='c', pad=[0, 16, 0, 0]),
                  row(_cmp_btn(c, cmp, 15), pad=[0, 12, 0, 0]),
                  txt(_('Free to spend: %s.') % eur(free), 15, 'semi', SOFT, pad=[0, 12, 0, 0]),
@@ -2018,7 +2021,7 @@ def click(ig, action, arg):
         if url:
             import webbrowser
             webbrowser.open(url)
-            cr.msg, cr.ok = _('Opened in your browser: confirm it there.'), True
+            cr.msg, cr.ok = _('Opened in your browser. Please confirm it there.'), True
     elif action == 'answer':                     # (the press: an answer picked, then the next question)
         pr = cr.open_press()
         k, _sep, i = str(arg or '').partition(':')

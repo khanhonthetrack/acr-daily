@@ -232,7 +232,7 @@ export async function liveriesApi(req, env, path, url, me, sameOrigin, now, { js
         AND (SELECT COUNT(*) FROM liveries WHERE created > ?9) < ?12`)
       .bind(me.steam_id, v.car, v.title, v.author, v.description, v.link, shotVersion(shot), now, day,
         LIVERY.perDay, LIVERY.waiting, LIVERY.allPerDay).run();
-    if (!r.meta.changes) return err(`${LIVERY.perDay} liveries a day and ${LIVERY.waiting} waiting at most: come back once the admin has looked`, 429);
+    if (!r.meta.changes) return err(`limit reached: ${LIVERY.perDay} liveries a day and ${LIVERY.waiting} awaiting approval. Please try again after the review`, 429);
     const id = r.meta.last_row_id;
     try {
       await env.DB.prepare('INSERT INTO livery_shots (livery_id, type, data, created) VALUES (?, ?, ?, ?)').bind(id, type, shot.buffer, now).run();

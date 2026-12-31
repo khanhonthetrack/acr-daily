@@ -252,14 +252,14 @@ class ChallengeDialog:
     def find(self):
         q = self.q.get().strip()
         if len(q) < 2:
-            self.msg.configure(text=_('Type 2 letters of their name at least.'))
+            self.msg.configure(text=_('Please enter at least 2 letters of the name.'))
             return
         me = self.app.s.get('steamId')
 
         def go():
             try:
                 found = [p for p in self.app.api.players(q) if p.get('steamId') != me]
-                _c().ui(self.app.root, self._found, found, '' if found else _('Nobody by that name.'))
+                _c().ui(self.app.root, self._found, found, '' if found else _('No driver found with this name.'))
             except ApiError as e:
                 _c().ui(self.app.root, self._found, [], _('Not found: %s') % e)
         threading.Thread(target=go, daemon=True).start()
@@ -320,16 +320,16 @@ class ChallengeDialog:
         """The event from the form, or a str: what is missing."""
         r = self._rally()
         if not r:
-            return _('Pick where.')
+            return _('Please select a location.')
         self._took()                                       # (the list as it is now)
         picked = picked_stages(self.rallies, self.picked)
         if not picked:
-            return _('Pick a stage (or draw some at random).')
+            return _('Please select a stage or draw stages at random.')
         if len(picked) > MAX_STAGES:
             return _('Up to %d stages.') % MAX_STAGES
         k = self.car.current()
         if k < 0:
-            return _('Pick the car.')
+            return _('Please select a car.')
         car = self.car_values[k]
         days = WINDOWS[max(0, self.window.current())][0]
         return challenge_event(_rally_of(self.rallies, picked[0]) or r['name'], picked, self.weather_ids[max(0, self.weather.current())], self.start.get() or '12:00',
@@ -340,7 +340,7 @@ class ChallengeDialog:
 
     def send(self):
         if not self.opp:
-            self.msg.configure(text=_('Find who you challenge first.'))
+            self.msg.configure(text=_('Please select an opponent.'))
             return
         ev = self.event()
         if isinstance(ev, str):
@@ -369,7 +369,7 @@ class ChallengeDialog:
         threading.Thread(target=go, daemon=True).start()
 
     def _sent(self, opp):
-        self.app.sub_l.configure(text=_('Challenge sent to %s: they have a day to answer.') % opp['name'])
+        self.app.sub_l.configure(text=_('Challenge sent to %s. It can be accepted within 24 hours.') % opp['name'])
         if self.win.winfo_exists():
             self.win.destroy()
         if self.done:

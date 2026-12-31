@@ -38,8 +38,8 @@ EVENT_SUBS = (('daily', _('DAILIES')), ('tt', _('TIME TRIAL')))
 MP_SUBS = (('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER')), ('party', _('PARTY')))
 # the parts only the game's menu has: (its title, what it is, the in-game page: its tab and what to set on it)
 IN_GAME = {
-    'custom': (_('CUSTOM'), _('Events made by players. Join one, or make your own.'), ('live', {'mode': 'custom'})),
-    'codriver': (_('CODRIVER'), _('Drive with a friend reading your pace notes. Open lobbies for up to four.'),
+    'custom': (_('CUSTOM'), _('Player-created events. Join one or create your own.'), ('live', {'mode': 'custom'})),
+    'codriver': (_('CODRIVER'), _('Drive with other players reading your pace notes. Lobbies for up to four players.'),
                  ('live', {'mode': 'codriver'})),
     'party': (_('PARTY'), _('Take turns on one PC with friends.'), ('live', {'mode': 'party'})),
     'career': (_('CAREER'), _('Road to Pro and licences'), ('career', {'sub': 'menu'})),
@@ -796,7 +796,7 @@ class TabsUI:
         me, now = self.s.get('steamId'), time.time() * 1000
         incoming, outgoing, past = r.get('incoming') or [], r.get('outgoing') or [], (r.get('past') or [])[:SHOWN]
         if not (incoming or outgoing or past):
-            self._lbl(box, _('No challenges yet: challenge a driver (above), or wait for one.'), fg=c.MUTED,
+            self._lbl(box, _('No challenges yet. You can challenge a driver above.'), fg=c.MUTED,
                       font=(c.FONT, 9), wraplength=c.px(box, 400)).pack(anchor='w', padx=self._padx(box), pady=(4, 8))
         for h in incoming[:SHOWN]:
             self._line(box, challenge_text(h, 'opponent'), _('Challenges you · answer within %s') % _left(h['answerBy'] - now),
@@ -829,7 +829,8 @@ class TabsUI:
         def go():
             try:
                 self.api.h2h_rematch(h['id'])
-                c.ui(self.root, self.sub_l.configure, {'text': _('Rematch sent to %s: they have a day to answer.') % (other.get('name') or _('them'))})
+                c.ui(self.root, self.sub_l.configure, {'text': _('Rematch sent to %s. It can be accepted within 24 '
+                                                                 'hours.') % (other.get('name') or _('them'))})
                 c.ui(self.root, self.refresh_credits)
             except ApiError as e:
                 c.ui(self.root, messagebox.showwarning, 'ACR Daily', _('Not sent: %s') % e)

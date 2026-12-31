@@ -593,7 +593,7 @@ def _put(game, dists):
     except OSError as e:
         for _src, n in names:
             community._rm(os.path.join(mods, n + '.part'))
-        raise StageError(_("Couldn't put it in the game: %s") % e, 'files', str(e))
+        raise StageError(_('Installation failed: %s') % e, 'files', str(e))
     return [n for _s, n in names]
 
 
@@ -679,7 +679,7 @@ def remove(game, ident, builder=None, work=None):
                 except FileNotFoundError:
                     pass
                 except OSError:
-                    raise StageError(_("Couldn't take out %s.") % n, 'files')
+                    raise StageError(_("Couldn't remove %s.") % n, 'files')
     d.pop(ident)
     _save(game, d)
     if reg:

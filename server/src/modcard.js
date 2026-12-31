@@ -157,21 +157,21 @@ export const cardJs = () => `
       box.appendChild(b)})(n);
     add(box,el('span','s',votesText(l)+(l.mine?' · '+F(${tq('your vote: {0}')},l.mine):'')),l.shelf?null:el('span','s dl',P(DLS,l.clicks,l.clicks)));return box}
   function words(l,slot,again){slot.innerHTML='';var a=el('div','ask'),tx=el('textarea');tx.maxLength=${MOD.review};tx.value=l.mineText||'';
-    tx.placeholder=${tq('A few words for the others (optional)')};var r=el('div','row'),ok=el('button','btn small',${tq('Save')}),no=el('button','lk',${tq('Not now')});ok.type=no.type='button';
+    tx.placeholder=${tq('Review (optional)')};var r=el('div','row'),ok=el('button','btn small',${tq('Save')}),no=el('button','lk',${tq('Cancel')});ok.type=no.type='button';
     no.onclick=function(){slot.innerHTML=''};
     ok.onclick=function(){ok.disabled=true;vote(l,l.mine,tx.value).then(function(){l.mineText=tx.value.trim();slot.innerHTML='';again()},
       function(e){ok.disabled=false;alert(e.message)})};
     add(r,ok,no);add(a,tx,r);slot.appendChild(a)}
   // what drivers wrote with their stars
   function reviews(l,box){return api('/api/mods/'+l.id+'/reviews').then(function(j){box.innerHTML='';
-    if(!j.reviews.length)box.appendChild(el('div','rv',${tq('Nobody has written anything yet.')}));
+    if(!j.reviews.length)box.appendChild(el('div','rv',${tq('No reviews yet.')}));
     j.reviews.forEach(function(r){var d=el('div','rv');add(d,el('b',null,r.by.name||''),' ',el('i',null,'★★★★★'.slice(0,r.stars)),' · '+FDATE(r.at)+'\\n'+r.text);box.appendChild(d)})})}
-  var WHY=[['link',${tq('The link does not work')}],['changed',${tq('It is not the file described here')}],['broken',${tq('It crashes or breaks the game')}],['hit',${tq("You can't avoid hitting somebody or something")}],['road',${tq('Something is left on the road')}],['notes',${tq('The pace notes are wrong or stop')}],['stolen',${tq("It is someone else's work")}]];
+  var WHY=[['link',${tq('The link does not work')}],['changed',${tq('The file does not match the description')}],['broken',${tq('It crashes the game')}],['hit',${tq('A person or object blocks the road')}],['road',${tq('Objects left on the road')}],['notes',${tq('Pace notes are wrong or incomplete')}],['stolen',${tq("Published without the author's permission")}]];
   function report(l,slot,btn){slot.innerHTML='';var a=el('div','ask'),s=el('select'),r=el('div','row'),ok=el('button','btn small',${tq('Report')}),no=el('button','lk',${tq('Cancel')});
     WHY.forEach(function(w){var o=el('option',null,w[1]);o.value=w[0];s.appendChild(o)});ok.type=no.type='button';no.onclick=function(){slot.innerHTML=''};
-    var w=el('textarea');w.maxLength=${MOD.review};var says=function(){var own=s.value==='stolen';w.hidden=!own&&['hit','road','notes','broken'].indexOf(s.value)<0;w.placeholder=own?${tq("Whose work is it, and where can we see the original?")}:${tq('Where on the stage, and what happens? (optional)')};w.setAttribute('aria-label',w.placeholder)};s.onchange=says;says();
+    var w=el('textarea');w.maxLength=${MOD.review};var says=function(){var own=s.value==='stolen';w.hidden=!own&&['hit','road','notes','broken'].indexOf(s.value)<0;w.placeholder=own?${tq("Name of the author and a link to the original work")}:${tq('Description and location of the problem (optional)')};w.setAttribute('aria-label',w.placeholder)};s.onchange=says;says();
     ok.onclick=function(){ok.disabled=true;api('/api/mods/'+l.id+'/flag',{reason:s.value,text:w.hidden?'':w.value}).then(function(){slot.innerHTML='';btn.disabled=true;
-      btn.textContent=${tq('Reported, thanks: we will look into it.')}},function(e){ok.disabled=false;alert(e.message)})};
+      btn.textContent=${tq('Thank you for the report. We will look into it.')}},function(e){ok.disabled=false;alert(e.message)})};
     add(r,ok,no);add(a,s,w,r);slot.appendChild(a)}
 
   // ---- a road: its line, north up where it is on Earth (then on the satellite picture), else as it is in the game
@@ -199,13 +199,13 @@ export const cardJs = () => `
     if(l.shot){var im=el('img');im.loading='lazy';im.alt='';im.src=l.shot;pic.appendChild(im);var z=el('button','zm');z.type='button';z.title=${tq('See it full size')};z.setAttribute('aria-label',z.title+': '+l.title);
       z.onclick=function(){$('zoomimg').src=l.shot;$('zoom').hidden=false};pic.appendChild(z)}
     else if(at&&at.line){var big=roadOf(at,160,90,9,'640,360',26),sat=el('div','sat');add(sat,big.img,big.svg);pic.appendChild(sat)}
-    else if(sample)pic.appendChild(el('div','none',${tq('Your picture goes here')}));
+    else if(sample)pic.appendChild(el('div','none',${tq('Picture')}));
     if(l.kind==='car')tg.appendChild(el('span',null,KIND.car));
     else{var sf=el('span',null,SURF[l.surface]||KIND.track);if(SFC[l.surface])sf.style.setProperty('--sf',SFC[l.surface]);add(tg,sf,total?el('span',null,km(total)):null,many?el('span',null,P(${tqp('{0} stage', '{0} stages')},l.stages.length,l.stages.length)):null)}
     // (somebody has driven all of it cleanly to the finish: src/mods.js modOut)
-    if(!sample&&!l.shelf){var ok=el('span',l.checked?'chk':'new',l.checked?${tq('Checked')}:${tq('New')});ok.title=l.checked?${tq('Driven from start to finish without a problem.')}:${tq('Nobody has driven all of it to the finish yet.')};tg.appendChild(ok)}
+    if(!sample&&!l.shelf){var ok=el('span',l.checked?'chk':'new',l.checked?${tq('Checked')}:${tq('New')});ok.title=l.checked?${tq('All stages have been completed without a respawn.')}:${tq('Not all stages have been completed yet.')};tg.appendChild(ok)}
     if(l.members){var sup=el('span',null,${tq('Supporters only')});sup.style.cssText='background:#F96854;color:#0A0A0B';tg.appendChild(sup)}
-    add(nm,el('h3',null,l.title||${tq('Its name')}),l.location?el('div',null,l.location):null);add(pic,tg,nm);c.appendChild(pic);
+    add(nm,el('h3',null,l.title||${tq('Name')}),l.location?el('div',null,l.location):null);add(pic,tg,nm);c.appendChild(pic);
 
     var bd=el('div','bd'),left=el('div'),right=el('div');
     var show=function(s){left.innerHTML='';if(!s||!s.line)return;var r=roadOf(s,100,100,14,'224,224'),box=el(s.track&&r.img?'a':'div','rd');
@@ -218,9 +218,9 @@ export const cardJs = () => `
     add(by,FN(${tq('made by {0}')},who),l.version?' · '+F(${tq('version {0}')},l.version):null);
     if(!sample&&l.by&&l.by.steamId&&l.by.name&&l.by.name!==l.author){var a=el('a',null,l.by.name);a.href='/d/'+encodeURIComponent(l.by.steamId);add(by,' · ',FN(${tq('sent by {0}')},a))}
     // (a stage or a car nobody has driven yet: in no event until somebody does)
-    if(!sample&&l.kind==='car'&&!l.shelf&&!(l.car&&l.car.id))right.appendChild(el('div','by',${tq("Drive it once without a reset, on any stage, and it's open for rallies.")}));
+    if(!sample&&l.kind==='car'&&!l.shelf&&!(l.car&&l.car.id))right.appendChild(el('div','by',${tq("Available for rallies after one clean run (no resets) on any stage.")}));
     var shut=!sample&&l.kind==='track'?l.stages.filter(function(s){return !s.track}).length:0;
-    if(shut)right.appendChild(el('div','by',shut===l.stages.length&&shut===1?${tq("Drive it once without a reset, and it's open for rallies.")}:${tq("Some of its stages aren't open for rallies yet. Drive them once without a reset, and they are.")}));
+    if(shut)right.appendChild(el('div','by',shut===l.stages.length&&shut===1?${tq("Available for rallies after one clean run (no resets).")}:${tq("Some of its stages are not available for rallies yet. Each needs one clean run (no resets).")}));
     var ask=el('div'),rv=el('div'),sl=el('div'),again=function(){if(rv.firstChild)reviews(l,rv)};right.appendChild(by);
     if(!sample)right.appendChild(stars(l,l.shelf?null:function(){words(l,ask,again)}));
     if(l.description){var p=el('p','desc',l.description),more=el('button','lk more',${tq('Show all')});more.type='button';more.hidden=true;
@@ -238,10 +238,10 @@ export const cardJs = () => `
     var un=el('div','under');add(un,ask,rv,sl);c.appendChild(un);
     var f=el('div','foot'),place=l.shelf?(l.stages.filter(function(s){return s.place})[0]||{}).place:l.place||l.location;
     if(!l.shelf){var d=el('a','btn small',${tq('Download')});d.href=l.go;d.target='_blank';d.rel='noopener nofollow';
-      d.title=F(${tq('from {0}')},l.hostName||l.host)+' · '+size(l.file.size)+(l.direct?' · '+${tq('The ACR Daily app downloads it and puts it into the game: DOWNLOADS')}:'');
+      d.title=F(${tq('from {0}')},l.hostName||l.host)+' · '+size(l.file.size)+(l.direct?' · '+${tq('Install it with the ACR Daily app: DOWNLOADS')}:'');
       d.onclick=function(){l.clicks++;c.querySelector('.dl').textContent=P(DLS,l.clicks,l.clicks)};f.appendChild(d)}
-    if(l.shelf?place:l.rally){var mk=el('a','btn small ghost',${tq('Make a rally')});mk.href='/rallies/new?'+(l.kind==='car'?'car='+encodeURIComponent(l.title):'rally='+encodeURIComponent(place));f.appendChild(mk)}
-    if(l.elsewhere&&l.get){var gt=el('a','btn small',l.elsewhere==='launcher'?${tq('Get ACR Launcher')}:${tq("Get it from the maker")});gt.href=l.get;gt.target='_blank';gt.rel='noopener nofollow';f.insertBefore(gt,f.firstChild)}
+    if(l.shelf?place:l.rally){var mk=el('a','btn small ghost',${tq('Create a rally')});mk.href='/rallies/new?'+(l.kind==='car'?'car='+encodeURIComponent(l.title):'rally='+encodeURIComponent(place));f.appendChild(mk)}
+    if(l.elsewhere&&l.get){var gt=el('a','btn small',l.elsewhere==='launcher'?${tq('Get ACR Launcher')}:${tq("Download from the author")});gt.href=l.get;gt.target='_blank';gt.rel='noopener nofollow';f.insertBefore(gt,f.firstChild)}
     if(l.shelf)f.appendChild(el('span','s',l.elsewhere==='launcher'?${tq('Install it with ACR Launcher')}:l.elsewhere?'':${tq('Install it from the app')}));
     else{if(l.votes){var rl=el('button','lk',${tq('Reviews')});rl.type='button';rl.onclick=function(){if(rv.firstChild){rv.innerHTML='';return}reviews(l,rv).catch(function(e){alert(e.message)})};f.appendChild(rl)}
       var fl=el('button','lk',${tq('Report')});fl.type='button';fl.title=${tq('Report a problem')};fl.onclick=function(){if(!ME){location.href=signin();return}report(l,sl,fl)};f.appendChild(fl)}

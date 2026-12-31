@@ -34,13 +34,13 @@ export const EMBED_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'X-Co
 const WORDS = [N_('Loading…'), N_('Overall'), N_('Pos'), N_('Driver'), N_('Car'), N_('Total'), N_('Gap'), N_('Drivers'), N_('Teams'),
   N_('Team'), N_('Points'), N_('Wins'), N_('Stage'), N_('Time'), N_('Progress'), N_('finished'), N_('retired'), N_('No results yet.'),
   N_('No season yet.'), N_('Not available'), N_('open'), N_('closed'), N_('upcoming'), N_('LIVE'), N_('open until {0}'),
-  N_('Stage map'), N_('Results from {0}'), N_('Standings from {0}'), N_('Live timing from {0}'), N_('Nobody on a stage right now.'),
-  N_('Times are hidden until the event closes.'), N_('The map is hidden until the event closes.'), N_("This private rally's results need its code."),
+  N_('Stage map'), N_('Results from {0}'), N_('Standings from {0}'), N_('Live timing from {0}'), N_('No drivers on a stage at the moment.'),
+  N_('Times are hidden until the event closes.'), N_('The map is hidden until the event closes.'), N_("This rally is private. Enter its code to see the results."),
   N_('World ranking'), N_('Rating'), N_('Races'), N_('Peak'), N_('World rank'), N_('Runs'), N_('Time trial'), N_('Dailies'), N_('Winner'),
   N_('Seed'), N_('Championships'), N_('Events'), N_('Official'), N_('Custom events'), N_('Coming up'), N_('Upcoming'),
   N_('registration open'), N_('under way'), N_('over'), N_('Starts {0}'), N_('Round {0}'), N_('Weather'), N_('Stages'),
-  N_('Ranking from {0}'), N_('Members'), N_('Last 7 days'), N_('Called off'), N_('Signed up'), N_('Nothing here right now.'),
-  N_("This private event needs its code."), N_('Profile on {0}'), N_('Crews'), N_('Bye')];
+  N_('Ranking from {0}'), N_('Members'), N_('Last 7 days'), N_('Cancelled'), N_('Signed up'), N_('Nothing here right now.'),
+  N_("This event is private. Enter its code to view it."), N_('Profile on {0}'), N_('Crews'), N_('Bye')];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -122,7 +122,7 @@ var timer=null;function again(f,s){clearTimeout(timer);timer=setTimeout(f,s*1000
 // ---- an event's results
 function results(){api('/events/'+C.id+q()).then(function(e){root.innerHTML='';
   head(e.name,[T(e.rally),e.car||e.carClass,P(STAGES,e.stages.length-sdOf(e)),e.status==='open'?T('open until {0}',new Date(e.closes).toLocaleString(LANG)):T(e.status)].filter(Boolean).join(' · '));
-  if(e.locked){add(root,el('div','empty',T("This private rally's results need its code.")));return}
+  if(e.locked){add(root,el('div','empty',T("This rally is private. Enter its code to see the results.")));return}
   var groups=[{name:T('Overall'),results:e.results}].concat(e.groups||[]),cur=0;
   var bar=el('div','bar'),tw=el('div','tw');
   if(groups.length>1){var s=el('select');groups.forEach(function(g,i){var o=el('option',null,g.name);o.value=i;s.appendChild(o)});s.onchange=function(){cur=+s.value;draw()};add(bar,s);add(root,bar)}
@@ -169,7 +169,7 @@ function show(e,l){root.innerHTML='';head(e.name,T(e.rally)+' · '+T('LIVE'));
   if(st&&st.points&&st.points.length>1)add(root,drawMap(st,l.drivers.filter(function(d){return d.stageNo===st.no&&d.x!=null})));
   else if(e.hidden&&e.hidden.stages)add(root,el('p','sub',T('The map is hidden until the event closes.')));
   var tw=el('div','tw');add(root,tw,foot('${esc(site)}/e/'+e.id,'Live timing from {0}'));
-  if(!l.drivers.length){add(tw,el('div','empty',T('Nobody on a stage right now.')))}
+  if(!l.drivers.length){add(tw,el('div','empty',T('No drivers on a stage at the moment.')))}
   else{var t=el('table'),hr=el('tr'),tb=el('tbody');['','Driver','Stage','Progress','Time'].forEach(function(h,i){add(hr,el('th',i>1?'n':null,h?T(h):''))});
     l.drivers.slice().sort(function(a,b){return (b.progress||0)-(a.progress||0)}).forEach(function(d){var tr=el('tr'),dot=el('td');
       if(d.state!=='finished'&&d.state!=='dnf')add(dot,el('span','live'));add(tr,dot,drv(el('td'),d),el('td','n',ssOf(e,d.stageNo)),
@@ -202,7 +202,7 @@ function wx(v){return v?WX[v]||T(String(v).charAt(0).toUpperCase()+String(v).sli
 // a table's rows, its top limit= of them if asked
 function top(r){return C.limit?r.slice(0,C.limit):r}
 function when(v){return v?new Date(v).toLocaleString(LANG,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}
-function phase(p){return {upcoming:T('Upcoming'),signup:T('registration open'),running:T('under way'),over:T('over'),cancelled:T('Called off'),
+function phase(p){return {upcoming:T('Upcoming'),signup:T('registration open'),running:T('under way'),over:T('over'),cancelled:T('Cancelled'),
   open:T('open'),closed:T('closed'),finished:T('over')}[p]||p||''}
 var POS=['Pos','pos',function(r){return r.rank==null?'–':r.rank}],WHO=['Driver',null,function(r){return drv(el('span'),r)}];
 
@@ -279,7 +279,7 @@ function customOne(){api('/custom/'+C.id+(C.code?'?code='+encodeURIComponent(C.c
   root.innerHTML='';var card=el('div','card'),body=el('div');
   if(e.logo){var im=el('img','logo');im.src=e.logo;im.alt='';add(card,im)}
   if(C.title)add(body,el('h1',null,e.name));add(body,el('p','sub',[when(e.starts),phase(e.status)].filter(Boolean).join(' · ')));add(card,body);add(root,card);
-  if(e.locked){add(root,el('div','empty',T('This private event needs its code.')),foot(e.url));return}
+  if(e.locked){add(root,el('div','empty',T('This event is private. Enter its code to view it.')),foot(e.url));return}
   var kv=el('div','kv');[['Car',e.car||e.carClass||(e.cars||[]).join(', ')],['Stages',e.stages],['Signed up',e.signups+(e.maxDrivers?' / '+e.maxDrivers:'')]].forEach(function(x){
     if(x[1]!=null&&x[1]!=='')add(kv,add(el('div'),el('b',null,String(x[1])),el('span',null,T(x[0]))))});add(body,kv);
   if(e.about){var ab=el('p','sub',e.about);ab.style.marginTop='8px';add(root,ab)}

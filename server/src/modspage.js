@@ -34,37 +34,37 @@ export function modsPage(env) {
   const here = hosting(env);         // (files can be kept here: the author picks, src/modhost.js)
   return shell(t('Mods') + ' · ACR Daily', `${CSS}<div class="mds">
   <section class="mh"><div class="bg"></div><div class="tx"><div class="kick">${t('Community')}</div><h1>${t('Mods')}</h1>
-    <p>${t('Stages and cars made by drivers, for everyone. Install them from the ACR Daily app, then race them in community time trials, rallies and championships.')}</p>
-    <div class="act"><a class="btn" href="/mods/submit">${t('Share your mod')}</a><a class="btn ghost" href="#how">${t('How it works')}</a></div></div>
-    <div class="bar"><div id="nums"></div><em>${t('In the picture: {0}, by {1}', HERO.stage, HERO.by)}</em></div></section>
+    <p>${t('Community stages and cars for Assetto Corsa Rally. Install them with the ACR Daily app and use them in community time trials, rallies and championships.')}</p>
+    <div class="act"><a class="btn" href="/mods/submit">${t('Submit a mod')}</a><a class="btn ghost" href="#how">${t('How it works')}</a></div></div>
+    <div class="bar"><div id="nums"></div><em>${t('Pictured: {0} by {1}', HERO.stage, HERO.by)}</em></div></section>
 
   <div id="minebox" hidden><h2>${t('Your mods')}</h2><div id="mine"></div></div>
 
   <h2>${t('Stages and cars')}</h2>
   <div class="mt"><div class="tabs" id="kinds"></div>
-    <input type="search" id="q" maxlength="60" placeholder="${t('Search: a place, a maker, a car')}" aria-label="${t('Search')}">
+    <input type="search" id="q" maxlength="60" placeholder="${t('Search by location, author or car')}" aria-label="${t('Search')}">
     <select id="sort" aria-label="${t('Sort by')}"><option value="top">${t('Top rated')}</option><option value="new">${t('Newest')}</option><option value="clicks">${t('Most downloaded')}</option></select>
     <label class="ckd"><input type="checkbox" id="ckd"><span>${t('Checked only')}</span></label></div>
   <div id="list"><div class="empty">${t('Loading…')}</div></div>
 
   <h2 id="how">${t('How it works')}</h2>
   <div class="road">
-    <div>${BOARDS.clock}<b>${t('Share it')}</b>${here ? t('Upload your stage or car, or link to where it already is.') : t('Tell us about your stage or car, and link to where people can download it.')}</div>
-    <div>${BOARDS.flag}<b>${t('Drive it')}</b>${t("A stage or a car opens for rallies with its first clean run, yours or anyone's.")}</div>
-    <div>${BOARDS.stop}<b>${t('We check it')}</b>${t('Once a week we try all that came in. Until it is published, nobody else can see it.')}</div>
-    <div>${BOARDS.finish}<b>${t('Race on it')}</b>${t('Now anyone can use it in rallies, championships and community time trials. Dailies and ranked never need a mod.')}</div>
-    <div>${BOARDS.end}<b>${t('Hear what they think')}</b>${t('Drivers give it stars and leave a few words.')}</div>
+    <div>${BOARDS.clock}<b>${t('Submission')}</b>${here ? t('Upload your stage or car, or provide a link to it.') : t('Describe your stage or car and provide a download link.')}</div>
+    <div>${BOARDS.flag}<b>${t('Test run')}</b>${t("A stage or car becomes available for rallies after its first clean run by any driver.")}</div>
+    <div>${BOARDS.stop}<b>${t('Review')}</b>${t('Submissions are reviewed once a week and are not public until they are accepted.')}</div>
+    <div>${BOARDS.finish}<b>${t('Use in events')}</b>${t('Accepted mods can be used in rallies, championships and community time trials. Dailies and ranked rallies never require a mod.')}</div>
+    <div>${BOARDS.end}<b>${t('Ratings')}</b>${t('Drivers can rate and review it.')}</div>
   </div>
-  <div class="act2"><a class="btn" href="/mods/submit">${t('Share your mod')}</a></div>
+  <div class="act2"><a class="btn" href="/mods/submit">${t('Submit a mod')}</a></div>
 
-  <h2 id="claim">${t('Is this your work?')}</h2>
-  <div class="claim"><p class="note">${t("If someone shared your work here without asking you, tell us and we'll sort it out. You don't need an account.")}</p>
-    <button class="btn ghost" type="button" id="c-open">${t('Tell us about it')}</button>
+  <h2 id="claim">${t('Copyright')}</h2>
+  <div class="claim"><p class="note">${t("If your work was published here without your permission, you can request its removal. No account is required.")}</p>
+    <button class="btn ghost" type="button" id="c-open">${t('Details')}</button>
     <form id="c" hidden novalidate>
-      <label><span>${t('Which mod?')}</span><select id="c-mod"><option value="">${t('Choose')}</option></select></label>
+      <label><span>${t('Mod')}</span><select id="c-mod"><option value="">${t('Choose')}</option></select></label>
       <div class="two"><label><span>${t('Your name')}</span><input type="text" id="c-name" maxlength="${CLAIM.name[1]}" autocomplete="name"></label>
         <label><span>${t('Your email')}</span><input type="email" id="c-email" maxlength="254" autocomplete="email"></label></div>
-      <label><span>${t("What's yours, and where can we see the original?")}</span><textarea id="c-text" maxlength="${CLAIM.text[1]}"></textarea></label>
+      <label><span>${t("Description of your work and a link to the original")}</span><textarea id="c-text" maxlength="${CLAIM.text[1]}"></textarea></label>
       <div class="row"><button class="btn" id="c-send" type="submit">${t('Send')}</button></div></form><div class="msg" id="c-msg"></div></div>
   ${placeHtml()}
   <div class="zoom" id="zoom" hidden><img id="zoomimg" alt=""></div>`, `
@@ -91,7 +91,7 @@ export function modsPage(env) {
       [l.title,l.author,l.location,l.description,l.by&&l.by.name].concat(l.stages.map(function(s){return s.name})).join(' ').toLowerCase().indexOf(q)>=0)};
     // (best rated: all of them; else the drivers' own in the order picked, then the ones the app has had all along)
     var all=LIST.all.filter(function(l){return fits(l)&&(!LIST.checked||l.checked)}),shelf=LIST.shelf.filter(fits),list=LIST.sort==='top'?sorted(all.concat(shelf)):sorted(all).concat(shelf);
-    if(!list.length){box.appendChild(el('div','empty',${tq('Nothing like that here yet.')}));return}
+    if(!list.length){box.appendChild(el('div','empty',${tq('No mods found.')}));return}
     var g=el('div','mg');list.forEach(function(l){g.appendChild(card(l))});box.appendChild(g);
     paginate(g,'md|'+LIST.kind+'|'+LIST.sort+'|'+(LIST.checked?1:0)+'|'+q,g,12,clamp)}
   function clamp(){[].forEach.call(document.querySelectorAll('.mg .desc'),function(p){if(p.offsetParent&&!p.classList.contains('open'))p.nextSibling.hidden=p.scrollHeight<=p.clientHeight+1})}
@@ -108,31 +108,31 @@ export function modsPage(env) {
   $('q').oninput=function(){LIST.q=this.value;render()};
 
   // ---- my own: where each stands; change or take back one
-  var SAID={testing:${tq('Your turn to drive')},pending:${tq('Being checked')},published:${tq('Published')},rejected:${tq('Not published')},hidden:${tq('Taken down')}};
+  var SAID={testing:${tq('Test run required')},pending:${tq('Under review')},published:${tq('Published')},rejected:${tq('Not published')},hidden:${tq('Removed')}};
   // what its sender still has to drive: a tile a stage, with the road of each one that is done
-  function toDrive(l){var d=l.drive,b=el('div');if(l.waiting)b.appendChild(el('div','nt',F(${tq('Version {0} is ready for you to drive. The current one stays up until the new one is published.')},l.waiting)));
-    if(l.kind==='track'){b.appendChild(el('div','n',P(${tqp('{1} of {0} stage driven', '{1} of {0} stages driven')},d.total,d.done)));
+  function toDrive(l){var d=l.drive,b=el('div');if(l.waiting)b.appendChild(el('div','nt',F(${tq('Version {0} requires a test run by you. The current version remains available until the new one is published.')},l.waiting)));
+    if(l.kind==='track'){b.appendChild(el('div','n',P(${tqp('{1} of {0} stage completed', '{1} of {0} stages completed')},d.total,d.done)));
       var g=el('div','tiles');l.road.forEach(function(s){var x=el('div',s.line?'ok':'');if(s.line)x.appendChild(roadOf(s,100,100,14).svg);x.appendChild(el('span',null,s.name));x.title=s.name+(s.lengthM?' · '+km(s.lengthM):'');g.appendChild(x)});b.appendChild(g)}
-    b.appendChild(el('div','nt',l.kind==='car'?${tq('Install it from DOWNLOADS in the ACR Daily app and do one clean run in it, on any stage. We get the run automatically and take it from there.')}
-      :${tq('Install it from DOWNLOADS in the ACR Daily app and drive each stage once, without a reset. We get your runs automatically and take it from there.')}));return b}
+    b.appendChild(el('div','nt',l.kind==='car'?${tq('Install it from DOWNLOADS in the ACR Daily app and complete one clean run on any stage. The run is submitted automatically and the review begins.')}
+      :${tq('Install it from DOWNLOADS in the ACR Daily app and complete each stage once without a reset. The runs are submitted automatically and the review begins.')}));return b}
   function mine(){return api('/api/mods/mine').then(function(j){var box=$('mine');box.innerHTML='';$('minebox').hidden=!j.mods.length;
     // (what waits for them first)
     j.mods.sort(function(a,b){return (b.status==='testing')-(a.status==='testing')}).forEach(function(l){var it=el('div','my'),hd=el('div','hd'),im=el('img');im.alt='';if(l.shot)im.src=l.shot;
       var d=el('div','grow');add(d,el('div','t',l.title),el('div','s',KIND[l.kind]+' · '+F(${tq('version {0}')},l.version)+' · '+F(${tq('sent {0}')},FDATE(l.created))+(l.status==='published'?' · '+votesText(l)+' · '+P(DLS,l.clicks,l.clicks):'')));
-      if(l.waiting&&!l.asked)d.appendChild(el('div','nt',F(${tq('Your update (version {0}) is being checked.')},l.waiting)));
-      if(l.round)d.appendChild(el('div','nt',F(${tq('In the round that closes on {0}. You hear from us by {1}.')},FDATE(l.round.closes),FDATE(l.round.answer))));
+      if(l.waiting&&!l.asked)d.appendChild(el('div','nt',F(${tq('Your update (version {0}) is under review.')},l.waiting)));
+      if(l.round)d.appendChild(el('div','nt',F(${tq('Submission deadline: {0}. Decision by {1}.')},FDATE(l.round.closes),FDATE(l.round.answer))));
       if(l.note)d.appendChild(el('div','nt',l.note));
-      if(l.lost)d.appendChild(el('div','nt',${tq("The file is gone: we delete it when a mod hasn't been available for 30 days. Press Edit to upload it again.")}));
+      if(l.lost)d.appendChild(el('div','nt',${tq("The file was deleted because the mod had not been available for 30 days. Press Edit to upload it again.")}));
       add(hd,im,d,el('span','st '+l.status,SAID[l.status]||l.status));it.appendChild(hd);
       if(l.status==='testing'||l.waiting&&l.asked)it.appendChild(toDrive(l));
-      else if(l.status==='pending'&&l.drive.left.length)it.appendChild(el('div','nt',l.kind==='car'?${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and do one clean run in it, on any stage. Or leave it: the first driver to do that opens it.")}:${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and drive each stage once, start to finish, without a reset. Or leave it: the first driver to do that opens it.")}));
+      else if(l.status==='pending'&&l.drive.left.length)it.appendChild(el('div','nt',l.kind==='car'?${tq("The car becomes available for rallies after the first clean run by any driver. To complete it yourself, install the car from DOWNLOADS in the ACR Daily app and drive any stage without a reset.")}:${tq("Each stage becomes available for rallies after the first clean run by any driver. To complete it yourself, install the mod from DOWNLOADS in the ACR Daily app and drive each stage once without a reset.")}));
       // (where it is on Earth, for the satellite picture: once there is a road to put there, src/modmap.js)
       var ac=el('div','ac'),lines=(l.road||[]).filter(function(s){return s.line}),put=(l.road||[]).filter(function(s){return s.earth}).length;
       var ed=el('a','btn small ghost',${tq('Edit')}),del=el('button','btn small ghost',${tq('Delete')});ed.href='/mods/new?edit='+l.id;del.type='button';ac.appendChild(ed);
-      if(lines.length){var pb=el('button','btn small ghost',put===lines.length?${tq('Move it on the map')}:${tq('Put it on the map')});pb.type='button';pb.title=${tq("Gives it a satellite picture. Skip it if the place isn't real.")};
+      if(lines.length){var pb=el('button','btn small ghost',put===lines.length?${tq('Edit the map location')}:${tq('Set the map location')});pb.type='button';pb.title=${tq("Adds satellite imagery. Not needed for fictional locations.")};
         pb.onclick=function(){pb.disabled=true;placeMod(l.id,function(){mine();load()}).catch(function(e){alert(e.message)}).then(function(){pb.disabled=false})};ac.appendChild(pb)}
       ac.appendChild(del);if(put&&put<lines.length)ac.appendChild(el('span','s',F(${tq('On the map: {0} of {1}')},put,lines.length)));
-      del.onclick=function(){if(!sure(this,F(${tq('Delete {0}? Its page, stars and reviews go too.')},l.title)+(l.events?'\\n\\n'+P(${tqp("{0} open or upcoming event uses it. Drivers who don't have it yet won't be able to install it.", "{0} open or upcoming events use it. Drivers who don't have it yet won't be able to install it.")},l.events,l.events):'')))return;
+      del.onclick=function(){if(!sure(this,F(${tq('Delete {0}? Its page, ratings and reviews will also be deleted.')},l.title)+(l.events?'\\n\\n'+P(${tqp("{0} open or upcoming event uses it. Drivers who don't have it yet won't be able to install it.", "{0} open or upcoming events use it. Drivers who don't have it yet won't be able to install it.")},l.events,l.events):'')))return;
         api('/api/mods/'+l.id+'/delete',{}).then(function(){mine();load()},function(e){alert(e.message)})};
       it.appendChild(ac);box.appendChild(it)})},function(){})}
 
@@ -143,7 +143,7 @@ export function modsPage(env) {
   function claims(){var s=$('c-mod'),v=s.value;while(s.options.length>1)s.remove(1);LIST.all.slice().sort(function(a,b){return a.title.localeCompare(b.title)}).forEach(function(l){var o=el('option',null,l.title+' · '+l.author);o.value=l.id;s.appendChild(o)});s.value=v}
   $('c-open').onclick=function(){this.hidden=true;$('c').hidden=false;$('c-mod').focus()};
   $('c').onsubmit=function(e){e.preventDefault();var b=$('c-send');b.disabled=true;msg('c-msg','');api('/api/mods/claim',{mod:$('c-mod').value,name:$('c-name').value,email:$('c-email').value,text:$('c-text').value}).then(function(){
-    $('c').hidden=true;msg('c-msg',${tq("Thanks, we've got it. We'll look into it and get back to you by email.")},true)},function(e){msg('c-msg',e.message.charAt(0).toUpperCase()+e.message.slice(1))}).then(function(){b.disabled=false})};
+    $('c').hidden=true;msg('c-msg',${tq("Thank you. Your request has been received. We will reply by email.")},true)},function(e){msg('c-msg',e.message.charAt(0).toUpperCase()+e.message.slice(1))}).then(function(){b.disabled=false})};
 
   // (the form was here: the app and old links say /mods#send)
   if(location.hash==='#send')location.replace('/mods/new');

@@ -42,7 +42,7 @@ export function checkReport(b) {
   b = b || {};
   const title = text(b.title, REPORT.title[1] + 1), body = para(b.body, REPORT.body[1] + 1);
   if (title.length < REPORT.title[0] || title.length > REPORT.title[1]) return { error: `a title of ${REPORT.title[0]} to ${REPORT.title[1]} characters` };
-  if (body.length < REPORT.body[0] || body.length > REPORT.body[1]) return { error: `say what happened in ${REPORT.body[0]} to ${REPORT.body[1]} characters` };
+  if (body.length < REPORT.body[0] || body.length > REPORT.body[1]) return { error: `please describe the problem in ${REPORT.body[0]} to ${REPORT.body[1]} characters` };
   const area = AREAS.includes(b.area) ? b.area : null;
   if (!area) return { error: 'pick where it happened' };
   const appVersion = text(b.appVersion, 20);
@@ -99,7 +99,7 @@ export async function reportsApi(req, env, path, url, me, sameOrigin, now, { jso
         AND (SELECT COUNT(*) FROM bug_reports WHERE created > ?10) < ?12`)
       .bind(me.steam_id, v.title, v.body, v.area, v.appVersion, v.eventUrl, v.happened, v.system, now, day,
         REPORT.perDay, REPORT.allPerDay).run();
-    if (!r.meta.changes) return err(`${REPORT.perDay} reports a day at most: add to one you sent, or come back tomorrow`, 429);
+    if (!r.meta.changes) return err(`limit reached: ${REPORT.perDay} reports a day. Please add to an existing report or try again tomorrow`, 429);
     return json({ id: r.meta.last_row_id, maxFiles: REPORT.maxFiles, maxFileBytes: REPORT.maxFileBytes });
   }
 
@@ -127,7 +127,7 @@ export async function reportsApi(req, env, path, url, me, sameOrigin, now, { jso
     if (!r.meta.changes) {
       const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM bug_files WHERE report_id = ?').bind(id).first();
       return n && n.n >= REPORT.maxFiles ? err(`${REPORT.maxFiles} files a report at most`, 409)
-        : err('no room for files right now: the report is in, without this one', 507);
+        : err('there is currently no storage space for files. The report was received without this file', 507);
     }
     return json({ id: r.meta.last_row_id, type, stored: bytes.length });
   }

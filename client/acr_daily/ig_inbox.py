@@ -75,7 +75,7 @@ def the_list(ig):
             a._inbox_read(ask)
     left = col(kicker(_('From ACR Daily'), pad=[0, 0, 0, 10]),
                *([notice_row(n, now, n.get('id') in fresh or not n.get('read')) for n in shown] or
-                 [txt(_('Nothing yet. Challenges, cup matches and their results are told here.'), 17, 'medium', MUTED,
+                 [txt(_('No notifications yet. Challenges, cup matches and results are listed here.'), 17, 'medium', MUTED,
                       wrap=True)]))
     right = col(row(kicker(_('Messages')), sp(fill=1), pad=[0, 0, 0, 4]),
                 txt(PRIVATE, 15, 'medium', MUTED, wrap=True, pad=[0, 0, 0, 8]),

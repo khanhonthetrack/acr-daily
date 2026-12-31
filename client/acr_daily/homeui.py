@@ -160,7 +160,7 @@ class HomeUI:
             entered = any(((t.get('ch') or {}).get('me') or {}).get('entered') for t in listed(getattr(self, 'tt', None)).values())
             badge = (_('ENTERED'), c.GOOD) if entered else (_('NEW WEEK'), '#BF5AF2') if names else None
             return {'photo': 'tt', 'bottom': True, 'badge': badge, 'title': _('TIME TRIAL'), 'sizes': (34, 30, 26),
-                    'lines': [(_('Two stages all week · as many runs as you like · your best counts'), 'sub'),
+                    'lines': [(_('Two stages all week · unlimited runs · best time counts'), 'sub'),
                               ('   ·   '.join(names) or (_('No time trial this week') if info.get('on') is False else _('Loading the week…')),
                                'info')], 'button': False}
         if key == 'live':                            # live rallies (liverallyui.py)
@@ -169,13 +169,13 @@ class HomeUI:
             evs = [e for e in self.league_events if e.get('kind') in (None, 'league', 'event') and e.get('status') == 'open']
             badge = (_('%d OPEN') % len(evs), '#1F6FD6') if evs else None
             return {'photo': 'leagues', 'bottom': True, 'badge': badge, 'title': _('RALLIES'), 'sizes': (24, 21, 18),
-                    'lines': [(_('Rallies anyone made, and championships'), 'sub')], 'button': False}
+                    'lines': [(_('Player-created rallies and championships'), 'sub')], 'button': False}
         if key == 'h2h':
             incoming = len((getattr(self, 'h2h_data', None) or {}).get('incoming') or [])
             mine = [e for e in self.league_events if e.get('kind') == 'h2h' and e.get('status') == 'open']
             badge = (_('%d TO ANSWER') % incoming, c.ACC) if incoming else (_('%d TO DRIVE') % len(mine), '#C46A12') if mine else None
             return {'photo': 'h2h', 'bottom': True, 'badge': badge, 'title': '1V1', 'sizes': (24, 21, 18),
-                    'lines': [(_('Challenge a driver, stake credits'), 'sub')], 'button': False}
+                    'lines': [(_('Head-to-head matches with optional credit stakes'), 'sub')], 'button': False}
         if key == 'community':
             from . import community
             items = [it for cat in (getattr(self, 'community_data', None) or {}).get('categories', [])
@@ -191,4 +191,4 @@ class HomeUI:
         mine = [e for e in self.league_events if e.get('kind') == 'cup' and e.get('status') == 'open']
         badge = (_('YOUR MATCH'), c.ACC) if mine else (_('OPEN FOR ENTRIES'), '#A88A00') if open_ else None
         return {'photo': 'cups', 'bottom': True, 'badge': badge, 'title': _('CUPS'), 'sizes': (24, 21, 18),
-                'lines': [(_('Knockouts of 1V1s'), 'sub')], 'button': False}
+                'lines': [(_('1V1 knockout tournaments'), 'sub')], 'button': False}

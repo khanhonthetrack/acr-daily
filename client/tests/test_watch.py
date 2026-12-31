@@ -473,12 +473,12 @@ class FromTheList(unittest.TestCase):
         ig.mem(ig_watchlist.TAB)['events_at'] = 1.0
         self.assertEqual(check(ig_watchlist.page(ig)), [])
         # (a rally that hides its stages: said so, with how many are on one; issue #240)
-        self.assertIn('Nobody is on a stage', str(ig_watchlist.page(ig)))
+        self.assertIn('No drivers on a stage', str(ig_watchlist.page(ig)))
         ig.mem(ig_watchlist.TAB)['hidden'] = [{'event': 'Night of Wales', 'drivers': 3}]
         page = ig_watchlist.page(ig)
         self.assertEqual(check(page), [])
         self.assertIn('Night of Wales hides its stages until it ends', str(page))
-        self.assertNotIn('Nobody is on a stage', str(page))
+        self.assertNotIn('No drivers on a stage', str(page))
 
     def test_an_events_stage_watched(self):
         from acr_daily import ig_watch

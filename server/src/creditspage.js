@@ -17,7 +17,7 @@ export function creditsPage(env) {
   const free = 3 - WAGER.slot;
   return shell(t('Credits') + ' · ACR Daily', `${SHOP_CSS}
   <div class="top"><div class="kick">ACR Daily</div><h1>${t('Credits')}</h1>
-  <p class="note">${t("Earned by driving. Spend them on the SS2 stake, 1V1s, cups and the shop. You can't buy them.")}</p>
+  <p class="note">${t("Credits are earned by driving and can be used for the SS2 stake, 1V1s, cups and the shop. They cannot be bought.")}</p>
   <div class="facts" id="facts"></div><div class="row" style="margin-top:18px" id="acts"></div><div class="msg" id="m"></div></div>
   ${SHOP_HTML()}
   <h2>${t('History')}</h2><div class="tablewrap"><table id="hist"></table></div>
@@ -25,14 +25,14 @@ export function creditsPage(env) {
   <div class="grid">
     <div class="card"><h3>${t('Earn')}</h3><ol class="steps">
       <li>${t('{0} on your first day.', `<b>${coin(CREDITS.welcome)}</b>`)}</li>
-      <li>${t('{0} a day for coming back (the app claims it when it starts).', `<b>${coin(CREDITS.daily)}</b>`)}</li>
+      <li>${t('{0} each day you open the app (credited automatically).', `<b>${coin(CREDITS.daily)}</b>`)}</li>
       <li>${t('{0} for finishing the free daily (SS{1}): your first run of it, as soon as its time is in.', `<b>${coin(CREDITS.finish)}</b>`, free)}</li>
       <li>${t('{0} for each time trial stage you finish in a week (TT1 to TT4).', `<b>${coin(CREDITS.ttFinish)}</b>`)}</li>
       <li>${t('{0} each for the driver and the co-driver of a finished CODRIVER daily.', `<b>${coin(CREDITS.copilotFinish)}</b>`)}</li></ol></div>
     <div class="card"><h3>${t('Spend')}</h3><ol class="steps">
       <li>${t('<b>The wager daily (SS{0})</b> is driven with a stake of {1}: no stake, no run on it. Stake before your first run (DRIVE in the app asks); your first run after it is your result. The house stakes too, so you can win on your own: the top half of the drivers (rounded up) get {2} back, the rest lose their stake, and anything left over goes to the fastest. Nobody finishing: stakes back, and so is a stake you never drive.', WAGER.slot, coin(WAGER.stake), coin(2 * WAGER.stake))}</li>
       <li>${t("<b>{0}</b>: TT{1} is free. The other stage is {2} to enter for the week: the top half of its drivers with a time get their fee back plus a share of the others' fees, more the higher they place; no time set: the fee back.", `<a href="/tt">${t('The time trial')}</a>`, TT.freeSlot, coin(TT.fee))}</li>
-      <li>${t('<b>The shop</b> (above): looks for your name on the timing sheets and the live map, or a daily of your own.')}</li></ol></div>
+      <li>${t('<b>The shop</b> (above): cosmetic items for your name on the timing sheets and the live map, or a custom daily.')}</li></ol></div>
   </div>`, `
   ${wordsJs([...Object.values(LABELS), ...ITEMS.map((i) => i.name)])}
   ${SHOP_JS()}
@@ -46,7 +46,7 @@ export function creditsPage(env) {
     if(!c.earning)add($('acts'),add(el('span','muted'),FN(${tq('Finish a run in the app to start earning: {0} to begin with.')},cr(c.nextBonus))));
     else if(c.claimable){var cb=add(el('button','btn'),FN(${tq("Claim today's {0}")},cr(c.nextBonus)));cb.onclick=function(){cb.disabled=true;
       api('/api/credits/claim',{}).then(function(r){msg('m',F(${tq('+{0} credits')},r.amount),true);load()},function(e){cb.disabled=false;msg('m',e.message)})};$('acts').appendChild(cb)}
-    else add($('acts'),el('span','muted',${tq("Today's bonus is in: come back tomorrow for the next one.")}));
+    else add($('acts'),el('span','muted',${tq("Today's bonus has been credited. The next one is available tomorrow.")}));
     var t=$('hist');t.innerHTML='';var h=el('tr');add(h,el('th',null,${tq('When')}),el('th',null,${tq('What')}),el('th',null,''),el('th','r',${tq('Credits')}));t.appendChild(h);
     if(!c.ledger.length){var tr=el('tr'),td=el('td','empty',${tq('Nothing yet.')});td.colSpan=4;tr.appendChild(td);t.appendChild(tr)}
     // a 1V1's or a cup's entry: its label goes to its page (their ids mean nothing to anyone); a day's: the date

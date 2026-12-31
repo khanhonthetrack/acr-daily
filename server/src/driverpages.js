@@ -216,9 +216,9 @@ export function driverPage(sid, env, meta = {}) {
     if(!d.me&&d.signedIn){var mg=el('a','btn ghost',${tq('Message')});mg.href='/inbox?with='+d.steamId;
       var ch=el('a','btn',${tq('Challenge to a 1V1')});ch.href='/1v1?to='+d.steamId+'&name='+encodeURIComponent(d.name);add(a,mg,ch)}
     if(/^7656119/.test(d.steamId)){var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp)}
-    else if(d.me){var ls=el('a','btn',${tq('Link Steam')});ls.href='/auth/link/steam';ls.title=${tq('Your results come along.')};
+    else if(d.me){var ls=el('a','btn',${tq('Link Steam')});ls.href='/auth/link/steam';ls.title=${tq('Your results are kept.')};
       var da=el('button','btn ghost small',${tq('Delete my account')});da.type='button';
-      da.onclick=function(){if(sure(this,${tq('Delete your account? Your email address, name, picture and messages are gone for good. Your results stay, without your name.')}))
+      da.onclick=function(){if(sure(this,${tq('Delete your account? Your email address, name, picture and messages will be permanently deleted. Your results remain without your name.')}))
         api('/auth/email/delete',{sure:true}).then(function(){location.href='/'},function(e){alert(e.message)})};add(a,ls,da)}
     twitch(d,a,s);
     [].forEach.call(document.querySelectorAll('#dtabs button[data-t="calendar"],#dtabs button[data-t="page"]'),function(b){b.hidden=!d.me});
@@ -236,13 +236,13 @@ export function driverPage(sid, env, meta = {}) {
     add(b,t,w,el('span',null,''),p,g);w.style.marginRight='8px'}
 
   // ---- Twitch (src/twitchsubs.js): their channel, a subscriber's mark, and on my own page LINK / UNLINK
-  var TW={linked:${tq('Twitch linked.')},taken:${tq('That Twitch account is linked to another driver.')},cancelled:${tq('Twitch sign-in cancelled: nothing linked.')}};
+  var TW={linked:${tq('Twitch linked.')},taken:${tq('That Twitch account is linked to another driver.')},cancelled:${tq('Twitch sign-in cancelled. No account was linked.')}};
   function twitch(d,a,s){var tw=d.twitch;
     if(tw&&tw.sub)s.appendChild(el('span','badge tw',${tq('Twitch subscriber')}));
     if(tw){var tc=el('a','btn ghost small',F(${tq('Twitch: {0}')},tw.name));tc.href=tw.url;tc.target='_blank';tc.rel='noopener';a.appendChild(tc)}
     if(!d.me||!d.twitchOn)return;
     if(!tw){var ln=el('a','btn small twitch',${tq('Link Twitch')});ln.id='twitch';ln.href='/auth/twitch/link';
-      ln.title=${tq('Subscribers to ACR Daily on Twitch get a badge by their name, Twitch looks in the shop and an achievement. Your Twitch name shows on this page.')};a.appendChild(ln)}
+      ln.title=${tq('Subscribers to ACR Daily on Twitch receive a badge next to their name, access to Twitch items in the shop and an achievement. Your Twitch name is shown on this page.')};a.appendChild(ln)}
     else{var ul=el('button','btn ghost small',${tq('Unlink Twitch')});ul.onclick=function(){
       ul.disabled=true;api('/api/me/twitch/unlink',{}).then(load,function(e){ul.disabled=false;msg('m',e.message)})};a.appendChild(ul)}
     var q=/[?&]twitch=(linked|taken|cancelled)/.exec(location.search);if(q){msg('m',TW[q[1]],q[1]==='linked');history.replaceState(null,'',location.pathname)}}
@@ -335,7 +335,7 @@ export function driverPage(sid, env, meta = {}) {
 
   var ROLES={owner:${tq('owner')},admin:${tq('admin')},member:${tq('member')}};
   function leagues(d){var b=$('leagues');b.innerHTML='';
-    if(!d.leagues.length){if(d.me){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('No championships yet: find one on the {0}.')},l)))}
+    if(!d.leagues.length){if(d.me){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('No championships yet. Find one on the {0}.')},l)))}
       else b.appendChild(el('div','empty',${tq('No championships to show.')}));return}
     d.leagues.forEach(function(l){var a=el('a','item');a.href='/l/'+l.id;var g=el('div','grow');add(g,el('div','t',l.name));
       var r=el('div','r');var lf=l.closes?left(l.closes):'';if(lf)add(r,el('span','badge left',F(${tq('{0} left')},lf)),' ');if(l.role!=='member')r.appendChild(el('span','badge '+l.role,ROLES[l.role]||l.role));if(!l.public)add(r,' ',el('span','badge private',${tq('private')}));add(a,g,r);b.appendChild(a)})}
@@ -352,14 +352,14 @@ export function driverPage(sid, env, meta = {}) {
     ['click','submit','change'].forEach(function(k){grid.addEventListener(k,function(ev){var c=ev.target.closest&&ev.target.closest('.card');if(c&&em.parentNode!==c){em.textContent='';c.appendChild(em)}},true)});
     sec(null,true).appendChild(em);var first=el('div');first.style.display='contents';card.insertBefore(first,em);
     if(/^7656119/.test(d.steamId))mailbox(first);
-    else{var lk=el('a','btn small',${tq('Link Steam')});lk.href='/auth/link/steam';add(first,el('h3',null,${tq('Link Steam')}),lk,el('p','note',${tq('Your results come along.')}))}
+    else{var lk=el('a','btn small',${tq('Link Steam')});lk.href='/auth/link/steam';add(first,el('h3',null,${tq('Link Steam')}),lk,el('p','note',${tq('Your results are kept.')}))}
     sec(${tq('Your name on ACR Daily')});var ni=el('input');ni.type='text';ni.maxLength=${NAME.max};ni.value=me.customName||'';ni.setAttribute('aria-label',${tq('Your name on ACR Daily')});if(me.steamName)ni.placeholder=F(${tq('{0} (your Steam name)')},me.steamName);card.appendChild(ni);
     var nb=el('div','row');card.appendChild(nb);var sv=el('button','btn small',${tq('Save the name')});var rs=el('button','btn ghost small',${tq('Use my Steam name')});add(nb,sv,me.customName?rs:null);
     var soon=me.nextNameChange&&me.nextNameChange>Date.now();
     card.appendChild(el('p','note',F(${tq('{0} to {1} characters, not taken by anyone else.')},${NAME.min},${NAME.max})+' '+(soon?F(${tq('One change a week (next: {0}).')},FDATE(me.nextNameChange)):${tq('One change a week.')})));
     if(soon){sv.disabled=true;rs.disabled=true}
-    sv.onclick=function(){if(!ni.value.trim()&&!me.customName){msg('em',${tq('Type a name first.')});return}sv.disabled=true;api('/api/me/name',{name:ni.value}).then(function(){msg('em',${tq('Saved.')},true);load();account()},function(e){sv.disabled=false;msg('em',e.message)})};
-    rs.onclick=function(){if(!sure(this,${tq('Go back to your Steam name? That counts as your change for the week.')}))return;rs.disabled=true;api('/api/me/name',{name:null}).then(function(){load();account()},function(e){rs.disabled=false;msg('em',e.message)})};
+    sv.onclick=function(){if(!ni.value.trim()&&!me.customName){msg('em',${tq('Please enter a name.')});return}sv.disabled=true;api('/api/me/name',{name:ni.value}).then(function(){msg('em',${tq('Saved.')},true);load();account()},function(e){sv.disabled=false;msg('em',e.message)})};
+    rs.onclick=function(){if(!sure(this,${tq('Use your Steam name again? This counts as your name change for this week.')}))return;rs.disabled=true;api('/api/me/name',{name:null}).then(function(){load();account()},function(e){rs.disabled=false;msg('em',e.message)})};
     sec(${tq('Your picture')});var av=el('div','avset');card.appendChild(av);if(d.avatar){var img=el('img');img.alt='';img.src=d.avatar;av.appendChild(img)}else av.appendChild(el('span','none',d.name.slice(0,2).toUpperCase()));
     var fb=el('span','btn ghost small filebtn',${tq('Upload a picture')});var fi=el('input');fi.type='file';fi.accept='image/png,image/jpeg,image/webp';fb.appendChild(fi);av.appendChild(fb);
     if(me.ownAvatar){var sa=el('button','btn ghost small',${tq('Use my Steam picture')});sa.onclick=function(){sa.disabled=true;
@@ -371,10 +371,10 @@ export function driverPage(sid, env, meta = {}) {
     var fv=el('button','btn small',${tq('Save the flag')});fv.disabled=me.countrySet;var fp=el('span');flag(fp,d.country);add(fr,fv,fp);
     fs.onchange=function(){fp.innerHTML='';flag(fp,fs.value);fv.disabled=me.countrySet&&fs.value===(d.country||'')};
     fv.onclick=function(){fv.disabled=true;api('/api/me/country',{country:fs.value||null}).then(function(){msg('em',${tq('Saved.')},true);load()},function(e){fv.disabled=false;msg('em',e.message)})};
-    if(!me.countrySet)card.appendChild(el('p','note',d.country?${tq('From your in-game driver profile until you pick one.')}:${tq('None yet: pick yours.')}));
+    if(!me.countrySet)card.appendChild(el('p','note',d.country?${tq('From your in-game driver profile until you pick one.')}:${tq('No flag selected.')}));
     fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;square(f).then(function(b){
       return fetch('/api/me/avatar',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'image/jpeg'},body:b}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'error '+r.status);return j})})})
-      .then(function(){msg('em',${tq('Your picture is up.')},true);load();account()},function(e){msg('em',e.message)});fi.value=''};
+      .then(function(){msg('em',${tq('Your picture has been saved.')},true);load();account()},function(e){msg('em',e.message)});fi.value=''};
     sec(${tq('Your team')});var tm=el('div','row');card.appendChild(tm);
     if(d.team){var tl=el('a');tl.href='/t/'+d.team.id;tag(tl,d.team,'tagl');tname(tl,d.team);tl.style.textDecoration='none';add(tm,tl,d.team.captain?el('span','badge owner',${tq('captain')}):null)}
     else{var ct=el('a','btn ghost small',${tq('Create or join a team')});ct.href='/teams';add(tm,el('span','muted',${tq('No team yet.')}),ct)}
@@ -388,18 +388,18 @@ export function driverPage(sid, env, meta = {}) {
     function draw(r){top(r);b.innerHTML='';add(b,el('h3',null,${tq('Sign in by email too')}));var row=el('div','row');b.appendChild(row);
       if(r.email){var rm=el('button','btn ghost small',${tq('Remove')}),ch=el('button','btn ghost small',${tq('Another address')});b.insertBefore(el('strong','addr',r.email),row);add(row,r.on?ch:null,rm);
         ch.onclick=function(){ask(r)};
-        rm.onclick=function(){if(!sure(this,${tq('Remove your email address? You then sign in with Steam only.')}))return;rm.disabled=true;
+        rm.onclick=function(){if(!sure(this,${tq('Remove your email address? You will then be able to sign in only with Steam.')}))return;rm.disabled=true;
           api('/auth/email/remove',{}).then(function(x){x.on=r.on;draw(x);msg('em',${tq('Removed.')},true)},err(rm))};
-        b.appendChild(el('p','note',${tq('This address opens your account, as Steam does. Only you see it.')}));return}
+        b.appendChild(el('p','note',${tq('You can sign in with this address or with Steam. The address is visible only to you.')}));return}
       var ad=el('button','btn small',${tq('Add an email address')});row.appendChild(ad);ad.onclick=function(){ask(r)};
-      b.appendChild(el('p','note',${tq('Then you can sign in without Steam, on any phone or PC. Only you see the address.')}))}
+      b.appendChild(el('p','note',${tq('This allows you to sign in without Steam on any device. The address is visible only to you.')}))}
     function ask(r){b.innerHTML='';add(b,el('h3',null,${tq('Sign in by email too')}));
       var f=el('form','row'),i=el('input'),go=el('button','btn small',${tq('Send me a code')}),no=el('button','btn ghost small',${tq('Cancel')}),n=el('p','note',${tq('Your email address')}),T='';
       i.type='email';i.required=true;i.maxLength=254;i.autocomplete='email';i.setAttribute('aria-label',${tq('Your email address')});no.type='button';no.onclick=function(){msg('em','');draw(r)};add(f,i,go,no);add(b,n,f);i.focus();
       f.onsubmit=function(ev){ev.preventDefault();go.disabled=true;msg('em','');
-        if(!T){var a=i.value.trim();api('/auth/email/start',{email:a,add:true}).then(function(x){T=x.ticket;if(x.dev)console.log(x.dev.text);n.textContent=F(${tq('We sent a code to {0}. Type it here.')},a)+' '+${tq('It can take a minute. Not there? Look in your spam folder.')};
+        if(!T){var a=i.value.trim();api('/auth/email/start',{email:a,add:true}).then(function(x){T=x.ticket;if(x.dev)console.log(x.dev.text);n.textContent=F(${tq('We sent a code to {0}. Enter it here.')},a)+' '+${tq('Delivery can take a minute. Please also check your spam folder.')};
           i.value='';i.type='text';i.inputMode='numeric';i.autocomplete='one-time-code';i.maxLength=7;i.setAttribute('aria-label',n.textContent);go.textContent=${tq('Done')};go.disabled=false;i.focus()},err(go))}
-        else api('/auth/email/add',{ticket:T,code:i.value}).then(function(x){x.on=true;draw(x);msg('em',${tq('Added: you can sign in with it now.')},true)},err(go))}}}
+        else api('/auth/email/add',{ticket:T,code:i.value}).then(function(x){x.on=true;draw(x);msg('em',${tq('Email address added. You can now use it to sign in.')},true)},err(go))}}}
   // ---- my calendar (src/calendar.js): every event I'm in, as a calendar Google Calendar, Outlook, Apple Calendar... subscribe
   // to (the user, 14 Dec 2026: "a personal calendar directly synced"); the next ones listed here
   var CALK={league:${tq('Championship')},event:${tq('Rally')},h2h:${tq('1V1')},cup:${tq('Cup match')},th2h:${tq('Team 1V1')},tcup:${tq('Team cup match')},
@@ -408,7 +408,7 @@ export function driverPage(sid, env, meta = {}) {
   var CALC={league:'#5BA8FF',event:'#FF7AC6',h2h:'#FF9F43',th2h:'#FF9F43',cup:'#FFD60A',tcup:'#FFD60A',cupround:'#FFD60A',tcupround:'#FFD60A',live:'#FF4655',custom:'#30D158'};
   var CALALL=false;
   function calendar(){var box=$('cal');box.innerHTML='';var card=el('div','card editcard');card.id='calendar';box.appendChild(card);
-    add(card,el('h3',null,${tq('Your calendar')}),el('p','note',${tq('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.')}));
+    add(card,el('h3',null,${tq('Your calendar')}),el('p','note',${tq('Add all your events to your calendar: championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events. After subscribing, new events and time changes are updated automatically.')}));
     // (subscribing first: a calendar that fetches it again by itself; the copy to download below, small)
     var bt=el('div','calbtns'),bm=el('div','calbtns more'),lst=el('div','callist'),how=el('ul','calhow'),cm=el('div','msg'),two=el('div','calgrid');cm.id='cm';
     card.appendChild(add(two,add(el('div'),bt,bm,cm,how),lst));
@@ -422,18 +422,18 @@ export function driverPage(sid, env, meta = {}) {
       cp.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(f.ics):Promise.reject()).then(function(){msg('cm',${tq('Link copied. In your calendar app, add a calendar from the internet (a subscription) and paste it.')},true)},function(){prompt(${tq('Your calendar link')},f.ics)})};
       b(${tq('Download a copy (.ics)')},f.download,'ghost',true,bm);
       var nw=el('button','btn ghost small',${tq('New link')});bm.appendChild(nw);
-      nw.onclick=function(){if(!sure(this,${tq('Make a new link? The old one stops working: subscribe again with the new one wherever you used it.')}))return;
-        nw.disabled=true;api('/api/me/calendar/reset',{}).then(function(){calendar();msg('cm',${tq('A new link: subscribe again with it.')},true)},function(e){nw.disabled=false;msg('cm',e.message)})};
+      nw.onclick=function(){if(!sure(this,${tq('Create a new link? The old link will stop working, and you will need to subscribe again with the new one.')}))return;
+        nw.disabled=true;api('/api/me/calendar/reset',{}).then(function(){calendar();msg('cm',${tq('New link created. Please subscribe again with this link.')},true)},function(e){nw.disabled=false;msg('cm',e.message)})};
       how.innerHTML='';[${tq('Google Calendar: opens it on a computer and adds this calendar (Android phones then show it too).')},
         ${tq('Outlook: Outlook.com for a personal account, work or school for Microsoft 365.')},
         ${tq('Apple Calendar: on a Mac, an iPhone or an iPad. Thunderbird and other apps: copy the link and add it as a calendar from the internet.')},
         ${tq('Subscribed, it updates by itself: Apple Calendar and Outlook every few hours, Google Calendar up to once a day. A downloaded copy never changes.')},
-        ${tq('The link is yours alone: anyone who has it sees your events. Shared it by mistake? Make a new one.')}].forEach(function(x){how.appendChild(el('li',null,x))});
+        ${tq('Keep this link private. Anyone who has it can see your events. If you shared it by mistake, create a new one.')}].forEach(function(x){how.appendChild(el('li',null,x))});
       calList(lst,c.events||[])},function(e){msg('cm',e.message)})}
   function calWhen(e){var day=e.end-e.start<=86400000;
     return day?FDATETIME(e.start)+' – '+new Date(e.end).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):F(${tq('{0} to {1}')},FDATETIME(e.start),FDATETIME(e.end))}
   function calList(b,L){b.innerHTML='';var now=Date.now();
-    if(!L.length){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('Nothing coming yet. Enter a championship, a rally, a cup or a live rally: it shows here and in your calendar. Find one on the {0}.')},l)));return}
+    if(!L.length){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('No upcoming events. Events you enter are shown here and in your calendar. Find events on the {0}.')},l)));return}
     (CALALL?L:L.slice(0,8)).forEach(function(e){var a=el('a','item');a.href=e.url;var g=el('div','grow');
       var kb=el('span','badge',CALK[e.kind]||'');if(CALC[e.kind]){kb.style.color=CALC[e.kind];kb.style.borderColor=CALC[e.kind]}
       add(g,el('div','t',e.title),add(el('div','s'),kb,' ',[e.where,e.car,calWhen(e)].filter(Boolean).join(' · ')));
@@ -473,11 +473,11 @@ export function rankingPage(env) {
   function load(){var n=++ASK;return api('/api/ranking?page='+PG+(C?'&country='+C:'')+(K==='rank'?'&kind=rank':'')).then(function(r){if(n===ASK)render(r)},function(e){if(n===ASK)msg('m',e.message)})}
   function render(r){R=r;var s=$('country');if(FIRST){FIRST=false;s.innerHTML='';var o=el('option',null,${tq('All countries')});o.value='';s.appendChild(o);
       r.countries.forEach(function(c){var o=el('option',null,(CNAME[c.code]||c.code.toUpperCase())+' ('+c.drivers+')');o.value=c.code;s.appendChild(o)});s.value=C;s.onchange=function(){go(s.value,1)}}
-    if(!r.ratingOn)msg('m',K==='rank'?${tq('Rank starts soon. Everyone starts at {0}.', RANK.start)}:${tq("The rating isn't on yet. Everyone will start at {0}.", RATING.start)},true);
+    if(!r.ratingOn)msg('m',K==='rank'?${tq('Rank starts soon. Everyone starts at {0}.', RANK.start)}:${tq("Ratings are not active yet. All drivers will start at {0}.", RATING.start)},true);
     var mi=$('mine');mi.innerHTML='';if(r.me&&r.me.rank){var b=el('button','btn ghost small',F(${tq('Me: #{0} · {1}')},r.me.rank,r.me.rating));
       b.onclick=function(){go('',Math.ceil(r.me.rank/r.size))};mi.appendChild(b)}
     var t=$('rank');t.innerHTML='';var h=el('tr');['#',${tq('Driver')},K==='rank'?${tq('Rank')}:${tq('Rating')},${tq('Races')},${tq('Peak')}].forEach(function(x,i){h.appendChild(el('th',i>=2?'r':null,x))});t.appendChild(h);
-    if(!r.rows.length){var tr=el('tr'),td=el('td','empty',K==='rank'?${tq('Nobody has a rank yet.')}:${tq('Nobody rated yet.')});td.colSpan=5;tr.appendChild(td);t.appendChild(tr)}
+    if(!r.rows.length){var tr=el('tr'),td=el('td','empty',K==='rank'?${tq('No ranked drivers yet.')}:${tq('No rated drivers yet.')});td.colSpan=5;tr.appendChild(td);t.appendChild(tr)}
     r.rows.forEach(function(x){var tr=el('tr',(x.rank===1?'p1':'')+(r.me&&x.steamId===r.me.steamId?' me':''));
       add(tr,el('td','pos',String(x.rank)));var d=el('td','drv');if(x.avatar){var i=el('img','av');i.src=x.avatar;i.alt='';d.appendChild(i)}drv(d,x);tr.appendChild(d);
       add(tr,el('td','r tot',String(x.rating)),el('td','r muted',String(x.races)),el('td','r muted',String(x.peak)));t.appendChild(tr)});
@@ -499,18 +499,18 @@ export function teamsPage(env) {
   var T=null;
   function load(){return api('/api/teams').then(render,function(e){msg('m',e.message)})}
   function render(r){T=r;var t=$('teams');t.innerHTML='';var h=el('tr');[${tq('Tag')},${tq('Team')},${tq('Drivers')},${tq('Rating')}].forEach(function(x,i){h.appendChild(el('th',i>=2?'r':null,x))});t.appendChild(h);
-    if(!r.teams.length){var tr=el('tr'),td=el('td','empty',${tq('No teams yet: make the first.')});td.colSpan=4;tr.appendChild(td);t.appendChild(tr)}
+    if(!r.teams.length){var tr=el('tr'),td=el('td','empty',${tq('No teams yet.')});td.colSpan=4;tr.appendChild(td);t.appendChild(tr)}
     r.teams.forEach(function(x){var tr=el('tr',r.mine===x.id?'me':'');var tg=el('td');tag(tg,x,'tagl');var n=el('td','drv'),a=el('a');tname(a,x);a.href='/t/'+x.id;n.appendChild(a);
       (x.labels||[]).forEach(function(l){var c=el('span','muted',' #'+l);c.style.fontSize='12px';n.appendChild(c)});   // (its #labels: #163)
       add(tr,tg,n,el('td','r',String(x.members)),el('td','r muted',x.rating!=null?String(x.rating):'–'));t.appendChild(tr)});
     h.setAttribute('data-nopage','');paginate(t,'teams',t.parentNode);   // (30 a page: src/pager.js)
     forms(r)}
   function forms(r){var f=$('forms');f.innerHTML='';
-    if(!ME){var c=el('div','card');add(c,el('h3',null,${tq('Your team')}),el('p','muted',${tq('Sign in with Steam to make or join a team.')}));c.appendChild(steamBtn());f.appendChild(c);return}
+    if(!ME){var c=el('div','card');add(c,el('h3',null,${tq('Your team')}),el('p','muted',${tq('Sign in with Steam to create or join a team.')}));c.appendChild(steamBtn());f.appendChild(c);return}
     if(r.mine){var c2=el('div','card');add(c2,el('h3',null,${tq('Your team')}));var l=el('a','btn ghost',${tq('Go to your team')});l.href='/t/'+r.mine;c2.appendChild(l);f.appendChild(c2);return}
-    var mk=el('div','card');f.appendChild(mk);add(mk,el('h3',null,${tq('Make a team')}));
+    var mk=el('div','card');f.appendChild(mk);add(mk,el('h3',null,${tq('Create a team')}));
     var fields=teamFields(mk,null,r.colors);
-    var sb=el('button','btn',${tq('Make the team')});sb.style.marginTop='12px';mk.appendChild(sb);
+    var sb=el('button','btn',${tq('Create the team')});sb.style.marginTop='12px';mk.appendChild(sb);
     sb.onclick=function(){sb.disabled=true;api('/api/teams',fields())
       .then(function(j){location.href='/t/'+j.id},function(e){sb.disabled=false;msg('m',e.message)})};
     var jn=el('div','card');f.appendChild(jn);add(jn,el('h3',null,${tq('Join with an invite code')}));
@@ -553,7 +553,7 @@ export function teamPage(id, env, meta = {}) {
     var ab=$('about');aboutText(ab,t.about);ab.hidden=!t.about;
     var a=$('acts');a.innerHTML='';var me=t.me;
     if(me&&me.member){add(a,el('span','k',${tq('Invite code')}),el('span','code',t.code));
-      var lv=el('button','btn ghost small',${tq('Leave the team')});lv.onclick=function(){if(!sure(this,F(${tq('Leave {0}?')},t.name)+(me.captain&&t.members.length>1?' '+${tq('The captaincy goes to the driver who has been in it longest.')}:t.members.length===1?' '+${tq('You are its last driver: the team closes.')}:'')))return;
+      var lv=el('button','btn ghost small',${tq('Leave the team')});lv.onclick=function(){if(!sure(this,F(${tq('Leave {0}?')},t.name)+(me.captain&&t.members.length>1?' '+${tq('The longest-serving member becomes the captain.')}:t.members.length===1?' '+${tq('You are the last member. The team will be closed.')}:'')))return;
         lv.disabled=true;api('/api/teams/'+ID+'/leave',{}).then(function(j){location.href=j.closed?'/teams':'/t/'+ID},function(e){lv.disabled=false;msg('m',e.message)})};a.appendChild(lv)}
     else if(me){var jl=el('a','btn',${tq('Join with its invite code')});jl.href='/teams'+(new URLSearchParams(location.search).get('code')?'?code='+encodeURIComponent(new URLSearchParams(location.search).get('code')):'');a.appendChild(jl)}
     else a.appendChild(steamBtn());
@@ -566,7 +566,7 @@ export function teamPage(id, env, meta = {}) {
           api('/api/teams/'+ID+'/captain',{steamId:m.steamId}).then(load,function(e){msg('m',e.message)})};
         var kk=el('button','btn danger small',${tq('Remove')});kk.onclick=function(){if(!sure(this,F(${tq('Remove {0} from the team?')},m.name)))return;
           api('/api/teams/'+ID+'/kick',{steamId:m.steamId}).then(load,function(e){msg('m',e.message)})};
-        var mg=el('button','btn ghost small',m.manager?${tq('Not a manager')}:${tq('Make manager')});mg.title=${tq('Managers sign the team up for team cups, send and answer team 1V1s and name who drives')};
+        var mg=el('button','btn ghost small',m.manager?${tq('Remove as manager')}:${tq('Make manager')});mg.title=${tq('Managers sign the team up for team cups, send and answer team 1V1s and name who drives')};
         mg.onclick=function(){api('/api/teams/'+ID+'/manager',{steamId:m.steamId,on:!m.manager}).then(load,function(e){msg('m',e.message)})};add(ac,mg,' ',cp,' ',kk)}
       tr.appendChild(ac);tb.appendChild(tr)});
     career(t);captain(t)}
@@ -613,7 +613,7 @@ export function teamPage(id, env, meta = {}) {
     o.L.forEach(function(x){if(x.h){if(out.length>2)out.push('');out.push(x.h+(x.sub?'  ('+x.sub+')':''));return}
       out.push(('  '+pad(x.left,5)+pad(x.name,24)+(x.zone==='up'?'▲ ':x.zone==='down'?'▼ ':'')+(x.right||'')).replace(/\\s+$/,''))});
     out.push('\x60\x60\x60');var txt=out.join('\\n');
-    var done=function(){msg('m',${tq('Copied: paste it in Discord.')},true)};
+    var done=function(){msg('m',${tq('Copied to the clipboard.')},true)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){prompt(${tq('Copy this:')},txt)});
     else prompt(${tq('Copy this:')},txt)}
   // the season's data: one row a driver, every rally's place (or DNF) and points, the standings
@@ -650,13 +650,13 @@ export function teamPage(id, env, meta = {}) {
     add(box,el('h2',null,${tq('Captain')}));var c=el('div','card');box.appendChild(c);var fields=teamFields(c,t,t.colors);
     // its description and #labels (#163)
     var al=el('label');add(al,el('span',null,${tq('About the team (links to your Discord, YouTube... become clickable)')}));var at=el('textarea');at.maxLength=${TEAM.aboutMax};at.rows=4;at.value=t.about||'';
-    at.placeholder=${tq('Who you are, what you drive, who can join...')};al.appendChild(at);c.appendChild(al);
+    at.placeholder=${tq('Description of the team and who can join')};al.appendChild(at);c.appendChild(al);
     var ll=el('label');add(ll,el('span',null,F(${tq('Labels (up to {0})')},${TEAM.labels})));var li=el('input');li.type='text';li.maxLength=120;li.placeholder=${tq('e.g. #casual #oceania #beginners-welcome')};
     li.value=(t.labels||[]).map(function(x){return '#'+x}).join(' ');ll.appendChild(li);c.appendChild(ll);
     var sv=el('button','btn',${tq('Save')});var rn=el('button','btn ghost',${tq('New invite code')});var row=el('div','row');row.style.marginTop='14px';add(row,sv,rn);c.appendChild(row);
     sv.onclick=function(){sv.disabled=true;var b=fields();b.about=at.value;b.labels=li.value;api('/api/teams/'+ID+'/edit',b)
       .then(function(){sv.disabled=false;msg('m',${tq('Saved.')},true);load()},function(e){sv.disabled=false;msg('m',e.message)})};
-    rn.onclick=function(){if(!sure(this,${tq('A new invite code? The old one stops working.')}))return;api('/api/teams/'+ID+'/code',{}).then(load,function(e){msg('m',e.message)})}}
+    rn.onclick=function(){if(!sure(this,${tq('Create a new invite code? The old code will stop working.')}))return;api('/api/teams/'+ID+'/code',{}).then(load,function(e){msg('m',e.message)})}}
   account().then(load,load);
   `, env, meta);
 }

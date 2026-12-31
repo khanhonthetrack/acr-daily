@@ -14,7 +14,7 @@ import unicodedata
 from .i18n import _, n_
 
 NOWHERE = '-'                    # country: a track drawn by hand, in none
-HERE = {'yes': lambda: _('Installed'), 'no': lambda: _('Not installed'), 'update': lambda: _('Update ready'), 'hidden': lambda: _('Hidden by me')}
+HERE = {'yes': lambda: _('Installed'), 'no': lambda: _('Not installed'), 'update': lambda: _('Update ready'), 'hidden': lambda: _('Hidden')}
 HIDDEN, FILTERS = 'hiddenItems', 'itemFilters'     # settings: [item ids]; {tab: what is picked}
 FIELDS = ('country', 'author', 'surface', 'here')
 SORTS = {'': lambda: _('Sort'), 'top': lambda: _('Top rated'), 'new': lambda: _('Newest'), 'upd': lambda: _('Last updated'), 'name': lambda: _('Name')}
@@ -206,7 +206,7 @@ class TrackBar:
     def offers(self, field):
         """A menu's lines: [(words, what it does, whether it is ticked)], (None, None, False) a line between."""
         if field == 'sort':
-            return [(w() if v else _('As they come'), lambda v=v: self.pick('sort', v), v == self.st['sort']) for v, w in SORTS.items()]
+            return [(w() if v else _('Default order'), lambda v=v: self.pick('sort', v), v == self.st['sort']) for v, w in SORTS.items()]
         items, off = self.items(), self.off()
         every = sum(match(it, dict(self.st, **{field: []}), self.status(it), off=off) for it in items)
         out = [('%s (%d)' % (_('All'), every), lambda: self.pick(field, ''), not self.st[field]), (None, None, False)]

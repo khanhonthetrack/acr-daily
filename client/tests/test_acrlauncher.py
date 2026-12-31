@@ -486,7 +486,7 @@ class Runs(Folder):
         a._contribute(self.REC)
         a.api.pool_run.assert_called_once_with({'track': 'Poland Mikolajki', 'car': 'Lancia 037', 'clockMs': 300000, 'points': [[0, 0], [5, 0]],
                                                 'stageId': 'SomeStageFullForward', 'pak': 'SomeStages_P', 'ids': ['OtherForward', 'SomeStageForward']})
-        self.assertIn('Poland Mikolajki is in the pool now', self.said())
+        self.assertIn('Poland Mikolajki can now be used', self.said())
         a._contribute(self.REC)
         self.assertEqual(a.api.pool_run.call_count, 1, 'once a stage a session')
 
@@ -516,7 +516,7 @@ class Runs(Folder):
         a._contribute(rec)
         body = a.api.pool_run.call_args.args[0]
         self.assertEqual({k: body.get(k) for k in ('carId', 'carPak', 'stageId', 'pak')}, {'carId': 'FordFocusWRC01', 'carPak': 'FordFocusWRC01_P', 'stageId': None, 'pak': None})
-        self.assertEqual(self.said(), 'Ford Focus RS WRC 01 is in the pool now: rallies can be driven in it.')
+        self.assertEqual(self.said(), 'Ford Focus RS WRC 01 can now be used in rallies.')
         a._contribute(rec)
         self.assertEqual(a.api.pool_run.call_count, 2)
         a.api.contribute_route.assert_not_called()

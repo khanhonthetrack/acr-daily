@@ -7,53 +7,53 @@ import { GAME_BUILD } from './mods.js';
 const lines = (...l) => l.join('\r\n') + '\r\n';
 
 const SHEET = {
-  stage: { kind: 'stage', name: '<the stage, as drivers will know it>', version: '1.0', made_by: '<you>', country_or_region: '<Wales>', surface: '<Tarmac, Gravel, Snow or Mixed>',
-    description: '<what is it like to drive? where is it?>', stages: [{ id: '<leave it: the form finds it>', name: '<one name for each stage in it>' }], game_build: '', page: '' },
-  car: { kind: 'car', name: '<the car, with its year>', version: '1.0', made_by: '<you>', description: '<what is it, and which car is it built from?>', game_build: '', page: '' },
+  stage: { kind: 'stage', name: '<stage name>', version: '1.0', made_by: '<author>', country_or_region: '<Wales>', surface: '<Tarmac, Gravel, Snow or Mixed>',
+    description: '<short description>', stages: [{ id: '<optional: read from the files>', name: '<name of each stage>' }], game_build: '', page: '' },
+  car: { kind: 'car', name: '<car name and year>', version: '1.0', made_by: '<author>', description: '<short description, including the car it is based on>', game_build: '', page: '' },
 };
 const STEPS = {
-  stage: ['1. Rename the folder: the name of your stage and its version, like HafrenSouth-1.0.',
-    '2. Put your .pak, .ucas and .utoc files into "files". The file with the stage list too, if your tool',
-    '   makes one on its own (worldlaps: worldlaps_menu_999_P). ACR Builder stages need none.',
-    '3. Fill in mod.json: put your words in place of everything in < >. It fills in the form for you.',
-    '4. Add a screenshot from the game beside mod.json and call it cover.jpg.',
-    '5. Write a few lines for the drivers in README.txt, and read LICENSE.txt.',
-    '6. Go through CHECKLIST.txt.',
-    '7. Delete this file and the note in "files". Zip the folder as a .zip (not .7z, not .rar).',
-    '   Bigger than 2 GB? Use 7-Zip: the zip Windows makes can\'t be opened by most programs.',
-    '8. Send it: https://acrdaily.com/mods/submit'],
+  stage: ['1. Rename the folder to the name and version of the stage, for example HafrenSouth-1.0.',
+    '2. Copy the .pak, .ucas and .utoc files into "files". Include the stage list if your tool saves it',
+    '   as a separate file (for example worldlaps_menu_999_P). It is not required for ACR Builder stages.',
+    '3. Complete mod.json: replace all text in < >. The submission form is filled in from this file.',
+    '4. Add an in-game screenshot named cover.jpg next to mod.json.',
+    '5. Complete README.txt and LICENSE.txt.',
+    '6. Check every item in CHECKLIST.txt.',
+    '7. Delete this file and the note in "files", then compress the folder as a .zip (not .7z or .rar).',
+    '   For files over 2 GB use 7-Zip, because .zip files made by Windows often cannot be opened.',
+    '8. Submit the file at https://acrdaily.com/mods/submit'],
 };
-STEPS.car = STEPS.stage.map((s) => s.replace('the name of your stage and its version, like HafrenSouth-1.0', 'the name of your car and its version, like Escort-1.0')
-  .replace(' The file with the stage list too, if your tool', '')).filter((s) => !/makes one on its own/.test(s));
+STEPS.car = STEPS.stage.map((s) => s.replace('the name and version of the stage, for example HafrenSouth-1.0', 'the name and version of the car, for example Escort-1.0')
+  .replace(' Include the stage list if your tool saves it', '')).filter((s) => !/as a separate file/.test(s));
 const LIST = {
-  stage: ['MUST: it goes back to you without these', '', '[ ] One .zip with one mod in it. No second version to pick from, no installer, no program.',
-    '[ ] The stage list is in it, so the game shows the stage.', '[ ] I installed this very zip in a game without my other copies of the stage.',
-    '[ ] I drove every stage in it from start to finish, without a respawn, and went back to the menu.', '[ ] Nobody and nothing stands where a car has to go: no marshal at the start or the stop,',
-    '    no bale or fence on the road.', '[ ] The pace notes are right, and go on to the finish.', '[ ] It has a name of its own, in the game too. Not "New stage" or "Nuova Speciale".',
-    '[ ] It is my work, or I may share it, and README.txt says whose work is in it.', '', 'GOOD TO HAVE', '', '[ ] Under 2 GB.', '[ ] The same stage id as in the version before, and a higher version number.',
-    '[ ] It works beside other mods (ACR Launcher, a second stage).', '[ ] Barriers or trees where a car would fall off the map.'],
-  car: ['MUST: it goes back to you without these', '', '[ ] One .zip with one car in it. No second version to pick from, no installer, no program.', '[ ] It is a car of its own. It does not change one of the game\'s cars.',
-    '[ ] I installed this very zip in a game without my other copies of the car.', '[ ] I drove it from start to finish on a stage, without a respawn, and went back to the menu.',
-    '[ ] The view from inside works, and so do the sounds.', '[ ] It has a name of its own in the game.', '[ ] It is my work, or I may share it, and README.txt says whose work is in it.', '',
-    'GOOD TO HAVE', '', '[ ] Under 1 GB.', '[ ] The same car id as in the version before, and a higher version number.', '[ ] At least one livery of its own.'],
+  stage: ['REQUIREMENTS', '', '[ ] One .zip file with one mod, without installers, other programs or alternative versions.',
+    '[ ] The stage list is included, so that the stage appears in the game.', '[ ] This exact file was installed and tested without other copies of the mod.',
+    '[ ] Every stage was driven from start to finish without a respawn, followed by a return to the menu.', '[ ] No marshals, spectators or objects block the road, including at the start and the stop',
+    '    control.', '[ ] The pace notes are correct and cover the whole stage.', '[ ] The name is the same on the website and in the game, and is not a default name such as',
+    '    "New stage" or "Nuova Speciale".', '[ ] I am the author or have the author\'s permission, and README.txt credits the work of others.', '', 'RECOMMENDATIONS', '', '[ ] File size under 2 GB.',
+    '[ ] Same stage IDs as in the previous version, with a higher version number.', '[ ] Tested together with other mods.', '[ ] Barriers where a car could leave the map.'],
+  car: ['REQUIREMENTS', '', '[ ] One .zip file with one car, without installers, other programs or alternative versions.', '[ ] The car is a new car and does not change the original cars of the game.',
+    '[ ] This exact file was installed and tested without other copies of the mod.', '[ ] The car was driven from start to finish on a stage without a respawn, followed by a return to the menu.',
+    '[ ] The interior view and the sounds work.', '[ ] The name is the same on the website and in the game.', '[ ] I am the author or have the author\'s permission, and README.txt credits the work of others.', '',
+    'RECOMMENDATIONS', '', '[ ] File size under 1 GB.', '[ ] Same car ID as in the previous version, with a higher version number.', '[ ] At least one livery.'],
 };
-const LICENCE = ['You may', '- download this mod, install it and drive it, in online events too;', '- show it in pictures, videos and streams.', '', 'ACR Daily may',
-  '- keep this file and pass it on unchanged, until I delete it there;', '- test it before and after it is published, with tools that drive it and look at it by themselves, AI included.', '',
-  'You may not', '- sell it, or put it behind a payment;', '- put a changed copy online without asking me.', '', 'It comes as it is, without a guarantee.', '', 'Made by: <you>, <year>', '',
-  'With work by others (what it is, whose, under which licence):', '-'];
+const LICENCE = ['LICENCE', '', 'Permission is granted to', '- download, install and use this mod, including in online events;', '- show it in pictures, videos and streams.', '', 'ACR Daily is permitted to',
+  '- store this file and distribute it unchanged until the author deletes it from ACR Daily;', '- test the mod before and after publication, including with automated tools (AI).', '',
+  'It is not permitted to', '- sell this mod or restrict access to it by payment;', '- publish modified versions without the author\'s permission.', '', 'The mod is provided as is, without warranty of any kind.', '',
+  'Author: <author>, <year>', '', 'Third-party work (description, author, licence):', '-'];
 
 /** Its files: [[path, text]]. kind: 'stage' or 'car'. */
 export function templateFiles(kind) {
   const top = kind === 'car' ? 'MyCar-1.0/' : 'MyStage-1.0/', sheet = { ...SHEET[kind], ...(GAME_BUILD !== '0' ? { game_build: '' } : {}) };
   return [
-    [`${top}READ ME FIRST.txt`, lines('HOW TO USE THIS FOLDER', '', ...STEPS[kind])],
+    [`${top}INSTRUCTIONS.txt`, lines('INSTRUCTIONS', '', ...STEPS[kind])],
     [`${top}mod.json`, JSON.stringify(sheet, null, 2).replace(/\n/g, '\r\n') + '\r\n'],
-    [`${top}README.txt`, lines(kind === 'car' ? '<THE CAR> 1.0, for Assetto Corsa Rally' : '<THE STAGE> 1.0, for Assetto Corsa Rally', 'Made by <you>', '', '<What it is, in two or three sentences.>', '',
-      'INSTALL', 'Easiest: from DOWNLOADS in the ACR Daily app (https://acrdaily.com).', 'By hand: put the files from "files" into', '  Assetto Corsa Rally\\acr\\Content\\Paks\\~mods', '',
-      'KNOWN PROBLEMS', '-', '', 'WHAT CHANGED', '1.0  First version.')],
+    [`${top}README.txt`, lines(kind === 'car' ? '<THE CAR> 1.0, for Assetto Corsa Rally' : '<THE STAGE> 1.0, for Assetto Corsa Rally', 'Author: <author>', '', '<Short description.>', '',
+      'INSTALLATION', 'With the ACR Daily app (https://acrdaily.com): DOWNLOADS.', 'Manually: copy the content of "files" to', '  Assetto Corsa Rally\\acr\\Content\\Paks\\~mods', '',
+      'KNOWN ISSUES', '-', '', 'CHANGELOG', '1.0  First version.')],
     [`${top}LICENSE.txt`, lines(...LICENCE)],
     [`${top}CHECKLIST.txt`, lines(...LIST[kind])],
-    [`${top}files/Your .pak, .ucas and .utoc files go here.txt`, lines('Delete this note once they are in.')],
+    [`${top}files/Copy the mod files here.txt`, lines('Copy the mod files here, then delete this note.')],
   ];
 }
 

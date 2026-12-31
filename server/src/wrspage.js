@@ -10,7 +10,7 @@ import { roundOf, WRS, wrsArt } from './wrs.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // (the words the pages' scripts show, in the reader's language)
-N_('Preseason'); N_('Season {0}'); N_('Round {0}'); N_('Event {0}'); N_('Not counted: for fun and practice');
+N_('Preseason'); N_('Season {0}'); N_('Round {0}'); N_('Event {0}'); N_('Preseason: no championship points');
 N_('This weekend'); N_('Next up'); N_('Calendar'); N_('Standings'); N_('How it works'); N_('Registration opens {0}');
 N_('Register'); N_('Withdraw'); N_('You are in'); N_('Under way'); N_('Results'); N_('Full results ›'); N_('Sign in with Steam to register');
 N_('{0} registered'); N_('Pick your car'); N_('Itinerary out on {0}'); N_('Itinerary'); N_('Service park · {0} min');
@@ -120,7 +120,7 @@ const commonJs = () => `
   function day(ms,o){return new Date(ms).toLocaleDateString([],o||{weekday:'short',day:'numeric',month:'short'})}
   function hm(ms){return new Date(ms).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
   function dates(from){var a=new Date(from),b=new Date(from+2*86400000);return a.toLocaleDateString([],{day:'numeric',month:'short'})+' – '+b.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})}
-  var W={pre:${tq('Preseason')},season:${tq('Season {0}')},round:${tq('Round {0}')},event:${tq('Event {0}')},nc:${tq('Not counted: for fun and practice')},
+  var W={pre:${tq('Preseason')},season:${tq('Season {0}')},round:${tq('Round {0}')},event:${tq('Event {0}')},nc:${tq('Preseason: no championship points')},
     wk:${tq('This weekend')},next:${tq('Next up')},opens:${tq('Registration opens {0}')},reg:${tq('Register')},wd:${tq('Withdraw')},youin:${tq('You are in')},
     run:${tq('Under way')},res:${tq('Results')},full:${tq('Full results ›')},signin:${tq('Sign in with Steam to register')},n:${tq('{0} registered')},
     car:${tq('Pick your car')},itin:${tq('Itinerary out on {0}')},svc:${tq('Service park · {0} min')},none:${tq('No results yet.')},
@@ -172,7 +172,7 @@ export function wrsPage(env, season) {
   <div id="stw"><h2>${esc(t('Standings'))}</h2><div class="tw"><table id="st"></table></div></div>
   <h2>${esc(t('How it works'))}</h2>
   <div class="how">
-    <div><b>${esc(t('The weekend'))}</b><ul>
+    <div><b>${esc(t('Schedule'))}</b><ul>
       <li>${esc(t('One event a weekend, driven in six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.'))}</li>
       <li>${esc(t('Register in the ACR DAILY app or here, in the 30 minutes before a session. Enter as many sessions as you like.'))}</li>
       <li>${esc(t('One car at a time, as a real rally: 20 s to start on your turn, the start list by rating.'))}</li>
@@ -183,7 +183,7 @@ export function wrsPage(env, season) {
       <li>${esc(t('Retired? Come back for SS6 after the long service park, with the car repaired: the stages you missed count as 30:00 each.'))} ${esc(t('Missed your SS6 start? You can join its queue once more while the session is open.'))}</li>
       <li>${esc(t('World Rally Cars: the Peugeot 206 WRC or the Citroen Xsara WRC, one table.'))}</li>
       <li>${esc(t('Hardcore Mode on. No ABS, no traction control.'))}</li></ul></div>
-    <div><b>${esc(t('The score'))}</b><ul>
+    <div><b>${esc(t('Scoring'))}</b><ul>
       <li>${esc(t('A stage you do not finish (retired, restarted, not driven) counts as 30:00. A start left unfinished still counts.'))}</li>
       <li>${esc(t('One or two starts: your best total counts. Three or more: the average of all of them.'))}</li>
       <li>${esc(t('Points to the top 100 of each event; the season counts your best 8 of 12.'))}</li>

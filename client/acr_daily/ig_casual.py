@@ -143,7 +143,7 @@ def _setup(ig, cs):
     pic = banner(sid, 652, 150, picture(photos.for_stage(st), 652, 150)) if sid else None
     return box(col(kicker(_('Set up a lobby'), fg=COLOUR), col(pic, pad=[0, 10, 0, 0]) if pic else None, col(*rows, pad=[0, 10, 0, 0]), vis,
                    row(primary(tab_id(TAB, 'create'), _('SET UP  ›')), pad=[0, 16, 0, 0]),
-                   row(txt(_('You drive; up to 3 co-drivers read the notes. Alone is fine.'), 15, 'medium', MUTED, wrap=True,
+                   row(txt(_('You drive, and up to 3 co-drivers read the pace notes. You can also drive alone.'), 15, 'medium', MUTED, wrap=True,
                            pad=[0, 12, 0, 0]))), bg=PANEL, p=[24, 18, 24, 20])
 
 
@@ -174,8 +174,8 @@ def _browser(ig, cs):
         rows.append(box(row(what, flags(x.get('langs')), count, cam, lock, sp(14), action, va='c'), bg=PANEL2, p=[16, 8, 16, 8],
                         pad=[0, 6, 0, 0]))
     if not rows:
-        rows = [txt(_('No lobbies yet: set one up, or ask a friend for their code.'), 17, 'medium', MUTED, pad=[0, 6, 0, 0])]
-    code = row(txt(_('Got a code?'), 17, 'semi', FG2, va='c'), sp(12),
+        rows = [txt(_('No open lobbies. Create one or join with a code.'), 17, 'medium', MUTED, pad=[0, 6, 0, 0])]
+    code = row(txt(_('Enter a code'), 17, 'semi', FG2, va='c'), sp(12),
                size(box(edit(tab_id(TAB, 'code'), m.get('code') or '', _('CODE')), bg=PANEL2, p=[12, 6, 12, 6], ol=LINE2), w=200),
                sp(10), quiet(tab_id(TAB, 'joincode'), _('JOIN')), va='c', pad=[0, 14, 0, 0])
     return box(col(row(kicker(_('Lobbies'), fg=COLOUR), sp(fill=1), quiet(tab_id(TAB, 'refresh'), _('REFRESH'), va='c'), va='c'),
@@ -200,7 +200,7 @@ def _picker(ig, cs, field):
         rows.append(row(*cells, pad=[0, 0 if i == 0 else gap, 0, 0]))
     word = dict(FIELDS).get(field, _('Languages (up to %d)') % MAX_LANGS)
     head = row(kicker(word, fg=COLOUR), sp(fill=1), primary(tab_id(TAB, 'unpick'), _('DONE')), va='c', pad=[0, 0, 0, 12])
-    return box(col(head, size(scroll(*(rows or [empty(_('Nothing to pick.'))]), id='casual:pick:%s' % field), h=760)),
+    return box(col(head, size(scroll(*(rows or [empty(_('No options available.'))]), id='casual:pick:%s' % field), h=760)),
                bg=PANEL, p=[24, 18, 24, 20])
 
 
@@ -272,7 +272,7 @@ def _lobby(ig, cs):
         ready_btn = (primary(tab_id(TAB, 'start'), _('START  ›')) if host else
                      quiet(tab_id(TAB, 'unready'), _('NOT READY')) if me and _is_ready(cs) else primary(tab_id(TAB, 'ready'), _('READY')))
         buttons = row(ready_btn, sp(14), quiet(tab_id(TAB, 'leave'), _('LEAVE')), sp(16),
-                      txt(_('Start when you like, even alone.') if host else _('Waiting for the driver to start.'), 15, 'semi',
+                      txt(_('You can start at any time, also without a co-driver.') if host else _('Waiting for the driver to start.'), 15, 'semi',
                           MUTED, va='c'))
         hint = None
     left = box(col(stage, code, note, members, hint, buttons, _voice(ig, cs)), bg=PANEL, p=[24, 18, 24, 20])
@@ -295,7 +295,8 @@ def _qr_panel(cs):
     if not path:
         return None
     return size(box(col(kicker(_('Notes on a phone'), fg=COLOUR),
-                        txt(_('A co-driver without the game: scan this, read this stage\'s notes, and sign in to sit in with you.'), 16, 'medium', SOFT,
+                        txt(_('Co-drivers without the game can scan this code to read the pace notes. After '
+                              'signing in they join as your co-driver.'), 16, 'medium', SOFT,
                             wrap=True, pad=[0, 6, 0, 10]),
                         img(path, 300, 300, al='c'), txt(url.replace('https://', ''), 13, 'semi', MUTED, wrap=True, j=1,
                                                          pad=[0, 8, 0, 0])), bg=PANEL, p=[22, 18, 22, 20]), w=380)
@@ -354,7 +355,7 @@ def click(ig, action, arg):
         cs.start()
     elif action == 'leave':
         if cs.started() and cs.is_host() and not cs.solo():
-            ig.ask(_('LEAVE'), [_('The stage is on: everyone goes back to the lobbies.')], _('LEAVE'), cs.leave, safe=True)
+            ig.ask(_('LEAVE'), [_('The stage is in progress. All players will return to the lobby list.')], _('LEAVE'), cs.leave, safe=True)
         else:
             cs.leave()
     elif action == 'go':
@@ -369,7 +370,7 @@ def _ask_code(ig, cs, lobby_id):
         code = ''.join((getattr(ig, '_dialog_words', '') or '').split()).upper()
         if code:
             cs.join(lobby_id=lobby_id, code=code)
-    ig.dialog = {'title': _('PRIVATE LOBBY'), 'lines': [_('Its code (the one who set it up has it):')],
+    ig.dialog = {'title': _('PRIVATE LOBBY'), 'lines': [_('Lobby code (from the host):')],
                  'go': (_('JOIN'), go), 'cancel': _('CANCEL'), 'field': ''}
 
 

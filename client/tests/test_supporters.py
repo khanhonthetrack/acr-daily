@@ -47,7 +47,7 @@ class SupportBarTest(unittest.TestCase):
 
     def test_names_roll(self):
         b = self.bar({'url': 'https://buymeacoffee.com/acrdaily', 'supporters': [{'name': 'Kim', 'kind': 'member'},
-                                                                                 {'name': 'Alex', 'kind': 'coffee'}]})
+                                                                                 {'name': 'Alex', 'kind': 'donation'}]})
         w = self.words(b)
         self.assertEqual(w.count('Kim'), 2)          # (two copies, rolling round)
         self.assertIn('Alex', w)
@@ -59,7 +59,7 @@ class SupportBarTest(unittest.TestCase):
     def test_nobody_yet_asks_for_support(self):
         b = self.bar({'url': 'https://buymeacoffee.com/acrdaily', 'supporters': []})
         self.assertEqual(len(self.words(b)), 1)
-        self.assertIn('coffee', self.words(b)[0])
+        self.assertIn('donation', self.words(b)[0])
 
     def test_server_down_keeps_the_list(self):
         b = self.bar({'supporters': [{'name': 'Kim'}]})

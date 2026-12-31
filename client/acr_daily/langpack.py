@@ -135,7 +135,7 @@ def install(game, tell=None, stop=None):
                         h.update(b)
                         out.write(b)
                 if h.hexdigest() != x['sha256']:
-                    raise PackError(_("Couldn't: %s") % os.path.basename(p))
+                    raise PackError(_('Error: %s') % os.path.basename(p))
             other = clash(game)
             if other:
                 raise PackError(_('%s changes the same files of the game: take it out first.') % other)
@@ -154,7 +154,7 @@ def install(game, tell=None, stop=None):
         for p in RETIRED:                                # (nothing uses it now: one held open goes with REMOVE)
             community._rm(_at(game, p))
     except (OSError, KeyError, zipfile.BadZipFile) as e:
-        raise PackError(_("Couldn't: %s") % e)
+        raise PackError(_('Error: %s') % e)
     finally:
         for p in parts:
             community._rm(p + '.part')
@@ -178,7 +178,7 @@ def uninstall(game):
         except FileNotFoundError:
             pass
         except OSError as e:                             # (held open: its record stays, REMOVE again later)
-            raise PackError(_("Couldn't: %s") % e)
+            raise PackError(_('Error: %s') % e)
     community._rm(os.path.join(community.mods_dir(game), RECORD))
     return True
 
@@ -224,7 +224,7 @@ class LangPack:
                 fn()
             except Exception as e:                            # (never the app's end)
                 if not self._stop.is_set():
-                    self.error = str(e) if isinstance(e, PackError) else _("Couldn't: %s") % e
+                    self.error = str(e) if isinstance(e, PackError) else _('Error: %s') % e
             finally:
                 self._st = (None, -1e9)
                 self.busy, self.frac = None, None

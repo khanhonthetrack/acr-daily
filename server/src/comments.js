@@ -377,7 +377,7 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
     if (b.text == null && qa) return setComment(env, me, t, null, now, { json, err, dropDaily }, qa, open);
     const body = text(b.text, COMMENT.maxLen + 1);
     if (body.length > COMMENT.maxLen) return err(`a comment is ${COMMENT.maxLen} characters at most`);
-    if (badWord(body)) return err('no swearing or slurs in a comment: say it another way', 422);   // (src/wordfilter.js)
+    if (badWord(body)) return err('the comment contains offensive language. Please rephrase it', 422);   // (src/wordfilter.js)
     return setComment(env, me, t, body, now, { json, err, dropDaily }, qa, open);
   }
   return err('not found', 404);

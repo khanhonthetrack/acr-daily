@@ -262,7 +262,7 @@ export async function tcupsApi(req, env, path, me, sameOrigin, now, { json, err 
     const r = await env.DB.prepare(`DELETE FROM team_cup_roster WHERE cup_id = ? AND steam_id = ? AND ${open}`).bind(c.id, me.steam_id, c.id).run();
     return r.meta.changes ? json({ withdrawn: true }) : err('you are on no roster in this cup', 409);
   }
-  if (!my) return err('you are in no team: join or make one on /teams', 403);
+  if (!my) return err('you are not in a team. Join or create one on /teams', 403);
   if (!runsTeam(my.role)) return err('only the team\'s captain and managers sign it up', 403);
   const entered = await env.DB.prepare('SELECT 1 AS x FROM team_cup_entries WHERE cup_id = ? AND team_id = ?').bind(c.id, my.teamId).first();
   if (m[2] === 'leave') {

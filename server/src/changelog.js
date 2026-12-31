@@ -75,6 +75,16 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.3.0', date: '2026-12-31', title: N_("Career mode starts on 1 January"), photo: 'career-banner',
+    changes: [
+      NEW(N_("CAREER opens on 1 January at 01:00 UTC. Your place in the daily ranking decides your tier and your start money.")),
+      NEW(N_("From 1 January you can choose a sponsor and buy your first car. Season 1 and its first rally start on Tuesday 5 January.")),
+      BETTER(N_("More than 800 texts in the app and on the website have been rewritten in clear, neutral language.")),
+      BETTER(N_("The new texts are available in all ten languages.")),
+      NOTE(N_("This version is required from the dailies of 1 January.")),
+    ],
+  },
+  {
     version: '0.2.40', date: '2026-12-31', title: N_("A much faster app, in and out of the game"), photo: 'dailies',
     changes: [
       BETTER(N_("DOWNLOADS opens almost at once and no longer freezes twice a second while it is open, so scrolling is smooth.")),

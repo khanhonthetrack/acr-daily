@@ -108,7 +108,7 @@ export async function th2hApi(req, env, path, me, sameOrigin, now, { json, err }
   if (!sameOrigin) return err('refused: not from this site', 403);
   if (me.banned) return err('this account is banned', 403);
   const b = await req.json().catch(() => ({})) || {};
-  if (!my) return err('you are in no team: join or make one on /teams', 403);
+  if (!my) return err('you are not in a team. Join or create one on /teams', 403);
   const runs = runsTeam(my.role);
 
   if (path === '/api/th2h') {

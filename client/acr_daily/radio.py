@@ -92,7 +92,8 @@ class Mic:
             return
         if not wav_voiced(path):                    # (silence: nothing to send, say why instead)
             from .i18n import _
-            self.state, self.err = 'failed', _("we couldn't hear you. Check the microphone in SETTINGS › Microphone.")
+            self.state, self.err = 'failed', _('no sound was recorded. Please check the microphone in SETTINGS › '
+                                               'Microphone.')
             return
         self.path, self.ms, self.take, self.state = path, wav_ms(path), next(_takes), 'saved'
 

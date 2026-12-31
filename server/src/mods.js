@@ -135,7 +135,7 @@ const range = (s, [a, b]) => s.length >= a && s.length <= b;
 export function checkMod(b) {
   b = b && typeof b === 'object' ? b : {};
   const kind = KINDS.includes(b.kind) ? b.kind : null;
-  if (!kind) return { error: 'pick what it is: a stage or a car' };
+  if (!kind) return { error: 'please select stage or car' };
   const title = text(b.title, MOD.title[1] + 1), author = text(b.author, MOD.author[1] + 1);
   if (!range(title, MOD.title)) return { error: `a name of ${MOD.title[0]} to ${MOD.title[1]} characters` };
   if (!range(author, MOD.author)) return { error: `the author: ${MOD.author[0]} to ${MOD.author[1]} characters` };
@@ -158,7 +158,7 @@ export function checkMod(b) {
   if (u && (u.protocol !== 'https:' || u.username || u.password || !u.hostname.includes('.'))) return { error: 'the link: an https:// address' };
   const f = b.file && typeof b.file === 'object' ? b.file : {};
   const name = text(f.name, 160), size = Math.round(+f.size), sha256 = String(f.sha256 || '').toLowerCase();
-  if (!name || !(size > 0) || !/^[0-9a-f]{64}$/.test(sha256)) return { error: "pick your mod's file first" };
+  if (!name || !(size > 0) || !/^[0-9a-f]{64}$/.test(sha256)) return { error: "please select a file" };
   if (!FILE_RE.test(name)) return { error: 'the file: a .zip, .7z or .rar with the mod in it, or a .tcacr stage' };
   if (size > MOD.maxFileBytes) return { error: 'that file is too big' };
   const v = { kind, title, author, version, build: build || null, location: null, surface: null, description: description || null, link: link || null, upload,
@@ -610,7 +610,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     if (no) return no;
     const b = await req.json().catch(() => null) || {}, c = checkMod({ ...b, upload: NOT_YET, car: null });
     if (c.error) return err(c.error);
-    if (b.rights !== true) return err('only your own mods, or ones you may share: tick the box', 422);
+    if (b.rights !== true) return err('please confirm that you are allowed to share this mod', 422);
     const clash = await taken(env, c.value, Math.round(+b.mod) || 0);
     if (clash.error) return err(clash.error, 409);
     return startUpload(env, me, { name: c.value.file_name, size: c.value.file_size, sha256: c.value.sha256 }, now, { json, err });
@@ -663,7 +663,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     for (const [id, to] of Object.entries(b.stages && typeof b.stages === 'object' ? b.stages : {})) {
       if (!v.stages.some((s) => low(s.stageId) === low(id))) return err(`your mod has no stage ${id.slice(0, 60)}`, 422);
       const ok = to === null ? null : checkEarth(to);
-      if (to !== null && !ok) return err('that place does not work: put the line on the map again', 422);
+      if (to !== null && !ok) return err('the location is not valid. Please set it on the map again', 422);
       if (ok) at[low(id)] = ok; else delete at[low(id)];
     }
     await env.DB.prepare('UPDATE mods SET earth = ? WHERE id = ?').bind(Object.keys(at).length ? JSON.stringify(at) : null, row.id).run();
@@ -677,7 +677,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     if (no) return no;
     if (+(req.headers.get('Content-Length') || 0) > MOD.maxShotBytes * 1.4 + 40000) return err('the preview is too big', 413);
     const b = await req.json().catch(() => null) || {};
-    if (!em && b.rights !== true) return err('only your own mods, or ones you may share: tick the box', 422);
+    if (!em && b.rights !== true) return err('please confirm that you are allowed to share this mod', 422);
     const c = checkMod({ ...b, car: null });      // (what the game calls a car: its run says, never the form)
     if (c.error) return err(c.error);
     const v = c.value, id = em ? +em[1] : 0;
@@ -688,10 +688,10 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
       if (row.kind === 'car' && v.title !== row.title) return err('a car keeps its name: online events know it by it', 422);
     }
     const same = !!row && [row.sha256, (parse(row.next) || {}).sha256].includes(v.sha256);      // (its words changed, the file as it was)
-    if (!same && !OPEN_RE.test(v.file_name)) return err("make it a .zip: we can't look inside a .7z or .rar", 422);
-    if (!same && v.file_size < 1000) return err("there's nothing for the game in that file", 422);      // (an empty zip is 22 bytes: one came, 31 Dec 2026)
-    if (!same && b.entry === 'none') return err("the file with the stage list isn't in it: nobody would see the stage in the game", 422);
-    if (!same && v.answers && v.answers.length < ANSWERS[v.kind].length) return err('go through the list and tick each line', 422);
+    if (!same && !OPEN_RE.test(v.file_name)) return err('.7z and .rar files are not accepted, please submit a .zip file', 422);
+    if (!same && v.file_size < 1000) return err("the file contains no game files", 422);      // (an empty zip is 22 bytes: one came, 31 Dec 2026)
+    if (!same && b.entry === 'none') return err('the stage list is missing, so the stage would not appear in the game', 422);
+    if (!same && v.answers && v.answers.length < ANSWERS[v.kind].length) return err('please confirm every item on the checklist', 422);
     if (same && !v.answers) v.answers = parse(row.answers);
     const clash = await taken(env, v, id);
     if (clash.error) return err(clash.error, 409);
@@ -730,7 +730,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
         AND (SELECT COUNT(*) FROM mods WHERE steam_id = ?1 AND status IN ('testing', 'pending')) < ${MOD.waiting}
         AND (SELECT COUNT(*) FROM mods WHERE created > ?${FIELDS.length + 4}) < ${MOD.allPerDay}`)
       .bind(me.steam_id, ...stored(v), shotVersion(shot.bytes), now, day).run();
-    if (!r.meta.changes) return err(`${MOD.perDay} new mods a day, and ${MOD.waiting} at most that are not up yet: drive the ones you sent, or delete one`, 429);
+    if (!r.meta.changes) return err(`limit reached: ${MOD.perDay} new mods a day and ${MOD.waiting} unpublished mods. Please complete or delete an existing submission`, 429);
     const made = r.meta.last_row_id;
     try {
       await shotStmt(env, made, 0, shot, now).run();
@@ -756,7 +756,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     const b = await req.json().catch(() => ({})) || {};
     if (am[2] === 'flag') {
       const reason = REASONS.includes(b.reason) ? b.reason : 'link', note = para(b.text, MOD.review) || null;
-      if (reason === 'stolen' && !(note && note.length >= 10)) return err('tell us whose work it is and where the original is', 422);
+      if (reason === 'stolen' && !(note && note.length >= 10)) return err('please name the author and add a link to the original work', 422);
       const f = await env.DB.prepare('INSERT OR IGNORE INTO mod_flags (mod_id, steam_id, reason, note, created) VALUES (?, ?, ?, ?, ?)').bind(id, me.steam_id, reason, note, now).run();
       if (f.meta.changes) await env.DB.prepare('UPDATE mods SET flags = flags + 1 WHERE id = ?').bind(id).run();
       if (f.meta.changes && SPOILS.includes(reason)) {

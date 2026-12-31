@@ -191,8 +191,8 @@ def detail(ig, r):
                    _('Not followed by the server (practice, offline or not signed in)')),
     ]
     if r.get('verdict'):
-        lines.append(check_line(r['verdict'] == 'clean', _("The server's checks: clean") if r['verdict'] == 'clean'
-                                else _("The server's checks want a look (the road left, a cut...)")))
+        lines.append(check_line(r['verdict'] == 'clean', _('Server checks passed') if r['verdict'] == 'clean'
+                                else _('Server checks: review needed (off the road, a cut...)')))
     if r.get('code'):
         lines.append(row(txt(_('Code:'), 17, 'semi', MUTED, va='c'), sp(8), txt(r['code'], 22, 'bold', WHITE, sp=40, va='c'),
                          sp(fill=1), link(tab_id(TAB, 'web'), _('Its page on the website  ›'), va='c'), pad=[0, 8, 0, 0]))
@@ -252,7 +252,7 @@ def click(ig, action, arg):
         os.makedirs(d, exist_ok=True)
         try:
             os.startfile(d)                          # noqa: S606  (Explorer, behind the game)
-            ig.note(_('The import folder is open on the desktop: put a replay file there, then open REPLAY again.'))
+            ig.note(_('The import folder is open on the desktop. Place a replay file there, then open REPLAY again.'))
         except (OSError, AttributeError):
             ig.note(d)
     elif action == 'open_code':
@@ -272,7 +272,7 @@ def click(ig, action, arg):
         replays.update(sel['file'], star=not sel.get('star'))
         m['rows'] = None
     elif action == 'delete':
-        ig.ask(_('DELETE'), [_('This replay goes from this PC for good.')], _('DELETE'),
+        ig.ask(_('DELETE'), [_('The replay will be permanently deleted from this PC.')], _('DELETE'),
                lambda: (replays.remove(sel['file']), m.update(rows=None, sel=None)))
     elif action in ('send', 'share'):
         upload(ig, sel, public=action == 'share')

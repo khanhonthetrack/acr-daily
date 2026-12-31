@@ -1106,7 +1106,7 @@ def _middle_right(a, w, now, kit):
                                 txt('%d%%' % pct, 17, 'bold', WHITE), va='c'),
                             row(size(box(None, bg=RED if n == max(p['counts']) else '5C6A84'), w=max(4, 4 * pct), h=8),
                                 sp(fill=1)), pad=[0, 8, 0, 0]))
-        return size(box(col(txt(_('THE DRIVERS SAY'), 13, 'bold', SOFT, sp=220),
+        return size(box(col(txt(_('DRIVER COMMENTS'), 13, 'bold', SOFT, sp=220),
                             txt(questionnaire.words(q['q']), 22, 'bold', WHITE, wrap=True, pad=[0, 4, 0, 6]),
                             *bars,
                             txt(_('%d answers today') % p['n'], 13, 'semi', SOFT, pad=[0, 10, 0, 0])),

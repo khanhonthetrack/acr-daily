@@ -38,63 +38,64 @@ const CSS = `<style>${MODS_CSS}
 
 export function modCallPage(env, now) {
   const next = rounds(now, 4, env), li = ([head, text]) => `<li><b>${head}</b><p>${text}</p></li>`;
-  const start = `<a class="btn" href="/mods/new">${t('Start your submission')}</a>`;
-  return shell(t('Submit a mod') + ' · ACR Daily', `${CSS}<div class="mds cfm">
+  const start = `<a class="btn" href="/mods/new">${t('Submit a mod')}</a>`;
+  const templates = (first) => `<a class="btn${first}" href="/mods/template/stage.zip" download>${t('Stage template (.zip)')}</a><a class="btn ghost" href="/mods/template/car.zip" download>${t('Car template (.zip)')}</a>`;
+  return shell(t('Mod submissions') + ' · ACR Daily', `${CSS}<div class="mds cfm">
   <a class="bk" href="/mods">‹ ${t('All mods')}</a>
-  <h1>${t('Submit a mod')}</h1>
-  <p class="lead">${t('Made a stage or a car for Assetto Corsa Rally? Once a week we install everything that came in, drive it in the game and publish what works.')}</p>
+  <h1>${t('Mod submissions')}</h1>
+  <p class="lead">${t('Stages and cars for Assetto Corsa Rally are reviewed once a week. Accepted mods are published on the website and in the ACR Daily app.')}</p>
   <div class="rd3" id="rd3">
-    <div><span>${t('This round closes')}</span><b id="d-c"></b><small class="now" id="d-l"></small></div>
-    <div><span>${t('We drive it')}</span><b id="d-t"></b><small>${t('In the game, with the ACR Daily app')}</small></div>
-    <div><span>${t('You hear from us by')}</span><b id="d-a"></b><small>${t('In your inbox here')}</small></div></div>
+    <div><span>${t('Submission deadline')}</span><b id="d-c"></b><small class="now" id="d-l"></small></div>
+    <div><span>${t('Review period')}</span><b id="d-t"></b></div>
+    <div><span>${t('Notification')}</span><b id="d-a"></b><small>${t('Message in your inbox')}</small></div></div>
   <p class="later" id="later"></p>
-  <div class="go">${start}<a class="btn ghost" href="/mods/template/stage.zip" download>${t('Template for a stage')}</a><a class="btn ghost" href="/mods/template/car.zip" download>${t('Template for a car')}</a></div>
+  <div class="go">${start}${templates(' ghost')}</div>
 
-  <h2>${t('What it needs')}</h2>
+  <h2>${t('Submission requirements')}</h2>
   <ol class="need">${[
-    [t('One .zip with one mod in it'), t('Up to {0} GB. No .7z or .rar: we have to look inside. No installer, no program, no second version to pick from.', HOST.fileMax / 1e9)],
-    [t('The stage list'), t("Without it nobody sees the stage in the game. Some tools write it to a file of its own, like worldlaps_menu_999_P: put that in too. ACR Builder stages don't need one.")],
-    [t('Driven by you, with that very file'), t('Take your own copies out, install the .zip, drive every stage from start to finish without a respawn, and go back to the menu.')],
-    [t('A clear road'), t('Nobody and nothing stands where a car has to go. Look at the start, the stop and the bales between them: drivers get a penalty for hitting a marshal they can\'t avoid.')],
-    [t('Pace notes to the finish'), t('Right, and all the way.')],
-    [t('A name of its own'), t('The same here and in the game, and not the one your tool started with, like "Nuova Speciale".')],
-    [t('Your work, or work you may share'), t("Say in the README whose work is in it. Your licence has to let others drive it, and let us test it, also with tools that drive and look by themselves (AI). The template has one that does.")],
+    [t('File format'), t('One .zip file with one mod, up to {0} GB. .7z and .rar files are not accepted. The archive must not contain installers, other programs or alternative versions of the mod.', HOST.fileMax / 1e9)],
+    [t('Stage list'), t('The stage list must be included, otherwise the stage does not appear in the game. Some tools save it as a separate file, for example worldlaps_menu_999_P. It is not required for ACR Builder stages.')],
+    [t('Testing'), t('Install the exact file you submit, without other copies of the mod, and drive every stage from start to finish without a respawn.')],
+    [t('Road'), t('Marshals, spectators and objects must not block the road. Check the start and the stop control in particular.')],
+    [t('Pace notes'), t('Pace notes must be correct and cover the whole stage.')],
+    [t('Name'), t('Use the same name on the website and in the game. Replace default names such as "Nuova Speciale".')],
+    [t('Rights and licence'), t('You must be the author or have the author\'s permission. Credit the work of others in the README. The licence must allow other players to use the mod, and ACR Daily to test it, including with automated tools (AI). The template includes a suitable licence.')],
   ].map(li).join('')}</ol>
 
-  <h2>${t('Good to have')}</h2>
+  <h2>${t('Recommendations')}</h2>
   <ul class="need nice">${[
-    [t('Uploaded here'), t('Drivers then install it with one click. A link of your own is fine too, if it leads to the file and not to a page full of ads.')],
-    [t('Under 2 GB'), t('More drivers will get it. Bigger than that, make the .zip with 7-Zip: the one Windows makes often can\'t be opened.')],
-    [t('The same ID in every version'), t('A new version gets a higher number, but its stages keep their IDs. Otherwise rallies on it break.')],
-    [t('Barriers where a car would fall'), t("If you can leave the map, somebody will.")],
+    [t('Hosting'), t('Upload the file to ACR Daily, so that players can install it directly from the app. An external link must lead to the file itself.')],
+    [t('File size'), t('Under 2 GB if possible. Create larger .zip files with 7-Zip, because those made by Windows often cannot be opened.')],
+    [t('Stage IDs'), t('Keep the stage IDs the same in every version. Existing rallies depend on them.')],
+    [t('Track limits'), t('Place barriers where a car could leave the map.')],
   ].map(li).join('')}</ul>
 
-  <h2>${t('A zip to start from')}</h2>
-  <div class="tpl"><div><p>${t('Put your files in, fill in the sheet, zip it. The form reads the sheet and the picture, so there is almost nothing left to type.')}</p>
-    <div class="go" style="margin-top:18px"><a class="btn" href="/mods/template/stage.zip" download>${t('Template for a stage')}</a><a class="btn ghost" href="/mods/template/car.zip" download>${t('Template for a car')}</a></div></div>
+  <h2>${t('Submission template')}</h2>
+  <div class="tpl"><div><p>${t('The template contains the folder structure, a README, a licence and a checklist. The submission form is filled in automatically from mod.json and cover.jpg.')}</p>
+    <div class="go" style="margin-top:18px">${templates('')}</div></div>
     <pre><b>HafrenSouth-1.0.zip</b>
   mod.json       ${t('name, version, stages')}
-  cover.jpg      ${t('a picture from the game')}
-  README.txt     ${t('for the drivers')}
-  LICENSE.txt    ${t('who may do what')}
+  cover.jpg      ${t('screenshot')}
+  README.txt     ${t('description and credits')}
+  LICENSE.txt    ${t('licence')}
   files/
     HafrenSouth_P.pak
     HafrenSouth_P.ucas
     HafrenSouth_P.utoc</pre></div>
 
-  <h2>${t('How we check it')}</h2>
+  <h2>${t('Review process')}</h2>
   <ol class="need">${[
-    [t('It installs'), t('From your .zip, with one click in the ACR Daily app, beside other mods.')],
-    [t('The game shows it'), t('Under the name you gave it, and it loads without a crash.')],
-    [t('It drives'), t('The car stands on the road, drives off, and the game gets back to its menu.')],
-    [t('It gets its mark'), t('Once somebody has driven all of it to the finish without a respawn, it says Checked. If two drivers report the same problem, the mark goes and you get a message.')],
+    [t('Installation'), t('The submitted file is installed with the ACR Daily app.')],
+    [t('Loading'), t('The mod must appear in the game under its name and load without errors.')],
+    [t('Test drive'), t('A reviewer drives the stage or car and returns to the main menu.')],
+    [t('Verification'), t('A published mod is marked "New" until a player has completed all of its stages without a respawn. It is then marked "Checked". The mark is removed if two players report the same problem.')],
   ].map(li).join('')}</ol>
 
-  <h2>${t('What you hear from us')}</h2>
+  <h2>${t('Decisions')}</h2>
   <div class="ans3">
-    <div style="--c:#30D158"><b>${t('Published')}</b>${t('It is on the mods page and in the app. After its first clean run, rallies can use it.')}</div>
-    <div style="--c:#FF9F0A"><b>${t('Something to fix')}</b>${t('We tell you what. Send the new file from Your mods: it goes into the next round.')}</div>
-    <div style="--c:#F5474D"><b>${t('Not published')}</b>${t("It changes one of the game's own cars or stages, or it isn't yours to share.")}</div></div>
+    <div style="--c:#30D158"><b>${t('Accepted')}</b>${t('The mod is published on the website and in the app.')}</div>
+    <div style="--c:#FF9F0A"><b>${t('Revision required')}</b>${t('You receive a list of corrections and can submit a new file for the next deadline.')}</div>
+    <div style="--c:#F5474D"><b>${t('Rejected')}</b>${t('The mod modifies the original cars or stages of the game, or you do not have the right to share it.')}</div></div>
 
   <div class="end2"><p id="last"></p>${start}</div></div>`, `
   var R=${JSON.stringify(next)},DAY=86400000,DAYS=${tqp('{0} day left', '{0} days left')},HOURS=${tqp('{0} hour left', '{0} hours left')};
@@ -103,7 +104,7 @@ export function modCallPage(env, now) {
   function draw(){while(R.length>1&&Date.now()>R[0].closes)R.shift();var r=R[0],left=r.closes-Date.now(),d=Math.floor(left/DAY),h=Math.max(1,Math.ceil(left/3600000));
     $('d-c').textContent=long(r.closes);$('d-l').textContent=new Date(r.closes).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+' · '+(d>0?P(DAYS,d,d):P(HOURS,h,h));
     $('d-t').textContent=short(r.closes+3600000)+' – '+short(r.answer);$('d-a').textContent=long(r.answer);
-    $('later').textContent=R.length>1?F(${tq('After that: {0}. All in your time zone.')},R.slice(1).map(function(x){return short(x.closes)}).join(', ')):'';
-    $('last').textContent=F(${tq('Ready? Send it by {0} and you hear from us by {1}.')},long(r.closes),long(r.answer))}
+    $('later').textContent=R.length>1?F(${tq('Next deadlines: {0}. All times are in your time zone.')},R.slice(1).map(function(x){return short(x.closes)}).join(', ')):'';
+    $('last').textContent=F(${tq('Submission deadline: {0}')},long(r.closes)+', '+new Date(r.closes).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}))}
   draw();setInterval(draw,60000);account();`, env);
 }

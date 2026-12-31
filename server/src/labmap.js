@@ -138,15 +138,15 @@ function show(s){   // s: 1 or 2 (today's dailies, with live drivers; an event's
   if((EV||CUP)&&s&&!ch.route){fetch('/api/route?track='+encodeURIComponent(ch.track)).then(function(r){return r.json()}).then(function(j){ch.route=j.route||[];if(slot===s)show(s)})
     .catch(function(){ch.route=[];if(slot===s)show(s)});info.innerHTML='<h1>${ts('Loading…')}</h1>';return}
   var head='<h1>'+(s?ssl(s)+' · ':'')+''+esc(ch.menuName||ch.stageName||ch.track)+'</h1><div class="sub">'+[EVNAME,TD(ch.rally),ch.lengthM?(ch.lengthM/1000).toFixed(1)+' km':'',ch.car].filter(Boolean).map(esc).join(' · ')+'</div>';
-  if(!fit||!fit.ok){info.innerHTML=head+'<div class="note">'+esc(fit?F(${tq('This stage is not lined up with the real map yet (fit off by about {0} m).')},Math.round(fit.p90M)):${tq('This stage is not lined up with the real map yet.')})+'</div>';
+  if(!fit||!fit.ok){info.innerHTML=head+'<div class="note">'+esc(fit?F(${tq('This stage is not aligned with the real map yet (deviation: about {0} m).')},Math.round(fit.p90M)):${tq('This stage is not aligned with the real map yet.')})+'</div>';
     map.setView(fit?[fit.lat,fit.lon]:[50,5],fit?13:4);return}
   var pts=route(ch).map(function(p){return toLL(fit,p[0],p[1])});TRK=routeTrack(route(ch));
   L.polyline(pts,{color:'#000',weight:7,opacity:.45}).addTo(layer);
   L.polyline(pts,{color:'#E30613',weight:4}).addTo(layer);
   L.marker(pts[0],{icon:L.divIcon({className:'',html:'<span class="flag">${ts('START')}</span>',iconAnchor:[18,8]})}).addTo(layer);
   L.marker(pts[pts.length-1],{icon:L.divIcon({className:'',html:'<span class="flag">${ts('FINISH')}</span>',iconAnchor:[20,8]})}).addTo(layer);
-  var q='<div class="note">'+esc(F(fit.p90M>25?${tq('Roughly lined up (the game changed parts of this road): half the route within {0} m, 90 % within {1} m.')}:${tq('Lined up with the real roads: half the route within {0} m, 90 % within {1} m.')},Math.round(fit.medianM),Math.round(fit.p90M)))+'</div>';
-  info.innerHTML=head+q+'<div class="who" id="who"></div><div class="note" id="note">'+(s?'${ts('Nobody on this stage right now.')}':'')+'</div>'+
+  var q='<div class="note">'+esc(F(fit.p90M>25?${tq('Approximately aligned (parts of this road differ in the game): half of the route within {0} m, 90 % within {1} m.')}:${tq('Aligned with the real roads: half of the route within {0} m, 90 % within {1} m.')},Math.round(fit.medianM),Math.round(fit.p90M)))+'</div>';
+  info.innerHTML=head+q+'<div class="who" id="who"></div><div class="note" id="note">'+(s?'${ts('No drivers on this stage at the moment.')}':'')+'</div>'+
     '<button id="demo">'+(demo?'${ts('Stop the demo')}':'${ts('Show demo cars')}')+'</button>';
   document.getElementById('demo').onclick=function(){demo=!demo;demoT0=Date.now();show(slot);tick()};
   // the whole route in view, clear of the top bar and the info box
@@ -174,7 +174,7 @@ function place(list,srvNow){
   var who=document.getElementById('who'),note=document.getElementById('note');
   if(who)who.innerHTML=list.map(function(d){return '<span><b style="background:'+col[d.steamId]+'"></b>'+esc(d.name)+
     (d.state==='finished'?' · '+esc(${tq('finished')}):d.state==='dnf'?' · '+esc(${tq('DNF')}):' · '+Math.round((d.progress||0)*100)+' %')+'</span>'}).join('');
-  if(note)note.textContent=(list.length?(demo?${tq('Demo cars: not real drivers.')}:''):${tq('Nobody on this stage right now.')})+
+  if(note)note.textContent=(list.length?(demo?${tq('Demo cars: not real drivers.')}:''):${tq('No drivers on this stage at the moment.')})+
     (ELSE.length?' '+ELSE.map(function(d){return (d.stageNo<SDN?F(${tq('{0} is on the shakedown')},d.name):F(${tq('{0} is on SS{1}')},d.name,d.stageNo+1-SDN))+(d.state==='live'?' ('+Math.round(100*d.progress)+' %)':' ('+(d.state==='finished'?${tq('finished')}:${tq('DNF')})+')')}).join(', ')+'.':'');
 }
 // a car to its place: Leaflet puts a marker on whole pixels (a car at 2 px a second would move a pixel, stop, move a
@@ -222,7 +222,7 @@ setInterval(function(){if(!document.hidden&&n++%(anyCars?BUSY:IDLE)===0)tick()},
 setInterval(function(){if(demo)tick()},200);
 var pick=document.getElementById('pick');
 Object.keys(FITS).sort(function(a,b){return (FITS[b].ok-FITS[a].ok)||nameOf(a).localeCompare(nameOf(b))}).forEach(function(t){
-  var o=document.createElement('option');o.value=t;o.textContent=nameOf(t)+(FITS[t].ok?'':' '+${tq('(not lined up)')});pick.appendChild(o)});
+  var o=document.createElement('option');o.value=t;o.textContent=nameOf(t)+(FITS[t].ok?'':' '+${tq('(not aligned)')});pick.appendChild(o)});
 pick.onchange=function(){var t=pick.value;if(!t)return;
   fetch('/api/route?track='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(j){
     stages[0]={track:t,menuName:nameOf(t),car:'',route:j.route||[]};fitted[0]=0;show(0)})};

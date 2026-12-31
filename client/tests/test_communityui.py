@@ -183,7 +183,7 @@ class Community(Harness):
                              (badge, button), st)
         a.community_select('cars')                           # nothing there yet: said
         self.assertNotIn('acrdaily-london', a._community_tiles)
-        self.assertIn('No cars yet. They will be here as the community makes them.',
+        self.assertIn('No cars available yet.',
                       texts(a._community_page))
 
     def test_install_downloads_then_puts_it_in(self):
@@ -729,7 +729,7 @@ class DriversMods(ToolsHarness):
             words = ' '.join(texts(p.rows[('item', 'mod-7')]['box']))
             for w in ('Hill Climb', 'by Ana', '5.0  ·  3 votes', 'Reviews and problems', 'INSTALL'):
                 self.assertIn(w, words)
-            self.assertIn('SHARE YOUR MOD', texts(p.f))
+            self.assertIn('SUBMIT A MOD', texts(p.f))
             self.assertEqual(a.downloads.todo('tracks'), [])
             p.upto += downloads.LV_PAGE
             p.draw()
@@ -836,14 +836,14 @@ class DriversMods(ToolsHarness):
             a._community_busy, a._community_paging = {'mod-7': 'Download it on its page'}, {'mod-7'}
             p.draw()
             z, said = hill['zone'], lambda: hill['zone'].l.itemcget(hill['zone'].t, 'text')
-            self.assertEqual((said(), quarry.get('zone')), ('Drop the zip here, or click to pick it', None))
+            self.assertEqual((said(), quarry.get('zone')), ('Drop the zip here or click to select it', None))
             z.drop.got.append([wrong])
             p.draw()
             self.assertIn("other.zip isn't the file this one needs", said())
             self.assertEqual(cm.GIVEN, {})
             with mock.patch('tkinter.filedialog.askopenfilenames', return_value=(right,)):
                 z.pick()
-            self.assertEqual((said(), cm.GIVEN), ('Got it: the install goes on by itself.', {sha: right}))
+            self.assertEqual((said(), cm.GIVEN), ('File received. The installation continues automatically.', {sha: right}))
             add.assert_not_called()
             a._community_busy, a._community_paging = {}, set()
             p.draw()
@@ -880,7 +880,7 @@ class DriversMods(ToolsHarness):
             self.assertEqual(list(p.rows), [('item', 'mod-70'), ('item', 'mod-7')])
             a.api.community.assert_called_once()
             words = ' '.join(texts(p.rows[('item', 'mod-70')]['box']))
-            for w in ('Only you can see this one', 'Your mods', 'INSTALL', 'drive each of its 24 stages once'):
+            for w in ('Only you can see this one', 'Your mods', 'INSTALL', 'complete each of its 24 stages once'):
                 self.assertIn(w, words)
             self.assertNotIn('votes', words)
             with mock.patch.object(a, '_community_status', return_value='installed'), mock.patch.object(a, '_list_missing', return_value=None):
@@ -888,7 +888,7 @@ class DriversMods(ToolsHarness):
                 p.draw()
                 self.assertIn('3 of 24 stages driven. Still to drive: Stage 4, Stage 5, Stage 6 +18.', p.rows[('item', 'mod-70')]['words'].cget('text'))
                 p.show('cars')
-                self.assertIn('With the admin now', p.rows[('item', 'mod-71')]['words'].cget('text'))
+                self.assertIn('Under review by an admin', p.rows[('item', 'mod-71')]['words'].cget('text'))
             with mock.patch.object(communityui.webbrowser, 'open') as opened:
                 a.mod_page(mine)
             opened.assert_called_once_with('https://acr-daily.example/mods#mine')
@@ -1154,7 +1154,7 @@ class MadeOnThisPC(ToolsHarness):
         self.loaded({'x.utoc': ['WrcgEsSS1Full']}, env=dict(self.env, pack=['es_ss1']))
         card = self.card('wrcg-es-ss1')
         self.assertEqual((card.button.cget('text'), card.spec['badge'][0]), ('REMOVE', 'INSTALLED'))
-        self.assertTrue(any('Installed. REMOVE takes it out; the other stages stay.' in w for w in self.words(card)))
+        self.assertTrue(any('Installed. REMOVE uninstalls only this stage.' in w for w in self.words(card)))
 
     def test_install_makes_it_and_it_is_installed(self):
         a = self.a
@@ -1181,9 +1181,9 @@ class MadeOnThisPC(ToolsHarness):
             click(self.card('wrcg-es-ss1').button)
             self.root.update()
         ask = asked.call_args.args[1]
-        self.assertIn('Riudecanyes is made on your PC from your own WRC Generations with Stage Exporter (by Albert '
+        self.assertIn('Riudecanyes is built on your PC from your own copy of WRC Generations with Stage Exporter (by Albert '
                       'Palahi) and Sando Rally Stage Export Tool 0.3.7', ask)
-        self.assertIn('Its terms: For your own play: never share it.', ask)
+        self.assertIn('Terms: For your own play: never share it.', ask)
         self.assertEqual(addon.call_args.args[:4], ('/tools/Sando', EXPORTER, '/games/ACR', '/games/WRCG'))
         self.assertEqual(jobs, [('/tools/Sando', ['export', 'es_ss1'])])
         self.assertIn('Getting Stage Exporter…', said)
@@ -1230,7 +1230,7 @@ class MadeOnThisPC(ToolsHarness):
         a.community_export(SAVALLA)
         card = self.card('wrcg-es-ss4')
         self.assertEqual(card.button.cget('text'), 'CANCEL')
-        self.assertTrue(any('Next in line: it starts when Riudecanyes is done.' in w for w in self.words(card)))
+        self.assertTrue(any('Queued. It starts when Riudecanyes is complete.' in w for w in self.words(card)))
         self.assertEqual(self.card('wrcg-es-ss1').button.cget('text'), 'CANCEL')
         # Riudecanyes stopped: the game's pack put back; Savallà, next, starts by itself
         with mock.patch.object(communityui.messagebox, 'askyesno', return_value=True):
@@ -1283,7 +1283,7 @@ class MadeOnThisPC(ToolsHarness):
         self.assertIn("Riudecanyes can't be made", warned.call_args.args[1])
         self.assertEqual(self.card('wrcg-es-ss1').spec['badge'][0], "CAN'T BE MADE")
         self.assertEqual(self.card('wrcg-es-ss1').button.cget('text'), 'TRY AGAIN  ›')
-        self.assertTrue(any("Can't be made yet" in w for w in self.words(self.card('wrcg-es-ss1'))))
+        self.assertTrue(any("cannot be built yet" in w for w in self.words(self.card('wrcg-es-ss1'))))
         with mock.patch.object(communityui.messagebox, 'askyesno', return_value=False) as asked:
             a.community_export_all()
         self.assertNotIn('Riudecanyes', str(asked.call_args))   # (INSTALL ALL: not counted in)
@@ -1300,7 +1300,7 @@ class MadeOnThisPC(ToolsHarness):
                 mock.patch.object(communityui.community, 'stage_packs', return_value={}), \
                 mock.patch.object(communityui.messagebox, 'askyesno', return_value=True) as asked:
             click(self.card('wrcg-es-ss1').button)
-        self.assertIn('Take Riudecanyes out of the game?', asked.call_args.args[1])
+        self.assertIn('Remove Riudecanyes from the game?', asked.call_args.args[1])
         self.assertEqual(jobs, [['remove', 'es_ss1']])
         self.assertEqual(self.card('wrcg-es-ss1').button.cget('text'), 'INSTALL  ›')
         # one another copy of the tool put in: not this one's to take out
@@ -1445,7 +1445,7 @@ class MadeOnThisPC(ToolsHarness):
             self.assertEqual(card.button.cget('text'), 'CANCEL')
             self.assertTrue(any('Waiting for Assetto Corsa Rally to close: it starts by itself then.' in w
                                 for w in self.words(card)))
-            self.assertEqual(self.row('wrcg-es-ss4'), 'Next in line')
+            self.assertEqual(self.row('wrcg-es-ss4'), 'Queued')
             later.pop()()                                              # (still open: it looks again later)
             self.assertEqual((started, len(later)), ([], 1))
         with mock.patch.object(communityui.community, 'game_running', return_value=False), \

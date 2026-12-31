@@ -87,7 +87,7 @@ test('one line, 1 to 200 characters, no swearing', async () => {
   for (const [i, body] of ['what the fuck', 'sh1t stage', 'kurwa mać'].entries()) {
     const r = await say(f, BEN, body, t + i * 3000);
     assert.equal(r.status, 400, body);
-    assert.match(r.body.error, /swearing/);
+    assert.match(r.body.error, /offensive/);
   }
   assert.equal((await say(f, BEN, 'shiitake on the Wankel', t + 10000)).status, 200);   // (ordinary words)
   assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM live_chat').get().n, 2);

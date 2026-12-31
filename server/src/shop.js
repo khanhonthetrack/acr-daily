@@ -176,7 +176,7 @@ export async function shopApi(req, env, path, me, sameOrigin, now, { json, err, 
         times: MENU_TIMES.map((t) => ({ id: t.id, label: `${t.label} (${t.hour})` })), mine } });
   }
   if (!post) return err('not found', 404);
-  if (!on) return err('the shop opens with credits', 409);
+  if (!on) return err('the shop is not available yet', 409);
   if (!me) return err('sign in with Steam first', 401);
   if (me.banned) return err('this account is banned', 403);
   if (!sameOrigin) return err('refused: not from this site', 403);

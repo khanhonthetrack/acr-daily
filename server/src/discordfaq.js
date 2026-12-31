@@ -36,7 +36,7 @@ export const FAQ = [
     '(**CUSTOM**).'],
   ['Where are the results?',
     'On the website, and in **#live-timing** here (updated every 5 minutes).'],
-  ['My time went missing.',
+  ['My time is missing.',
     'Most lost finishes come back by themselves through your replay. If yours doesn\'t, open **SETTINGS › Game save › ' +
     'Send diagnostics** in the game and quote the report number it gives you.'],
   ['The ACR DAILY tile or the timer doesn\'t show in the game.',

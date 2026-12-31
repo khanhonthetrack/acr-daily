@@ -22,7 +22,7 @@ class Words(unittest.TestCase):
         self.assertIn('counts as 5 minutes', self.ask())
         self.assertIn('counts as its slowest time + 5 minutes', self.ask(slowest=True))
         for w in (self.ask(), self.ask(slowest=True)):
-            self.assertIn("Hill Night at SS3's", w)
+            self.assertIn("Hill Night at the Service Park before SS3", w)
 
     def test_in_every_language_with_the_same_figures(self):
         import json
@@ -31,7 +31,7 @@ class Words(unittest.TestCase):
         for f in os.listdir(folder):
             with open(os.path.join(folder, f), encoding='utf-8') as fh:
                 d = json.load(fh)
-            k = next(k for k in d if k.startswith('Superrally: back into %s at') and 'slowest' in k)
+            k = next(k for k in d if k.startswith('Superrally: rejoin %s at') and 'slowest' in k)
             self.assertTrue(d[k] % ('X', 3, 5) if '$' not in d[k] else '%3$d' in d[k], f)
             n += 1
         self.assertGreaterEqual(n, 9)

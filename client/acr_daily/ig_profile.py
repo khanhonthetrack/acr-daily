@@ -24,7 +24,7 @@ from .profileui import (CAL_APPS, CAL_COLOUR, CAL_HOW, CAL_KINDS, CAL_PART, KIND
 TAB = 'profile'
 GAP = 28
 HALF = (PAGE_W - GAP) // 2           # a column of the page
-SHOP_PARTS = (('looks', _('LOOKS')), ('daily', _('A DAILY OF YOUR OWN')))
+SHOP_PARTS = (('looks', _('LOOKS')), ('daily', _('CUSTOM DAILY')))
 # a daily of one's own: its fields (the window's combo boxes: profileui._render_own_daily), key -> the window's word
 DAILY_FIELDS = (('day', 'Day'), ('stage', 'Stage'), ('car', 'Car'), ('weather', 'Weather'), ('time', 'Time of day'))
 WORDS = {'day': _('Day'), 'stage': _('Stage'), 'car': _('Car'), 'weather': _('Weather'), 'time': _('Time of day'),
@@ -199,8 +199,8 @@ def by_email(ig, em):
     m = ig.mem(TAB)
     field = {'address': 'email', 'code': 'ecode', 'name': 'ename'}[em.state]
     say = {'address': _('Your email address. You get a code to type here.'),
-           'code': _('We sent a code to %s. It can take a minute; look in the spam folder too.') % em.email,
-           'name': _('You are signed in. Pick a name: it is on every timing sheet you are on.')}[em.state]
+           'code': _('We sent a code to %s. Delivery can take a minute. Please also check your spam folder.') % em.email,
+           'name': _('You are signed in. Please choose a name. It is shown on all timing sheets.')}[em.state]
     hint = {'address': 'name@example.com', 'code': '000000', 'name': _('Your name')}[em.state]
     go = {'address': _('SEND ME A CODE'), 'code': _('SIGN IN'), 'name': _('DONE')}[em.state]
     back = {'address': _('CANCEL'), 'code': _('ANOTHER ADDRESS'), 'name': _('LATER')}[em.state]
@@ -208,7 +208,7 @@ def by_email(ig, em):
                size(txt(say, 20, 'medium', SOFT, wrap=True), maxw=900),
                size(box(edit(tab_id(TAB, field), m.get(field) or '', hint, sz=24), bg=PANEL2, p=[14, 8, 14, 8], ol=LINE2), w=520),
                txt(em.msg, 18, 'medium', BAD, wrap=True) if em.msg else None,
-               row(primary(tab_id(TAB, 'emailgo'), _('ONE MOMENT…') if em.busy else go), sp(12), quiet(tab_id(TAB, 'emailback'), back), va='c'),
+               row(primary(tab_id(TAB, 'emailgo'), _('PLEASE WAIT…') if em.busy else go), sp(12), quiet(tab_id(TAB, 'emailback'), back), va='c'),
                gap=18, al='l')
 
 
@@ -475,10 +475,9 @@ def part_calendar(ig, d):
         lines.append(note(n_('And %d more: all of them in your calendar.', 'And %d more: all of them in your calendar.',
                              more_n) % more_n, pad=[0, 14, 0, 0]))
     if not evs:
-        lines = [note(_('Nothing coming yet. Enter a championship, a rally, a cup or a live rally: it shows here and in your '
-                        'calendar.'))]
+        lines = [note(_('No upcoming events. Events you enter are shown here and in your calendar.'))]
     elif not rest:
-        lines = [note(_('Nothing else coming yet.'))]
+        lines = [note(_('No other upcoming events.'))]
     right = panel(_('Then') if evs else _('Coming up'), *lines)
     return row(size(left, w=HALF), sp(GAP), size(right, w=HALF))
 
@@ -526,7 +525,7 @@ def part_shop(ig, d):
     inner = m.get('shop') or 'looks'
     balance = shop.get('balance') or 0
     head = row(kicker(_('BALANCE'), va='c'), sp(12), txt(_('%d credits') % balance, 30, 'bold', WHITE, va='c'), sp(24),
-               txt(_('Looks change nothing on the stage. Credits are only ever earned.'), 16, 'medium', MUTED, va='c'),
+               txt(_('Items are cosmetic and do not affect your times. Credits cannot be bought.'), 16, 'medium', MUTED, va='c'),
                sp(fill=1), tabs(tab_id(TAB, 'shop'), SHOP_PARTS, inner, va='c'), pad=[0, 0, 0, 16])
     if inner == 'daily':
         return col(head, own_daily(ig, shop))
@@ -592,7 +591,7 @@ def own_daily(ig, shop):
     change = bool(mine and mine[0].get('editable'))
     label = _('CHANGE IT') if change else '%s %s' % (_('SET IT  ·  %d') % (dd.get('price') or 0), _('CREDITS'))
     go = primary(tab_id(TAB, 'set_daily'), label, pad=[0, 20, 0, 0], al='l')
-    return size(panel(_('A daily of your own'), *lines, col(*form, pad=[0, 8, 0, 0]), go), w=HALF)
+    return size(panel(_('Custom daily'), *lines, col(*form, pad=[0, 8, 0, 0]), go), w=HALF)
 
 
 # ---- CUSTOMIZE
@@ -627,7 +626,7 @@ def part_customize(ig, d):
     picture = row(portrait(d.get('avatar'), 100, hexc((look.get('frame') or {}).get('color'))), sp(20),
                   col(note(_('Shown on your page, timing sheets and live maps. Square works best.')), acts, fill=1, va='c'))
     left = col(panel(_('Name'), *name), panel(_('Flag'), *flags, pad=[0, 16, 0, 0]))
-    right = col(panel(_('Picture'), picture), panel(_('Your look'), *worn_rows(ig, d),
+    right = col(panel(_('Picture'), picture), panel(_('Preview'), *worn_rows(ig, d),
                                                     right=link(tab_id(TAB, 'part', 'shop'), _('Shop  ›')),
                                                     pad=[0, 16, 0, 0]))
     return row(size(left, w=HALF), sp(GAP), size(right, w=HALF))
@@ -640,7 +639,7 @@ def worn_rows(ig, d):
     for word, v, swatch in ((_('Colour'), look.get('color'), True), (_('Badge'), look.get('badge'), False),
                             (_('Frame'), (look.get('frame') or {}).get('color'), True)):
         if not v:
-            what = txt(_('none (the shop has them)'), 17, 'medium', MUTED, va='c')
+            what = txt(_('none'), 17, 'medium', MUTED, va='c')
         elif swatch:
             what = size(box(None, bg=hexc(v), r=2), w=22, h=22, va='c')
         else:
@@ -709,7 +708,7 @@ def picker(ig, field):
             cells.append(size(quiet(tab_id(TAB, 'pick', i + j), v, bg=WHITE if here else '-', fg='0A0A0B' if here else SOFT,
                                     cal='l', al='f'), w=w, pad=[0 if j == 0 else gap, 0, 0, 0]))
         rows.append(row(*cells, pad=[0, 0 if i == 0 else gap, 0, 0]))
-    return panel(WORDS.get(field, field), *(rows or [note(_('Nothing to pick.'))]),
+    return panel(WORDS.get(field, field), *(rows or [note(_('No options available.'))]),
                  right=quiet(tab_id(TAB, 'unpick'), _('CANCEL')))
 
 

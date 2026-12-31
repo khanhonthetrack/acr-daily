@@ -132,8 +132,8 @@ def page(ig, m):
         if crew.get('role') == 'codriver' and crew.get('paired'):
             out.append(codrive_part(ig, mine, v, crew))
         out.append(row(sp(fill=1), link(tab_id(R.TAB, 'cu_open', _key_arg(mine)), _('DETAILS  ›')), pad=[0, 8, 0, 0]))
-    out.append(row(txt(_('Events made by players: their stages, car and rules, one car at a time as RANKED. Make your own '
-                         'on the website: public, or private with a code.'), 17, 'medium', FG2, wrap=True, fill=1, va='c'),
+    out.append(row(txt(_('Player-created events with their own stages, cars and rules. Cars start one at a time, '
+                         'as in RANKED. You can create public or private events on the website.'), 17, 'medium', FG2, wrap=True, fill=1, va='c'),
                    sp(20), primary(tab_id(_ig_ranked().TAB, 'cu_new'), _('CREATE ONE  ›'), va='c')))
     out.append(row(kicker(_('PRIVATE EVENT'), va='c', pad=[0, 0, 12, 0]),
                    size(box(edit(tab_id(_ig_ranked().TAB, 'cu_code'), m.get('cu_code') or '', _('CODE')), bg=PANEL2,
@@ -153,7 +153,7 @@ def page(ig, m):
     _ig_ranked_heading = _ig_ranked().heading
     out.append(_ig_ranked_heading(_('CUSTOM EVENTS'), n_('%d TO COME', '%d TO COME', len(evs)) % len(evs) if evs else None))
     if not evs:
-        out.append(box(txt(_('No custom events yet. Make the first one on the website.'), 18, 'medium', SOFT, wrap=True),
+        out.append(box(txt(_('No custom events yet. You can create one on the website.'), 18, 'medium', SOFT, wrap=True),
                        bg=PANEL, p=[22, 18, 22, 18]))
     for e in evs:
         out.append(card(ig, m, e, now))
@@ -272,7 +272,7 @@ def result_row(ig, e, i):
     key = (e['key'], int(e['starts']))
     w = e.get('winner')
     win = row(_ig_ranked().driver(w, WHITE, sz=17), txt(liverally.fmt_time(w.get('totalMs')), 16, 'semi', FG2, va='c',
-                                                         pad=[12, 0, 0, 0])) if w else txt(_('nobody finished'), 16, 'medium', MUTED)
+                                                         pad=[12, 0, 0, 0])) if w else txt(_('no finishers'), 16, 'medium', MUTED)
     me = e.get('me')
     if me and me.get('rank'):
         you, fg = _('P%d of %d') % (me['rank'], e.get('drivers') or 0), LIVE()
@@ -388,7 +388,8 @@ def crew_part(ig, key, v, crew):
     out = [R.heading(_('CREWS'), n_('%d CREW', '%d CREWS', len(crew.get('crews') or [])) % len(crew.get('crews') or []))]
     if role is None:
         if open_:
-            out.append(row(txt(_('A driver and a co-driver sign up as a crew: register as one, then ask the other.'), 17,
+            out.append(row(txt(_('A driver and a co-driver register as a crew. Register in one role, then invite '
+                                 'the other driver.'), 17,
                                'medium', SOFT, wrap=True, fill=1, va='c'),
                            primary(tab_id(T, 'cu_reg', _key_arg(key) + '|driver'), _('AS DRIVER  ›'), va='c'), sp(8),
                            quiet(tab_id(T, 'cu_reg', _key_arg(key) + '|codriver'), _('AS CO-DRIVER'), va='c'),
@@ -413,16 +414,17 @@ def crew_part(ig, key, v, crew):
         other = 'codriver' if role == 'driver' else 'driver'
         mine_list = crew.get('drivers' if role == 'driver' else 'codrivers') or []
         asked = next((x.get('asked') for x in mine_list if x.get('steamId') == sid), None)
-        out.append(row(txt(_('You are registered as the co-driver. Ask a driver, or wait to be asked.') if role == 'codriver'
-                           else _('You are registered as the driver. Ask a co-driver, or wait to be asked: without one '
-                                  'you drive alone, the game\'s own co-driver off (a co-driver on a phone can read the notes: the QR).'),
+        out.append(row(txt(_('You are registered as a co-driver. Invite a driver or wait for an invitation.') if role == 'codriver'
+                           else _('You are registered as a driver. Invite a co-driver or wait for an invitation. '
+                                  "Without a co-driver you drive alone with the game's own co-driver off. A "
+                                  'co-driver can also read the pace notes on a phone (QR code).'),
                            17, 'medium', SOFT, wrap=True, fill=1, va='c'),
                        quiet(tab_id(T, 'withdraw', _key_arg(key)), _('WITHDRAW'), va='c') if open_ and role == 'codriver' else None,
                        pad=[0, 0, 0, 10]))
         for i, d in enumerate(crew.get('askedMe') or []):
             acts = row(primary(tab_id(T, 'cu_yes', _key_arg(key) + '|' + d['steamId']), _('ACCEPT  ›'), va='c'), sp(8),
                        quiet(tab_id(T, 'cu_no', _key_arg(key) + '|' + d['steamId']), _('DECLINE'), va='c'), va='c') if open_ else None
-            out.append(_person_row(d, row(txt(_('asks you'), 16, 'semi', CREW_COLOUR, va='c', pad=[0, 0, 14, 0]), acts, va='c'), i))
+            out.append(_person_row(d, row(txt(_('invites you'), 16, 'semi', CREW_COLOUR, va='c', pad=[0, 0, 14, 0]), acts, va='c'), i))
         look = crew.get('codrivers' if other == 'codriver' else 'drivers') or []
         out.append(kicker(_('CO-DRIVERS WITHOUT A DRIVER') if other == 'codriver' else _('DRIVERS WITHOUT A CO-DRIVER'),
                           pad=[0, 14, 0, 6]))
@@ -465,8 +467,9 @@ def _notes_qr(a, crew):
     from .ingamekit import img
     return box(row(img(path, 170, 170, va='c'), sp(20),
                    col(kicker(_('Co-driver on a phone'), fg=CREW_COLOUR),
-                       txt(_('Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, '
-                         'they are your co-driver in the results. Private: only who has this code.'),
+                       txt(_('Your co-driver can scan this code to see the pace notes of each stage on a phone. '
+                             'Signing in before the start lists them as your co-driver in the results. Do not '
+                             'share the code publicly.'),
                            16, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 6]),
                        txt(url.replace('https://', ''), 13, 'semi', MUTED, wrap=True), fill=1, va='c'), va='c'),
                bg=PANEL2, p=[14, 12, 16, 12], pad=[0, 12, 0, 0])
@@ -537,7 +540,7 @@ def find_code(ig, m):
     a = ig.app
     code = (m.get('cu_code') or '').strip()
     if not code:
-        m['cu_msg'] = _('Type the event\'s code.')
+        m['cu_msg'] = _('Please enter the event code.')
         return
     m['cu_msg'] = _('Looking…')
 

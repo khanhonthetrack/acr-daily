@@ -57,14 +57,14 @@ function mine(p){var a=$('act');a.innerHTML='';$('mine').hidden=false;
   if(!p.me){if(!SIGNED){add(a,el('p',null,${tq('Sign in to take part. What you drive goes on your own account.')}));var l=el('a','btn',${tq('Sign in')});l.href='/login?next='+encodeURIComponent('/p/'+CODE);a.appendChild(l)}
     else if(p.seats.length+p.waiting>=p.max)say(${tq('This party is full.')});
     else say(${tq('Take turns on the host\'s PC. It can drive for you only after you press READY, and only until the party ends.')},${tq('Join')},function(){return post('join')});return}
-  if(!p.me.ok){say(${tq('You asked to join. The host lets you in on their screen.')},${tq('Never mind')},function(){return post('leave')},true);return}
+  if(!p.me.ok){say(${tq('Request sent. The host must accept it on their screen.')},${tq('Cancel')},function(){return post('leave')},true);return}
   var o=p.official&&p.official.mine;
   if(o){var what=MODE[p.official.what]||'';
     if(o.driving)say(F(${tq('You are driving {0} now. Good luck!')},what));
     else if(o.driven&&o.status==='finished')say(F(${tq('Your time in {0}: {1}. It is on your account.')},what,ms(o.totalMs)));
     else if(o.driven&&o.status)say(F(${tq('A DNF in {0}. It is on your account.')},what));
-    else if(o.driven)say(F(${tq('You have driven {0}. Your time is on its way.')},what));
-    else if(o.ready)say(F(${tq('You are ready for {0}. Take over at the service park when it is your turn.')},what),${tq('Not ready after all')},function(){return post('ready',{on:false})},true);
+    else if(o.driven)say(F(${tq('You have completed {0}. Your time is being processed.')},what));
+    else if(o.ready)say(F(${tq('You are ready for {0}. Take over at the service park when it is your turn.')},what),${tq('Cancel ready')},function(){return post('ready',{on:false})},true);
     else if(o.why&&o.why.pay)say(F(o.why.pay==='tt'?${tq('{0} has an entry fee. It is taken from your credits.')}:${tq('{0} needs a stake. It is taken from your credits.')},what),${tq('Pay and READY')},function(){return pay(o.why)});
     else if(o.why)say(what+': '+o.why.text);
     else say(F(p.official.what.indexOf('tt')===0?${tq('Next up: {0}.')}:${tq('Next up: {0}. You have one go today, and it counts.')},what),${tq('READY')},function(){return post('ready')});
@@ -88,6 +88,6 @@ function draw(p){var k=JSON.stringify(p,function(n,v){return n==='now'?undefined
   else if(o){B.hidden=false;B.appendChild(el('h2',null,MODE[o.what]||''));var t2=el('table');
     o.seats.forEach(function(x){var tr=el('tr',p.me&&p.me.seat===x.seat?'me':null),st=x.guest?${tq('needs an account')}:x.driving?${tq('driving')}:x.status?(x.status==='finished'?ms(x.totalMs):'DNF'):x.driven?${tq('driven')}:x.ready?${tq('ready')}:${tq('not ready')};
       add(tr,el('td',null,x.name),el('td','n tag'+(x.driving||x.ready&&!x.driven?' on':''),st));t2.appendChild(tr)});B.appendChild(t2);
-    if(o.hidden)B.appendChild(el('p','then',${tq('Its stage is a secret until driven: whoever watches now has seen it before their own go.')}))}
+    if(o.hidden)B.appendChild(el('p','then',${tq('The stage is hidden until you drive it. If you watch now, you will see it before your own attempt.')}))}
   if(!r){W.hidden=false;W.appendChild(el('h2',null,P(${tqp('{0} driver', '{0} drivers')},p.seats.length)));W.appendChild(el('p','then',p.seats.map(function(x){return x.name}).join(', ')))}}`, env);
 }

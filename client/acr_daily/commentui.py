@@ -36,10 +36,10 @@ FONT, FONT_C = i18n.font('Bahnschrift'), i18n.font('Bahnschrift SemiBold Condens
 NOTE = {
     'daily': _("Shown with your time on the daily's timing sheet on the website once the day is over (UTC), and in "
                "Discord's results."),
-    'league': _("Only you and whoever runs the event see it: the league's owner and admins."),
-    'cup': _("Only you and the cup's maker see it (ACR Daily's admins for its own cups)."),
-    'event': _("Only you and the rally's maker see it."),
-    'h2h': _("Only you and ACR Daily's admins see it."),
+    'league': _("Visible only to you and the championship's owner and admins."),
+    'cup': _('Visible only to you and the organizer of the cup (for official cups, the ACR Daily admins).'),
+    'event': _('Visible only to you and the organizer of the rally.'),
+    'h2h': _('Visible only to you and the ACR Daily admins.'),
 }
 
 
@@ -101,7 +101,7 @@ class CommentCard:
         body.pack(fill='both', expand=True, padx=14, pady=(8, 12))
         tk.Label(body, text=title, bg=BG, fg=title_fg, font=(FONT_C, 13), anchor='w').pack(anchor='w')
         tk.Label(body, text=what, bg=BG, fg=WHITE, font=(FONT_C, 17), anchor='w').pack(anchor='w', pady=(4, 0))
-        tk.Label(body, text=_('How did it go? One line.'), bg=BG, fg=FG2, font=(FONT, 9), anchor='w').pack(anchor='w', pady=(8, 3))
+        tk.Label(body, text=_('Comment on your run (one line)'), bg=BG, fg=FG2, font=(FONT, 9), anchor='w').pack(anchor='w', pady=(8, 3))
         self.var = tk.StringVar(value=(text or '')[:MAX])
         self.entry = tk.Entry(body, textvariable=self.var, width=52, bg=PANEL, fg=WHITE, insertbackground=WHITE, relief='flat',
                               font=(FONT, 11), highlightthickness=1, highlightbackground=LINE2, highlightcolor=FG2)
@@ -110,7 +110,7 @@ class CommentCard:
         row.pack(fill='x', pady=(3, 0))
         self.count = tk.Label(row, text='', bg=BG, fg=MUTED, font=(FONT, 8))
         self.count.pack(side='right')
-        tk.Label(row, text=note + ' ' + _('Send it empty to take it back.'), bg=BG, fg=MUTED, font=(FONT, 8), anchor='w',
+        tk.Label(row, text=note + ' ' + _('Send an empty comment to remove it.'), bg=BG, fg=MUTED, font=(FONT, 8), anchor='w',
                  justify='left', wraplength=px(w, 380)).pack(side='left', anchor='w')
         self.msg = tk.Label(body, text='', bg=BG, fg=BAD, font=(FONT, 9), anchor='w', justify='left', wraplength=px(w, 440))
         btns = self.btns = tk.Frame(body, bg=BG)
@@ -216,7 +216,7 @@ class CommentCard:
         if not self.drive:
             self.close()
             return
-        self._say(('✓ ' + _('Comment sent.')) if text else _('Comment taken back.'), WHITE)
+        self._say(('✓ ' + _('Comment sent.')) if text else _('Comment removed.'), WHITE)
         self.send_b.configure(cursor='hand2')
         self.writing, self.left = False, self.close_s or 0
         if self.close_s and not self.bar.winfo_manager():
@@ -269,7 +269,7 @@ class CommentCard:
         keys.append((KEYS['close'], _('CLOSE'), False, 'close'))
         running = self.close_s and not self.writing
         return {'id': '%x' % id(self), 'kind': 'comment', 'title': s['title'], 'title_c': s['title_c'], 'what': s['what'],
-                'line': _('How did it go? One line.'), 'note': s['note'], 'text': self.var.get(), 'max': MAX,
+                'line': _('Comment on your run (one line)'), 'note': s['note'], 'text': self.var.get(), 'max': MAX,
                 'msg': self._msg, 'left': self.left * 1000 if running else None, 'span': (self.close_s or 0) * 1000,
                 'keys': keys}
 
@@ -359,6 +359,6 @@ class CommentUI:
         self._comment_said = self._comment_said or {}
         self._comment_said[o['on']] = text
         card.sent(text)
-        self.sub_l.configure(text=(_('Comment sent: %s') % with_comment(o['what'], text, 80)) if text else _('Comment taken back.'))
+        self.sub_l.configure(text=(_('Comment sent: %s') % with_comment(o['what'], text, 80)) if text else _('Comment removed.'))
         if o['kind'] == 'daily':
             self.refresh_board()

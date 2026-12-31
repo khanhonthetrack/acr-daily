@@ -333,7 +333,7 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
   const row = await env.DB.prepare('SELECT * FROM custom_events WHERE id = ?').bind(id).first();
   const s = customSeries(row);
   if (!s) return err('no such event', 404);
-  if (s.owner !== sid) return err('only its maker can change it', 403);
+  if (s.owner !== sid) return err('only the creator can edit it', 403);
   if (action === 'logo') {
     const type = (req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
     if (type === 'application/json') {
@@ -486,7 +486,7 @@ function PL(e){return (e.places&&e.places.length?e.places:[(e.rally||'').split('
 function CR(e){return e.car||(e.carClasses?e.carClasses.join(' · '):e.carClass)||''}
 function hm(t){return new Date(t).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
 function phaseChip(e){var p=e.phase;return el('span','chip'+(p==='signup'?' open':p==='running'?' run':''),
-  p==='signup'?${tq('registration open')}:p==='running'?${tq('under way')}:p==='upcoming'?${tq('registration soon')}:p==='cancelled'?${tq('called off')}:${tq('over')})}
+  p==='signup'?${tq('registration open')}:p==='running'?${tq('under way')}:p==='upcoming'?${tq('registration soon')}:p==='cancelled'?${tq('cancelled')}:${tq('over')})}
 function logoOf(e,cls){if(e.logo){var i=el('img',cls||'lg');i.src=e.logo;i.alt='';return i}var d=el('div','ph','C');return d}
 function card(e){var a=el('a','cuc'+(e.phase==='running'?' run':'')+(e.phase==='cancelled'?' off':''));a.href=e.page;
   var b=el('div','b');add(b,add(el('div'),phaseChip(e),e.group&&e.group.of>1?el('span','chip',F(${tq('session {0} of {1}')},e.group.no,e.group.of)):null,
@@ -501,16 +501,16 @@ function card(e){var a=el('a','cuc'+(e.phase==='running'?' run':'')+(e.phase==='
 export function customListPage(env) {
   return shell(t('Custom events') + ' · ACR Daily', `${CSS}
   <div class="top cu"><div class="kick">${t('Multiplayer')}</div><h1>${t('Custom events')}</h1>
-  <p class="note">${t('Rallies anyone sets up, run like ranked: drivers register, the start list comes out at the start, one car at a time, a set interval between drivers. Solo or crews of a driver and a co-driver.')}</p>
+  <p class="note">${t('Player-created rallies in the ranked format: drivers register, the start list is published at the start, and cars start one at a time at a fixed interval. For solo drivers or crews of driver and co-driver.')}</p>
   <div class="row" style="margin-top:16px;gap:10px;display:flex;flex-wrap:wrap;align-items:center">
   <a class="btn" href="/custom/new">${t('Create an event')}</a>
   <input type="text" id="code" maxlength="9" placeholder="${ts('A private event\'s code')}" style="max-width:200px">
   <button class="btn ghost" id="go">${t('Open')}</button><span class="msg" id="cm"></span></div></div>
-  <div class="cu"><h2>${t('To come and under way')}</h2><div class="cul" id="up"><div class="empty">${t('Loading…')}</div></div>
+  <div class="cu"><h2>${t('Upcoming and in progress')}</h2><div class="cul" id="up"><div class="empty">${t('Loading…')}</div></div>
   <h2>${t('Results')}</h2><div id="past"></div></div>`, `${LIST_JS()}
   navOn('ranked');
   $('go').onclick=function(){api('/api/custom/code?code='+encodeURIComponent($('code').value)).then(function(j){location.href='/c/'+j.id+'?code='+j.code},function(e){msg('cm',e.message)})};
-  function draw(j){var up=$('up');up.innerHTML='';if(!j.upcoming.length)up.appendChild(el('div','empty',${tq('No custom events yet. Create one!')}));
+  function draw(j){var up=$('up');up.innerHTML='';if(!j.upcoming.length)up.appendChild(el('div','empty',${tq('No custom events yet.')}));
     j.upcoming.forEach(function(e){up.appendChild(card(e))});
     var p=$('past');p.innerHTML='';if(!j.recent.length){p.appendChild(el('div','empty',${tq('No results in the last 7 days.')}));return}
     var tb=el('table','cut');add(tb,add(el('tr'),el('th',null,${tq('When')}),el('th',null,${tq('Event')}),el('th',null,${tq('Drivers')}),el('th',null,${tq('Winner')}),el('th',null,'')));
@@ -557,7 +557,7 @@ export function customEditPage(env, id = null) {
     field(g,${tq('Gap between cars')},choose([0,15,30,45,60,90,120,180,300],['0 s','15 s','30 s','45 s','1 min','1 min 30','2 min','3 min','5 min'],C.gapS,function(v){C.gapS=+v},' s'),
       '');
     field(g,${tq('Time to start')},choose([10,15,20,30,45,60,90,120],['10 s','15 s','20 s','30 s','45 s','60 s','90 s','2 min'],C.turnS,function(v){C.turnS=+v},' s'),
-      ${tq('Miss it and you go to the back of the queue. Three misses and you are out.')});
+      ${tq('If you miss your start, you move to the end of the queue. After three missed starts you are out of the event.')});
     field(g,${tq('Break between stages')},choose([0,1,2,3,5,10,15,20,30],['0','1 min','2 min','3 min','5 min','10 min','15 min','20 min','30 min'],C.breakMin,function(v){C.breakMin=+v},' min'));
     field(g,${tq('First car starts')},choose([1,2,3,5,10,15,30],['1 min','2 min','3 min','5 min','10 min','15 min','30 min'],C.firstMin,function(v){C.firstMin=+v},' min'),${tq('After the session starts.')});
     field(g,${tq('Session length')},choose([0,60,75,90,120,150,180,240,300,360,480,720],[${tq('Automatic')},'1:00','1:15','1:30','2:00','2:30','3:00','4:00','5:00','6:00','8:00','12:00'],C.openMin,function(v){C.openMin=+v},function(m){return Math.floor(m/60)+':'+pad2(m%60)}),
@@ -571,7 +571,7 @@ export function customEditPage(env, id = null) {
     field(g,${tq('Entries')},choose(['0','1'],[${tq('Drivers only')},${tq('Drivers and co-drivers')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
       C.crew?${tq('Pairs sign up together. A driver can still enter alone.')}:'');
     var ab=el('textarea');ab.maxLength=600;ab.value=C.about;ab.oninput=function(){C.about=this.value};
-    var al=el('label');add(al,el('span',null,${tq('Description (optional)')}),ab);ab.placeholder=${tq('House rules, a Discord link, anything drivers should know')};b.appendChild(al);
+    var al=el('label');add(al,el('span',null,${tq('Description (optional)')}),ab);ab.placeholder=${tq('Rules, a Discord link or other information for drivers')};b.appendChild(al);
     add(b,el('h3',null,${tq('Logo (optional)')}));var lf=el('input');lf.type='file';lf.accept='image/png,image/jpeg,image/webp';
     lf.onchange=function(){LOGO=lf.files[0]||null};add(b,lf,el('p','note',(LOGO?LOGO.name+' · ':'')+${tq('Square PNG, JPEG or WebP, up to 1024 pixels and 200 KB.')}));
     if(ID&&EV&&EV.logo){var rm=el('button','btn ghost small',${tq('Remove the logo')});rm.onclick=function(){api('/api/custom/'+ID+'/logo',{remove:true}).then(function(){rm.textContent=${tq('Removed')}})};b.appendChild(rm)}}
@@ -605,7 +605,7 @@ export function customEditPage(env, id = null) {
       if(EV&&EV.championship)LGID=EV.championship.id;
       return LGID?api('/api/leagues/'+LGID).then(function(l){if(!l.me||!l.me.staff)throw new Error(${tq('Only the championship\'s owner and admins add its rounds.')});LG=l;
         C.championship={id:l.id,season:EV&&EV.championship?EV.championship.seasonId:(l.seasons&&l.seasons.length?l.seasons[l.seasons.length-1].id:null)}}):null}).then(function(){
-      if(EV){if(!EV.mine){fail(${tq('Only its maker can change it.')});return}
+      if(EV){if(!EV.mine){fail(${tq('Only the creator can edit it.')});return}
         Object.assign(C,{starts:EV.starts,signupFrom:EV.signupOpens,maxDrivers:EV.maxDrivers,gapS:EV.gapS,turnS:EV.turnS,breakMin:EV.breakMin,
           firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||'',
           count:EV.form.count||'best2',dnfMin:EV.form.dnfMin||30});
@@ -649,7 +649,7 @@ export function customPage(env, id) {
       F(e.crew?${tq('{0} crews at most.')}:${tq('{0} drivers at most.')},e.maxDrivers)].join(' ')));
     if(e.mine){var tools=el('div','row');tools.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin:10px 0';
       if(e.phase!=='running'&&e.phase!=='over'&&!e.cancelled){var ed=el('a','btn ghost small',${tq('Edit')});ed.href='/c/'+e.id+'/edit';tools.appendChild(ed);
-        var cn=el('button','btn ghost small',${tq('Call it off')});cn.onclick=function(){if(sure(this,${tq('Call this event off? Nobody can register or drive it.')}))api('/api/custom/'+e.id+'/cancel',{}).then(load)};tools.appendChild(cn)}
+        var cn=el('button','btn ghost small',${tq('Cancel the event')});cn.onclick=function(){if(sure(this,${tq('Cancel this event? Drivers will no longer be able to register or take part.')}))api('/api/custom/'+e.id+'/cancel',{}).then(load)};tools.appendChild(cn)}
       if(!e.public&&e.code){var inv=location.origin+'/c/'+e.id+'?code='+e.code;add(tools,el('span','note',F(${tq('Code {0} · invite link: {1}')},e.showCode,inv)))}
       p.appendChild(tools);if(e.siteHook)siteBox(p,e)}
     if(e.stagesList){add(p,el('h2',null,${tq('Stages')}));var st=el('table','cut');add(st,add(el('tr'),el('th',null,'SS'),el('th',null,${tq('Stage')}),el('th',null,${tq('Length')}),el('th',null,${tq('Weather')}),el('th',null,${tq('Time of day')})));
@@ -664,7 +664,7 @@ export function customPage(env, id) {
     add(p,el('p','note',how+' '+F(${tq('A stage not finished counts as {0}:00.')},g.dnfMin)));
     var st=el('table','cut');add(st,add(el('tr'),el('th',null,'#'),el('th',null,${tq('Starts')}),el('th',null,'')));
     g.sessions.forEach(function(x){var a=el('a',null,x.id===e.id?'› '+hm(x.starts):hm(x.starts));a.href=x.page+QC();
-      add(st,add(el('tr'),el('td',null,x.no?String(x.no):'–'),add(el('td'),a),el('td',null,x.cancelled?${tq('called off')}:x.phase==='running'?${tq('under way')}:x.phase==='over'?${tq('over')}:'')))});
+      add(st,add(el('tr'),el('td',null,x.no?String(x.no):'–'),add(el('td'),a),el('td',null,x.cancelled?${tq('cancelled')}:x.phase==='running'?${tq('under way')}:x.phase==='over'?${tq('over')}:'')))});
     p.appendChild(st);
     var live=g.sessions.filter(function(x){return !x.cancelled});
     add(p,el('h2',null,${tq('Results across the sessions')}));
@@ -688,12 +688,12 @@ export function customPage(env, id) {
     var sb=el('button','btn small',h.set?${tq('Save')}:${tq('Connect')});
     sb.onclick=function(){sb.disabled=true;api(to,{url:inp.value}).then(function(){SHD=null;return load()},function(x){sb.disabled=false;msg('shm',x.message)})};add(r,inp,sb);
     if(h.set){var tb=el('button','btn ghost small',${tq('Send a test')});tb.onclick=function(){tb.disabled=true;
-        api(to,{test:true}).then(function(){tb.disabled=false;msg('shm',${tq('Sent: your site answered.')},true)},function(x){tb.disabled=false;msg('shm',x.message)})};
+        api(to,{test:true}).then(function(){tb.disabled=false;msg('shm',${tq('Test sent. Your website responded.')},true)},function(x){tb.disabled=false;msg('shm',x.message)})};
       var rm=el('button','btn ghost small',${tq('Disconnect')});rm.onclick=function(){
         api(to,{remove:true}).then(load,function(x){msg('shm',x.message)})};add(r,tb,rm)}
     c.appendChild(r);
     if(h.set){var k=el('div','row');k.style.cssText='display:flex;gap:10px;align-items:center;margin-top:8px';add(k,el('span','muted',${tq('Signing key')}),el('code',null,h.key));
-      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!sure(this,${tq('Make a new key? Your site must use it from now on.')}))return;
+      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!sure(this,${tq('Create a new key? Your website must use the new key from now on.')}))return;
         api(to,{url:h.url,newKey:true}).then(load,function(x){msg('shm',x.message)})};k.appendChild(nk);c.appendChild(k)}
     add(c,el('div','msg'));c.lastChild.id='shm'}
   function signup(p){if(!V||E.phase!=='signup'&&E.phase!=='upcoming')return;var me=V.me||{},c=V.crew||{};add(p,el('h2',null,${tq('Register')}));
@@ -701,7 +701,7 @@ export function customPage(env, id) {
     if(E.phase==='upcoming'){add(p,el('p','note',F(${tq('Registration opens {0}.')},hm(E.signupOpens))));return}
     var box=el('div');box.style.cssText='display:flex;gap:10px;flex-wrap:wrap;align-items:center';p.appendChild(box);
     var inAs=me.signedUp?'driver':c.role==='codriver'?'codriver':null;
-    if(inAs){add(box,el('b',null,inAs==='driver'?F(${tq('You are in, with the {0}.')},me.car||''):${tq('You are in, as a co-driver.')}));
+    if(inAs){add(box,el('b',null,inAs==='driver'?F(${tq('You are registered with the {0}.')},me.car||''):${tq('You are registered as a co-driver.')}));
       var w=el('button','btn ghost small',${tq('Withdraw')});w.onclick=function(){act('withdraw',{})};box.appendChild(w)}
     if(inAs!=='driver'){var cars=E.cars||[],cs=el('select');cars.forEach(function(x){opt(cs,x.name,E.carClasses?x.name+' · '+x.cls:x.name,cars[0].name)});if(cars.length>1)box.appendChild(cs);
       var rg=el('button','btn',E.crew?${tq('Register as the driver')}:${tq('Register')});rg.onclick=function(){act('signup',{car:cs.value||cars[0].name,role:'driver',code:CODE})};box.appendChild(rg)}
@@ -710,13 +710,13 @@ export function customPage(env, id) {
   function pairs(p,c){var box=el('div','pairs');box.style.marginTop='12px';p.appendChild(box);
     // (a driver's private notes link: a co-driver on a phone; the app shows it as a QR code)
     if(c.notesUrl){var nl=el('p','note');add(nl,${tq('Co-driver on a phone:')}+' ');var na=el('a',null,location.host+c.notesUrl);na.href=c.notesUrl;na.target='_blank';na.rel='noreferrer';nl.appendChild(na);p.appendChild(nl)}
-    if(c.paired){add(box,el('b',null,${tq('Your crew:')}),' ',who(c.partner));var u=el('button','btn ghost small',${tq('Split up')});u.onclick=function(){act('unpair',{})};box.appendChild(u);return}
-    (c.askedMe||[]).forEach(function(x){var r=el('div');add(r,who(x),' '+${tq('asks you to be their partner')});
+    if(c.paired){add(box,el('b',null,${tq('Your crew:')}),' ',who(c.partner));var u=el('button','btn ghost small',${tq('Leave the crew')});u.onclick=function(){act('unpair',{})};box.appendChild(u);return}
+    (c.askedMe||[]).forEach(function(x){var r=el('div');add(r,who(x),' '+${tq('invites you to form a crew')});
       var y=el('button','btn small',${tq('Accept')});y.onclick=function(){act('answer',{steamId:x.steamId,accept:true})};
       var n=el('button','btn ghost small',${tq('Decline')});n.onclick=function(){act('answer',{steamId:x.steamId,accept:false})};add(r,y,n);box.appendChild(r)});
-    if(c.partner)add(box,el('p','note',F(${tq('You asked {0}: waiting for their answer.')},c.partner.name)));
+    if(c.partner)add(box,el('p','note',F(${tq('Invitation sent to {0}. Waiting for an answer.')},c.partner.name)));
     var list=c.role==='codriver'?c.drivers:c.codrivers;
-    add(box,el('p','note',c.role==='codriver'?${tq('Drivers without a co-driver: ask one.')}:${tq('Co-drivers without a driver: ask one.')}));
+    add(box,el('p','note',c.role==='codriver'?${tq('Drivers without a co-driver')}:${tq('Co-drivers without a driver')}));
     (list||[]).forEach(function(x){var r=el('div');add(r,who(x));var a=el('button','btn ghost small',${tq('Ask')});a.onclick=function(){act('ask',{steamId:x.steamId})};r.appendChild(a);box.appendChild(r)});
     if(!(list||[]).length)add(box,el('p','note',${tq('Nobody yet.')}))}
   function people(p){if(!V)return;var ents=V.entrants;if(!Array.isArray(ents))ents=(V.standings||[]);

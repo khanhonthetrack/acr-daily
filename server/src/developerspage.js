@@ -23,7 +23,7 @@ const CSS = `<style>
 </style>`;
 
 const ENDPOINTS = [
-  ['/api/v1', N_('What there is.')],
+  ['/api/v1', N_('Overview of the API.')],
   ['/api/v1/championships', N_('Every championship: id, name, members, events, its page.')],
   ['/api/v1/championships/{id}', N_('A championship: members (team, division), events (status, winner once known), seasons.')],
   ['/api/v1/championships/{id}/standings?season={id}', N_('Its season tables: drivers, each class and division, teams. Points per event.'), true],
@@ -48,11 +48,11 @@ export function developersPage(env) {
   const rows = ENDPOINTS.map(([p, what, c]) => `<tr><td>${esc(p)}</td><td>${esc(t(what))}${c ? '<span class="csv">CSV</span>' : ''}</td></tr>`).join('');
   return shell(`${esc(t('Developers'))} · ACR Daily`, `${CSS}
   <div class="dev">
-  <div class="top"><div class="kick">ACR Daily</div><h1>${esc(t('Results on your own site'))}</h1>
-  <p class="note">${esc(t("Every result, table and live timing on ACR Daily, for your championship's page, your club's site or your stream overlay. Copy an embed, or read the API. Free, no key, no sign-in."))}</p></div>
+  <div class="top"><div class="kick">ACR Daily</div><h1>${esc(t('Results on your website'))}</h1>
+  <p class="note">${esc(t("Results, standings and live timing from ACR Daily for your championship page, club website or stream overlay. Use an embed or the API. Access is free and requires no key or account."))}</p></div>
 
   <h2>${esc(t('Embeds'))}</h2>
-  <p class="note">${esc(t("Paste one into your page. It keeps itself up to date: results every minute while an event is open, live timing every few seconds. Your championship's page gives you these with its own events filled in."))}</p>
+  <p class="note">${esc(t("Paste an embed into your page. The content is updated automatically: results every minute while an event is open, live timing every few seconds. Your championship's page provides embeds for its own events."))}</p>
   <table class="ep">
     <tr><td>/embed/event/{id}</td><td>${esc(t("An event's results, each class and division to pick."))}</td></tr>
     <tr><td>/embed/event/{id}/live</td><td>${esc(t("Live timing: the stage's map and who is on it."))}</td></tr>
@@ -115,11 +115,11 @@ X-ACR-Delivery: group-12
   "standings": [{"place": 1, "steamId": "…", "name": "…", "country": "…", "car": "…", "scoreMs": 612340, "average": false,
     "finishedStarts": 2, "starts": [{"session": 1, "eventId": 43, "totalMs": 612340, "finished": true}, …]}, …]}}</pre>
 
-  <h2>${esc(t('What it shows'))}</h2>
-  <p class="note">${t("Exactly what the website shows anyone. A private rally's results need its invite code: {0} (on the event, its live timing and its map, and on its embeds). An event that hides its weather, stages or times keeps them hidden until it closes, for everyone.", code('?code=XXXX-XXXX'))}</p>
+  <h2>${esc(t('Visibility'))}</h2>
+  <p class="note">${t("The API returns the same data as the public website. The results of a private rally require its invite code: {0} (for the event, its live timing, its map and its embeds). Weather, stages or times that an event hides remain hidden until it closes.", code('?code=XXXX-XXXX'))}</p>
   <p class="note">${t("A hidden championship and its events need its view key: {0}. Its organizers find it in the embed code on its page. It only reads: nobody can join with it.", code('?view=…'))}</p>
 
-  <h2>${esc(t('Fair use'))}</h2>
+  <h2>${esc(t('Rate limits'))}</h2>
   <p class="note">${t('Answers are kept for a few seconds (live timing) to a few minutes (results and tables), so asking more often only gets the same answer. Ask live timing every {0} at most. The {1} answers keep their fields: new ones may come, none go. Questions or ideas: {2}.',
     code('pollSeconds'), code('v1'), `<a href="/discord">${esc(t('our Discord'))}</a>`)}</p>
   </div>`, 'account();', env);

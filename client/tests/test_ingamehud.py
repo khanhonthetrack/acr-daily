@@ -146,7 +146,7 @@ class Cards(unittest.TestCase):
     and the keys pressed there coming back (ingame-actions.txt)."""
 
     COMMENT = {'id': 'c0ffee', 'kind': 'comment', 'title': 'SS1 FINISHED · P3 TODAY', 'title_c': '#F4F4F5',
-               'what': 'SS1 · Peïra Cava · 3:21.456', 'line': 'How did it go? One line.', 'note': 'Shown...', 'text': '',
+               'what': 'SS1 · Peïra Cava · 3:21.456', 'line': 'Comment on your run (one line)', 'note': 'Shown...', 'text': '',
                'max': 200, 'msg': ('Sending...', '#A1A1AA'), 'left': 12000, 'span': 30000,
                'keys': [('F8', 'DRIVE SS2 ›  restarts the game', True), ('F9', 'COMMENT', False), ('F10', 'CLOSE', False)]}
 
@@ -444,7 +444,7 @@ class StripRows(unittest.TestCase):
         say = app_mod.App._strip_line
         self.assertEqual(say({'status': 'ready'})[0], 'Good luck!')
         self.assertEqual(say({'status': 'finished'})[0], 'Good job!')
-        self.assertEqual(say({'status': 'dnf'})[0], 'Hard luck')
+        self.assertEqual(say({'status': 'dnf'})[0], 'Stage not completed')
         self.assertEqual(say({'status': 'ready_off', 'title': 'SS1 · ST. GENIEZ'}), ('SS1 · ST. GENIEZ', app_mod.FG2))
 
 

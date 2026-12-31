@@ -175,7 +175,7 @@ ${I18N_JS()}
     if(OVER)results(app,board);
 
     // ---- speed map
-    app.appendChild(el('h2',null,${tq('Where it is fast')}));
+    app.appendChild(el('h2',null,${tq('Speed map')}));
     var g2=el('div','grid2');var mapCol=el('div');var mapBox=el('div','speedmap');mapCol.appendChild(mapBox);g2.appendChild(mapCol);var side=el('div','side');g2.appendChild(side);app.appendChild(g2);
     var segs=d.speedMap.filter(function(s){return s.avg!=null});
     if(!segs.length){mapBox.appendChild(el('p','empty',${tq('The speed map appears with the first finished run.')}))}

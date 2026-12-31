@@ -16,7 +16,7 @@ class FakeCard:
 
     def snapshot(self):
         return {'id': 'c1', 'kind': 'comment', 'title': 'SS1 · YOUR RUN', 'title_c': '#FFFFFF', 'what': 'SS1 · Loutraki · 3:21.4',
-                'line': 'How did it go? One line.', 'note': '', 'text': '', 'max': 140, 'msg': None,
+                'line': 'Comment on your run (one line)', 'note': '', 'text': '', 'max': 140, 'msg': None,
                 'keys': [('F9', 'COMMENT', True, 'comment'), ('F10', 'CLOSE', False, 'close')]}
 
     def act(self, action, text=''):

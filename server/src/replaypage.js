@@ -21,12 +21,12 @@ export function replayPage(code, meta = null) {
   const L = {
     loading: t('Loading the replay…'), gone: t('This replay is private, or no longer kept. Sign in if it is yours.'),
     play: t('PLAY'), pause: t('PAUSE'), against: t('Race it against another replay (its code)'), go: t('ADD'),
-    clean: t('CHECKS CLEAN'), review: t('CHECKS WANT A LOOK'), live: t('Recorded live: its rows sent to the server as the stage ran'),
+    clean: t('CHECKS PASSED'), review: t('REVIEW NEEDED'), live: t('Recorded live: its rows sent to the server as the stage ran'),
     notLive: t('Not followed by the server while driven'), signed: t('Signed by its driver\'s ACR DAILY, unchanged since'),
     km: t('km driven'), top: t('top speed'), avg: t('average'), resets: t('jumps (resets)'), off: t('off the road'),
     cps: t('checkpoints passed'), gap: t('gap'), download: t('DOWNLOAD'), copy: t('COPY LINK'), copied: t('COPIED'),
     share: t('MAKE PUBLIC'), unshare: t('MAKE PRIVATE'), ingame: t('In the game: ACR DAILY › WATCH › REPLAY › OPEN A CODE:'),
-    speed: t('SPEED'), pedals: t('THROTTLE / BRAKE'), noRoad: t('No road known for this stage: the run is drawn alone.'),
+    speed: t('SPEED'), pedals: t('THROTTLE / BRAKE'), noRoad: t('No road data for this stage. Only the run is shown.'),
     views: t('views'), action: t('What it did'), finish: t('FINISH'), dnf: t('NOT FINISHED'), penalty: t('penalty'),
   };
   return `<!doctype html>

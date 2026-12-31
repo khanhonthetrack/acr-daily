@@ -17,7 +17,7 @@ import { LOGO } from './dailiesoverlay.js';
 
 const WORDS = [N_('STARTING SOON'), N_('LIVE IN'), N_('ANY MOMENT NOW'), N_('STARTS IN'), N_('UNDER WAY'), N_('REGISTERED'),
   N_('DRIVERS REGISTERED'), N_("TODAY'S DAILIES"), N_('LEADERS'), N_('{0} stages'), N_('{0} credits for every finisher'),
-  N_('Free entry'), N_('Nobody on the board yet.'), N_('NEW DAILIES IN'), N_('RALLY RACING EVERY DAY'),
+  N_('Free entry'), N_('No times yet.'), N_('NEW DAILIES IN'), N_('RALLY RACING EVERY DAY'),
   N_('BE RIGHT BACK'), N_('BACK IN'), N_('THANKS FOR WATCHING')];
 const SCENES = { soon: ['STARTING SOON', 'LIVE IN', 'Starting soon'], brb: ['BE RIGHT BACK', 'BACK IN', 'Be right back'],
   end: ['THANKS FOR WATCHING', null, 'Ending'] };
@@ -162,7 +162,7 @@ function loadDailies(){return get('/api/v1/dailies').then(function(d){var c=$('c
     .then(function(all){all.forEach(function(o){var x=o.x,r=o.rows;
       var bx=add(el('div','dy'),add(el('div','h'),el('span','ss','SS'+x.slot),el('span','nm',String(x.stage||'').toUpperCase())),
         el('div','m',[x.rally,x.lengthM?(x.lengthM/1000).toFixed(1)+' km':null,x.car,low(x.weather)].filter(Boolean).join('  ·  ')));
-      add(bx,r.length?add(el('div','ld'),el('em','',T('LEADERS').replace(/S$/,'')),flag(r[0].country),el('span',null,r[0].name),el('span','tm',ms(r[0].totalMs))):el('div','m',T('Nobody on the board yet.')));add(c,bx);
+      add(bx,r.length?add(el('div','ld'),el('em','',T('LEADERS').replace(/S$/,'')),flag(r[0].country),el('span',null,r[0].name),el('span','tm',ms(r[0].totalMs))):el('div','m',T('No times yet.')));add(c,bx);
       r.slice(0,5).forEach(function(z,i){lead.push({country:z.country,text:z.name,rk:'SS'+x.slot+' P'+(i+1),tail:i?'+'+((z.totalMs-r[0].totalMs)/1000).toFixed(3):ms(z.totalMs)})})});
       var nd=add(el('div','nd'),el('span',null,T('NEW DAILIES IN')),el('b',null,'–'));nd.id='nd';add(c,nd);
       ticker(T('LEADERS'),lead)})}).catch(function(){})}

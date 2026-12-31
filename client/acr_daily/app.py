@@ -1467,7 +1467,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.s['introSeen'] = True
             settings.save(self.s)
             box.destroy()
-        ok = tk.Label(bar, text=_('GOT IT'), bg=ACC, fg=WHITE, font=(FONT_C, 10), padx=10, pady=2, cursor='hand2')
+        ok = tk.Label(bar, text=_('OK'), bg=ACC, fg=WHITE, font=(FONT_C, 10), padx=10, pady=2, cursor='hand2')
         ok.bind('<Button-1>', lambda _e: done())
         keyable(ok, done)
         ok.pack(side='right')
@@ -2052,7 +2052,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """The strip's second row when the timer has no line under it (an alert says it): the strip next to the red D is
         always two rows (the user, 19 Nov 2026: one row looked bad). Good luck on the start line, good job at the
         finish, else the stage."""
-        words = {'ready': _('Good luck!'), 'finished': _('Good job!'), 'dnf': _('Hard luck'), 'invalid': _('Hard luck')}
+        words = {'ready': _('Good luck!'), 'finished': _('Good job!'), 'dnf': _('Stage not completed'), 'invalid': _('Stage not completed')}
         said = words.get(ov.get('status'))
         if said:
             return said, SOFT
@@ -2487,8 +2487,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
 
     def restore_click(self):
         when = saveslot.latest_backup()
-        ask = _("Put back the game save of %s?\n\nWhat you've done in the game since then goes with it: results, medals, "
-                "settings. The save you have now is kept: RESTORE once more brings it back.")
+        ask = _('Restore the game save of %s?\n\nChanges made in the game since then will be undone: results, '
+                'medals and settings. The current save is kept, and pressing RESTORE again brings it back.')
         if when and not messagebox.askyesno('ACR Daily', ask % when):
             return
         try:
@@ -2897,7 +2897,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """Before the game is closed or set up anew: a stage that is on (one driven for practice: a counted one is refused before
         this) is never ended by a click alone. -> whether to go on."""
         return not (saveslot.game_running() and (self._driving() or self._clock_on())) or messagebox.askyesno(
-            'ACR Daily', _('The stage you are on ends. Go on?'))
+            'ACR Daily', _('This ends your current stage. Continue?'))
 
     def _clock_on(self):
         """A stage's clock is running in the game, whatever it is driven for (_driving knows the judged ones): not in the menus, not
@@ -3059,8 +3059,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """While a finished run waits for the game's official time: why DRIVE waits too (it would close the game
         before the game has saved that time), else None."""
         if self._official_pending() or self._league_restored:
-            return ((_("Your last run is waiting for the game's official time.") + ' ') + waiting.HINT + _('\n\nDRIVE works again '
-                    'once it is in.'))
+            return ((_("Your last run is waiting for the game's official time.") + ' ') + waiting.HINT + _('\n\nDRIVE is available again once it is installed.'))
         return None
 
     def _game_open_cached(self):
@@ -3508,7 +3507,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             messagebox.showinfo('ACR Daily', _('Sign in with Steam first: the diagnostics go as your report.'))
             return
         from tkinter import simpledialog
-        text = simpledialog.askstring('ACR Daily', _('What happened? (a line or two: which run, what you saw)'),
+        text = simpledialog.askstring('ACR Daily', _('Please describe the problem (which run, what happened)'),
                                       parent=self.root)
         if text is None:
             return                                         # (cancelled)
@@ -3535,7 +3534,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             if tries > 0:
                 self.root.after(10000, self.tell_vanished, at, tries - 1)
             return
-        lines = [_('ACR Daily closed by itself at %s.') % clock, _('Send us its notes and we can find out why.')]
+        lines = [_('ACR Daily closed by itself at %s.') % clock, _("Send us the app's log so that we can find the "
+                                                                   'cause.')]
 
         def send():
             try:
@@ -4799,7 +4799,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
 
     def _credits_first(self, slot, then, agreed=False):
         """DRIVE on the wager daily before the credits are in: they are fetched first, then the stake is offered."""
-        self._drive_wait = _('Getting your credits... DRIVE goes on in a moment.')
+        self._drive_wait = _('Loading your credits... DRIVE continues automatically.')
         self.sub_l.configure(text=self._drive_wait)
 
         def go():
@@ -4833,7 +4833,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """What to add when DRIVE stopped after the stake went in: it stands ('' if there is none)."""
         d = self.dailies.get(slot) or {}
         if (d.get('staked') or self._wager_entered(d.get('ch') or {})) and not self._driven(slot):
-            return sep + _('Your SS%d stake is in.') % slot
+            return sep + _('Your stake for SS%d has been placed.') % slot
         return ''
 
     def refresh_routes(self):
@@ -4929,11 +4929,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self._car_told(rec['car'])
         st, car = r.get('stage'), r.get('car')
         if st and st.get('listed'):
-            return _('%s is in the pool now: rallies can be made on it.') % st['name']
+            return _('%s can now be used for rallies.') % st['name']
         if st:
-            return _('%s is new to ACR Daily: an admin looks at it.') % st['name']
+            return _('%s is new to ACR Daily and will be reviewed by an admin.') % st['name']
         if car and car.get('listed'):
-            return _('%s is in the pool now: rallies can be driven in it.') % car['name']
+            return _('%s can now be used in rallies.') % car['name']
         return ''
 
     @staticmethod
@@ -5009,7 +5009,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             t = {k: r.get(k) for k in ('total', 'done', 'left', 'ready')}
             it['mod']['test'] = t
             if t['ready']:
-                words, good = _('all of it is driven. The admin looks at it now, and you are told in your inbox when it is up.'), True
+                words, good = _('all required runs are completed. The mod is now under review. You will receive '
+                                'the decision in your inbox.'), True
             else:
                 words, good = drivermods.progress(t), True
                 if r.get('again'):

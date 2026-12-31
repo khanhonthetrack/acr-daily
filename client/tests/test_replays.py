@@ -395,7 +395,7 @@ class Page(Base):
         self.assertIn('ask_send', text)
         spec = ig_home.spec(ig, 'replay')
         self.assertEqual(spec['photo'], 'replay')
-        self.assertEqual(spec['badge'][0], '1 ASKED')
+        self.assertEqual(spec['badge'][0], 'REQUESTS: 1')
 
 
 if __name__ == '__main__':

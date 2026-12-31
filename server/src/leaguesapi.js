@@ -640,7 +640,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
   }
   if (path === '/api/leagues' && post) {                 // a championship: Community organizers only (the admin's rank)
     const no = need(); if (no) return no;
-    if (!me.organizer) return err('championships are made by Community organizers: ask the admin on Discord. Anyone can make a rally', 403);
+    if (!me.organizer) return err('championships are created by Community organizers. Please ask on Discord. Anyone can create a rally', 403);
     const c = checkLeague(await readBody(req) || {});
     if (c.error) return err(c.error);
     const owned = await env.DB.prepare("SELECT COUNT(*) AS n FROM leagues WHERE owner = ? AND kind = 'league'").bind(me.steam_id).first();
@@ -1091,7 +1091,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
   if (action === 'remove') {                              // take a member out, and with ban: true keep them out
     const sid = String(b.steamId || '');
     if (sid === l.owner) return err('the owner can\'t be removed', 409);
-    if (sid === me.steam_id) return err('that is you: leave the league instead', 409);
+    if (sid === me.steam_id) return err('you cannot remove yourself. Please leave the league instead', 409);
     const target = await env.DB.prepare('SELECT role FROM league_members WHERE league_id = ? AND steam_id = ?').bind(l.id, sid).first();
     if (target && target.role === 'admin' && !owner) return err('only the owner can remove an admin', 403);
     const reason = text(b.reason, LIMITS.reason);
@@ -1417,7 +1417,7 @@ async function stewardEntry(env, ev, b, me, nStages, now) {
     const timeMs = Math.round(+b.timeMs), penMs = Math.round(+b.penaltyMs || 0);
     if (!(no >= 0 && no < nStages)) return err('which stage?');
     if (!(timeMs > 0 && timeMs < 4 * 3600000) || !(penMs >= 0 && penMs < 3600000)) return err('give the stage\'s time (and its penalty in seconds)');
-    if (no < sd) return err('the shakedown counts for nobody: there is no time to set');
+    if (no < sd) return err('the shakedown does not count, so its time cannot be set');
     const had = await env.DB.prepare('SELECT 1 AS x FROM league_stage_times WHERE event_id = ? AND steam_id = ? AND stage_no = ?')
       .bind(ev.id, sid, no).first();
     const total = `(SELECT COALESCE(SUM(time_ms + penalty_ms), 0) FROM league_stage_times WHERE event_id = ?1 AND steam_id = ?2 AND stage_no >= ${sd})`;
@@ -1478,7 +1478,7 @@ async function stewardStage(env, ev, b, me, nStages, now) {
   if (reason.length < 3) return err('give a reason: everyone sees it');
   const stages = JSON.parse(ev.stages);
   const cancel = b.op === 'cancel', ss = ssName(stages, no);
-  if (stages[no].shakedown) return err('the shakedown counts for nobody already');
+  if (stages[no].shakedown) return err('the shakedown is already excluded from the results');
   if (!!stages[no].cancelled === cancel) return err(cancel ? `${ss} is already cancelled` : `${ss} is not cancelled`, 409);
   if (cancel) stages[no].cancelled = { reason, by: me.steam_id, at: now };
   else delete stages[no].cancelled;
@@ -1721,7 +1721,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (!entry) return err('that driver has not started this event', 404);
     const c = checkPenalty(b, nStages);
     if (c.error) return err(c.error);
-    if (c.value.stage != null && c.value.stage < sd) return err('the shakedown counts for nobody: no penalty on it');
+    if (c.value.stage != null && c.value.stage < sd) return err('the shakedown does not count, so penalties are not possible');
     const r = await env.DB.prepare(`INSERT INTO league_penalties (event_id, steam_id, stage_no, ms, reason, by, created)
       VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(ev.id, String(b.steamId), c.value.stage, c.value.ms, c.value.reason, me.steam_id, now).run();
     return json({ id: r.meta.last_row_id });

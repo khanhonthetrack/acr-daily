@@ -1203,7 +1203,7 @@ class Following(TempDirs):
             a._league_setup_and_launch(self.ev, CAR)
         self.assertEqual(self.sent(), [])
         box.showwarning.assert_not_called()
-        self.assertIn('took your rally back to SS2. Drive it again to get to SS3', box.showinfo.call_args.args[1])
+        self.assertIn('reset your rally to SS2. Drive it again to reach SS3', box.showinfo.call_args.args[1])
         self.assertIn('quit the game from a service park', box.showinfo.call_args.args[1])
         run_ = a.league_run
         self.assertEqual((run_['no'], run_['judge'].ch['stageId']), (2, A_IDS[2]))
@@ -1215,7 +1215,7 @@ class Following(TempDirs):
         # SS2 driven again (were it the same stage as SS3, the judge would start): nothing sent, nothing missed
         a._league_started(run_)
         self.assertTrue(run_['again'])
-        self.assertIn('SS2 counted already', run_['ignore'])
+        self.assertIn('SS2 has already been counted', run_['ignore'])
         run_['judge'].result = {'clockMs': 100000, 'startedAt': 1791482963.0}
         a._league_finished(run_)
         self.assertEqual((self.sent(), run_.get('missed'), run_['ignore'], run_.get('over')), ([], None, None, None))
@@ -1236,9 +1236,9 @@ class Following(TempDirs):
                 mock.patch('acr_daily.leagueui.messagebox') as box:
             a._league_setup_and_launch(ev, CAR)
         self.assertEqual(self.sent(), [{'kind': 'missed', 'eventId': 1, 'no': 2,
-                                        'reason': 'SS3 was driven without ACR Daily watching'}])
+                                        'reason': 'SS3 was driven without ACR Daily running'}])
         box.showwarning.assert_not_called()
-        self.assertIn('SS3 was driven without ACR Daily watching, so it counts as retired: the slowest time on it + 5 min',
+        self.assertIn('SS3 was driven without ACR Daily running and counts as retired: the slowest time on it + 5 min',
                       box.showinfo.call_args.args[1])
         self.assertEqual((ev['entry']['done'], a.league_run['no'], a.league_run['judge'].ch['stageId']), (3, 3, A_IDS[3]))
         self.assertIn('Start Stage (SS4)', a.sub_l.configure.call_args.kwargs['text'])
@@ -1256,7 +1256,7 @@ class Following(TempDirs):
                 mock.patch('acr_daily.leagueui.messagebox') as box:
             a._league_setup_and_launch(self.ev, CAR)
         self.assertEqual(self.sent(), [])
-        self.assertIn('took your rally back to SS1', box.showinfo.call_args.args[1])
+        self.assertIn('reset your rally to SS1', box.showinfo.call_args.args[1])
         with open(self.save, 'rb') as f:                              # the event's rally, ready for START RALLY
             self.assertTrue(leagues.same_calendar(rw.read_weekend(f.read())['stages'], self.ev))
         self.assertEqual(a.league_run['no'], 1)
@@ -1697,12 +1697,12 @@ class Matches(TempDirs):
         t1, t2 = self.bg_now()
         with mock.patch('acr_daily.leagueui.simpledialog.askstring', return_value='  Fast on gravel  ') as asked, t1, t2:
             a._browse_drive()                                                      # a double click: ASK TO JOIN
-        self.assertIn('Ask to join Night Owls.', asked.call_args.args[1])
+        self.assertIn('Request to join Night Owls.', asked.call_args.args[1])
         a.api.league_apply.assert_called_once_with('priv0001', 'Fast on gravel')
-        self.assertIn('You asked to join Night Owls', a.sub_l.configure.call_args.kwargs['text'])
+        self.assertIn('You requested to join Night Owls', a.sub_l.configure.call_args.kwargs['text'])
         a._render_leagues()
         self.assertEqual(t.item('L:priv0001', 'values')[6], 'Asked to join')
-        self.assertIn('TAKE IT BACK', self.said(a.league_rows))
+        self.assertIn('WITHDRAW THE REQUEST', self.said(a.league_rows))
         with mock.patch('acr_daily.leagueui.simpledialog.askstring') as asked2, t1, t2:
             a._browse_drive()                                                      # (asked already: nothing)
         asked2.assert_not_called()
@@ -1720,7 +1720,7 @@ class Matches(TempDirs):
         a.champ_rows = rows
         a._render_leagues()
         self.assertTrue(t.item('L:priv0001', 'values')[6].startswith('Declined · ask again '))
-        self.assertTrue(any(x.startswith('Your request was declined. You can ask again from ') for x in self.said(a.league_rows)))
+        self.assertTrue(any(x.startswith('Your request was declined. You can submit a new request from ') for x in self.said(a.league_rows)))
 
     def test_a_championship_i_run_its_requests_to_join_and_a_driver_added(self):
         """One I run (server 0043): a row with the requests waiting, a line over the list; picked: each driver asking,
@@ -1751,7 +1751,7 @@ class Matches(TempDirs):
         with t1, t2:
             click(find(a.league_rows, 'ACCEPT'))
         a.api.league_answer.assert_called_once_with('priv0001', '76561198000000003', True)
-        self.assertEqual(a.sub_l.configure.call_args.kwargs['text'], 'Ann is in Night Owls: told in their inbox.')
+        self.assertEqual(a.sub_l.configure.call_args.kwargs['text'], 'Ann has been added to Night Owls and notified.')
         # ADD A DRIVER: by name; several: the whole name asked for; one: asked first, then added
         a.api.players.return_value = [{'steamId': '76561198000000004', 'name': 'Ben'}, {'steamId': '76561198000000005', 'name': 'Benny'}]
         with mock.patch('acr_daily.leagueui.simpledialog.askstring', return_value='ben'), \
@@ -1763,7 +1763,7 @@ class Matches(TempDirs):
         with mock.patch('acr_daily.leagueui.simpledialog.askstring', return_value='ben'), \
                 mock.patch('acr_daily.leagueui.messagebox.showinfo') as info, t1, t2:
             a.champ_add('priv0001')
-        self.assertIn('Several drivers: Benjamin, Benny.', info.call_args.args[1])
+        self.assertIn('Several drivers found: Benjamin, Benny.', info.call_args.args[1])
         self.assertEqual(a.api.league_add.call_count, 1)
 
     def test_a_private_rally_asks_for_its_code(self):
@@ -1782,7 +1782,7 @@ class Matches(TempDirs):
         said = self.said(a.league_rows)
         self.assertIn('ENTER CODE  ›', said)
         self.assertIn('RALLY BY BEN · PRIVATE', said)
-        self.assertIn('Private: enter its code to drive it. Ask its maker for it.', said)
+        self.assertIn('Private: enter the code to take part. The organizer provides it.', said)
         a.refresh_leagues = mock.Mock()
         a._league_setup_and_launch = mock.Mock()
         t1, t2 = self.bg_now()
@@ -1792,7 +1792,7 @@ class Matches(TempDirs):
         a.api.rally_code.assert_called_once_with(4, 'abcd-efgh')
         a._league_setup_and_launch.assert_not_called()
         self.assertNotIn('locked', locked)
-        self.assertEqual(a.sub_l.configure.call_args.kwargs['text'], 'You are in Night Sprint: DRIVE it when you like.')
+        self.assertEqual(a.sub_l.configure.call_args.kwargs['text'], 'You have entered Night Sprint. Use DRIVE to start.')
         # a wrong code: said, still locked
         locked['locked'] = True
         a.api.rally_code.side_effect = leagueui.ApiError('wrong code')

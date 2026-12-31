@@ -207,7 +207,7 @@ class Screen(unittest.TestCase):
                          ['NEW', 'IMPROVED', 'FIXED'])
         self.assertEqual(self.words(d, 'earlier'), [], 'no versions before it asked for')
         words = self.texts(d.card)
-        self.assertIn("LET'S DRIVE", words)
+        self.assertIn('CONTINUE', words)
         self.assertIn('Full changelog on the website ›', words)
         if whatsnew.photos.Image is not None:
             self.assertTrue(d.cv.find_withtag('photo') and d._hero_img is not None, 'the photo')

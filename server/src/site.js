@@ -237,10 +237,10 @@ ${siteHeader(env)}
 </main>
 
 <footer><div class="wrap">
-  <div><h2>${t('The app')}</h2><p>${t('It lives in the game: MULTIPLAYER › ACR DAILY. DRIVE sets up the stage and the app times your run.')}</p></div>
-  <div><h2>${t('The rules')}</h2><p>${t("Your first run counts, the rest is practice. The game's official time and penalties go on the sheet. Restart or retire and it's a DNF.")}</p></div>
+  <div><h2>${t('The app')}</h2><p>${t('Open it in the game under MULTIPLAYER › ACR DAILY. DRIVE sets up the stage, and the app records your time.')}</p></div>
+  <div><h2>${t('Rules')}</h2><p>${t("Your first run counts, the rest is practice. The game's official time and penalties go on the sheet. Restart or retire and it's a DNF.")}</p></div>
   <div><h2>${t('New stages')}</h2><p>${t('Two every day at 00:00 UTC, each with its own car and weather.')}</p></div>
-  <div><h2>${t('Something wrong?')}</h2><p>${t("A time that went missing, a stuck game, a page that breaks: tell us, with a screenshot and the game's log.")}</p><a class="oss foot" href="/report"><span>${t('Report a problem')}</span></a></div>
+  <div><h2>${t('Report a problem')}</h2><p>${t("Missing times, game freezes or website errors. Please include a screenshot and the game's log.")}</p><a class="oss foot" href="/report"><span>${t('Report a problem')}</span></a></div>
   ${discord || source ? `<div><h2>${t('Community')}</h2><p>${t('Chat, suggest ideas, report bugs.')}${source ? ' ' + t('The app and this website are open source.') : ''}</p>` +
     (discord ? `<a class="oss foot" href="${discord}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${DISCORD_MARK}"/></svg><span>${t('ACR Daily on Discord')}</span></a>` : '') +
     (source ? `<a class="oss foot" href="${source}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${GITHUB_MARK}"/></svg><span>${t('Code on GitHub')}</span></a>` : '') + '</div>' : ''}
@@ -248,7 +248,7 @@ ${siteHeader(env)}
 <div class="wrap legal">
   ${source ? `<span>${t('ACR Daily is open source under the {0}. {1}.', `<a href="${source}/blob/main/LICENSE">${t('MIT licence')}</a>`, `<a href="${source}">${t('Code, issues and pull requests on GitHub')}</a>`)}</span>` : ''}
   ${download ? `<span>${t('App v{0} is built by GitHub from the public code: {1}.', `${latestVersion(env)} (<a href="/changelog">${t("what's new")}</a>)`, `<a href="/guide#verify">${t('check your download')}</a>`)}</span>` : ''}
-  ${env.CREDITS_FROM ? `<span>${t('{0}: earn them by driving, stake them on SS2, spend them in the {1}.', `<a href="/credits">${t('Credits')}</a>`, `<a href="/credits#shop">${t('shop')}</a>`)}</span>` : ''}
+  ${env.CREDITS_FROM ? `<span>${t('{0} are earned by driving. They can be staked on SS2 or used in the {1}.', `<a href="/credits">${t('Credits')}</a>`, `<a href="/credits#shop">${t('shop')}</a>`)}</span>` : ''}
   <span>${t('A fan project, not affiliated with the makers of Assetto Corsa Rally.')}</span>
 </div></footer>
 
@@ -350,7 +350,7 @@ ${STAGE_MAP_JS()}
       var dnf=e.status==='dnf';var tr=el('tr',e.rank===1?'p1':(dnf?'dnf':''));tr.appendChild(el('td','pos',dnf?'–':String(e.rank)));
       var d=el('td','drv');cells[e.steamId]=d;mine[e.steamId]=e;tr._who={sid:e.steamId,tag:rowTag(e)};d.appendChild(starBtn(e.steamId,function(){if(whoMode()==='starred')sheet(x,b)}));flag(d,e.country);tagEl(d,e.look);var a=el('a',null,e.name);a.href='/d/'+e.steamId;a.title=${tq('Driver page')};d.appendChild(a);
       paint(a,e.look);if(e.look&&e.look.badge)d.appendChild(el('span','lookbadge',e.look.badge));   // (the shop)
-      if(e.comment){var cm=el('div','cmt','“'+e.comment+'”');cm.title=${tq('Their comment on the run')};d.appendChild(cm)}   // (src/comments.js)
+      if(e.comment){var cm=el('div','cmt','“'+e.comment+'”');cm.title=${tq('Driver\'s comment on the run')};d.appendChild(cm)}   // (src/comments.js)
       tr.appendChild(d);
       var t=el('td','t r');if(dnf){t.textContent=${tq('DNF')};t.title=e.reason||''}else{var ta=el('a',null,fmt(e.totalMs));ta.href='/run/'+e.runId;ta.title=${tq('Open the run')};t.appendChild(ta);}tr.appendChild(t);
       tr.appendChild(el('td','gap r',dnf||e.rank===1?'':'+'+(e.gapMs/1000).toFixed(3)));
@@ -360,7 +360,7 @@ ${STAGE_MAP_JS()}
     // All / My team / Starred (src/stars.js, issue #115): the rows not in it hidden, the places the overall ones
     whoBar(tb.parentNode,function(){sheet(x,b)});
     whoApply([].slice.call(tb.children),function(m,n){
-      if(!n){var tr=el('tr');tr.setAttribute('data-nopage','');var td=el('td','empty',m==='team'?${tq('Nobody from your team on this stage.')}:${tq('No starred drivers on this stage: star a driver with ☆ by their name.')});td.colSpan=5;tr.appendChild(td);tb.appendChild(tr)}
+      if(!n){var tr=el('tr');tr.setAttribute('data-nopage','');var td=el('td','empty',m==='team'?${tq('No drivers from your team on this stage.')}:${tq('No starred drivers on this stage. Use the ☆ next to a driver\'s name to add one.')});td.colSpan=5;tr.appendChild(td);tb.appendChild(tr)}
       paginate(tb,'ss'+b.date+'/'+b.slot+m,tb.parentNode)});   // (30 a page: src/pager.js)
     // signed in and on it: my row lit, and "You: P12" by the counts takes the page to it (a long sheet)
     MEP.then(function(me){var c=me&&me.signedIn&&cells[me.steamId];if(!c||!c.isConnected)return;var tr=c.parentNode,e=mine[me.steamId];
@@ -371,7 +371,7 @@ ${STAGE_MAP_JS()}
     // the comments are everyone's once the day is over (src/commentboard.js); until then a driver sees their own
     if(b.commentsAt&&Date.now()<b.commentsAt)MEP.then(function(me){var c=me&&me.signedIn&&cells[me.steamId];if(!c)return;
       var on=b.date+'/'+b.slot;get('/api/comments/mine?on='+encodeURIComponent(on)).then(function(j){var t=j&&j.comments&&j.comments[on];
-        if(!t||!c.isConnected)return;var cm=el('div','cmt','“'+t+'”');cm.appendChild(el('span','only',' · '+${tq('only you see it until the day is over')}));c.appendChild(cm)})});
+        if(!t||!c.isConnected)return;var cm=el('div','cmt','“'+t+'”');cm.appendChild(el('span','only',' · '+${tq('visible only to you until the day is over')}));c.appendChild(cm)})});
   }
 
 
@@ -381,7 +381,7 @@ ${STAGE_MAP_JS()}
     var plate=el('div','plate');plate.appendChild(el('span','ss','SS'+ch.slot));
     plate.appendChild(el('span','where',[TD(ch.rally),TD(ch.surface),km(ch.lengthM)].filter(Boolean).join('  ·  ')));s.appendChild(plate);
     if(ch.reward){var rw=el('span','reward');coined(rw,'+'+ch.reward);rw.title=${tq('Credits for a finish')};plate.appendChild(rw)}
-    if(ch.wager){var wg=el('a','wager');coined(wg,F(${tq('Wager daily · stake {0}')},ch.wager.stake));wg.href='/credits';wg.title=${tq('Costs a stake to enter')};plate.appendChild(wg);
+    if(ch.wager){var wg=el('a','wager');coined(wg,F(${tq('Wager daily · stake {0}')},ch.wager.stake));wg.href='/credits';wg.title=${tq('Stake required')};plate.appendChild(wg);
       get('/api/credits/wager?date='+ch.date+'&slot='+ch.slot).then(function(w){if(w&&w.entrants)coined(wg,F(${tq('Wager · {0} in · pot {1}')},w.entrants,w.pot+w.stake))})}
     var nm=el('h2','name');var na=el('a',null,ch.menuName||ch.stageName||ch.track);na.href='/stage/'+ch.date+'/'+ch.slot;na.title=${tq('Stage statistics')};nm.appendChild(na);s.appendChild(nm);
     // a daily bought in the shop: who set it

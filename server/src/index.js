@@ -2488,9 +2488,9 @@ async function route(req, env, ctx, L) {
         // the same sign-in again, while its ticket lasts: the app keeps waiting for it, the website goes back to the
         // same page afterwards
         const again = `<a href="${escapeHtml(steamLoginUrl(url.origin, ticket))}" style="color:#FF4655">${inLang(L, () => tr('Try again'))}</a>`;
-        if (v.error === 'cancelled') return page(L, 'Sign-in cancelled', 'Nothing was signed in. {0}', again);
+        if (v.error === 'cancelled') return page(L, 'Sign-in cancelled', 'You have not been signed in. {0}', again);
         if (v.error.startsWith('steam')) {
-          return page(L, 'Steam did not answer', 'Steam turned down our check this time ({1}). This usually clears up within a minute or two. {0}',
+          return page(L, 'Steam did not answer', 'Steam rejected the verification ({1}). Please try again in a minute or two. {0}',
             again, escapeHtml(v.error));
         }
         return page(L, 'Steam sign-in failed', 'Steam did not confirm this sign-in. {0}', again);

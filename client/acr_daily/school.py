@@ -115,7 +115,7 @@ def why(e):
             'stopped': _('Stopped.'),
             'build_host': _("Couldn't make the stage. It needs the internet once, for its tools."),
             'build_stage': _("Couldn't make the stage. It needs the internet once, for its tools.")}.get(
-        k, _("Couldn't: %s") % (getattr(e, 'detail', '') or str(e)).splitlines()[0][:160])
+        k, _('Error: %s') % (getattr(e, 'detail', '') or str(e)).splitlines()[0][:160])
 
 
 # ---------------------------------------------------------------------- what is in the game

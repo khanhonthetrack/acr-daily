@@ -43,27 +43,27 @@ export function siteHeader(env = {}, opts = {}) {
 <a class="l" href="/tt" data-k="tt" style="--m:${C.tt}">${t('Time trial')}</a>
 ${group('comp', t('Competitions'), C.leagues, [
     // (the order is the user's, 15 Dec 2026)
-    item('leagues', '/rallies', t('Rallies'), t('Rallies anyone made, and championships'), C.leagues),
+    item('leagues', '/rallies', t('Rallies'), t('Player-created rallies and championships'), C.leagues),
     // WORLD RALLY SERIES: the season championship of the World Rally Cars (the user, 15 Dec 2026; src/wrspage.js)
     item('wrs', '/wrs', "World Rally Series '27", t('The season championship: one event a weekend'), '#FF5B1F'),
-    item('cups', '/cups', t('Cups'), t('Knockouts of 1V1s'), C.cups),
+    item('cups', '/cups', t('Cups'), t('1V1 knockout tournaments'), C.cups),
     // RANKED: a page of its own, as the game's (the user, 24 Nov 2026: "a page called RANKED (instead of listing
     // ranked results)"; src/rankedpage.js)
     item('ranked', '/ranked', t('Ranked'), t('Official rallies every hour: the next sessions'), C.ranking),
     // CUSTOM: the players' own sessions, made here, driven as ranked (the user, 4 Dec 2026; src/customevents.js)
     item('custom', '/custom', t('Custom events'), t('Your own multi-stage event: stages, timing, crews'), C.ranking),
-    item('1v1', '/1v1', '1V1', t('Challenge a driver, stake credits'), C['1v1'])])}
+    item('1v1', '/1v1', '1V1', t('Head-to-head matches with optional credit stakes'), C['1v1'])])}
 ${group('career', t('Career'), C.career, [
     // CAREER: Road to Pro and the licences (the user, 22 Dec 2026: "Generate new tab on the website called career which
     // includes road to pro and licences"; src/careerpage.js, src/licencespage.js), as the game's CAREER tile
     item('roadtopro', '/career', t('Road to Pro'), t('Rally seasons with your own cars and money'), C.career),
-    item('licences', '/licences', t('Licences'), t('Rookie to World: short tests, a medal on each'), C.licences)])}
+    item('licences', '/licences', t('Licences'), t('75 short driving tests, from Rookie to World'), C.licences)])}
 ${group('comm', t('Community'), C.comm, [
     item('ranking', '/ranking', t('Ranking'), t('Driver rating and world rank'), C.ranking),
     item('teams', '/teams', t('Teams'), t('Teams and their drivers'), C.teams),
     // MODS: the drivers' own stages and cars (the user, 24 Dec 2026; src/modspage.js)
-    item('mods', '/mods', t('Mods'), t('Stages and cars made by the drivers'), C.mods),
-    item('liveries', '/liveries', t('Liveries'), t('Painted by the drivers, ready for your car'), C.liveries),
+    item('mods', '/mods', t('Mods'), t('Community stages and cars'), C.mods),
+    item('liveries', '/liveries', t('Liveries'), t('Community liveries for your cars'), C.liveries),
     hasDiscord(env) ? item('discord', '/discord', 'Discord', t('Chat, ideas and live timing'), C.discord, true) : '',
     // STATS: how many are online (the user, 30 Dec 2026: "in the community tab (stats), just above donate"; src/onlinepage.js)
     item('stats', '/stats', t('Stats'), t('Players, countries, stages'), C.stats),

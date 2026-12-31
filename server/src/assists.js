@@ -35,7 +35,7 @@ export const ASSISTS_JS = (tq) => `
     tc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 3.4v5.6c0 5-3.6 8.6-8.5 10-4.9-1.4-8.5-5-8.5-10V5.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="12" y="14.8" text-anchor="middle" font-size="7.6" font-weight="700" font-family="Barlow Condensed,Arial,sans-serif" fill="currentColor">TC</text></svg>',
     cockpit:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M2.8 10.6c3-.9 6-1.3 9.2-1.3s6.2.4 9.2 1.3M10.3 13.8 7.4 21M13.7 13.8l2.9 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'};
   function assistIcons(a){var td=document.createElement('td');td.className='assists';
-    if(!a){td.textContent='–';td.title=${tq('Not known: driven with an older app')};return td}
+    if(!a){td.textContent='–';td.title=${tq('Unknown (recorded with an older app version)')};return td}
     ['abs','tc','cockpit'].forEach(function(k){var v=a[k],i=document.createElement('span');
       i.className='as '+(v===true?'on':v===false?'off':'unk');i.innerHTML=ASSVG[k];
       var t=k==='cockpit'?(v===true?${tq('Cockpit view the whole way')}:v===false?${tq('Not in the cockpit view the whole way')}:${tq('Cockpit view: not known')})

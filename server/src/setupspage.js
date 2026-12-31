@@ -61,7 +61,7 @@ const STAGE_JS = `function stage(id){if(!id)return null;var w=String(id).replace
 const STARS_JS = `function votes(n){return n+' '+(n===1?L.vote1:L.votes);}function score(x){return x.votes?x.stars.toFixed(1):'–';}`;
 
 export function setupsPage() {
-  const L = { any: t('Any stage'), all: t('All cars'), none: t('No setups for that yet.'), votes: t('votes'), vote1: t('vote'),
+  const L = { any: t('Any stage'), all: t('All cars'), none: t('No setups found.'), votes: t('votes'), vote1: t('vote'),
     downloads: t('downloads'), by: t('by'), search: t('Search a name or a driver'), top: t('Top rated'), new: t('Newest') };
   const body = `<div class="lbl">${esc(t('Community'))}</div><h1>${esc(t('Setups'))}</h1>
 <p>${esc(t('Car setups shared by the drivers. In the app: DOWNLOADS › SETUPS, then LOAD ON MY CAR puts one on your car for DRIVE.'))}</p>

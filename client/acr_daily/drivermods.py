@@ -261,7 +261,8 @@ def _install(game, man, path, say, tell, cancel, ids):
         elif sets:
             out = _put(game, man, sets, say, tell, ids)
         else:
-            raise addmod.AddError(_('No mod for the game in it: it holds no .pak, .ucas or .utoc files, and no .tcacr stage.'))
+            raise addmod.AddError(_('The file contains no mod for the game (no .pak, .ucas or .utoc files and no '
+                                    '.tcacr stage).'))
     except addmod.Stopped:
         raise community.CommunityError('download', 'cancelled')
     except addmod.AddError as e:

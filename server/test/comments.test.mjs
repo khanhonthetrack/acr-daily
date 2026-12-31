@@ -86,7 +86,7 @@ test('a daily: shown with the time and with a DNF once its day is over; only by 
   assert.equal((await say(env, BEN, on, 'x'.repeat(201))).status, 400);
   const rude = await say(env, BEN, on, 'this fucking gearbox');
   assert.equal(rude.status, 422);
-  assert.match(rude.body.error, /say it another way/);
+  assert.match(rude.body.error, /offensive language/);
   assert.equal((await board())[1].comment, 'Gearbox gone on the climb');   // (what was there stays)
   assert.equal((await say(env, null, on, 'hello')).status, 401);
   db.prepare('UPDATE players SET banned = 1 WHERE steam_id = ?').run(BEN);

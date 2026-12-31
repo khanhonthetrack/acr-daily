@@ -604,7 +604,7 @@ def session(ig, key, now):
     elif v.get('event'):
         body = rally_part(ig, key, v, me, now)
     else:
-        body = txt(_('Nobody registered for this one.'), 17, 'medium', SOFT, pad=[0, 10, 0, 0])
+        body = txt(_('No drivers registered for this session.'), 17, 'medium', SOFT, pad=[0, 10, 0, 0])
     return col(heading(_('YOUR SESSION'), chip_s),
                box(col(size(box(None, bg=LIVE), h=4), col(head, body, pad=[24, 16, 24, 20])), bg=PANEL))
     # (its chat is on the stage, over the game: ig_chat.py; the user, 22 Nov 2026, not on this page)
@@ -670,10 +670,11 @@ def rally_part(ig, key, v, me, now):
                                                   widths)], pad=[0, 14, 0, 4])]
     if me.get('rejoin'):                                # (retired: back for the World Rally Series' power stage, the server's rejoin)
         out.insert(0, box(row(col(txt(_('BACK FOR SS%d') % me['rejoin'], 22, 'bold', WHITE),
-                                  txt(_('You missed your start, but you can still drive the power stage. This puts you back in its '
-                                        'queue, once.') if me.get('missed') else
-                                      _('You retired, but the power stage is still yours: the long service park repairs the car, '
-                                        'and the stages you missed count as 30:00 each.'), 16, 'medium', SOFT, wrap=True,
+                                  txt(_('You missed your start, but you can still drive the power stage. You can '
+                                        'rejoin its queue once.') if me.get('missed') else
+                                      _('You retired, but you can still drive the power stage. The car is '
+                                        'repaired in the long service park, and each missed stage counts as '
+                                        '30:00.'), 16, 'medium', SOFT, wrap=True,
                                       pad=[0, 4, 0, 0]), fill=1, va='c'),
                               primary(tab_id(TAB, 'rejoin', _key_arg(key)), _('BACK FOR SS%d') % me['rejoin'] + '  ›', va='c',
                                       pad=[20, 0, 0, 0])),
@@ -719,7 +720,7 @@ def rally_part(ig, key, v, me, now):
     out.append(box(row(head_cell(_('START'), 170), head_cell(_('DRIVER'), None), head_cell(_('CAR'), 320),
                        head_cell(_('STATE'), 380)), bg=PANEL2, p=[10, 6, 10, 6]))
     if not rows:
-        out.append(txt(_('Nobody yet: drivers join this queue %d minutes after they finish the stage before.') % round(
+        out.append(txt(_('The queue is empty. Drivers join it %d minutes after finishing the previous stage.') % round(
             liverally.rules_of(v)['breakS'] / 60) if q_no else _('Nobody yet.'), 16, 'medium', MUTED, pad=[10, 8, 0, 0]))
     for i, ((at, _nm, car, what, colour, mine), q) in enumerate(zip(rows[:SHOWN_ROWS], people)):
         fg = WHITE if mine else SOFT
@@ -754,7 +755,7 @@ def results_list(ig, info):
         when = liverally.day_hm(s['starts'])
         w = s.get('winner')
         win = row(driver(w, WHITE, sz=17), txt(liverally.fmt_time(w.get('totalMs')), 16, 'semi', FG2, va='c',
-                                                 pad=[12, 0, 0, 0])) if w else txt(_('nobody finished'), 16, 'medium', MUTED)
+                                                 pad=[12, 0, 0, 0])) if w else txt(_('no finishers'), 16, 'medium', MUTED)
         me = s.get('me')
         if me and me.get('rank'):
             you, fg = _('P%d of %d') % (me['rank'], s.get('drivers') or 0), LIVE
@@ -877,7 +878,7 @@ def report(ig, key):
         mine_cls.sort(key=lambda x: (x['clsPos'] == '–', int(x['clsPos']) if x['clsPos'] != '–' else 0))
         out.append(heading(_('CLASS %s') % cls, n_('%d driver', '%d drivers', len(mine_cls)) % len(mine_cls)))
         if not mine_cls:
-            out.append(txt(_('Nobody in this class.'), 16, 'medium', MUTED, pad=[10, 8, 0, 0]))
+            out.append(txt(_('No drivers in this class.'), 16, 'medium', MUTED, pad=[10, 8, 0, 0]))
         for i, x in enumerate(mine_cls):
             bad = x['state'] in ('dnf', 'dsq')
             out.append(box(row(cell(x['clsPos'], 80, sz=19, f='bold', fg=LIVE if x['mine'] else WHITE, j=2), sp(20),

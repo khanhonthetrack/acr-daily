@@ -83,8 +83,8 @@ class Languages(unittest.TestCase):
 
     def test_another_word_order(self):
         i18n.load('zh')
-        self.assertEqual(i18n._('Buy %s for %d credits? You wear it straight away.') % ('Neon', 50),
-                         '花 50 积分购买 Neon 吗？购买后立即佩戴。')
+        self.assertEqual(i18n._('Buy %s for %d credits? It will be equipped immediately.') % ('Neon', 50),
+                         '花 50 积分购买 Neon？购买后立即装备。')
 
     def test_dates_in_the_language(self):
         i18n.load('de')

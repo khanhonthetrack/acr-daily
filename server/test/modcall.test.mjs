@@ -83,8 +83,8 @@ const publish = (call, id) => call(`/api/admin/mods/${id}`, { admin: true, body:
 
 test('its maker\'s list: every line, for each new file; only what can be looked into, with its stage list', async () => {
   const { call } = world(), send = (o) => call('/api/mods', { me: 1, body: { ...TRACK, ...o } });
-  for (const [o, words] of [[{ file: { ...FILE, name: 'Hill.rar' } }, /\.zip/], [{ file: { ...FILE, name: 'Hill.7z' } }, /\.zip/], [{ entry: 'none' }, /stage list/], [{ file: { ...FILE, size: 22 } }, /nothing for the game/],
-    [{ answers: [] }, /tick/], [{ answers: ['driven', 'clear'] }, /tick/]]) {
+  for (const [o, words] of [[{ file: { ...FILE, name: 'Hill.rar' } }, /\.zip/], [{ file: { ...FILE, name: 'Hill.7z' } }, /\.zip/], [{ entry: 'none' }, /stage list/], [{ file: { ...FILE, size: 22 } }, /no game files/],
+    [{ answers: [] }, /checklist/], [{ answers: ['driven', 'clear'] }, /checklist/]]) {
     const r = await send(o);
     assert.deepEqual([r.status, words.test(r.data.error)], [422, true], JSON.stringify(r.data));
   }

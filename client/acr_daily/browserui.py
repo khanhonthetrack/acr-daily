@@ -233,7 +233,7 @@ class BrowserUI:
         if state == 'run':
             k = len(x.get('_requests') or ())
             return n_('%d request to join', '%d requests to join', k) % k if k else \
-                (_('You run it') if x.get('_role') == 'owner' else _('You are an admin'))
+                (_('You are the organizer') if x.get('_role') == 'owner' else _('You are an admin'))
         if state == 'asked':
             return _('Asked to join')
         if state == 'declined':
@@ -293,7 +293,7 @@ class BrowserUI:
         hl = getattr(self, '_browse_hidlink', None)
         if hl is not None:
             if n_hidden:
-                hl.configure(text=_('HIDE THEM AGAIN') if self._browse_showhid else _('SHOW HIDDEN (%d)') % n_hidden)
+                hl.configure(text=_('HIDE AGAIN') if self._browse_showhid else _('SHOW HIDDEN (%d)') % n_hidden)
                 hl.pack(side='left', padx=(0, 20))
             else:
                 hl.pack_forget()

@@ -25,17 +25,17 @@ import { BROADCAST_HEADERS } from './broadcast.js';
 export { BROADCAST_HEADERS };
 
 const WORDS = [N_('DAILIES'), N_('NEW DAILIES IN'), N_('ON STAGE'), N_('ON CAM'), N_('BETWEEN CARS'), N_('HIGHLIGHTS'),
-  N_('{0} drivers'), N_('Nobody on the board yet.'), N_('P{0}–{1} of {2}'), N_('Not available'), N_('LIVE'),
-  N_('The next car on a stage comes on by itself.'),
+  N_('{0} drivers'), N_('No times yet.'), N_('P{0}–{1} of {2}'), N_('Not available'), N_('LIVE'),
+  N_('The next car on a stage is shown automatically.'),
   // the commentary's lines
   N_('SS{0} today: {1}, {2}, {3} km in the {4}.'), N_('SS{0} conditions: {1}, {2}.'),
-  N_('{0} leads SS{1} on {2}, {3} s up on {4}.'), N_('{0} leads SS{1} on {2}.'), N_('{0} is away on SS{1}.'),
+  N_('{0} leads SS{1} on {2}, {3} s up on {4}.'), N_('{0} leads SS{1} on {2}.'), N_('{0} has started SS{1}.'),
   N_('{0} is halfway through SS{1}, {2} on the clock.'), N_('{0} goes fastest on SS{1}: {2}, {3} s clear of {4}.'),
   N_('{0} sets the first time on SS{1}: {2}.'), N_('{0} finishes SS{1} in {2}: P{3}, {4} s off {5}.'),
   N_('One reset on the run.'), N_('{0} resets on the run.'), N_('{0} improves on SS{1} to {2}, now P{3}.'), N_('{0} is out of SS{1}.'),
   N_('{0} drivers have a time on SS{1}.'), N_('{0} drivers have a time on SS{1}, {2} out.'),
   N_('{0} s between {1} (P{2}) and {3} (P{4}) on SS{5}.'), N_('{0} left to drive today\'s dailies.'),
-  N_('Nobody has a time on SS{0} yet.'), N_('{0}h {1}m {2}s'),
+  N_('No times on SS{0} yet.'), N_('{0}h {1}m {2}s'),
   // Twitch alerts as HIGHLIGHTS lines (src/twitchsubs.js, /api/broadcast/twitch)
   N_('{0} subscribed!'), N_('{0} subscribed at Tier {1}!'), N_('{0} resubscribed: {1} months!'), N_('{0} gifted a sub!'),
   N_('{0} gifted {1} subs!'), N_('{0} cheered {1} Bits!'), N_('{0} is raiding with {1} viewers!'), N_('{0} followed!')];
@@ -177,7 +177,7 @@ function drawLines(fresh){var box=$('lines');box.innerHTML='';L.slice(0,6).forEa
   add(box,add(ln,el('span','at',hm(x.at)),tx))})}
 function finished(rows){return rows.filter(function(r){return r.status==='finished'&&r.totalMs!=null}).sort(function(a,b){return a.totalMs-b.totalMs})}
 function opener(s){var i=s.info;if(!i)return null;return T('SS{0} today: {1}, {2}, {3} km in the {4}.',s.n,i.stage,i.rally,i.lengthM?(i.lengthM/1000).toFixed(1):'?',i.car)}
-function leads(s){var f=finished(s.rows);if(!f.length)return [T('Nobody has a time on SS{0} yet.',s.n),[]];
+function leads(s){var f=finished(s.rows);if(!f.length)return [T('No times on SS{0} yet.',s.n),[]];
   return f.length>1?[T('{0} leads SS{1} on {2}, {3} s up on {4}.',f[0].name,s.n,ms(f[0].totalMs),secs(f[1].totalMs-f[0].totalMs),f[1].name),[f[0].name]]:
     [T('{0} leads SS{1} on {2}.',f[0].name,s.n,ms(f[0].totalMs)),[f[0].name]]}
 function closest(s){var f=finished(s.rows).slice(0,10);if(f.length<3)return null;var best=null;
@@ -222,7 +222,7 @@ function boardNews(s,rows){if(!s.seen){s.seen={};rows.forEach(function(r){s.seen
     s.seen[r.steamId]={status:r.status,totalMs:r.totalMs}});
   lines.forEach(function(x){ev(x[0],x[1])})}
 function liveNews(s,live){var was={};s.live.forEach(function(d){was[d.steamId]=d});
-  live.forEach(function(d){var o=was[d.steamId];if(!BOOT&&!o)ev(T('{0} is away on SS{1}.',d.name,s.n),[d.name]);
+  live.forEach(function(d){var o=was[d.steamId];if(!BOOT&&!o)ev(T('{0} has started SS{1}.',d.name,s.n),[d.name]);
     if(o&&!s.half[d.steamId]&&(o.progress||0)<.5&&(d.progress||0)>=.5){s.half[d.steamId]=1;ev(T('{0} is halfway through SS{1}, {2} on the clock.',d.name,s.n,ms(d.totalMs,1)),[d.name])}})}
 
 // ---- the data
@@ -245,7 +245,7 @@ function board(n){var s=D.slots[n],b=$('b'+n);b.innerHTML='';if(!s||!s.info){add
   var per=C.rows-live.length,pages=Math.max(1,Math.min(4,Math.ceil(f.length/per))),p=PG.i%pages,from=p*per,to=Math.min(f.length,from+per);
   var mt=add(el('div','mt'),el('span',null,[i.car,i.carClass,low(i.weather),low(i.time)].filter(Boolean).join('  ·  ')));
   if(f.length)add(mt,el('span','pg',f.length>per?T('P{0}–{1} of {2}',from+1,to,f.length):T('{0} drivers',s.drivers||f.length)));add(b,mt);
-  var rs=el('div','rows');if(!f.length&&!live.length)add(rs,el('div','empty',T('Nobody on the board yet.')));
+  var rs=el('div','rows');if(!f.length&&!live.length)add(rs,el('div','empty',T('No times yet.')));
   var lead=f.length?f[0].totalMs:0,now=Date.now();
   f.slice(from,to).forEach(function(r,k){var rank=from+k+1;var row=el('div','r'+(rank===1?' p1':'')+(s.fresh[r.steamId]&&now-s.fresh[r.steamId]<6000?' fresh':''));
     add(rs,add(row,el('span','ps',String(rank)),flag(r.country),el('span','dn',r.name),tagBox(r.team),el('span','tm'+(rank>1?' gp':''),rank>1?'+'+secs(r.totalMs-lead):ms(r.totalMs))))});
@@ -257,7 +257,7 @@ function onStage(){var o=$('on');o.innerHTML='';var d=null,n=null;
   if(C.feed&&F&&F.on&&F.driver){d=F.driver;n=F.slot||null;d.at=F.at}
   else{[1,2].forEach(function(k){var s=D.slots[k];if(!s)return;s.live.forEach(function(x){if(!d||(x.progress||0)>(d.progress||0)){d=x;n=k}})})}
   o.className='on'+(d?' lv':'');
-  if(!d){add(o,add(el('span','lb'),el('i'),el('span',null,T('BETWEEN CARS'))),el('span','idle',T('The next car on a stage comes on by itself.')));return}
+  if(!d){add(o,add(el('span','lb'),el('i'),el('span',null,T('BETWEEN CARS'))),el('span','idle',T('The next car on a stage is shown automatically.')));return}
   var who=add(el('span','who'),flag(d.country),el('span','x',String(d.name||'').toUpperCase()),tagBox(d.team),n?el('span','sn','SS'+n):null);
   var ck=el('span','ck',ms(d.totalMs,1));if(d.totalMs!=null){ck.setAttribute('data-ms',d.totalMs);ck.setAttribute('data-at',d.at||Date.now());clocks.push(ck)}
   var pb=add(el('div','pb'),el('b'));pb.firstChild.style.width=Math.round(Math.max(0,Math.min(1,d.progress||0))*100)+'%';

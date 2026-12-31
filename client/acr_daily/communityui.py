@@ -73,17 +73,17 @@ STATUS = {'nogame': (_("Assetto Corsa Rally isn't found on this PC."), 'muted'),
 EXPORT_BUTTON = {'install': _('INSTALL'), 'installed': _('REMOVE'), 'notool': _('FIND TOOL'), 'nowrcg': _('FIND GAME'),
                  'off': _('SHOW'), 'stale': _('REBUILD'), 'cantmake': _('TRY AGAIN'), 'update': _('UPDATE')}
 # a stage the export tool couldn't convert (stageexport.cant_make_in): its card, and what the app says after a try
-CANT_MAKE = _("Can't be made yet: the export tool can't convert a part of this stage. The other stages aren't affected. "
-              'TRY AGAIN tries anyway.')
+CANT_MAKE = _('This stage cannot be built yet because the export tool cannot convert a part of it. Other stages '
+              'are not affected. TRY AGAIN starts another attempt.')
 CANT_MAKE_NOW = _("%s can't be made: the export tool can't convert a part of it. The other WRC Generations stages "
                   "aren't affected, and the game keeps the stages it had.")
-CANT_MAKE_ALL = _("These stages couldn't be made: the export tool can't convert a part of them. The others went on "
-                  'as planned.\n\n%s')
+CANT_MAKE_ALL = _('These stages could not be built because the export tool cannot convert a part of them. The '
+                  'other stages were built.\n\n%s')
 STALE_WRCG = _("Hidden since the game's update: its stage list was made for the version before and could hide the "
                "game's own stages. REBUILD makes it for this version in about 2 minutes; no stage is made again.")
 EXPORT_PHASE = {'get': _('Getting Stage Exporter'), 'setup': _('Setting up Stage Exporter'), 'prep': _('Preparing'),
                 'wrcg': _('Taking it from WRC Generations'), 'build': _('Building it for Assetto Corsa Rally'),
-                'pack': _('Putting it in the game'), 'remove': _('Taking it out'),
+                'pack': _('Installing'), 'remove': _('Removing'),
                 'unpack': _('Unpacking the Stage Export Tool'), 'repack': _('Rebuilding for this game version'),
                 'download': _('Downloading the Stage Export Tool')}
 # (a card more than one tool makes: GET IT asks which, _community_page_open)
@@ -126,7 +126,7 @@ ITEM_DROP, LV_DROP = ('by', 'size', 'what'), ('clicks', 'stars', 'by', 'car')   
 SHORT = {'nogame': N_('No game found'), 'unavailable': N_('Coming soon'), 'install': N_('Not installed'),
          'installed': N_('Installed'), 'update': N_('Update ready'), 'wait': N_('After a game update'),
          'newer': N_('Coming soon'), 'ready': N_('Downloaded'), 'link': N_('Not installed'),
-         'page': N_('On a web page'), 'showonly': N_('Shown only'), 'nowrcg': N_('Needs WRC Generations'),
+         'page': N_('On a web page'), 'showonly': N_('Preview only'), 'nowrcg': N_('Needs WRC Generations'),
          'notool': N_('Needs the export tool'), 'off': N_('Hidden'), 'stale': N_('Needs a rebuild'),
          'cantmake': N_("Can't be made yet"), 'launcher': N_('In ACR Launcher'), 'launcheroff': N_('Switched off'),
          'maker': N_('Not installed')}
@@ -174,7 +174,7 @@ CLASH = _("Only one tool's stages show in the game at a time, and the game has s
 LV_STATUS = {'install': (_('Not in your game yet: INSTALL puts it in.'), 'info'),
              'installed': (_("In your game: in the car's liveries once the game (re)starts."), 'good'),
              'page': (_('Its link is a download page: DOWNLOAD opens it in your browser.'), 'muted'),
-             'showonly': (_('Shown only: its author has not shared the file.'), 'muted')}
+             'showonly': (_('Preview only: the author has not shared the file.'), 'muted')}
 LV_BUTTON = {'install': _('INSTALL'), 'page': _('DOWNLOAD'), 'installed': _('REMOVE')}
 LV_ROWS = 50                       # the liveries' list: rows at a time (MORE for the next)
 LV_SORTS = (('top', _('Top rated')), ('new', _('Newest')), ('clicks', _('Most downloaded')))
@@ -797,8 +797,8 @@ class CommunityUI:
         head.frame.pack(fill='x', padx=20, pady=(0, 12))
         head.render({'photo': 'community', 'bottom': True, 'title': _('COMMUNITY'), 'sizes': (34, 30, 26), 'button': False,
                      'lines': [(_('Tracks, cars and liveries made by the community'), 'sub'),
-                               (_("Installed into the game in one click, taken out as easily. Find them in the game's "
-                                  "rally selection and the cars' liveries."), 'info')]})
+                               (_("Install and remove them with one click. They appear in the game's rally "
+                                  'selection and livery lists.'), 'info')]})
         # the categories: the one shown underlined
         row = tk.Frame(page, bg=c.BG)
         row.pack(fill='x', padx=20, pady=(0, 12))
@@ -822,8 +822,8 @@ class CommunityUI:
             return
         items = self._items(self.community_cat)
         if not items:
-            said = {'tracks': _('No tracks yet. They will be here as the community makes them.'),
-                    'cars': _('No cars yet. They will be here as the community makes them.')}
+            said = {'tracks': _('No tracks available yet.'),
+                    'cars': _('No cars available yet.')}
             tk.Label(page, text=said.get(self.community_cat, ''), bg=c.BG,
                      fg=c.MUTED, font=(c.FONT, 10)).pack(anchor='w', padx=20)
             return
@@ -1021,7 +1021,7 @@ class CommunityUI:
         if prog is not None and prog.phase != 'remove':
             busy = _('Making it: %d%%') % int(100 * prog.fraction())      # (the card says the rest)
         elif mine == 'next':
-            busy = _('Next in line')
+            busy = _('Queued')
         elif mine == 'wait':
             busy = _('Waiting for the game to close')
         if not busy and self._community_pending_of(it['id']):
@@ -1623,8 +1623,8 @@ class CommunityUI:
             if miss is not None:
                 return _('In your game, but not in its rallies yet.') + ' ' + (
                     miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.')), 'info'
-            return (_('In your game. ACR Launcher updates it or takes it out.') if it.get('library') else
-                    _("In your game. ACR Daily didn't put it there, and doesn't take it out.")), 'good'
+            return (_('In your game. Use ACR Launcher to update or remove it.') if it.get('library') else
+                    _('In your game. It was not installed by ACR Daily and cannot be removed here.')), 'good'
         if st == 'launcher' and acrlauncher.path() is None and not proton.is_wine():     # (Linux: it can be there, unseen)
             return _("Not in your game. ACR Launcher installs it, and that isn't on this PC yet: the button gets it."), 'info'
         if st == 'maker' and it.get('members'):
@@ -2041,7 +2041,7 @@ class CommunityUI:
         env = getattr(self, '_export_env', None) or {}
         mine = self._export_mine(it)
         if mine == 'next':
-            return _('Next in line: it starts when %s is done.') % self._export_ahead().get('name', ''), 'info'
+            return _('Queued. It starts when %s is complete.') % self._export_ahead().get('name', ''), 'info'
         if mine == 'wait':
             return _('Waiting for Assetto Corsa Rally to close: it starts by itself then.'), 'info'
         if st == 'stale':
@@ -2052,7 +2052,7 @@ class CommunityUI:
             if env.get('tool') and it.get('slug') not in (env.get('pack') or []):
                 words = _('In your game, from another copy of the export tool: take it out with that one.')
             else:
-                words = _('Installed. REMOVE takes it out; the other stages stay.')
+                words = _('Installed. REMOVE uninstalls only this stage.')
             if self._community_clash():
                 words += ' ' + _("Another tool's stages are in the game too: only one tool's show at a time.")
                 return words, 'muted'
@@ -2380,9 +2380,9 @@ class CommunityUI:
         if not s.get(stageexport.OK_SETTING):
             base = ex.get('base') or {}
             words = _(
-                '%s is made on your PC from your own WRC Generations with %s (by %s) and %s %s. The first time, ACR '
-                'Daily gets %s from GitHub and sets it up. Each stage then takes about %d minutes, with the game '
-                'closed, and the PC works hard meanwhile.\n\nIts terms: %s\n\nMake it?') % (
+                '%s is built on your PC from your own copy of WRC Generations with %s (by %s) and %s %s. The '
+                'first time, ACR Daily downloads %s from GitHub and sets it up. Each stage takes about %d '
+                'minutes with the game closed and uses a lot of processing power.\n\nTerms: %s\n\nBuild it now?') % (
                 it.get('name', it['id']), ex.get('name'), ex.get('author'), base.get('name', ''), base.get('version', ''),
                 ex.get('name'), int(ex.get('minutes') or 40), it.get('terms') or '')
             if not env.get('tool') and not env.get('toolZip') and env.get('toolUrl'):
@@ -2425,7 +2425,7 @@ class CommunityUI:
             messagebox.showinfo('ACR Daily', CLOSE_GAME)
             return
         # (made on this PC, about 40 minutes a stage: not back with one click)
-        if not confirmed and not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % it.get('name', it['id'])):
+        if not confirmed and not messagebox.askyesno('ACR Daily', _('Remove %s from the game?') % it.get('name', it['id'])):
             return
         self._export_relaunch = relaunch
         self._export_go(it, ['remove', it['slug']], env, None, game)
@@ -3443,7 +3443,7 @@ class CommunityUI:
         try:
             liveries.uninstall(lv['id'])
         except OSError as e:
-            messagebox.showwarning('ACR Daily', _("Couldn't take it out: %s") % e)
+            messagebox.showwarning('ACR Daily', _("Couldn't remove it: %s") % e)
         self._livery_redraw(lv['id'])
 
     # -------------------------------------------------------------- a driver's mod (drivermods.py)

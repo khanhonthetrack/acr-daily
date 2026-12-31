@@ -138,7 +138,7 @@ function picker(box,onPick,ph){box.innerHTML='';var inp=el('input'),res=el('div'
   inp.oninput=function(){clearTimeout(t);var q=inp.value.trim();if(q.length<2){seq++;res.innerHTML='';return}
     t=setTimeout(function(){var k=++seq;api('/api/players?q='+encodeURIComponent(q)).then(function(j){if(k!==seq)return;res.innerHTML='';
       var ps=j.players.filter(function(p){return !ME||p.steamId!==ME.steamId});
-      if(!ps.length){res.appendChild(el('div','pick none',${tq('No driver by that name.')}));return}
+      if(!ps.length){res.appendChild(el('div','pick none',${tq('No driver found with this name.')}));return}
       ps.forEach(function(p){var b=el('button','pick');b.type='button';who(b,p);b.onclick=function(){seq++;res.innerHTML='';inp.value='';onPick(p)};res.appendChild(b)})},function(){})},250)};
   return inp}
 function roundName(r,n){return [${tq('Final')},${tq('Semi-final')},${tq('Quarter-final')}][n-r]||F(${tq('Round of {0}')},Math.pow(2,n-r+1))}
@@ -175,7 +175,7 @@ export function inboxPage(env) {
       add(d,n,el('div','tl',(t.last.mine?${tq('You:')}+' ':'')+t.last.body.replace(/\\s+/g,' ')));
       var r=el('div','tr');r.appendChild(el('span','tt',short(t.last.created)));if(t.unread)r.appendChild(el('b','unread',String(t.unread)));
       add(a,d,r);box.appendChild(a)});
-    if(!DATA.threads.length)box.appendChild(el('div','empty',${tq('No messages yet: find a driver above to write to them.')}))}
+    if(!DATA.threads.length)box.appendChild(el('div','empty',${tq('No messages yet. Search for a driver above to send a message.')}))}
 
   // ---- ACR Daily's notices: read ones grey, a click marks one read and goes to what it is about
   function notices(){var p=$('pane');p.innerHTML='';var N=DATA.notices,nu=N.filter(function(n){return !n.read});
@@ -198,7 +198,7 @@ export function inboxPage(env) {
     var row=el('div','row'),cnt=el('span','muted','0 / 500'),sb=el('button','btn',${tq('Send')});
     ta.oninput=function(){cnt.textContent=ta.value.length+' / 500'};
     ta.onkeydown=function(ev){if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();sb.click()}};
-    sb.onclick=function(){var t=ta.value.trim();if(!t){msg('sm',${tq('Write something first.')});return}sb.disabled=true;
+    sb.onclick=function(){var t=ta.value.trim();if(!t){msg('sm',${tq('Please enter a message.')});return}sb.disabled=true;
       api('/api/inbox/send',{to:sid,body:ta.value}).then(function(){sb.disabled=false;ta.value='';cnt.textContent='0 / 500';msg('sm','');
         loadConv();load()},function(e){sb.disabled=false;msg('sm',e.message)})};
     add(row,cnt,sb);add(c,ta,row,el('div','msg'));c.lastChild.id='sm';p.appendChild(c);
@@ -210,14 +210,14 @@ export function inboxPage(env) {
     function(e){if(sid!==WITH)return;$('pane').innerHTML='';add($('pane'),el('div','empty',e.status===404?${tq('No such driver.')}:e.message))})}
   function head(j){var h=$('ch');h.innerHTML='';var t=el('h2');who(t,j.with);h.appendChild(t);document.title=j.with.name+' · '+${tq('Inbox')}+' · ACR Daily';
     var a=el('div','actions'),ch=el('a','btn ghost small',${tq('Challenge')});ch.href='/1v1?to='+j.with.steamId+'&name='+encodeURIComponent(j.with.name);
-    ch.title=${tq('A 1V1: an event of your making, maybe with a stake')};var pg=el('a','btn ghost small',${tq('Driver page')});pg.href='/d/'+j.with.steamId;add(a,pg,ch);
+    ch.title=${tq('1V1 with your own settings and an optional stake')};var pg=el('a','btn ghost small',${tq('Driver page')});pg.href='/d/'+j.with.steamId;add(a,pg,ch);
     var bb=el('button','btn small '+(j.blocked?'ghost':'danger'),j.blocked?${tq('Unblock')}:${tq('Block')});bb.id='bb';
     bb.onclick=function(){var on=!CONV.blocked;
       bb.disabled=true;api('/api/inbox/block',{steamId:j.with.steamId,block:on}).then(function(){bb.disabled=false;CONV.blocked=on;head(CONV);load()},function(e){bb.disabled=false;msg('sm',e.message)})};
     a.appendChild(bb);h.appendChild(a);blocked(j)}
   function blocked(j){var b=$('blk');b.innerHTML='';if(j.blocked)add(b,el('div','blocked',F(${tq("You have blocked {0}: they can't write to you or challenge you.")},j.with.name)))}
   function msgs(j){var box=$('msgs');box.innerHTML='';
-    if(!j.messages.length){box.appendChild(el('div','empty',${tq('No messages yet. Say hello.')}));return}
+    if(!j.messages.length){box.appendChild(el('div','empty',${tq('No messages yet.')}));return}
     j.messages.forEach(function(x){var m=el('div','m'+(x.mine?' mine':'')),h=el('div','mh');add(h,el('span',null,(x.mine?${tq('You')}:j.with.name)+' · '+when(x.created)));
       if(!x.mine){var rb=el('button','linkbtn',${tq('Report')});rb.title=${tq("Report this message to the site's admins")};
         rb.onclick=function(){var why=prompt(${tq("Report this message to the site's admins. What is wrong with it? (optional)")},'');if(why==null)return;
@@ -256,7 +256,7 @@ export function h2hPage(env) {
   function balance(){if(!H||!H.credits)return;api('/api/credits').then(function(c){$('facts').innerHTML='';
     if(c.signedIn)fact(${tq('Your credits')},cr(c.balance||0));var b=$('bal');if(b){b.innerHTML='';add(b,FN(${tq('You have {0}. You get your stake back if they decline.')},cr(c.balance||0)))}},function(){})}
   function render(h){H=h;
-    list('incoming',h.incoming,${tq('No challenges for you right now.')});list('outgoing',h.outgoing,${tq('Nothing sent and waiting.')});
+    list('incoming',h.incoming,${tq('No challenges for you right now.')});list('outgoing',h.outgoing,${tq('No pending challenges.')});
     list('active',h.active,${tq('No 1V1 under way.')});list('past',h.past,${tq('None yet.')});
     if(!FORM){FORM=true;form();balance()}}
   function list(id,xs,empty){var box=$(id);box.innerHTML='';if(!xs.length){box.appendChild(el('div','empty',empty));return}
@@ -312,13 +312,13 @@ export function h2hPage(env) {
           sum:function(){return [OPP?OPP.name:'',+stakeNow()?F(${tq('{0} credits each')},stakeNow()):${tq('a friendly')}]}}]});
       B.draw();if(Q.get('to'))$('new').scrollIntoView()},function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
   // who, and the stake
-  function rival(f){bAsk(f,${tq('Who do you want to race?')});var ob=el('div');ob.id='opp';f.appendChild(ob);opp();
+  function rival(f){bAsk(f,${tq('Opponent')});var ob=el('div');ob.id='opp';f.appendChild(ob);opp();
     if(H.credits){var g=el('div','twocol'),sl=el('label'),si=el('input');add(sl,el('span',null,${tq('Stake (credits each)')}));
       si.type='text';si.id='stake';si.inputMode='numeric';si.maxLength=4;si.value='0';add(sl,si,el('small',null,F(${tq('0 to {0}. Leave it at 0 for a friendly.')},H.maxStake)));g.appendChild(sl);f.appendChild(g);
       add(f,el('p','note'));f.lastChild.id='bal';balance()}
     else add(f,el('p','note',${tq('A friendly: stakes come with credits, which are not on yet.')}))}
   function stakeNow(){return H.credits&&$('stake')?$('stake').value.trim()||'0':'0'}
-  function rivalCheck(){if(!OPP)return [${tq('Pick who you challenge first.')},$('opp').querySelector('input')];
+  function rivalCheck(){if(!OPP)return [${tq('Please select an opponent.')},$('opp').querySelector('input')];
     if(!/^\\d+$/.test(stakeNow())||+stakeNow()>H.maxStake)return [${tq('The stake: a whole number of credits, 0 for a friendly.')},$('stake')]}
   function namePh(){return OPP&&ME?F(${tq('{0} vs {1}')},ME.name,OPP.name):${tq('e.g. Friday duel')}}
   function opp(){var box=$('opp');box.innerHTML='';
@@ -328,7 +328,7 @@ export function h2hPage(env) {
   function send(){var b=this,st=stakeNow();
     if(+st&&!sure(b,F(${tq('Challenge {0} with {1} credits each?')},OPP.name,st)))return;
     b.disabled=true;var to=OPP;
-    api('/api/h2h',{opponent:to.steamId,stake:+st,event:B.body()}).then(function(){b.disabled=false;OPP=null;opp();msg('hm',F(${tq('Sent: {0} has {1} hours to answer.')},to.name,${hours}),true);
+    api('/api/h2h',{opponent:to.steamId,stake:+st,event:B.body()}).then(function(){b.disabled=false;OPP=null;opp();msg('hm',F(${tq('Challenge sent. {0} has {1} hours to answer.')},to.name,${hours}),true);
       load().then(function(){$('outgoing').scrollIntoView({behavior:'smooth',block:'center'})});balance()},function(e){b.disabled=false;msg('hm',e.message)})}
 
   var to=Q.get('to');if(to&&/^\\d{17}$/.test(to))OPP={steamId:to,name:Q.get('name')||F(${tq('driver …{0}')},to.slice(-4))};
@@ -353,7 +353,7 @@ export function cupsPage(env) {
   var C=null,CAT=null,B=null,FORM=false,CS={};   // CS: the matches' event (the builder fills it in)
   function bsize(n){var b=2;while(b<n)b*=2;return b}
   function load(){return api('/api/cups').then(render,function(e){msg('m',e.message)})}
-  function render(c){C=c;list('open',c.open,${tq('No cup open for entries right now: create one below.')});list('running',c.running,${tq('No cup under way.')});
+  function render(c){C=c;list('open',c.open,${tq('No cups are open for entries at the moment.')});list('running',c.running,${tq('No cup under way.')});
     list('finished',c.finished,${tq('None yet.')});if(!FORM){FORM=true;form()}}
   // a server browser each (a UI review: they were cards, a banner each): a row a line, its columns sortable; JOIN beside
   // an open cup's row. The last column: when it starts, which round it is in, when it started
@@ -363,7 +363,7 @@ export function cupsPage(env) {
     if(C.credits)cols.push({k:'fee',h:${tq('Entry')},w:'64px',cls:'num',mid:1},{k:'pot',h:${tq('Pot')},w:'72px',cls:'num',desc:1});
     cols.push({k:'when',h:id==='open'?${tq('Starts')}:id==='running'?${tq('Status')}:${tq('Started')},w:'136px',cls:'st',desc:id==='finished'});
     browser($(id),cols,xs.map(function(c){return row(c,id)}),empty,ME?'84px':null)}   // (JOIN's room in each list: their columns in line)
-  function row(c,kind){var b=[];if(c.official)b.push(officialBadge());if(C.mine.indexOf(c.id)>=0)b.push(el('span','badge upcoming',${tq("you're in")}));
+  function row(c,kind){var b=[];if(c.official)b.push(officialBadge());if(C.mine.indexOf(c.id)>=0)b.push(el('span','badge upcoming',${tq("entered")}));
     if(ME&&c.owner.steamId===ME.steamId)b.push(el('span','badge',${tq('yours')}));
     var rally=c.rallies?c.rallies.map(TD).join(', '):TD(c.rally),car=c.car||F(${tq('{0} class')},c.carClass),n=c.stages.length,rounds=Math.log2(bsize(c.entrants));
     var st=el('span',null,String(n)+(c.draw?' ↻':''));if(c.draw)st.title=${tq('a new draw each round')};   // (a new draw: ↻)
@@ -400,7 +400,7 @@ export function cupsPage(env) {
   function cupPart(f){var L=C.limits,g=el('div','twocol');f.appendChild(g);
     var nm=el('input');nm.type='text';nm.id='cn';nm.maxLength=60;nm.placeholder=${tq('e.g. Wales Gravel Cup')};field(g,${tq('Name')},nm);
     var sz=el('div');sz.appendChild(radios('csz',L.sizes,L.sizes.map(function(n){return P(${tqp('{0} driver', '{0} drivers')},n)}),8));field(g,${tq('Maximum drivers')},sz);sz.onchange=prizes;
-    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('House rules, a Discord link, anything drivers should know')};field(f,${tq('Description (optional)')},ab)}
+    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('Rules, a Discord link or other information for drivers')};field(f,${tq('Description (optional)')},ab)}
   function cupCheck(){if($('cn').value.trim().length<3)return [${tq('give the cup a name (3 to 60 characters)')},$('cn')]}
   function whenPart(f){var L=C.limits,g2=el('div','twocol');f.appendChild(g2);
     var stt=el('input');stt.type='datetime-local';stt.id='cst';stt.value=localInput(Math.ceil(Date.now()/3600000)*3600000+86400000);field(g2,${tq('Starts')},stt).appendChild(el('small',null,${tq('Entries close and round 1 begins. Your time zone.')}));
@@ -456,7 +456,7 @@ export function cupPage(id, env, meta = {}) {
     var NAT=c.nations,nc=NAT?(c.countries||[]).length:0;
     add(k,(NAT?(c.rounds?F(${tq('{0}-country knockout')},Math.pow(2,c.rounds)):${tq('Nations knockout')}):F(${tq('{0}-driver knockout')},c.rounds?Math.pow(2,c.rounds):c.size))+' ');   // (drawn: the bracket's size, the smallest that holds who joined)
     k.appendChild(c.status==='running'?el('span','badge open',roundName(c.round,c.rounds)):open?el('span','badge open',${tq('open for entries')}):
-      el('span','badge',c.status==='finished'?${tq('finished')}:${tq('called off')}));
+      el('span','badge',c.status==='finished'?${tq('finished')}:${tq('cancelled')}));
     $('facts').innerHTML='';
     if(NAT){var wc=(c.countries||[]).filter(function(x){return x.place===1})[0];if(wc){var ws=el('span');flag(ws,wc.nation);add(ws,wc.name);fact('facts',${tq('Winner')},ws)}
       fact('facts',${tq('Countries')},String(nc));fact('facts',${tq('Drivers')},String(n))}
@@ -484,23 +484,23 @@ export function cupPage(id, env, meta = {}) {
     // a nations cup: a driver joins for the country of their flag, kept for the whole cup; no flag, no entry
     var NC=c.nations&&(c.me.nation||c.me.country),NCN=function(x){var s=el('span');flag(s,x);var y=(c.countries||[]).filter(function(q){return q.nation===x})[0];add(s,' ',y?y.name:c.me.countryName||x.toUpperCase());return s};
     if(c.nations&&!c.me.entered&&!c.me.country){var nf=el('p','note');var dl=el('a',null,${tq('your driver page')});dl.href=ME?'/d/'+ME.steamId:'/';
-      add(nf,FN(${tq('You race for your country here: pick your flag on {0} first.')},dl));a.appendChild(nf);return}
-    if(c.me.entered){add(a,el('span','badge upcoming',${tq("you're in")}));if(NC)add(a,' ',FN(${tq('for {0}')},NCN(NC)),' ');var lv=el('button','btn ghost small',${tq('Leave')});
+      add(nf,FN(${tq('In this cup you represent your country. Please set your flag on {0} first.')},dl));a.appendChild(nf);return}
+    if(c.me.entered){add(a,el('span','badge upcoming',${tq("entered")}));if(NC)add(a,' ',FN(${tq('for {0}')},NCN(NC)),' ');var lv=el('button','btn ghost small',${tq('Leave')});
       lv.onclick=function(){lv.disabled=true;
         api('/api/cups/'+id+'/leave',{}).then(load,function(e){lv.disabled=false;msg('am',e.message)})};a.appendChild(lv)}
     else if(!c.nations&&c.entrants.length>=c.size)add(a,el('span','muted',${tq('The cup is full.')}));
     else{var j=NC?add(el('button','btn'),FN(${tq('Join for {0}')},NCN(NC)),c.fee?' · ':null,c.fee?cr(c.fee):null):add(el('button','btn'),${tq('Join')},c.fee?' · ':null,c.fee?cr(c.fee):null);
       j.onclick=function(){var q=[NC?F(${tq('You race for {0} for the whole cup, even if you change your flag later.')},NCN(NC).textContent.trim()):'',c.fee?F(${tq('Entry fee: {0} credits.')},c.fee):''].filter(Boolean).join(' ');if(q&&!sure(this,q))return;
-        j.disabled=true;api('/api/cups/'+id+'/join',{}).then(function(){msg('am',${tq('You are in. The draw is made at the start.')},true);load()},function(e){j.disabled=false;msg('am',e.message)})};a.appendChild(j)}
-    if(c.me.owner){var cx=el('button','btn danger small',${tq('Call the cup off')});
-      cx.onclick=function(){if(!sure(this,F(${tq('Call {0} off? Every entry fee goes back and the drivers are told.')},c.name)))return;cx.disabled=true;
+        j.disabled=true;api('/api/cups/'+id+'/join',{}).then(function(){msg('am',${tq('You are entered. The draw takes place at the start.')},true);load()},function(e){j.disabled=false;msg('am',e.message)})};a.appendChild(j)}
+    if(c.me.owner){var cx=el('button','btn danger small',${tq('Cancel the cup')});
+      cx.onclick=function(){if(!sure(this,F(${tq('Cancel {0}? All entry fees will be refunded and the drivers notified.')},c.name)))return;cx.disabled=true;
         api('/api/cups/'+id+'/cancel',{}).then(load,function(e){cx.disabled=false;msg('am',e.message)})};a.appendChild(cx)}}
 
   // ---- the bracket: a column a round (stacked on a phone), each match its two sides, the winner marked
   function bracket(c){var box=$('bracket');box.innerHTML='';
     if(c.status==='open'&&c.nations){box.appendChild(el('div','empty',F(${tq('The draw is made at the start ({0}): countries with at least {1} drivers, seeded by their drivers\' average rating. Each match is two countries; the better average time goes through. Every driver counts: a DNF or a missed match counts as the slowest time plus {2} s. Round 1 closes {3}, then one round every {4}.')},when(c.starts),c.nations.min,c.nations.plusS,when(c.starts+c.roundHours*3600000),roundLength(c.roundHours))));return}
     if(c.status==='open'){box.appendChild(el('div','empty',F(c.seeding==='random'?${tq('The draw is made at the start ({0}), seeded at random. Round 1 closes {1}, then one round every {2}.')}:${tq('The draw is made at the start ({0}), seeded by rating. Round 1 closes {1}, then one round every {2}.')},when(c.starts),when(c.starts+c.roundHours*3600000),roundLength(c.roundHours))));return}
-    if(!c.rounds){box.appendChild(el('div','empty',${tq('Called off. Entry fees were refunded.')}));return}
+    if(!c.rounds){box.appendChild(el('div','empty',${tq('Cancelled. Entry fees were refunded.')}));return}
     var br=el('div','bracket'),R=c.rounds;
     if(NARROW.matches)return phoneBracket(c,box);
     for(var r=1;r<=R;r++){var ms=c.matches.filter(function(m){return m.round===r}),col=el('div','rnd'+(c.status==='running'&&r===c.round?' now':''));

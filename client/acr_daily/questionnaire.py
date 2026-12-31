@@ -511,8 +511,8 @@ def send(app, ui):
     vo = z.get('voice')
     flip = z.get('open') is not None and may_open(z) and bool(words)   # (FOR EVERYONE changed, on a line)
     if z['a'] is None and line is None and not vo and not flip:   # (nothing to send yet)
-        z['err'] = _('Write a line first.') if _tabs(z) == ('text',) else \
-            _('Answer the question, record a message or write a line first.')
+        z['err'] = _('Please enter a comment.') if _tabs(z) == ('text',) else \
+            _('Please answer the question, record a message or enter a comment.')
         return
     z['_ui'] = ui
     m = getattr(app, '_mic', None)
@@ -580,7 +580,7 @@ def _go(app, z):
             app._comment_said = getattr(app, '_comment_said', None) or {}
             app._comment_said[z['on']] = line
         try:
-            app.sub_l.configure(text=_('Thanks! Your answer is in.'))
+            app.sub_l.configure(text=_('Thank you. Your answer has been saved.'))
             if z['kind'] == 'daily':
                 app.refresh_board()
         except Exception:
@@ -608,7 +608,7 @@ def panel(app, kit):
     if z.get('step') == 'comment' and z['a'] is not None:
         # the second step: their answer, then a line of their own on the run (empty: none, or the one before kept)
         size, edit = kit['size'], kit['edit']
-        field = size(box(edit('quiz.words', z.get('text') or '', _('How did it go? One line.'), fill=1),
+        field = size(box(edit('quiz.words', z.get('text') or '', _('Comment on your run (one line)'), fill=1),
                          bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=640, va='c')
         buttons = row(primary('quiz:send', _('SENDING…') if sending else _('SEND')), sp(8),
                       quiet('quiz:back', _('BACK')), sp(8), quiet('quiz:close', _('LATER')), va='c')
@@ -697,14 +697,14 @@ def _interview(app, z, q, kit):
         # (over the stage: the line typed in the mod's box, appui.lua chat_open; kept when the game loads the menu)
         typed = (z.get('text') or '').strip()
         body = col(txt(_text_note(z), 17, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 8]),
-                   row(size(box(txt(typed or _('How did it go? One line.'), 16, 'medium',
+                   row(size(box(txt(typed or _('Comment on your run (one line)'), 16, 'medium',
                                     c['WHITE'] if typed else c['SOFT'], wrap=True),
                                 bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=400, va='c'), sp(8),
                        quiet('quiz:type', keyed(_('EDIT') if typed else _('TYPE'))), va='c'), _open_btn(z, kit))
     elif z['tab'] == 'text':
         edit = kit['edit']
         body = col(txt(_text_note(z), 17, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 8]),
-                   size(box(edit('quiz.words', z.get('text') or '', _('How did it go? One line.'), fill=1),
+                   size(box(edit('quiz.words', z.get('text') or '', _('Comment on your run (one line)'), fill=1),
                             bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=640, va='c'), _open_btn(z, kit))
     else:
         choices = []
@@ -716,7 +716,7 @@ def _interview(app, z, q, kit):
         body = col(txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 0, 0, 8]), row(*choices, va='c'))
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
     if z['state'] == 'queued':
-        note = txt(_('Sent as soon as your time is in.'), 15, 'medium', c['SOFT'], wrap=True, pad=[0, 6, 0, 0])
+        note = txt(_('It will be sent once your time has been received.'), 15, 'medium', c['SOFT'], wrap=True, pad=[0, 6, 0, 0])
     return box(col(row(head, sp(fill=1), buttons, va='c'), steps, body, note),
                bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 0 if stage else 12, 0, 0])
 
@@ -737,7 +737,7 @@ def _text_note(z):
     if z.get('kind') == 'daily':
         return _('Your comment on the run (optional): everyone sees it on the results.')
     if z.get('mode') == 'open' and str(z.get('on') or '').startswith('event:'):
-        return _('Whoever runs the event sees it, and everyone once it has closed.')
+        return _('Visible to the organizer, and to everyone after the event has closed.')
     from .commentui import NOTE
     return NOTE.get(z.get('kind')) or (NOTE['h2h'] if z.get('kind') == 'live' else NOTE['league'])
 
@@ -770,5 +770,5 @@ def stage_state(app):
     if z is None:
         return None
     act = _key_act(z)
-    return {'text': z.get('text') or '', 'hint': _('How did it go? One line. Enter to keep it.'),
+    return {'text': z.get('text') or '', 'hint': _('Comment on your run (one line). Press Enter to save.'),
             'key': comment_key(app), 'act': act}

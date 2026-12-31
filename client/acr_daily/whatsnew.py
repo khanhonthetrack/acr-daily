@@ -537,7 +537,7 @@ class WhatsNew:
         tk.Frame(foot, bg=LINE, height=1).pack(fill='x')
         row = tk.Frame(foot, bg=SURFACE)
         row.pack(fill='x', padx=round(28 * k), pady=(round(14 * k), round(16 * k)))
-        self.drive = self.app._btn(row, _("LET'S DRIVE"), self.close, primary=True, surface=SURFACE)
+        self.drive = self.app._btn(row, _('CONTINUE'), self.close, primary=True, surface=SURFACE)
         self.drive.pack(side='right')
         links = tk.Frame(row, bg=SURFACE)
         links.pack(side='left')

@@ -77,71 +77,71 @@ const CSS = `<style>${MODS_CSS}
 export function modSendPage(env) {
   const here = hosting(env), max = HOST.fileMax / 1e9;
   const opt = (s) => ` <i>(${s})</i>`;
-  return shell(t('Share your mod') + ' · ACR Daily', `${CSS}<div class="mds wz">
+  return shell(t('Submit a mod') + ' · ACR Daily', `${CSS}<div class="mds wz">
   <a class="bk" href="/mods">‹ ${t('All mods')}</a>
-  <h1 id="ttl">${t('Share your mod')}</h1>
-  <p class="sub" id="sub">${t('Made a stage or a car? Share it here, and other drivers can install it and race on it.')}</p>
-  <p class="sub"><a href="/mods/submit">${t('What a mod needs, and a zip to start from')}</a></p>
+  <h1 id="ttl">${t('Submit a mod')}</h1>
+  <p class="sub" id="sub">${t('Submit a stage or a car that other drivers can install and use in events.')}</p>
+  <p class="sub"><a href="/mods/submit">${t('Submission requirements and template')}</a></p>
 
-  <div class="box" id="out" hidden style="margin-top:24px"><h2>${t('Sign in first')}</h2><p>${t('That way drivers know who made it, and you can update it later.')}</p>
+  <div class="box" id="out" hidden style="margin-top:24px"><h2>${t('Sign in required')}</h2><p>${t('An account is required to submit and update mods.')}</p>
     <div class="end" id="steam"></div></div>
 
   <div id="wz" hidden>
   <ol class="stp" id="stp"></ol>
   <form class="box" id="f" novalidate>
-    <section data-step="file"><h2>${t('Pick your file')}</h2><p>${t('One file with the whole mod in it.')}</p>
-      <label class="dz" id="dz-file"><b>${t('Drop it here')}</b><span class="btn ghost">${t('Choose a file')}</span><em>.zip, .tcacr</em><input type="file" id="f-file" accept=".zip,.tcacr" aria-label="${t('Choose a file')}"></label>
-      <div class="got" id="got" hidden><div class="ln" style="border:0;padding:0"><div><b id="got-n"></b><small id="got-s"></small></div><button class="btn ghost" type="button" id="got-b">${t('Choose another')}</button></div>
+    <section data-step="file"><h2>${t('Select a file')}</h2><p>${t('One file containing the complete mod.')}</p>
+      <label class="dz" id="dz-file"><b>${t('Drop the file here')}</b><span class="btn ghost">${t('Choose a file')}</span><em>.zip, .tcacr</em><input type="file" id="f-file" accept=".zip,.tcacr" aria-label="${t('Choose a file')}"></label>
+      <div class="got" id="got" hidden><div class="ln" style="border:0;padding:0"><div><b id="got-n"></b><small id="got-s"></small></div><button class="btn ghost" type="button" id="got-b">${t('Choose another file')}</button></div>
         <div class="pb" id="got-p" hidden><i></i></div></div>
       <div id="f-warn"></div>
-      <div id="f-is" hidden><div class="pk sm" id="f-kind"><label><input type="radio" name="kind" value="track" checked><div><b>${t('A stage')}</b></div></label>
-        <label><input type="radio" name="kind" value="car"><div><b>${t('A car')}</b></div></label></div>
-      <span class="tip">${t("New stages and new cars only, please. Mods that change the game's own can't be shared here.")}</span></div></section>
+      <div id="f-is" hidden><div class="pk sm" id="f-kind"><label><input type="radio" name="kind" value="track" checked><div><b>${t('Stage')}</b></div></label>
+        <label><input type="radio" name="kind" value="car"><div><b>${t('Car')}</b></div></label></div>
+      <span class="tip">${t("Only new stages and new cars are accepted. Mods that change the original content of the game are not.")}</span></div></section>
 
-    <section data-step="get"><h2>${t('How do people get it?')}</h2>
-      ${here ? `<div class="pk" id="f-host"><label><input type="radio" name="host" value="here" checked><div><b>${t('Upload it here')}</b><p>${t('One click to install. Up to {0} GB.', max)}</p></div></label>
-        <label><input type="radio" name="host" value="link"><div><b>${t('Use my own link')}</b><p>${t('On overtake.gg, Google Drive, Patreon...')}</p></div></label></div><div class="warn" id="host-w" hidden></div>`
-    : `<p>${t('Link to where your file is: overtake.gg, Google Drive, Dropbox, GitHub, MEGA, your own site...')}</p>`}
-      <label class="f"><span data-host="link">${t('Download link')}</span><span data-host="here">${t('Your page for it')}${opt(t('optional'))}</span><input type="url" id="f-link" maxlength="${MOD.link}" placeholder="https://">
-        <small data-host="link" id="link-h">${t("It has to give people the same file you just picked. On Google Drive, share it with “Anyone with the link”.")}</small>
-        <small data-host="here">${t('We link to it from your mod, so people can find the rest of your work.')}</small></label>
-      <label class="ck" data-host="link"><input type="checkbox" id="f-members"><span>${t('Only my supporters can download it (Patreon, Ko-fi...)')}</span></label>
-      <span class="tip" id="mem-t" hidden>${t("Then link the page where they get it, not the file. We'll mark it as supporters only, so nobody is surprised.")}</span></section>
+    <section data-step="get"><h2>${t('Distribution')}</h2>
+      ${here ? `<div class="pk" id="f-host"><label><input type="radio" name="host" value="here" checked><div><b>${t('Upload to ACR Daily')}</b><p>${t('One-click installation in the app. Maximum file size: {0} GB.', max)}</p></div></label>
+        <label><input type="radio" name="host" value="link"><div><b>${t('External link')}</b><p>${t('For example overtake.gg, Google Drive or Patreon')}</p></div></label></div><div class="warn" id="host-w" hidden></div>`
+    : `<p>${t('Link to the file on overtake.gg, Google Drive, Dropbox, GitHub, MEGA or your own website.')}</p>`}
+      <label class="f"><span data-host="link">${t('Download link')}</span><span data-host="here">${t('Project page')}${opt(t('optional'))}</span><input type="url" id="f-link" maxlength="${MOD.link}" placeholder="https://">
+        <small data-host="link" id="link-h">${t("The link must lead to the file selected above. On Google Drive, set the access to “Anyone with the link”.")}</small>
+        <small data-host="here">${t('A link to this page is shown with the mod.')}</small></label>
+      <label class="ck" data-host="link"><input type="checkbox" id="f-members"><span>${t('Available to supporters only (Patreon, Ko-fi...)')}</span></label>
+      <span class="tip" id="mem-t" hidden>${t("Enter the page where supporters can download it. The mod will be marked as supporters only.")}</span></section>
 
-    <section data-step="about"><h2>${t('Tell us about it')}</h2>
+    <section data-step="about"><h2>${t('Details')}</h2>
       <div class="g"><label class="f w4"><span>${t('Name')}</span><input type="text" id="f-title" maxlength="${MOD.title[1]}"></label>
         <label class="f"><span>${t('Version')}</span><input type="text" id="f-version" maxlength="40" placeholder="1.0"></label>
-        <label class="f" id="by"><span>${t('Made by')}</span><input type="text" id="f-author" maxlength="${MOD.author[1]}"></label>
+        <label class="f" id="by"><span>${t('Author')}</span><input type="text" id="f-author" maxlength="${MOD.author[1]}"></label>
         <label class="f h" data-for="track"><span>${t('Country or region')}</span><input type="text" id="f-location" maxlength="${MOD.location[1]}"></label>
         <label class="f h" data-for="track"><span>${t('Surface')}</span><select id="f-surface"><option value="">${t('Choose')}</option>${SURFACES.map((s) => `<option value="${s}">${t(s)}</option>`).join('')}</select></label></div>
-      <label class="f"><span>${t('Description')}${opt(t('optional'))}</span><textarea id="f-desc" maxlength="${MOD.description}" placeholder="${t("What's it like to drive?")}"></textarea></label>
-      <details id="f-more"><summary>${t('It only works with one version of the game')}</summary>
-        <label class="f"><span>${t('Game build number')}${opt(t('optional'))}</span><input type="text" id="f-build" maxlength="12" inputmode="numeric" placeholder="${GAME_BUILD}"><small>${t("You find it on Steam, in the game's properties under Updates.")}</small></label></details></section>
+      <label class="f"><span>${t('Description')}${opt(t('optional'))}</span><textarea id="f-desc" maxlength="${MOD.description}" placeholder="${t("Description")}"></textarea></label>
+      <details id="f-more"><summary>${t('Requires a specific version of the game')}</summary>
+        <label class="f"><span>${t('Game build number')}${opt(t('optional'))}</span><input type="text" id="f-build" maxlength="12" inputmode="numeric" placeholder="${GAME_BUILD}"><small>${t("Shown in Steam under Properties › Updates.")}</small></label></details></section>
 
-    <section data-step="stages"><h2>${t('Name your stages')}</h2><p id="sg-p"></p>
+    <section data-step="stages"><h2>${t('Stages')}</h2><p id="sg-p"></p>
       <div id="f-stages"></div>
-      <div class="und"><button class="btn ghost" type="button" id="sg-add">${t('Add a stage')}</button><button class="linkbtn" type="button" id="sg-ids">${t('Edit the IDs')}</button></div></section>
+      <div class="und"><button class="btn ghost" type="button" id="sg-add">${t('Add a stage')}</button><button class="linkbtn" type="button" id="sg-ids">${t('Edit IDs')}</button></div></section>
 
-    <section data-step="pic"><h2>${t('Add a picture')}</h2><p>${t('A screenshot from the game works best.')}</p>
-      <label class="dz pic" id="dz-shot"><b>${t('Drop it here')}</b><span class="btn ghost">${t('Choose a picture')}</span><img alt="" hidden><input type="file" id="f-shot" accept="image/png,image/jpeg,image/webp" aria-label="${t('Choose a picture')}"></label>
-      <div class="und" id="shot-t" hidden><button class="btn ghost" type="button" id="shot-b">${t('Choose another')}</button></div></section>
+    <section data-step="pic"><h2>${t('Add a picture')}</h2><p>${t('An in-game screenshot is recommended.')}</p>
+      <label class="dz pic" id="dz-shot"><b>${t('Drop the file here')}</b><span class="btn ghost">${t('Choose a picture')}</span><img alt="" hidden><input type="file" id="f-shot" accept="image/png,image/jpeg,image/webp" aria-label="${t('Choose a picture')}"></label>
+      <div class="und" id="shot-t" hidden><button class="btn ghost" type="button" id="shot-b">${t('Choose another file')}</button></div></section>
 
-    <section data-step="send"><h2 id="send-h">${t('Ready to send?')}</h2><p>${t('This is how drivers will see it.')}</p>
+    <section data-step="send"><h2 id="send-h">${t('Review and submit')}</h2><p>${t('Preview of the published entry.')}</p>
       <div class="look"><div id="see"></div><div id="rows"></div></div>
-      <div id="f-ans"><b>${t('Your check')}</b>
-        ${[['driven', 'track', t('I installed this very file and drove every stage from start to finish, without a respawn.')], ['driven', 'car', t('I installed this very file and drove the car from start to finish, without a respawn.')],
-    ['clear', 'track', t('Nobody and nothing is in the way: no marshal at the start or the stop, no bales on the road.')], ['notes', 'track', t('The pace notes are right and go on to the finish.')],
-    ['alone', '', t("Nothing else is in the file: no installer, no second version to pick from.")]].map(([k, f, w]) => `<label class="ck"${f ? ` data-for="${f}"` : ''}><input type="checkbox" class="ans" value="${k}"><span>${w}</span></label>`).join('')}</div>
+      <div id="f-ans"><b>${t('Checklist')}</b>
+        ${[['driven', 'track', t('I have installed this exact file and driven every stage from start to finish without a respawn.')], ['driven', 'car', t('I have installed this exact file and driven the car from start to finish without a respawn.')],
+    ['clear', 'track', t('No marshals, spectators or objects block the road.')], ['notes', 'track', t('The pace notes are correct and cover the whole stage.')],
+    ['alone', '', t('The file contains only this mod, without installers or alternative versions.')]].map(([k, f, w]) => `<label class="ck"${f ? ` data-for="${f}"` : ''}><input type="checkbox" class="ans" value="${k}"><span>${w}</span></label>`).join('')}</div>
       <label class="ck"><input type="checkbox" id="f-rights"><span data-host="link">${t("It's my mod, or its author said I can share it.")}</span><span data-host="here">${t("It's my mod, or its author said I can share it. ACR Daily can keep the file and pass it on until I delete it.")}</span></label>
-      <span class="tip">${t('We try every mod in the game before it goes up, also with tools that drive and look by themselves (AI).')}</span>
+      <span class="tip">${t('Every submission is tested before publication, including with automated tools (AI).')}</span>
       <div id="up" hidden><div class="pb"><i></i></div><span class="tip" id="up-t"></span></div></section>
 
     <div class="er" id="er" role="alert"></div>
     <div class="nv"><button class="btn ghost" type="button" id="bk">${t('Back')}</button><button class="btn" type="submit" id="nx">${t('Next')}</button></div>
   </form></div>
 
-  <div class="box" id="done" hidden style="margin-top:24px"><h2>${t('Got it, thanks!')}</h2><p id="done-p"></p><ol class="nx" id="done-l"></ol>
-    <div class="end"><a class="btn" href="/mods#mine">${t('See your mods')}</a><a class="btn ghost" href="/mods/new">${t('Share another')}</a></div></div>
+  <div class="box" id="done" hidden style="margin-top:24px"><h2>${t('Submission received')}</h2><p id="done-p"></p><ol class="nx" id="done-l"></ol>
+    <div class="end"><a class="btn" href="/mods#mine">${t('View your mods')}</a><a class="btn ghost" href="/mods/new">${t('Submit another mod')}</a></div></div>
   </div>
   <div class="zoom" id="zoom" hidden><img id="zoomimg" alt=""></div>`, `
   ${modFileJs()}
@@ -164,7 +164,7 @@ export function modSendPage(env) {
       x.setAttribute('aria-label',(i+1)+'. '+NAMES[s]);if(i===at)x.setAttribute('aria-current','step');x.disabled=i>FAR||F0.up;x.onclick=function(){if(i<at||!wrong(AT)){ONE=false;go(s)}};li.appendChild(x);b.appendChild(li)})}
   function show(s){AT=s;var S=steps(),i=S.indexOf(s);FAR=Math.max(FAR,i);all('[data-step]',function(x){x.hidden=x.getAttribute('data-step')!==s});err('');bar();
     if(s==='get')hostable();if(s==='stages')stagesSay();if(s==='send')look();
-    if(s==='send')ONE=false;$('bk').textContent=i||ONE?${tq('Back')}:${tq('Cancel')};$('nx').textContent=s==='send'?${tq('Send it')}:ONE?${tq('Done')}:${tq('Next')}}
+    if(s==='send')ONE=false;$('bk').textContent=i||ONE?${tq('Back')}:${tq('Cancel')};$('nx').textContent=s==='send'?${tq('Submit')}:ONE?${tq('Done')}:${tq('Next')}}
   // (each step a page of the browser's history: its back button goes one back, not off the page)
   function go(s){if(s===AT)return;show(s);history.pushState({s:s},'');top()}
   function top(){var y=$('stp').getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo(0,Math.max(0,y))}
@@ -173,16 +173,16 @@ export function modSendPage(env) {
   function between(v,a,b){return v.length>=a&&v.length<=b}
   // what is still missing on this step, said at the field itself -> true: not on to the next one yet
   function wrong(S){
-    if(S==='file'){if(F0.empty&&F0.raw)return err(${tq("We can't find anything for the game in there (.pak, .ucas, .utoc or .tcacr). Is it the right file?")});if(F0.entry==='none')return err(${tq("The file with the stage list isn't in here, so nobody would see the stage in the game. Add it, make the zip again and pick it here.")});if(F0.busy)return err(${tq('Still reading your file, one moment.')});if(!F0.file)return err(${tq('Pick your file first.')});if(F0.packed)return err(${tq('Make the zip again first, as it says above.')})}
-    if(S==='get'){var l=val('link');if(!l&&!hosted())return err(${tq('Add your download link.')},$('f-link'));if(l&&!/^https:\\/\\/[^\\s.]+\\.[^\\s]+$/i.test(l))return err(${tq("That link doesn't look right. It should start with https://")},$('f-link'))}
-    if(S==='about'){if(!between(val('title'),2,${MOD.title[1]}))return err(${tq('Give it a name.')},$('f-title'));if(!between(val('author'),2,${MOD.author[1]}))return err(${tq('Who made it?')},$('f-author'));
-      if(kind()==='track'){if(!between(val('location'),2,${MOD.location[1]}))return err(${tq('Which country or region is it in?')},$('f-location'));if(!val('surface'))return err(${tq('Choose the surface.')},$('f-surface'))}
-      if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(val('version')))return err(${tq('Add a version, like 1.0.')},$('f-version'))}
-    if(S==='stages'){var bad=null;all('.sg',function(r){var i=r.querySelector('.id'),n=r.querySelector('.nm');if(bad)return;if(!i.value.trim()&&!n.value.trim())return;if(!i.value.trim())bad=[i,${tq('This stage needs its ID from the game.')}];else if(!between(n.value.trim(),2,${MOD.stageName[1]}))bad=[n,${tq('Give this stage a name.')}]});
-      if(bad){if(bad[0].className.indexOf('id')>=0)ids(true);return err(bad[1],bad[0])}if(!stagesNow().length)return err(${tq('Add at least one stage.')})}
-    if(S==='pic'&&!F0.shot&&!F0.edit)return err(${tq('Add a picture first.')},$('dz-shot'));
-    if(S==='send'){var no=asks()&&answers(false)[0];if(no)return err(${tq('Go through the list and tick each line.')},no)}
-    if(S==='send'&&!$('f-rights').checked)return err(${tq('Please tick the box first.')},$('f-rights'));
+    if(S==='file'){if(F0.empty&&F0.raw)return err(${tq("The file contains no game files (.pak, .ucas, .utoc or .tcacr). Please check that you selected the correct file.")});if(F0.entry==='none')return err(${tq('The stage list is missing, so the stage would not appear in the game. Add it to the .zip and select the file again.')});if(F0.busy)return err(${tq('The file is still being read. Please wait.')});if(!F0.file)return err(${tq('Please select a file.')});if(F0.packed)return err(${tq('Please recreate the .zip file as described above.')})}
+    if(S==='get'){var l=val('link');if(!l&&!hosted())return err(${tq('Please enter the download link.')},$('f-link'));if(l&&!/^https:\\/\\/[^\\s.]+\\.[^\\s]+$/i.test(l))return err(${tq("Please enter a valid link starting with https://")},$('f-link'))}
+    if(S==='about'){if(!between(val('title'),2,${MOD.title[1]}))return err(${tq('Please enter a name.')},$('f-title'));if(!between(val('author'),2,${MOD.author[1]}))return err(${tq('Please enter the author.')},$('f-author'));
+      if(kind()==='track'){if(!between(val('location'),2,${MOD.location[1]}))return err(${tq('Please enter the country or region.')},$('f-location'));if(!val('surface'))return err(${tq('Please select the surface.')},$('f-surface'))}
+      if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(val('version')))return err(${tq('Please enter a version, for example 1.0.')},$('f-version'))}
+    if(S==='stages'){var bad=null;all('.sg',function(r){var i=r.querySelector('.id'),n=r.querySelector('.nm');if(bad)return;if(!i.value.trim()&&!n.value.trim())return;if(!i.value.trim())bad=[i,${tq('Please enter the stage ID.')}];else if(!between(n.value.trim(),2,${MOD.stageName[1]}))bad=[n,${tq('Please enter a stage name.')}]});
+      if(bad){if(bad[0].className.indexOf('id')>=0)ids(true);return err(bad[1],bad[0])}if(!stagesNow().length)return err(${tq('Please add at least one stage.')})}
+    if(S==='pic'&&!F0.shot&&!F0.edit)return err(${tq('Please add a picture.')},$('dz-shot'));
+    if(S==='send'){var no=asks()&&answers(false)[0];if(no)return err(${tq('Please confirm every item on the checklist.')},no)}
+    if(S==='send'&&!$('f-rights').checked)return err(${tq('Please confirm the checkbox.')},$('f-rights'));
     return false}
   // its maker's own check: asked for each new file (the server's list: src/mods.js ANSWERS)
   function answers(on){return [].filter.call(document.querySelectorAll('.ans'),function(x){return !x.parentNode.hidden&&x.checked===on})}
@@ -198,34 +198,34 @@ export function modSendPage(env) {
   function warn(s){$('f-warn').appendChild(el('p','warn',s))}
   function gotFile(sub){$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=F0.file?F0.file.name:'';$('got-s').textContent=sub}
   function take(file){var me=++F0.pick;F0.file=F0.raw=null;F0.odd='';F0.packed=false;F0.entry=null;$('f-warn').innerHTML='';err('');$('f-is').hidden=true;
-    if(!/\\.(zip|tcacr)$/i.test(file.name)){$('dz-file').hidden=false;$('got').hidden=true;err(/\\.(7z|rar)$/i.test(file.name)?${tq("Please make it a .zip. We can't look inside a .7z or .rar.")}:${tq("That kind of file won't work. It has to be a .zip or a .tcacr.")});return}
-    F0.busy=true;$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=file.name;$('got-s').textContent=${tq('Reading your file...')};var b=$('got-p');b.hidden=false;b.firstChild.style.width='0';
+    if(!/\\.(zip|tcacr)$/i.test(file.name)){$('dz-file').hidden=false;$('got').hidden=true;err(/\\.(7z|rar)$/i.test(file.name)?${tq('.7z and .rar files are not accepted. Please submit a .zip file.')}:${tq('This file type is not supported. Please submit a .zip or .tcacr file.')});return}
+    F0.busy=true;$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=file.name;$('got-s').textContent=${tq('Reading the file...')};var b=$('got-p');b.hidden=false;b.firstChild.style.width='0';
     var gone=function(){return me!==F0.pick},inside=lookInside(file);
     // (may it be kept here: known before it goes up, src/zipcheck.js. One that can't be read: the site says)
     var odd=/\\.(7z|rar)$/i.test(file.name)?Promise.resolve(''):zipList(file).then(function(l){return l?oddOne(l.map(function(e){return e.name}),/\\.tcacr$/i.test(file.name)):''}).catch(function(){return ''});
     fileSha(file,function(x){if(!gone())b.firstChild.style.width=(x*100).toFixed(1)+'%'},gone).then(function(sha){return odd.then(function(o){if(!gone())F0.odd=o;return inside}).then(function(i){if(gone())return;F0.busy=false;b.hidden=true;F0.file={name:file.name,size:file.size,sha256:sha};F0.raw=file;told(i)})})
-      .catch(function(){if(gone())return;F0.busy=false;b.hidden=true;$('dz-file').hidden=false;$('got').hidden=true;err(${tq("We couldn't read that file. Try picking it again.")})})}
+      .catch(function(){if(gone())return;F0.busy=false;b.hidden=true;$('dz-file').hidden=false;$('got').hidden=true;err(${tq("The file could not be read. Please select it again.")})})}
   $('f-file').onchange=function(){if(this.files[0])take(this.files[0]);this.value=''};
   $('got-b').onclick=function(){$('f-file').click()};
   drop($('dz-file'),take);drop($('got'),take);
-  function told(i){var n=i.stages.length;gotFile(size(F0.file.size)+(n?' · '+P(${tqp('{0} stage inside', '{0} stages inside')},n,n):''));err('');
-    if(i.read&&!i.game)warn(${tq("We can't find anything for the game in there (.pak, .ucas, .utoc or .tcacr). Is it the right file?")});
+  function told(i){var n=i.stages.length;gotFile(size(F0.file.size)+(n?' · '+P(${tqp('{0} stage found', '{0} stages found')},n,n):''));err('');
+    if(i.read&&!i.game)warn(${tq("The file contains no game files (.pak, .ucas, .utoc or .tcacr). Please check that you selected the correct file.")});
     F0.empty=!!i.read&&!i.game;F0.packed=!!i.packed;F0.entry=i.entry||null;
     if(i.packed)warn(${tq("This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.")});
     if(i.entry==='none')warn(${tq("Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.")});
     if(F0.raw)sheetIn(F0.raw).then(function(x){if(x.sheet)fill(x.sheet);if(x.cover&&!F0.shot)takeShot(x.cover)});
-    if(i.twice)warn(${tq("The same file is in there more than once. If it's several versions, please share each one on its own.")});
+    if(i.twice)warn(${tq("The archive contains the same file more than once. Please submit each version separately.")});
     if(i.kind&&!F0.edit)setKind(i.kind);$('f-is').hidden=!!F0.edit;F0.read=i.read;
     if(n){var had={};stagesNow().forEach(function(s){had[s.stageId.toLowerCase()]=s.name});
       setStages(i.stages.slice(0,${MOD.stages}).map(function(s){return{stageId:s.stageId,name:had[s.stageId.toLowerCase()]||s.name||nameOf(s.stageId)}}));if(!val('title'))$('f-title').value=(i.stages[0].name||nameOf(i.stages[0].stageId)).slice(0,${MOD.title[1]});ids(false)}
-    else if(i.read&&i.game&&!i.kind)warn(${tq("We didn't find a new stage or car in it. If it's a stage, you can type its ID in later.")});
+    else if(i.read&&i.game&&!i.kind)warn(${tq("No new stage or car was found in the file. For a stage, you can enter the ID manually.")});
     bar()}
   // the sheet in the template's zip (mod.json): into every field that is still empty
   function fill(j){if(F0.edit){if(j.version)$('f-version').value=j.version;return}
     var was=val('title'),auto=stagesNow().some(function(s){return s.name===was});if(j.title&&(!was||auto))$('f-title').value=j.title;
     [['version',j.version],['location',j.location],['surface',j.surface],['desc',j.description],['link',j.link],['build',j.build]].forEach(function(x){if(x[1]&&!val(x[0]))$('f-'+x[0]).value=x[1]});if(j.author)$('f-author').value=j.author;if(j.build)$('f-more').open=true;
     var l=stagesNow();if(l.length&&j.stages.length)setStages(l.map(function(s,i){var m=j.stages.filter(function(x){return x.stageId&&x.stageId.toLowerCase()===s.stageId.toLowerCase()})[0]||(l.length===j.stages.length&&!j.stages.some(function(x){return x.stageId})?j.stages[i]:null);return {stageId:s.stageId,name:m?m.name:s.name}}));
-    $('got-s').textContent+=' · '+${tq('filled in from your mod.json')}}
+    $('got-s').textContent+=' · '+${tq('details taken from mod.json')}}
   function setKind(k){all('input[name=kind]',function(x){x.checked=x.value===k});all('[data-for]',function(x){x.hidden=x.getAttribute('data-for')!==k});$('by').classList.toggle('w3',k==='car');bar()}
   all('input[name=kind]',function(x){x.onchange=function(){setKind(this.value)}});
   // a name to start from: AcrXsLn01WestminsterBridgeFullForward -> Westminster Bridge
@@ -236,32 +236,32 @@ export function modSendPage(env) {
   function setHost(h){all('input[name=host]',function(x){x.checked=x.value===h});all('[data-host]',function(x){x.hidden=x.getAttribute('data-host')!==h});if(h==='here')$('f-members').checked=false;members()}
   all('input[name=host]',function(x){x.onchange=function(){setHost(this.value);err('')}});
   function members(){var on=$('f-members').checked;$('mem-t').hidden=!on;$('link-h').hidden=on||hosted()}$('f-members').onchange=members;
-  function hostable(){if(!HERE)return;var why=ME&&!/^7656119/.test(ME.steamId||'')?${tq('Uploading needs a Steam account. You can link yours on your driver page.')}:F0.file&&F0.file.size>MAXUP?F(${tq('Your file is {0}, which is too big to upload here. Use your own link for this one.')},size(F0.file.size))
-      :F0.raw&&/\\.(7z|rar)$/i.test(F0.raw.name)?${tq("We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.")}
-      :F0.odd?F(${tq("There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.")},F0.odd.slice(-80)):'';
+  function hostable(){if(!HERE)return;var why=ME&&!/^7656119/.test(ME.steamId||'')?${tq('A Steam account is required to upload files. You can link one on your driver page.')}:F0.file&&F0.file.size>MAXUP?F(${tq('The file is {0} and exceeds the upload limit. Please use an external link.')},size(F0.file.size))
+      :F0.raw&&/\\.(7z|rar)$/i.test(F0.raw.name)?${tq(".7z and .rar files cannot be uploaded. Please use a .zip file or an external link.")}
+      :F0.odd?F(${tq("The archive contains a file type that is not accepted: {0}. Only mod files, pictures and plain text are allowed. Please remove it or use an external link.")},F0.odd.slice(-80)):'';
     var x=document.querySelector('input[name=host][value=here]'),w=$('host-w');x.disabled=!!why;w.hidden=!why;w.textContent=why;if(why)setHost('link')}
 
   // ---- its stages
   function stageRow(s){var r=el('div','sg'),two=el('div','two'),n=el('input','nm'),i=el('input','id'),x=el('button',null,'×');n.type=i.type='text';x.type='button';n.value=s.name||'';i.value=s.stageId||'';n.maxLength=${MOD.stageName[1]};i.maxLength=60;
-    n.placeholder=${tq('Name')};i.placeholder=${tq('ID in the game')};n.setAttribute('aria-label',n.placeholder);i.setAttribute('aria-label',i.placeholder);x.title=${tq('Remove')};x.setAttribute('aria-label',x.title);
+    n.placeholder=${tq('Name')};i.placeholder=${tq('Stage ID')};n.setAttribute('aria-label',n.placeholder);i.setAttribute('aria-label',i.placeholder);x.title=${tq('Remove')};x.setAttribute('aria-label',x.title);
     x.onclick=function(){r.remove();if(!$('f-stages').firstChild)stageRow({});count()};add(two,n,i);add(r,el('i'),two,x);$('f-stages').appendChild(r);return n}
   function count(){all('.sg>i',function(x,k){x.textContent=k+1})}
   function stagesNow(){return [].map.call(document.querySelectorAll('.sg'),function(r){return{stageId:r.querySelector('.id').value.trim(),name:r.querySelector('.nm').value.trim()}}).filter(function(s){return s.stageId||s.name})}
   function setStages(l){$('f-stages').innerHTML='';(l.length?l:[{}]).forEach(stageRow);count()}
   function ids(on){F0.ids=on;$('f-stages').classList.toggle('ids',on);$('sg-ids').hidden=on}
   function stagesSay(){var l=stagesNow(),none=!l.some(function(s){return s.stageId});if(none)ids(true);
-    $('sg-p').textContent=none?${tq("We can't look inside a .7z or .rar, so we need each stage's ID from the game's files too.")}:${tq('This is what drivers see when they pick one.')}}
+    $('sg-p').textContent=none?${tq("Stage IDs cannot be read from .7z and .rar files. Please enter the ID of each stage.")}:${tq('Shown to drivers when they select a stage.')}}
   $('sg-add').onclick=function(){var n=stageRow({});count();ids(true);n.focus()};$('sg-ids').onclick=function(){ids(true)};
 
   // ---- the picture, made smaller here (a JPEG at most 1600 px wide)
   function shrink(file,w,q){return new Promise(function(ok,no){var img=new Image();img.onload=function(){
       var k=Math.min(1,w/img.width),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok(c.toDataURL('image/jpeg',q))};
-    img.onerror=function(){no(new Error(${tq("We can't open that picture. Try a PNG or JPEG.")}))};img.src=URL.createObjectURL(file)})}
+    img.onerror=function(){no(new Error(${tq("The picture could not be opened. Please use a PNG or JPEG file.")}))};img.src=URL.createObjectURL(file)})}
   var MAX=${MOD.maxShotBytes};
   function shotNow(src){var im=$('dz-shot').querySelector('img');im.hidden=!src;if(src)im.src=src;$('dz-shot').classList.toggle('has',!!src);$('shot-t').hidden=!src}
   function takeShot(file){err('');shrink(file,1600,.85).then(function(d){return d.length*.75>MAX?shrink(file,1280,.7):d}).then(function(d){
-      if(d.length*.75>MAX)throw new Error(${tq('That picture is too big. Try a smaller one.')});F0.shot=d;shotNow(d)},function(e){err(e.message)}).catch(function(e){err(e.message)})}
+      if(d.length*.75>MAX)throw new Error(${tq('The picture is too large. Please use a smaller one.')});F0.shot=d;shotNow(d)},function(e){err(e.message)}).catch(function(e){err(e.message)})}
   $('shot-b').onclick=function(){$('f-shot').click()};
   $('f-shot').onchange=function(){if(this.files[0])takeShot(this.files[0]);this.value=''};drop($('dz-shot'),takeShot);
 
@@ -270,12 +270,12 @@ export function modSendPage(env) {
     $('see').appendChild(card({kind:k,title:val('title'),author:val('author'),version:val('version'),location:k==='track'?val('location'):'',surface:val('surface'),description:val('desc'),members:$('f-members').checked,
       shot:F0.shot||(F0.edit&&F0.edit.shot)||'',stages:st.map(function(s,i){return{name:s.name,line:old[i]&&old[i].line,earth:old[i]&&old[i].earth,lengthM:old[i]&&old[i].lengthM}})},true));
     var box=$('rows');box.innerHTML='';function line(s,what,sub){var r=el('div','ln'),d=el('div'),b=el('button','btn ghost small',${tq('Edit')});b.type='button';b.setAttribute('aria-label',b.textContent+': '+NAMES[s]);b.onclick=function(){ONE=true;go(s)};add(d,what);if(sub)d.appendChild(el('small',null,sub));add(r,d,b);box.appendChild(r)}
-    var f=F0.file||{name:'',size:0};line('file',f.name,size(f.size));line('get',hosted()?${tq('Uploaded here')}:$('f-members').checked?${tq('Supporters only')}:${tq('Your own link')},val('link'));
+    var f=F0.file||{name:'',size:0};line('file',f.name,size(f.size));line('get',hosted()?${tq('Uploaded here')}:$('f-members').checked?${tq('Supporters only')}:${tq('External link')},val('link'));
     line('about',val('title'),val('author')+' · '+val('version'));if(k==='track')line('stages',P(${tqp('{0} stage', '{0} stages')},st.length,st.length),st.slice(0,3).map(function(s){return s.name}).join(', ')+(st.length>3?'...':''));line('pic',${tq('Picture')})}
 
   // ---- sent: the file first when it goes here, a part at a time; one cut off goes on where it stopped when the same file is sent again
   function putPart(id,i,b,on,tries){return new Promise(function(ok,no){var x=new XMLHttpRequest(),bad=function(code,m){var e=new Error(m);e.status=code;no(e)};x.open('PUT','/api/mods/upload/'+id+'/'+i);
-      x.upload.onprogress=function(e){on(e.loaded)};x.onerror=function(){bad(0,${tq('the connection dropped')})};
+      x.upload.onprogress=function(e){on(e.loaded)};x.onerror=function(){bad(0,${tq('connection lost')})};
       x.onload=function(){if(x.status===200)return ok();var j={};try{j=JSON.parse(x.responseText)}catch(e){}bad(x.status,j.error||${tq('error')}+' '+x.status)};x.send(b)})
     .catch(function(e){if(e.status&&e.status<500||tries>=6)throw e;return new Promise(function(ok){setTimeout(ok,1500*Math.pow(2,tries))}).then(function(){return putPart(id,i,b,on,tries+1)})})}
   function sendFile(body){var file=F0.raw,q={};Object.keys(body).forEach(function(k){if(k!=='shot')q[k]=body[k]});q.mod=F0.edit?F0.edit.id:null;
@@ -283,29 +283,29 @@ export function modSendPage(env) {
       function at(n){$('up').querySelector('i').style.width=(100*n/file.size).toFixed(1)+'%';$('up-t').textContent=F(${tq('Uploading {0} of {1}. Keep this page open.')},size(n),size(file.size))}
       function next(i){var from=(i-1)*u.part;if(i>u.parts)return api('/api/mods/upload/'+u.id+'/done',{}).then(function(){return u.id});if(have[i])return next(i+1);at(from);
         return putPart(u.id,i,file.slice(from,Math.min(file.size,from+u.part)),function(n){at(from+n)},0).then(function(){return next(i+1)})}
-      return next(1)}).then(null,function(e){if(!e.status||e.status>=500)e=new Error(F(${tq('The upload stopped ({0}). Press “Send it” again to pick up where it left off.')},e.message));throw e})}
-  function locked(on){F0.up=on;['nx','bk','f-rights'].forEach(function(i){$(i).disabled=on});all('#rows button',function(x){x.disabled=on});bar();if(on)$('nx').textContent=${tq('Sending...')};else{$('up').hidden=true;$('nx').textContent=${tq('Send it')}}}
+      return next(1)}).then(null,function(e){if(!e.status||e.status>=500)e=new Error(F(${tq('The upload was interrupted ({0}). Press “Submit” to resume it.')},e.message));throw e})}
+  function locked(on){F0.up=on;['nx','bk','f-rights'].forEach(function(i){$(i).disabled=on});all('#rows button',function(x){x.disabled=on});bar();if(on)$('nx').textContent=${tq('Sending...')};else{$('up').hidden=true;$('nx').textContent=${tq('Submit')}}}
   function send(){var k=kind(),ed=F0.edit,body={kind:k,file:F0.file,rights:true,access:$('f-members').checked?'members':null,title:val('title'),author:val('author'),version:val('version'),link:val('link'),build:val('build'),description:val('desc')};
     // (here already, and still the same file: only its words change)
     var kept=hosted()&&ed&&!ed.lost&&ed.edit.upload&&ed.edit.sha256===F0.file.sha256?ed.edit.upload:null;
-    if(hosted()&&!kept&&!F0.raw){ONE=true;go('file');err(${tq('Pick your file once more so we can upload it.')});return}
+    if(hosted()&&!kept&&!F0.raw){ONE=true;go('file');err(${tq('Please select the file again to upload it.')});return}
     if(k==='track'){body.location=val('location');body.surface=val('surface');body.stages=stagesNow();if(F0.entry)body.entry=F0.entry}
     if(F0.shot)body.shot=F0.shot;if(asks())body.answers=answers(true).map(function(x){return x.value});err('');locked(true);
     (hosted()&&!kept?sendFile(body):Promise.resolve(kept)).then(function(up){body.upload=up;return api('/api/mods'+(ed?'/'+ed.id:''),body)}).then(function(j){remember('acr-mod-author',body.author);sent(j.drive,k,j.round)},function(e){locked(false);err(e.message)})}
   function sent(d,k,rd){F0.up=false;F0.sent=true;$('wz').hidden=$('sub').hidden=true;$('done').hidden=false;var l=$('done-l');l.innerHTML='';
-    $('done-p').textContent=d.ready?rd?F(${tq('It is in the round that closes on {0}. You hear from us in your inbox by {1}.')},FDATE(rd.closes),FDATE(rd.answer)):${tq("We'll take a look and put it up. You'll get a message in your inbox.")}:${tq('Before anyone else gets it, drive it yourself:')};var more=d.left.length&&!F0.edit;l.hidden=d.ready&&!more;   // (a change: nothing to ask of them)
+    $('done-p').textContent=d.ready?rd?F(${tq('Submission deadline of this round: {0}. You will receive the decision in your inbox by {1}.')},FDATE(rd.closes),FDATE(rd.answer)):${tq("Your submission will be reviewed. You will receive the decision in your inbox.")}:${tq('A test run by you is required before the review:')};var more=d.left.length&&!F0.edit;l.hidden=d.ready&&!more;   // (a change: nothing to ask of them)
     if(d.ready&&!more){scrollTo(0,0);return}
-    if(d.ready){l.appendChild(el('li',null,k==='car'?${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and do one clean run in it, on any stage. Or leave it: the first driver to do that opens it.")}:${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and drive each stage once, start to finish, without a reset. Or leave it: the first driver to do that opens it.")}));scrollTo(0,0);return}
-    [${tq('Install it from DOWNLOADS in the ACR Daily app. Only you can see it there for now.')},k==='car'?${tq('Do one clean run in it, on any stage.')}:P(${tqp('Drive it once, start to finish, without a reset.', 'Drive each of the {0} stages once, start to finish, without a reset.')},d.left.length,d.left.length),
-      ${tq("That's it. We get your runs automatically, take a look and publish it. You'll get a message in your inbox.")}].forEach(function(s){l.appendChild(el('li',null,s))});scrollTo(0,0)}
+    if(d.ready){l.appendChild(el('li',null,k==='car'?${tq("The car becomes available for rallies after the first clean run by any driver. To complete it yourself, install the car from DOWNLOADS in the ACR Daily app and drive any stage without a reset.")}:${tq("Each stage becomes available for rallies after the first clean run by any driver. To complete it yourself, install the mod from DOWNLOADS in the ACR Daily app and drive each stage once without a reset.")}));scrollTo(0,0);return}
+    [${tq('Install it from DOWNLOADS in the ACR Daily app. It is currently visible only to you.')},k==='car'?${tq('Complete one clean run on any stage.')}:P(${tqp('Complete the stage once without a reset.', 'Complete each of the {0} stages once without a reset.')},d.left.length,d.left.length),
+      ${tq("Your runs are submitted automatically. The mod is then reviewed, and you will receive the decision in your inbox.")}].forEach(function(s){l.appendChild(el('li',null,s))});scrollTo(0,0)}
   window.addEventListener('beforeunload',function(e){if(F0.up||F0.raw&&!F0.sent){e.preventDefault();e.returnValue=''}});
 
   // ---- one of mine changed: what it says now, and the last look first
   function edit(l){F0.edit=l;var e=l.edit;setKind(e.kind);setStages(e.stages||[]);ids(false);
     [['title',e.title],['author',e.author],['version',e.version],['link',e.link],['location',e.location],['surface',e.surface],['desc',e.description],['build',e.build]].forEach(function(x){$('f-'+x[0]).value=x[1]||''});
     if(e.build)$('f-more').open=true;if(HERE)setHost(e.upload?'here':'link');$('f-rights').checked=true;$('f-members').checked=e.access==='members';members();F0.file={name:e.file_name,size:e.file_size,sha256:e.sha256};gotFile(size(e.file_size));shotNow(l.shot);
-    $('ttl').textContent=F(${tq('Edit {0}')},l.title);$('sub').textContent=l.status==='published'?${tq("What's online stays there until we've checked your changes. A new file needs a new version number.")}:'';$('send-h').textContent=${tq('Change what you like')};
-    FAR=9;ONE=!!l.lost;show(l.lost?'file':'send');if(l.lost)err(${tq("Your file isn't here any more. Pick it again to upload it.")})}
+    $('ttl').textContent=F(${tq('Edit {0}')},l.title);$('sub').textContent=l.status==='published'?${tq("The published version remains available until your changes have been reviewed. A new file requires a new version number.")}:'';$('send-h').textContent=${tq('Edit details')};
+    FAR=9;ONE=!!l.lost;show(l.lost?'file':'send');if(l.lost)err(${tq("The file is no longer stored. Please select it again to upload it.")})}
 
   // (put right: no longer red)
   $('f').addEventListener('input',function(e){if($('er').textContent&&e.target.type!=='file')err('')});

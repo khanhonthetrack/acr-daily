@@ -163,7 +163,7 @@ class Career:
         then(): called on the UI thread after it (the events refreshed: a car changed, a round's entry...)."""
         if self.busy:
             return
-        self.busy, self.msg, self.ok = True, _('One moment…'), None
+        self.busy, self.msg, self.ok = True, _('Please wait…'), None
         a = self.app
 
         def go():

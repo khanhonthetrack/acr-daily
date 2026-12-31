@@ -100,7 +100,7 @@ ${siteHeader(env, { me: true })}
   <div class="top">
     <div class="kick">${t('GUIDE')}</div>
     <h1>${t('How to take part')}</h1>
-    <p class="lead">${t('Two new stages every day. Same car and conditions for everyone, one timing sheet. You need Assetto Corsa Rally on Steam and a Windows PC. Setup takes about five minutes.')}</p>
+    <p class="lead">${t('Two new stages every day, with the same car and conditions for all drivers and one timing sheet. You need Assetto Corsa Rally on Steam and a Windows PC. Setup takes about five minutes.')}</p>
   </div>
   <nav class="toc" aria-label="${t('Contents')}">
     <a href="#start">${t('Set up')}</a><a href="#dailies">${t('The dailies')}</a><a href="#rules">${t('Rules')}</a><a href="#credits">${t('Credits')}</a>
@@ -123,11 +123,11 @@ ${siteHeader(env, { me: true })}
       <p>${t("Open ACR Daily and click <b>SIGN IN WITH STEAM</b>. With Steam running, it's one click on Steam's own page. We never see your password.")}</p>
       <span class="btn steam">${STEAM} ${t('Sign in with Steam')}</span>
       <p>${t("Sign in with your phone: scan the QR code in the launcher or the game. You can also sign in by email, or add an email on your driver page.")}</p>
-      <p class="small">${t('You sign in with Steam already? Use Steam. An account by email can do the same, and you can link Steam to it later.')}</p>
+      <p class="small">${t('If you already have an account with Steam, please continue with Steam. Email accounts have the same features, and Steam can be linked later.')}</p>
     </div></li>
     <li><div>
       <h3>${t('Open ACR DAILY in the game')}</h3>
-      <p>${t("Press <b>PLAY</b> in the app to start the game. In the game's main menu, go to MULTIPLAYER and press the <b>ACR DAILY</b> tile. Everything is in there, and your wheel, pad or keyboard work in it.")}</p>
+      <p>${t("Press <b>PLAY</b> in the app to start the game. In the game's main menu, go to MULTIPLAYER and press the <b>ACR DAILY</b> tile. You can use your wheel, gamepad or keyboard in its menus.")}</p>
       <p class="path">MULTIPLAYER <i>›</i> ACR DAILY</p>
       <p>${t('The first time, the app adds a small game mod (UE4SS) that draws ACR DAILY, its timer and its displays in the game, in VR too. If the game was already running, start it again once.')}</p>
     </div></li>
@@ -146,7 +146,7 @@ ${siteHeader(env, { me: true })}
   <h2 id="dailies">${t('The dailies')}</h2>
   <table>
     <tr><td><b>${t('SS1 · free')}</b></td><td>${t('Finish your first run and get {0}.', cr(CREDITS.finish))}</td></tr>
-    <tr><td><b>${t('SS2 · wager')}</b></td><td>${t('Costs {0} to enter. DRIVE asks for the stake first. The house puts in {0} too. After the day, the faster half get {1} back, the rest lose their stake, and anything left goes to the winner. If nobody finishes, everyone gets their stake back.', cr(WAGER.stake), cr(2 * WAGER.stake))}</td></tr>${env.COPILOT_FROM ? `
+    <tr><td><b>${t('SS2 · wager')}</b></td><td>${t('The entry stake is {0} and is paid when you press DRIVE. ACR Daily adds {0} to the pot. At the end of the day, the faster half of the drivers receive {1} each, the others lose their stake, and the remainder goes to the winner. If no driver finishes, all stakes are refunded.', cr(WAGER.stake), cr(2 * WAGER.stake))}</td></tr>${env.COPILOT_FROM ? `
     <tr><td><b>CODRIVER</b></td><td>${t('A daily for two: one drives, the other reads the pace notes from the passenger seat or on a phone. Once a day as the driver and once as the co-driver, and {0} each for a finish.', cr(CREDITS.copilotFinish))}</td></tr>` : ''}
   </table>
 
@@ -170,11 +170,11 @@ ${siteHeader(env, { me: true })}
     <tr><td><b>${t('Finish SS1')}</b></td><td>${cr(CREDITS.finish)}.</td></tr>
     <tr><td><b>${t('Finish a time trial')}</b></td><td>${t('{0} for each stage, once a week (TT1 to TT4).', cr(CREDITS.ttFinish))}</td></tr>
     <tr><td><b>${t('Finish the CODRIVER daily')}</b></td><td>${t('{0} each for the driver and the co-driver.', cr(CREDITS.copilotFinish))}</td></tr>
-    <tr><td><b>${t('Spend them on')}</b></td><td>${t("The SS2 stake, the {0}'s TT2 entry, 1V1 stakes, cup entry fees and {1}.", `<a href="#tt">${t('time trial')}</a>`, `<a href="#shop">${t('the shop')}</a>`)}</td></tr>
+    <tr><td><b>${t('Use credits for')}</b></td><td>${t("The SS2 stake, the {0}'s TT2 entry, 1V1 stakes, cup entry fees and {1}.", `<a href="#tt">${t('time trial')}</a>`, `<a href="#shop">${t('the shop')}</a>`)}</td></tr>
   </table>
-  <p class="note">${t("You can't buy credits, sell them or give them away.")}</p>
+  <p class="note">${t("Credits cannot be bought, sold or transferred.")}</p>
 
-  <h2 id="tt"><span class="tag m-tt">${t('TIME TRIAL')}</span>${t('Hotlap all week')}</h2>
+  <h2 id="tt"><span class="tag m-tt">${t('TIME TRIAL')}</span>${t('Weekly time trial')}</h2>
   <div class="part">
     <p>${t("Two stages a week, new every Monday at 00:00 UTC, each with its own car and conditions. Find them under <b>EVENTS › TIME TRIAL</b> and drive them as often as you like until the week ends: only your best time goes on the {0}. After a run, leave the game's results screen (it saves your time there) and press <b>DRIVE</b> again for another go.", `<a href="/tt">${t('sheet')}</a>`)}</p>
     ${env.CREDITS_FROM ? `<p>${t("TT{0} is free: no entry fee, no prizes. The other stage's entry is {1}, before your first run on it. When the week is over the top half of its drivers with a time win: their fee back plus a share of everyone else's fees, more for each place higher up. No time set: your fee comes back.", TT.freeSlot, cr(TT.fee))}</p>` : ''}
@@ -243,7 +243,7 @@ ${siteHeader(env, { me: true })}
   <div class="part">
     <p>${t("Tracks made by the community install in one click from <b>DOWNLOADS › TRACKS</b> in the app: London, Lousã, Thiérache, the Côte d'Opale and Créquy stages, JAnVi's demo, Fafe, Ouninpohja, Laukaa, Goworów, Spalona, the Contour stages and Macinaggio - Centuri. Rallies, championships and time trials can use them, and DRIVE offers to install one you don't have.")}</p>
     <p>${t("<b>DOWNLOADS</b> also has the drivers' liveries ({0}), car setups to share and use ({1}), and <b>MY MODS</b> for mods of your own.", `<a href="/liveries">${t('Liveries')}</a>`, `<a href="/setups">${t('Setups')}</a>`)}</p>
-    <p>${t('Made a stage or a car? Share its link on {0} and drive every stage in it once yourself: once it has been checked, everyone can install it from the app, rate it and race on it in online rallies.', `<a href="/mods">${t('Mods')}</a>`)}</p>
+    <p>${t('You can submit your own stage or car on {0}. After the review, all drivers can install it from the app, rate it and use it in online rallies.', `<a href="/mods">${t('Mods')}</a>`)}</p>
   </div>
 
   <h2 id="rating">${t('Rating')}</h2>
@@ -260,7 +260,7 @@ ${siteHeader(env, { me: true })}
 
   <h2 id="shop">${t('Shop')}</h2>
   <div class="part">
-    <p>${t("Spend credits on a name colour, a badge or a frame for your picture. Looks only, they don't change your times ({0}).", `<a href="/credits#shop">${t('shop')}</a>`)}</p>
+    <p>${t("Use credits for a name colour, a badge or a frame for your picture. These items are cosmetic and do not affect your times ({0}).", `<a href="/credits#shop">${t('shop')}</a>`)}</p>
   </div>
 
   <h2 id="inbox"><span class="tag m-inbox">${t('INBOX')}</span>${t('Inbox')} ${envelopeSvg()}</h2>
@@ -291,9 +291,9 @@ ${siteHeader(env, { me: true })}
   <h2 id="faq">${t('FAQ')}</h2>
   <dl class="faq">
     <dt>${t('Can I buy credits?')}</dt>
-    <dd>${t('No. You earn them by driving.')}</dd>
+    <dd>${t('No. Credits are earned by driving.')}</dd>
     <dt>${t('Why is DRIVE locked on SS2?')}</dt>
-    <dd>${t('It needs a {0} credit stake. Short? Finish SS1 ({1}) and come back tomorrow ({2}).', WAGER.stake, CREDITS.finish, CREDITS.daily)}</dd>
+    <dd>${t('SS2 requires a stake of {0} credits. You earn credits by finishing SS1 ({1}) and by opening the app each day ({2}).', WAGER.stake, CREDITS.finish, CREDITS.daily)}</dd>
     <dt>${t('Where are my 1V1 and cup matches?')}</dt>
     <dd>${t('In ACR DAILY, under <b>ONLINE RALLIES › 1V1</b> and <b>CUPS</b>.')}</dd>
     <dt>${t("The ACR DAILY tile isn't in the game.")}</dt>
@@ -304,14 +304,14 @@ ${siteHeader(env, { me: true })}
     <dd>${t('Click <b>UPDATE</b> in the ACR Daily window when it shows. The app installs the new version by itself.')}</dd>
     <dt>${t("The timer doesn't show in the game.")}</dt>
     <dd>${t('Start the game again after the app first adds its mod, and check SETTINGS › In-game displays › Show the timer.')}</dd>
-    <dt>${t('My time went missing.')}</dt>
-    <dd>${t('Most lost finishes come back by themselves through your replay. If yours doesn\'t, open SETTINGS › Game save › <b>Send diagnostics</b> in the game: it sends us the app\'s notes and your save.')}</dd>
+    <dt>${t('My time is missing.')}</dt>
+    <dd>${t('Most missing results are recovered automatically from your replay. If yours is not, open SETTINGS › Game save › <b>Send diagnostics</b> in the game. This sends us the app\'s log and your save.')}</dd>
     <dt>${t('Does the app change my game?')}</dt>
     <dd>${t('DRIVE sets the stage up in the game, and writes it into your save when the game has to restart (with a backup). The app adds a small game mod (UE4SS) that draws ACR DAILY in the game. A rally you had in progress is set aside and <b>PUT BACK</b> returns it. Community tracks and liveries go in only when you install them.')}</dd>
     <dt>${t('Can I see how a run was driven?')}</dt>
     <dd>${t('Click a time on the timing sheet.')}</dd>
-    <dt>${t('Something went wrong. Where do I tell you?')}</dt>
-    <dd>${t("{0}: say what happened and attach a screenshot, the game's log and its save (the page says where they are). You see there, and in your inbox, how far your report has got.", `<a href="/report">${t('Report a problem')}</a>`)}</dd>
+    <dt>${t('How do I report a problem?')}</dt>
+    <dd>${t("{0}: describe the problem and attach a screenshot, the game's log and its save (the page explains where to find them). The status of your report is shown there and in your inbox.", `<a href="/report">${t('Report a problem')}</a>`)}</dd>
   </dl>
 </main>
 <script>

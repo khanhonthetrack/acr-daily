@@ -146,7 +146,7 @@ test('the phone layouts are in the pages: standings totals first, the bracket a 
 
 test('a hidden event says when it shows everything, and the Gap column holds gaps only', () => {
   const ev = inLang('en', () => eventPage(3, SITE));
-  assert.match(ev, /Everything shows on \{0\}\./);
+  assert.match(ev, /All details are shown on \{0\}\./);
   assert.match(ev, /Hidden for now: \{0\}\./);
   assert.doesNotMatch(ev, /gp\.textContent=r\.reason/);
 });

@@ -83,13 +83,13 @@ export function timeTrialPage(env, opts = {}) {
   function how(t){var h=$('how');h.innerHTML='';var li=function(){var l=el('li');add.apply(null,[l].concat([].slice.call(arguments)));h.appendChild(l)};
     if(t.private){if(t.listed)li(F(${tq("Its stages are in the app's TIME TRIAL tab from version {0}.")},t.minApp||''));
       else li(el('b',null,${tq('Private')}),${tq(': only people with this link see this page, and only the newest app shows its stages.')});
-      li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
+      li(el('b',null,${tq('Unlimited runs')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
       li(el('b',null,${tq('Free')}),${tq(': no entry fee and no prizes. Sign in and drive.')});
       if(t.stages.some(function(s){return s.requires}))li(el('b',null,${tq('Community tracks')}),${tq(": install them from the app's DOWNLOADS page (one click), then DRIVE.")});
       if(t.stages.some(function(s){return s.modCar}))li(el('b',null,${tq('Cars made by drivers')}),${tq(": install the car from the app's DOWNLOADS page (one click), then DRIVE.")});
       fin(t,li);li(${tq('Everyone on a stage shows on its map live, as on the dailies. Not rated.')});return}
     li(el('b',null,${tq('Two stages a week')}),${tq(", new every Monday at 00:00 UTC, each with its car, weather and time of day. DRIVE in the app sets it up in the game as a one-stage Rally Weekend; the game's own stage time + penalty goes on the sheet.")});
-    li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
+    li(el('b',null,${tq('Unlimited runs')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
     var free=t.stages.filter(function(s){return !s.fee}),paid=t.stages.filter(function(s){return s.fee});
     if(free.length&&paid.length)li(el('b',null,P(${tqp('{1} is free', '{1} are free')},free.length,names(free))),${tq(': no entry fee and no prizes. Sign in and drive.')});
     paid.forEach(function(s){li(el('b',null,F(${tq('TT{0} entry')},s.slot)+' '),cr(s.fee),${tq(', paid before your first run on it (DRIVE asks, or Enter here).')})});
@@ -199,7 +199,7 @@ export function timeTrialPage(env, opts = {}) {
       var nm=el('span',null,e.name||${tq('a driver')}),lk=e.look;a.appendChild(nm);
       if(lk&&lk.grad){nm.style.backgroundImage='linear-gradient(90deg,'+lk.grad.join(',')+')';nm.style.webkitBackgroundClip='text';nm.style.backgroundClip='text';nm.style.color='transparent'}
       else if(lk&&lk.color)a.style.color=lk.color;d.appendChild(a);
-      if(e.comment){var cm=el('div','cmt','“'+e.comment+'”');cm.title=${tq('Their comment on the run')};d.appendChild(cm)}   // (src/comments.js)
+      if(e.comment){var cm=el('div','cmt','“'+e.comment+'”');cm.title=${tq('Driver\'s comment on the run')};d.appendChild(cm)}   // (src/comments.js)
       if(ME&&e.steamId===ME.steamId)mine=d;
       tr.appendChild(d);
       var tm=el('td','t r',ms(e.totalMs));if(e.totalMs>e.clockMs)tm.appendChild(el('small','pen',F(${tq('{0} penalty')},pen(e.totalMs-e.clockMs))));tr.appendChild(tm);
@@ -213,8 +213,8 @@ export function timeTrialPage(env, opts = {}) {
     // the comments are everyone's once the week is over (src/commentboard.js); until then a driver sees their own
     if(mine&&b.commentsAt&&Date.now()<b.commentsAt){var on='tt:'+b.week+'/'+b.slot;
       api('/api/comments/mine?on='+encodeURIComponent(on)).then(function(j){var t=j&&j.comments&&j.comments[on];if(!t||!mine.isConnected)return;
-        var cm=el('div','cmt','“'+t+'”');cm.appendChild(el('span','only',' · '+${tq('only you see it until the week is over')}));mine.appendChild(cm)},function(){})}
-    if(b.prizes)tw.appendChild(el('p','note',b.settled?F(${tq('Paid out {0}.')},when(b.settled)):F(${tq('The prizes as the pot stands now: paid once the week is over (the top {0} of {1}).')},paid,b.entries.length)))}
+        var cm=el('div','cmt','“'+t+'”');cm.appendChild(el('span','only',' · '+${tq('visible only to you until the week is over')}));mine.appendChild(cm)},function(){})}
+    if(b.prizes)tw.appendChild(el('p','note',b.settled?F(${tq('Paid out {0}.')},when(b.settled)):F(${tq('Prizes based on the current pot, paid at the end of the week (top {0} of {1}).')},paid,b.entries.length)))}
   function enter(s,b){if(!sure(b,F(${tq('Enter TT{0} ({1}) for {2} credits?')},s.slot,s.menuName||s.stageName,s.fee)))return;
     b.disabled=true;api('/api/tt/enter',{slot:s.slot}).then(function(){msg('m',F(${tq("You are in TT{0}. Drive it from the app's TIME TRIAL tab.")},s.slot),true);load()},
       function(e){b.disabled=false;msg('m',e.message)})}

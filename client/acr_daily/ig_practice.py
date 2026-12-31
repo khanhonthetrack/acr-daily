@@ -147,7 +147,7 @@ def _actions(ig, sc):
     right = []
     if who is not None:                    # (how many, no names: the user, 18 Dec 2026)
         right.append(txt((n_('%d player driving now', '%d players driving now', len(who)) % len(who)) if who
-                         else _('Nobody driving right now.'), 16, 'semi', WHITE if who else MUTED, wrap=True))
+                         else _('No drivers at the moment.'), 16, 'semi', WHITE if who else MUTED, wrap=True))
     on = school_mod.opts(a.s)['cars']
     right.append(row(txt(_("Show other drivers' cars"), 16, 'semi', SOFT, fill=1, va='c'),
                      btn(tab_id(TAB, 'cars'), _('ON') if on else _('OFF'), bg=WHITE if on else BLACK, hov=ACC,
@@ -221,8 +221,8 @@ def _today(ig, roam):
 SIGNS = (('daily', _('SCHOOL DAILY'), _("Start of today's timed run.")),
          ('trap', _('SPEED TRAP'), _('Your speed past the camera.')),
          ('drift', _('DRIFT ZONE'), _('Points for sliding between the blue poles.')),
-         ('climb', _('HILL CLIMB'), _('Up to the snow plaza in two runs: TARMAC CLIMB (1.1 km), then GRAVEL CLIMB '
-                                      '(2.8 km).')),
+         ('climb', _('HILL CLIMB'), _('To the snow plaza in two sections: TARMAC CLIMB (1.1 km), then GRAVEL '
+                                      'CLIMB (2.8 km).')),
          ('lap', _('FLYING LAP'), _('One lap of a loop, arch to arch.')),
          ('air', _('AIRTIME'), _('All four wheels off the ground.')),
          ('catmouse', _('CAT AND MOUSE'), _('Park in the cone ring with friends to play.')))

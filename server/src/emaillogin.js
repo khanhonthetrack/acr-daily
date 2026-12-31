@@ -53,7 +53,7 @@ function sixDigits() {
 function mailOf(code, link) {
   const subject = t('{0} is your ACR Daily code', code);
   const lines = [t('Your sign-in code for ACR Daily:'), t('Or press this link to sign in in the browser it opens:'),
-    t('Both work once, for 10 minutes. If you didn\'t ask for this, ignore it: nobody can sign in without it.')];
+    t('The code and the link are valid for 10 minutes and can be used once. If you did not request this email, you can ignore it.')];
   return { subject, text: `${lines[0]}\n\n${code}\n\n${lines[1]}\n${link}\n\n${lines[2]}\n\nACR Daily · acrdaily.com`,
     html: `<div style="font:16px/1.5 Arial,sans-serif;color:#17171b;max-width:460px"><p>${esc(lines[0])}</p>
 <p style="font:700 34px/1 Arial,sans-serif;letter-spacing:8px;margin:18px 0">${code}</p><p>${esc(lines[1])}</p>
@@ -64,7 +64,7 @@ function mailOf(code, link) {
 /** The email with the code that adds the address to a Steam account: no link in it, nobody is signed in by it. */
 function addMailOf(code) {
   const lines = [t('Your code to add this address to your ACR Daily account:'),
-    t('It works once, for 10 minutes. If you didn\'t ask for this, ignore it: nothing is added without it.')];
+    t('The code is valid for 10 minutes and can be used once. If you did not request this email, you can ignore it.')];
   return { subject: t('{0} is your ACR Daily code', code), text: `${lines[0]}\n\n${code}\n\n${lines[1]}\n\nACR Daily · acrdaily.com`,
     html: `<div style="font:16px/1.5 Arial,sans-serif;color:#17171b;max-width:460px"><p>${esc(lines[0])}</p>
 <p style="font:700 34px/1 Arial,sans-serif;letter-spacing:8px;margin:18px 0">${code}</p><p style="color:#666;font-size:14px">${esc(lines[1])}</p></div>` };
@@ -215,7 +215,7 @@ function show(id){['s1','s2','s3'].forEach(function(x){var n=$(x);if(n)n.hidden=
 function done(r){if(r.fresh){NEXT=r.next||NEXT;show('s3')}else location.replace(r.next||NEXT)}
 function busy(b,p){b.disabled=true;bad('');return p.then(function(x){b.disabled=false;return x},function(e){b.disabled=false;bad(e)})}
 $('s3').addEventListener('submit',function(ev){ev.preventDefault();busy($('nameb'),api('/api/me/name',{name:$('name').value}).then(function(){location.replace(NEXT)}))});`;
-const NAME_FORM = () => `<form id="s3" hidden><label for="name">${esc(t('Pick a name: it is on every timing sheet you are on.'))}</label>
+const NAME_FORM = () => `<form id="s3" hidden><label for="name">${esc(t('Choose a name. It is shown on all timing sheets.'))}</label>
   <input id="name" maxlength="20" autocomplete="nickname" required><button class="btn" id="nameb">${esc(t('Done'))}</button></form>`;
 
 /** /login: Steam, or an address and its code. next: where to after. (Built in one go: inLang.) */
@@ -225,15 +225,15 @@ export function signInPage(env, next) {
   <div class="or">${esc(t('or by email'))}</div>
   <form id="f1"><label for="email">${esc(t('Your email address'))}</label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
   <button class="btn" id="b1">${esc(t('Send me a code'))}</button></form>
-  <p class="note">${esc(t('You sign in with Steam already? Use Steam. An account by email can do the same, and you can link Steam to it later.'))}
-  <a href="/privacy">${esc(t('What we keep'))}</a></p></div>
+  <p class="note">${esc(t('If you already have an account with Steam, please continue with Steam. Email accounts have the same features, and Steam can be linked later.'))}
+  <a href="/privacy">${esc(t('Data we store'))}</a></p></div>
   <form id="s2" hidden><label for="code" id="sent"></label><input class="code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
   <button class="btn" id="b2">${esc(t('Sign in'))}</button><button class="btn ghost" id="again" type="button">${esc(t('Another address'))}</button>
-  <p class="note">${esc(t('It can take a minute. Not there? Look in your spam folder.'))}</p></form>${NAME_FORM()}
+  <p class="note">${esc(t('Delivery can take a minute. Please also check your spam folder.'))}</p></form>${NAME_FORM()}
   <p class="bad" id="bad" role="alert"></p></div></div>`, `account().catch(function(){});
 var NEXT=${JSON.stringify(next).replace(/</g, '\\u003c')},TICKET='';${DONE_JS()}
 $('f1').addEventListener('submit',function(ev){ev.preventDefault();var a=$('email').value.trim();
-  busy($('b1'),api('/auth/email/start',{email:a,next:NEXT}).then(function(r){TICKET=r.ticket;$('sent').textContent=F(${tq('We sent a code to {0}. Type it here, or press the link in the email.')},a);
+  busy($('b1'),api('/auth/email/start',{email:a,next:NEXT}).then(function(r){TICKET=r.ticket;$('sent').textContent=F(${tq('We sent a code to {0}. Enter it here or use the link in the email.')},a);
     $('code').value='';show('s2');if(r.dev)console.log(r.dev.text)}))});
 $('s2').addEventListener('submit',function(ev){ev.preventDefault();busy($('b2'),api('/auth/email/code',{ticket:TICKET,code:$('code').value}).then(done))});
 $('code').addEventListener('input',function(){if($('code').value.replace(/\\D/g,'').length===6&&!$('b2').disabled)$('s2').requestSubmit()});
@@ -244,10 +244,10 @@ $('again').addEventListener('click',function(){show('s1')});`, env);
 export function emailLinkPage(env, link, who) {
   if (!who) {
     return shell(`${esc(t('Sign in'))} · ACR Daily`, `${CSS}<div class="si"><div class="top"><h1>${esc(t('This link has expired'))}</h1>
-  <p class="lead">${esc(t('It works once, for 10 minutes.'))}</p></div><a class="btn" href="/login?next=%2F">${esc(t('Sign in again'))}</a></div>`, 'account().catch(function(){});', env);
+  <p class="lead">${esc(t('It is valid for 10 minutes and can be used once.'))}</p></div><a class="btn" href="/login?next=%2F">${esc(t('Sign in again'))}</a></div>`, 'account().catch(function(){});', env);
   }
-  return shell(`${esc(t('Sign in'))} · ACR Daily`, `${CSS}<div class="si"><div class="top"><h1>${esc(t('Sign in here?'))}</h1>
-  <p class="lead">${esc(t('This browser gets signed in as {0}. To sign in somewhere else, type the code from the email there.', who))}</p></div><div class="card">
+  return shell(`${esc(t('Sign in'))} · ACR Daily`, `${CSS}<div class="si"><div class="top"><h1>${esc(t('Sign in with this browser?'))}</h1>
+  <p class="lead">${esc(t('You will be signed in as {0} in this browser. To sign in on another device, enter the code from the email there.', who))}</p></div><div class="card">
   <div id="s1"><button class="btn" id="b1" style="margin-top:0">${esc(t('Sign in'))}</button></div>${NAME_FORM()}<p class="bad" id="bad" role="alert"></p></div></div>`,
   `account().catch(function(){});var NEXT='/';${DONE_JS()}
 $('b1').addEventListener('click',function(){busy($('b1'),api('/auth/email/link',{link:'${link}'}).then(done))});`, env);
@@ -256,19 +256,19 @@ $('b1').addEventListener('click',function(){busy($('b1'),api('/auth/email/link',
 /** /privacy: what is kept about a driver, and how to have it gone. */
 export function privacyPage(env) {
   const p = (text) => `<p>${esc(text)}</p>`;
-  return shell(`${esc(t('What we keep'))} · ACR Daily`, `<style>.pv{max-width:680px}.pv p{line-height:1.6;color:var(--fg2)}.pv h2{margin-top:28px}</style><div class="pv">
-  <div class="top"><h1>${esc(t('What we keep'))}</h1></div>
-  ${p(t('ACR Daily has no ads and sells nothing about you.'))}
+  return shell(`${esc(t('Data we store'))} · ACR Daily`, `<style>.pv{max-width:680px}.pv p{line-height:1.6;color:var(--fg2)}.pv h2{margin-top:28px}</style><div class="pv">
+  <div class="top"><h1>${esc(t('Data we store'))}</h1></div>
+  ${p(t('ACR Daily shows no advertising and does not sell personal data.'))}
   <h2>${esc(t('Your account'))}</h2>
-  ${p(t('With Steam: your public Steam id, name and picture. We never see your password. By email: your address, used for nothing but signing you in, and shown to nobody.'))}
-  ${p(t('Plus what you set yourself: a name, a picture, a flag, a team.'))}
-  <h2>${esc(t('What you do here'))}</h2>
-  ${p(t('Your runs and results, which are public, and your messages, which the site\'s admins can read to check a report. Messages are deleted after 180 days.'))}
-  ${p(t('When you drive a mod, the app tells us which version you have: the names, sizes and checksums of its files, and any other mod that changes them. It never sends the files. The event\'s organizer can see if your version is different from the others\'.'))}
-  ${p(t('If you drive a stage or a car we don\'t know yet, the app sends its ID, its file name and the line you drove, so others can race on it too. We delete that after a year.'))}
-  ${p(t('For a day we keep a code made from your internet address when you ask for a sign-in email, so nobody can flood a mailbox. Cloudflare runs our servers and sends the emails.'))}
-  ${p(t('If you ask us to take a mod down, we only use your name and email to reply, and we delete them 90 days later.'))}
-  <h2>${esc(t('Having it deleted'))}</h2>
-  ${p(t('An email account: DELETE MY ACCOUNT on your driver page. Your address, name, picture and messages are gone at once; your results stay, without your name. A Steam account: ask through the report page.'))}
+  ${p(t('Steam accounts: your public Steam ID, name and picture. We never receive your password. Email accounts: your email address, which is used only for signing in and is never shown publicly.'))}
+  ${p(t('Profile information you add yourself: name, picture, flag and team.'))}
+  <h2>${esc(t('Activity'))}</h2>
+  ${p(t('Your runs and results, which are public, and your messages, which administrators can read to review a report. Messages are deleted after 180 days.'))}
+  ${p(t('When you drive a mod, the app sends the names, sizes and checksums of its files and the names of other mods that change them. The files themselves are never sent. The event\'s organizer can see whether your version differs from the others.'))}
+  ${p(t('If you drive a stage or car that is not in our database, the app sends its ID, its file name and your route so that it can be added. This data is deleted after one year.'))}
+  ${p(t('When you request a sign-in email, we store a code derived from your IP address for one day to prevent abuse. Cloudflare hosts our servers and sends the emails.'))}
+  ${p(t('If you request the removal of a mod, your name and email are used only to reply and are deleted after 90 days.'))}
+  <h2>${esc(t('Deleting your data'))}</h2>
+  ${p(t('Email accounts: use DELETE MY ACCOUNT on your driver page. Your email address, name, picture and messages are deleted immediately. Your results remain without your name. Steam accounts: send a request through the report page.'))}
   </div>`, 'account().catch(function(){});', env);
 }

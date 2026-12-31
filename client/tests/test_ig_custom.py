@@ -94,7 +94,7 @@ class Tabs(unittest.TestCase):
         ig = ig_of(a)
         ig_ranked.click(ig, 'mode', 'custom')
         w = words(ig_ranked.page(ig))
-        self.assertIn('No custom events yet. Make the first one on the website.', w)
+        self.assertIn('No custom events yet. You can create one on the website.', w)
         self.assertNotIn('not found', w)
 
     def test_register_sends_the_role_car_and_a_private_ones_code(self):

@@ -124,8 +124,8 @@ def page(ig):
     rows = lines(ig)
     # TV: the dailies watched on their own, from one daily to the other (ig_tv.py; the user, 29 Nov 2026)
     tv = box(row(col(txt(_('TV'), 30, 'bold', WHITE, sp=80),
-                     txt(_('The dailies on their own: it goes where someone is driving, picks the driver and the '
-                           'cameras, and shows the leaders\' lines between cars.'), 18, 'medium', SOFT, wrap=True,
+                     txt(_('Automatic coverage of the dailies: it follows active drivers, selects the cameras '
+                           'and shows the lines of the leaders between cars.'), 18, 'medium', SOFT, wrap=True,
                          pad=[0, 4, 0, 0]), fill=1, va='c'),
                  sp(24), primary(tab_id(TAB, 'tv'), _('WATCH THE DAILIES  ›'), va='c'), va='c'),
              bg=PANEL2, p=[22, 16, 22, 16], ol=ACC, pad=[0, 0, 0, 18])
@@ -141,7 +141,7 @@ def page(ig):
     if not rows and kept:
         return col(head, *kept)
     if not rows:
-        words = _('Nobody is on a stage right now.') if m.get('events_at') or m.get('error') else _('Looking…')
+        words = _('No drivers on a stage at the moment.') if m.get('events_at') or m.get('error') else _('Looking…')
         return col(head, empty(words), al='l')
     return col(head, *[_line(r, k) for k, r in enumerate(rows)], *kept)
 
@@ -169,4 +169,4 @@ def click(ig, action, arg):
             if str(x.get('eventId')) == eid and str(x.get('stageNo')) == no and str(x.get('steamId') or '') == sid:
                 ig_watch.start_event(ig, x)
                 return
-        ig.say(_('WATCH'), [_('They are no longer on that stage.')])
+        ig.say(_('WATCH'), [_('This driver is no longer on the stage.')])

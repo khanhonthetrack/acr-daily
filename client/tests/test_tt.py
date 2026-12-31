@@ -333,7 +333,7 @@ class Entry(Harness):
         a.credits['balance'] = 10
         ask, info = self.drive()
         ask.assert_not_called()
-        self.assertIn('entry fee is 20 credits and you have 10', info.call_args.args[1])
+        self.assertIn('entry fee for TT1 is 20 credits, and you have 10', info.call_args.args[1])
         a.api.tt_enter.assert_not_called()
 
     def test_entered_already_or_free_no_question(self):

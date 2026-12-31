@@ -110,7 +110,7 @@ class Mods:
                 hit = None
             if hit:
                 community.GIVEN[man['zip']['sha256'].lower()] = hit[1]
-            self._ui(tell, _('Got it: the install goes on by itself.') if hit else _("%s isn't the file this one needs. Drop another, or click to pick it") % os.path.basename(paths[0]))
+            self._ui(tell, _('File received. The installation continues automatically.') if hit else _("%s isn't the file this one needs. Drop another, or click to pick it") % os.path.basename(paths[0]))
         threading.Thread(target=go, daemon=True, name='mod-handed').start()
 
     def catalogue(self, ident, path):
@@ -120,7 +120,7 @@ class Mods:
         d = self.app.downloads
         name, st = d.name(('item', ident)), d.status(('item', ident))
         if st['state'] == 'ready':
-            self.msg = (_('%s is in the game already.') % name, True)
+            self.msg = (_('%s is already installed.') % name, True)
             return
         d.press(('item', ident))                         # (waiting for that very zip already: it finds it by itself)
         self.msg = (_('%s: its install goes on in TRACKS.') % name, True)
@@ -140,13 +140,13 @@ class Mods:
             except addmod.AddError as e:
                 err = str(e)
             except Exception as e:
-                err = _("Couldn't put it in the game: %s") % e
+                err = _('Installation failed: %s') % e
             for x in [x for x in self.finder.rows or [] if x['paths'] == paths]:
                 if err is None:
                     self.finder.took(x)
                 else:                                    # (on its row: the next one's words take the line above)
                     x['err'] = err
-            self._ui(self._ended, err, _('%s is in the game.') % name)
+            self._ui(self._ended, err, _('%s has been installed.') % name)
         threading.Thread(target=go, daemon=True, name='add-mod').start()
 
     def _ended(self, err, words):
@@ -161,11 +161,11 @@ class Mods:
         if self.busy:
             return
         # (one its maker took off the site can't be got again: the only one asked about, issue #241)
-        if ident in drivermods.orphans(self.app._community_game, ()) and not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % name):
+        if ident in drivermods.orphans(self.app._community_game, ()) and not messagebox.askyesno('ACR Daily', _('Remove %s from the game?') % name):
             return
         try:
             addmod.remove(self.app._community_game, ident)
-            self._ended(None, _('%s is out of the game.') % name)
+            self._ended(None, _('%s has been removed.') % name)
         except addmod.AddError as e:
             self.msg = (str(e), False)
 
@@ -177,7 +177,8 @@ class Mods:
         def go():
             try:
                 path = problemfile.make(game, items)
-                self.msg = (_('Saved: %s. Nothing is sent: give it to whoever helps you. Your name, Steam id and sign-in are left out.')
+                self.msg = (_('Report saved: %s. It is not sent automatically. It does not contain your name, '
+                              'Steam ID or sign-in data.')
                             % path, True)
                 if os.name == 'nt':
                     subprocess.Popen('explorer /select,"%s"' % path)
@@ -195,8 +196,8 @@ class DropZone:
     def __init__(self, page, parent, ident=None):
         from .downloads import ACC, LINE2, PANEL, SOFT
         self.page, self.ident = page, ident
-        words = _('Drop the zip here, or click to pick it') if ident else \
-            _('Drop a mod here, or click to pick it') + '\n' + _('a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files')
+        words = _('Drop the zip here or click to select it') if ident else \
+            _('Drop a mod here or click to select it') + '\n' + _('a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files')
         # (a canvas: a label is a Windows button to Tk, whose window it takes over itself; the two took the app down
         # together as the page closed)
         c = self.l = tk.Canvas(parent, bg=PANEL, cursor='hand2', highlightthickness=1, highlightbackground=LINE2, bd=0,
@@ -233,7 +234,7 @@ class ModsPane:
         one = tk.Frame(page.head, bg=BG)
         one.pack(fill='x')
         tk.Label(one, bg=BG, fg=FG2, font=(page.font, 10), anchor='w', justify='left', wraplength=round(640 * page.k), text=_(
-            "Other mods in your game that aren't from TRACKS or CARS, and whether they're fine.")).pack(side='left')
+            'Other mods in your game that were not installed from TRACKS or CARS, and their status.')).pack(side='left')
         page.L._button(one, _('PROBLEM REPORT'), self.mods.report, size=10).pack(side='right')
         self.zone = DropZone(page, page.head)
         low = tk.Frame(page.head, bg=BG)
@@ -289,7 +290,7 @@ class ModsPane:
             page.L._button(head, _('INSTALL ALL'), lambda: m.put(ready), size=10).pack(side='right')
         if not f.rows:
             tk.Label(inner, bg=BG, fg=MUTED, font=(page.font, 10), anchor='w', justify='left', wraplength=round(820 * page.k), text=_(
-                'Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.')).pack(fill='x', pady=(0, 10))
+                'No mods found. Use LOOK IN A FOLDER to search another folder, or drop the file in the box above.')).pack(fill='x', pady=(0, 10))
         for x in f.rows:
             box = tk.Frame(inner, bg=PANEL)
             box.pack(fill='x', pady=(0, 8), padx=(0, 6))

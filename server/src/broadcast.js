@@ -45,14 +45,14 @@ export const BROADCAST_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', '
 const WORDS = [N_("TODAY'S BEST"), N_("THIS WEEK'S BEST"), N_('STAGE BEST'), N_('ON STAGE'), N_('LIVE'), N_('BETWEEN CARS'),
   N_('CLASSIFICATION'), N_('THE STAGE'), N_('RALLY'), N_('LENGTH'), N_('SURFACE'), N_('CAR'), N_('WEATHER'), N_('TIME OF DAY'),
   N_('DRIVERS'), N_('BEST'), N_('POS'), N_('DRIVER'), N_('TEAM'), N_('TIME'), N_('GAP'), N_('DAILY · SS{0}'), N_('TIME TRIAL · TT{0}'),
-  N_('{0} drivers on the board'), N_('Nobody on the board yet.'), N_('LIVE COVERAGE'), N_('FINISHED'), N_('RETIRED'),
-  N_('The next driver on the stage comes on by themselves.'), N_('Not available'),
+  N_('{0} drivers on the board'), N_('No times yet.'), N_('LIVE COVERAGE'), N_('FINISHED'), N_('RETIRED'),
+  N_('The next driver on the stage is shown automatically.'), N_('Not available'),
   N_('ENTRY LIST'), N_('START QUEUE'), N_('SS{0} QUEUE'), N_('SS{0} RESULTS'), N_('STANDINGS AFTER SS{0}'), N_('STANDINGS'),
   N_('CHAMPIONSHIP'), N_('THE RALLY'), N_('UP NEXT'), N_('RATING'), N_('NO.'), N_('STATE'), N_('POINTS'), N_('WINS'),
   N_('ON THE STAGE'), N_('ON TURN'), N_('WAITING'), N_('BREAK'), N_('DONE'), N_('OUT'), N_('STARTS IN'), N_('STAGES'),
   N_('{0} stages, drawn at the start'), N_('SS'), N_('KM'), N_('{0} drivers'), N_('Nobody registered yet.'),
   N_('No stage driven yet.'), N_('SPECIAL EVENT'), N_('PRIZE'), N_('{0} credits for every finisher'), N_('ENTRY'),
-  N_('Free'), N_('RANKED'), N_('Nothing on now.'), N_('Results final'), N_('The stages are kept hidden until the event closes.'), N_('BRAKE'), N_('THROTTLE'), N_('GEAR')];
+  N_('Free'), N_('RANKED'), N_('No live event at the moment.'), N_('Results final'), N_('The stages are kept hidden until the event closes.'), N_('BRAKE'), N_('THROTTLE'), N_('GEAR')];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -200,7 +200,7 @@ function loadEvent(id){
 function loadChampionship(){
   return api('/championships/'+C.id).then(function(l){var ev=l.events||[],now=Date.now();
     var pick=ev.filter(function(e){return e.status==='open'||e.status==='running'})[0]||ev.filter(function(e){return e.closes<=now}).sort(function(a,b){return b.closes-a.closes})[0]||
-      ev.sort(function(a,b){return a.opens-b.opens})[0];if(!pick)throw new Error(T('Nothing on now.'));return loadEvent(pick.id)})}
+      ev.sort(function(a,b){return a.opens-b.opens})[0];if(!pick)throw new Error(T('No live event at the moment.'));return loadEvent(pick.id)})}
 function loadRanked(){
   var p=C.id.split('/'),key=p[0];
   var which=p[1]?Promise.resolve(+p[1]):get('/api/liverallies').then(function(o){
@@ -208,7 +208,7 @@ function loadRanked(){
     var ss=(o.sessions||[]).filter(function(s){return s.series===key});
     var x=ss.filter(function(s){return s.phase==='running'})[0]||ss.filter(function(s){return s.phase==='signup'||s.phase==='upcoming'}).sort(function(a,b){return a.starts-b.starts})[0];
     if(!x){var r=(o.recent||[]).filter(function(s){return s.series===key})[0];if(r)return r.starts}
-    if(!x)throw new Error(T('Nothing on now.'));return x.starts});
+    if(!x)throw new Error(T('No live event at the moment.'));return x.starts});
   return which.then(function(starts){return get('/api/liverallies/'+key+'/'+starts)}).then(function(v){
     var s=v.series||{};D.starts=v.starts;D.phase=v.resultsOut?'over':v.phase;D.special=v.special?{prize:(v.prize&&v.prize.each)||s.prize||0,stages:s.stages}:null;
     D.series=s;D.info={label:String(s.name||'').toUpperCase()+(v.special?'':' · '+hm(v.starts)),best:T('STAGE BEST'),rally:v.rally,
@@ -329,7 +329,7 @@ function studio(live){var now=Date.now();var w=el('div','studio');var pg=curPage
         if(x[1])add(f,add(el('div','fact'),el('b',null,x[0]),el('span',null,String(x[1]).toUpperCase())))})}
     add(body,f)}
   add(w,body);add(w,el('div','rule'));
-  add(w,add(el('div','foot p'),el('i'),el('span',null,D.phase==='over'||D.phase==='closed'?T('Results final'):D.hidden&&pg.key==='rally'?T('The stages are kept hidden until the event closes.'):live?T('LIVE'):T('The next driver on the stage comes on by themselves.'))));
+  add(w,add(el('div','foot p'),el('i'),el('span',null,D.phase==='over'||D.phase==='closed'?T('Results final'):D.hidden&&pg.key==='rally'?T('The stages are kept hidden until the event closes.'):live?T('LIVE'):T('The next driver on the stage is shown automatically.'))));
   return w}
 function dailyStudio(w,pg){var b=D.board.filter(function(r){return r.totalMs!=null});
   add(w,studioHead(D.info.label,D.info.stage,D.info.rally));
@@ -342,7 +342,7 @@ function dailyStudio(w,pg){var b=D.board.filter(function(r){return r.totalMs!=nu
       [T('CAR'),[D.info.car,D.info.carClass].filter(Boolean).join('  ·  ')],[T('WEATHER'),D.info.weather],[T('TIME OF DAY'),D.info.time],
       [T('DRIVERS'),b.length?String(D.drivers||b.length):''],[T('BEST'),b.length?ms(b[0].totalMs)+'  ·  '+b[0].name:'']].forEach(function(x){
       if(x[1])add(f,add(el('div','fact'),el('b',null,x[0]),el('span',null,String(x[1]).toUpperCase())))});
-    add(w,f);add(w,add(el('div','foot p'),el('i'),el('span',null,b.length?T('The next driver on the stage comes on by themselves.'):T('Nobody on the board yet.'))))}
+    add(w,f);add(w,add(el('div','foot p'),el('i'),el('span',null,b.length?T('The next driver on the stage is shown automatically.'):T('No times yet.'))))}
   return w}
 // while cars are on the stage: UP NEXT (a ranked stage's queue) and the standings, in turn, under the LIVE bug
 var SD={i:0,at:0};

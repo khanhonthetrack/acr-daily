@@ -26,7 +26,7 @@ export const STARS_JS = () => `
   // a star button for a driver; onchange(): after it is changed (a table filtered on stars drawn again)
   function starBtn(sid,onchange){var b=document.createElement('button');b.type='button';
     function draw(){var on=starred(sid);b.className='starb'+(on?' on':'');b.textContent=on?'\\u2605':'\\u2606';
-      b.title=on?${tq('Starred: click to unstar')}:${tq('Star this driver (only you see it)')};b.setAttribute('aria-pressed',on?'true':'false')}
+      b.title=on?${tq('Starred. Click to remove.')}:${tq('Star this driver (visible only to you)')};b.setAttribute('aria-pressed',on?'true':'false')}
     b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();setStar(sid,!starred(sid));draw();if(onchange)onchange()};draw();return b}
   function whoMe(){if(!WHOME&&typeof MEP!=='undefined')WHOME=MEP;return WHOME||(WHOME=fetch('/api/me',{credentials:'same-origin',cache:'no-store'})
     .then(function(r){return r.ok?r.json():null}).catch(function(){return null}))}

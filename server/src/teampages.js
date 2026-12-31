@@ -68,7 +68,7 @@ function scoringForm(box,maxSize){var f=el('div');box.appendChild(f);var g=el('d
 function matchTable(box,teams,s){var tw=el('div','tablewrap'),tb=el('table');tw.appendChild(tb);box.appendChild(tw);
   var h=el('tr');add(h,el('th',null,${tq('Pos')}),el('th',null,${tq('Team')}),el('th',null,${tq('Drivers')}),el('th','r',${tq('Score')}));tb.appendChild(h);
   teams.slice().sort(function(a,b){return (a.rank||9)-(b.rank||9)}).forEach(function(x){var tr=el('tr',x.rank===1?'p1':'');add(tr,el('td','pos',x.rank?String(x.rank):''));
-    tr.appendChild(teamName(el('td','drv'),x));var dd=el('td');if(!x.drivers.length)dd.textContent=${tq('nobody named yet')};
+    tr.appendChild(teamName(el('td','drv'),x));var dd=el('td');if(!x.drivers.length)dd.textContent=${tq('no drivers selected yet')};
     x.drivers.forEach(function(d,i){if(i)add(dd,', ');var st=d.totalMs!=null?ms(d.totalMs):d.status==='finished'?'✓':d.status==='dnf'?${tq('DNF')}:d.status==='dsq'?${tq('DSQ')}:d.status==='running'?'…':
       d.status==='not started'?'('+${tq('not started')}+')':'';
       add(dd,d.counted?el('b',null,d.name||${tq('a driver')}):(d.name||${tq('a driver')}),st?' '+st:'')});tr.appendChild(dd);
@@ -97,10 +97,10 @@ export function teamH2hPage(env) {
   function load(){return api('/api/th2h').then(render,function(e){msg('m',e.message)})}
   function render(h){H=h;$('facts').innerHTML='';
     if(!h.team){['incoming','outgoing','active','past'].forEach(function(id){$(id).innerHTML=''});
-      $('incoming').appendChild(el('div','empty',${tq('You are in no team: join or make one on the Teams page.')}));$('form').innerHTML='';
+      $('incoming').appendChild(el('div','empty',${tq('You are not in a team. Join or create one on the Teams page.')}));$('form').innerHTML='';
       var tl=el('a','btn',${tq('Teams')});tl.href='/teams';$('acts').innerHTML='';$('acts').appendChild(tl);return}
     var tn=el('a');tn.href='/t/'+h.team.id;tn.style.textDecoration='none';teamName(tn,h.team);fact(${tq('Your team')},tn);fact(${tq('You')},ROLE[h.team.role]||h.team.role);
-    list('incoming',h.incoming,${tq('No challenges for your team right now.')});list('outgoing',h.outgoing,${tq('Nothing sent and waiting.')});
+    list('incoming',h.incoming,${tq('No challenges for your team right now.')});list('outgoing',h.outgoing,${tq('No pending challenges.')});
     list('active',h.active,${tq('No team 1V1 under way.')});list('past',h.past,${tq('None yet.')});if(!FORM){FORM=true;form()}}
   function list(id,xs,empty){var box=$(id);box.innerHTML='';if(!xs.length){box.appendChild(el('div','empty',empty));return}xs.forEach(function(x){box.appendChild(item(x,id))})}
   function other(x){return x.mine==='challenger'?x.opponent:x.challenger}
@@ -132,7 +132,7 @@ export function teamH2hPage(env) {
   function lineupEd(g,x){var me=mine(x),cur=(x.teams||[]).filter(function(t){return t.id===me.id})[0],have=cur?cur.drivers.map(function(d){return d.steamId}):[];
     var box=el('div','lineup');add(box,el('h3',null,${tq('Your lineup')}),el('p','note',F(${tq('Up to {0} drivers. A driver who has started stays in it.')},x.scoring.size)));
     var pick=ticks(box,H.team.drivers,have,x.scoring.size);var sv=el('button','btn small',${tq('Save the lineup')});sv.style.marginTop='10px';
-    sv.onclick=function(){sv.disabled=true;api('/api/th2h/'+x.id+'/lineup',{steamIds:pick()}).then(function(){msg('m',${tq('Lineup saved: its drivers are told.')},true);load()},function(e){sv.disabled=false;msg('m',e.message)})};
+    sv.onclick=function(){sv.disabled=true;api('/api/th2h/'+x.id+'/lineup',{steamIds:pick()}).then(function(){msg('m',${tq('Lineup saved. The drivers have been notified.')},true);load()},function(e){sv.disabled=false;msg('m',e.message)})};
     box.appendChild(sv);g.appendChild(box)}
   function result(x){var my=mine(x),o=other(x);
     if(x.status==='settled'){if(!x.winner)return el('span','res off',F(${tq('No contest ({0})')},x.note||''));
@@ -148,7 +148,7 @@ export function teamH2hPage(env) {
     api('/api/catalog').then(function(c){CAT=c;var now=Date.now();HS.opens=Math.ceil(now/900000)*900000;HS.closes=HS.opens+3*86400000;
       B=eventBuilder(bx,{cat:CAT,state:HS,name:{label:${tq('Name (optional)')},placeholder:${tq('e.g. Friday team duel')},optional:true},window:true,
         windowNote:${tq('Up to {0} days. They have {1} hours to answer.', days, hours)},msg:'hm',send:{label:${tq('Send the challenge')},fn:send},before:[
-          {id:'who',name:${tq('Opponent')},title:${tq('Opponent')},keep:true,draw:rival,check:function(){if(!$('oppt').value)return [${tq('Pick the team you challenge first.')},$('oppt')]},
+          {id:'who',name:${tq('Opponent')},title:${tq('Opponent')},keep:true,draw:rival,check:function(){if(!$('oppt').value)return [${tq('Please select a team to challenge.')},$('oppt')]},
             sum:function(){var x=$('oppt');return [x.value?x.options[x.selectedIndex].textContent:'','']}},
           {id:'score',name:${tq('Scoring')},title:${tq('Scoring')},keep:true,draw:function(b){SF=scoringForm(b,H.maxSize)},sum:function(){return [$('scp').options[$('scp').selectedIndex].textContent,scoringAbout(SF())]}}]});
       B.draw();if(new URLSearchParams(location.search).get('team'))$('new').scrollIntoView()},function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
@@ -157,7 +157,7 @@ export function teamH2hPage(env) {
       r.teams.filter(function(x){return x.id!==H.team.id}).forEach(function(x){var o=el('option',null,(x.tag?'['+x.tag+'] ':'')+x.name+' · '+P(${tqp('{0} driver', '{0} drivers')},x.members));o.value=x.id;os.appendChild(o)});
       var q=new URLSearchParams(location.search).get('team');if(q)os.value=q},function(){})}
   function send(){var b=this,to=$('oppt').value;
-    b.disabled=true;api('/api/th2h',{opponent:to,event:B.body(),scoring:SF()}).then(function(){b.disabled=false;msg('hm',${tq('Sent: their captain and managers are told.')},true);
+    b.disabled=true;api('/api/th2h',{opponent:to,event:B.body(),scoring:SF()}).then(function(){b.disabled=false;msg('hm',${tq('Challenge sent. The captain and managers have been notified.')},true);
       load().then(function(){$('outgoing').scrollIntoView({behavior:'smooth',block:'center'})})},function(e){b.disabled=false;msg('hm',e.message)})}
   account().then(function(me){if(!me){['incoming','outgoing','active','past'].forEach(function(id){$(id).innerHTML=''});
       $('incoming').appendChild(el('div','empty',${tq('Sign in with Steam to see your team 1V1s.')}));$('acts').appendChild(steamBtn());$('form').innerHTML='';return}
@@ -178,11 +178,11 @@ export function teamCupsPage(env) {
   var C=null,CAT=null,B=null,SF=null,FORM=false,CS={};
   function bsize(n){var b=2;while(b<n)b*=2;return b}
   function load(){return api('/api/tcups').then(render,function(e){msg('m',e.message)})}
-  function render(c){C=c;list('open',c.open,${tq('No team cup open for entries right now: create one below.')});list('running',c.running,${tq('No team cup under way.')});
+  function render(c){C=c;list('open',c.open,${tq('No team cups are open for entries at the moment.')});list('running',c.running,${tq('No team cup under way.')});
     list('finished',c.finished,${tq('None yet.')});if(!FORM){FORM=true;form()}}
   function list(id,xs,empty){var box=$(id);box.innerHTML='';if(!xs.length){box.appendChild(el('div','empty',empty));return}xs.forEach(function(x){box.appendChild(item(x,id))})}
   function item(c,kind){var it=el('div','cupi'+(c.official?' official':'')),a=el('a','grow');a.href='/tcup/'+c.id;
-    var tt=el('div','t',c.name+' ');if(c.official)add(tt,officialBadge(),' ');if(C.mine.indexOf(c.id)>=0)tt.appendChild(el('span','badge upcoming',${tq('your team is in')}));
+    var tt=el('div','t',c.name+' ');if(c.official)add(tt,officialBadge(),' ');if(C.mine.indexOf(c.id)>=0)tt.appendChild(el('span','badge upcoming',${tq('your team is entered')}));
     add(a,tt,el('div','s',TD(c.rally)+' · '+P(${tqp('{0} stage', '{0} stages')},c.stages.length)+' · '+(c.car||F(${tq('{0} class')},c.carClass))+' · '+F(${tq('rounds of {0}')},roundLength(c.roundHours))+' · '+F(${tq('by {0}')},c.owner.name)),
       el('div','s',scoringAbout(c.scoring)));
     var r=el('div','r'),d=el('div');
@@ -208,7 +208,7 @@ export function teamCupsPage(env) {
     var g=el('div','twocol');f.appendChild(g);
     var nm=el('input');nm.type='text';nm.id='cn';nm.maxLength=60;nm.placeholder=${tq('e.g. Autumn Team Cup')};field(g,${tq('Name')},nm);
     var sz=el('div');sz.appendChild(radios('csz',L.sizes,L.sizes.map(function(n){return P(${tqp('{0} team', '{0} teams')},n)}),8));field(g,${tq('Maximum teams')},sz);
-    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('House rules, a Discord link, anything drivers should know')};field(f,${tq('Description (optional)')},ab);}
+    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('Rules, a Discord link or other information for drivers')};field(f,${tq('Description (optional)')},ab);}
   function whenPart(f){var L=C.limits;
     var g2=el('div','twocol');f.appendChild(g2);
     var stt=el('input');stt.type='datetime-local';stt.id='cst';stt.value=localInput(Math.ceil(Date.now()/3600000)*3600000+2*86400000);field(g2,${tq('Starts')},stt).appendChild(el('small',null,${tq('Entries close and round 1 begins. Your time zone.')}));
@@ -251,7 +251,7 @@ export function teamCupPage(id, env) {
     $('facts').innerHTML='';var open=c.status==='open';
     fact(${tq('Teams')},F(${tq('{0} of {1}')},c.teams.length,c.size));fact(open?${tq('Starts')}:${tq('Started')},when(c.starts));fact(${tq('Each round')},roundLength(c.roundHours));
     fact(${tq('Rosters')},c.rosterMin===c.rosterMax?P(${tqp('{0} driver', '{0} drivers')},c.rosterMin):F(${tq('{0} to {1} drivers')},c.rosterMin,c.rosterMax));
-    fact(${tq('Status')},open?${tq('open for entries')}:c.status==='running'?roundName(c.round,c.rounds||1):c.status==='finished'?${tq('finished')}:${tq('called off')});
+    fact(${tq('Status')},open?${tq('open for entries')}:c.status==='running'?roundName(c.round,c.rounds||1):c.status==='finished'?${tq('finished')}:${tq('cancelled')});
     $('how').textContent=TD(c.rally)+' · '+carText(c)+' · '+stagesText(c)+' · '+scoringAbout(c.scoring)+(c.lineupFor==='cup'?' · '+${tq('the rosters drive every match')}:c.lineupFor==='match'?' · '+${tq("each match, the team's captain or a manager names who drives")}:'');
     var r=$('rules');r.innerHTML='';r.appendChild(ruleChips(c.rules));
     acts(c);bracket(c);myMatch(c);teams(c)}
@@ -260,20 +260,20 @@ export function teamCupPage(id, env) {
     var T=me.team;
     if(open&&T&&T.runs&&!T.entered&&c.teams.length<c.size){var j=el('button','btn',${tq('Sign up your team')});j.onclick=function(){rosterForm(c,true)};a.appendChild(j)}
     if(open&&T&&T.runs&&T.entered){var ch=el('button','btn ghost small',${tq('Change the roster')});ch.onclick=function(){rosterForm(c,false)};
-      var lv=el('button','btn ghost small',${tq('Take the team out')});lv.onclick=function(){
+      var lv=el('button','btn ghost small',${tq('Withdraw the team')});lv.onclick=function(){
         api('/api/tcups/'+ID+'/leave',{}).then(load,function(e){msg('m',e.message)})};add(a,ch,lv)}
-    if(open&&me.onRoster){var wd=el('button','btn ghost small',${tq('Take me off the roster')});wd.onclick=function(){if(!sure(this,${tq("Take yourself off your team's roster?")}))return;
+    if(open&&me.onRoster){var wd=el('button','btn ghost small',${tq('Leave the roster')});wd.onclick=function(){if(!sure(this,${tq("Leave your team's roster?")}))return;
       api('/api/tcups/'+ID+'/withdraw',{}).then(load,function(e){msg('m',e.message)})};a.appendChild(wd)}
     if(open&&!T)add(a,el('span','muted',${tq("Join a team to take part: its captain or a manager signs it up.")}));
     else if(open&&T&&!T.runs&&!T.entered)add(a,el('span','muted',${tq("Your team's captain or a manager signs it up.")}));
-    if(open&&me.owner){var cb=el('button','btn danger small',${tq('Call it off')});cb.onclick=function(){if(!sure(this,F(${tq('Call {0} off? Every team is told.')},c.name)))return;
+    if(open&&me.owner){var cb=el('button','btn danger small',${tq('Cancel the event')});cb.onclick=function(){if(!sure(this,F(${tq('Cancel {0}? All teams will be notified.')},c.name)))return;
       api('/api/tcups/'+ID+'/cancel',{}).then(load,function(e){msg('m',e.message)})};a.appendChild(cb)}}
   function rosterForm(c,join){var box=$('sign');box.innerHTML='';var T=c.me.team,mine=c.teams.filter(function(t){return t.id===T.id})[0];
     var f=el('div','lineup');add(f,el('h3',null,join?F(${tq('Sign up {0}')},T.name):${tq('The roster')}),
       el('p','note',c.rosterMin===c.rosterMax?P(${tqp('Tick {0} driver of your team.', 'Tick {0} drivers of your team.')},c.rosterMin):F(${tq('Tick {0} to {1} drivers of your team.')},c.rosterMin,c.rosterMax)));
     var pick=ticks(f,T.drivers||[],mine?mine.roster.map(function(r){return r.steamId}):[],c.rosterMax);
     var sv=el('button','btn small',join?${tq('Sign up')}:${tq('Save the roster')});sv.style.marginTop='10px';
-    sv.onclick=function(){sv.disabled=true;api('/api/tcups/'+ID+(join?'/join':'/roster'),{steamIds:pick()}).then(function(){msg('m',join?${tq('Your team is in. Its drivers are told.')}:${tq('Saved.')},true);load()},
+    sv.onclick=function(){sv.disabled=true;api('/api/tcups/'+ID+(join?'/join':'/roster'),{steamIds:pick()}).then(function(){msg('m',join?${tq('Your team is entered. Its drivers have been notified.')}:${tq('Saved.')},true);load()},
       function(e){sv.disabled=false;msg('m',e.message)})};f.appendChild(sv);box.appendChild(f)}
   function teams(c){var box=$('teams');box.innerHTML='';if(!c.teams.length){box.appendChild(el('div','empty',${tq('No team has signed up yet.')}));return}
     c.teams.forEach(function(x){var it=el('div','tmrow'),d=el('div'),h=el('div','t');var a=el('a');a.href='/t/'+x.id;a.style.textDecoration='none';teamName(a,x);h.appendChild(a);
@@ -297,7 +297,7 @@ export function teamCupPage(id, env) {
     if(c.lineupFor==='match'&&T.runs){var cur=m.teams.filter(function(x){return x.id===T.id})[0],have=cur?cur.drivers.map(function(d){return d.steamId}):[];
       var mine=c.teams.filter(function(x){return x.id===T.id})[0],f=el('div','lineup');add(f,el('h3',null,${tq('Your lineup')}),el('p','note',F(${tq('Up to {0} drivers of your roster. A driver who has started stays in it.')},c.scoring.size)));
       var pick=ticks(f,mine?mine.roster:[],have,c.scoring.size);var sv=el('button','btn small',${tq('Save the lineup')});sv.style.marginTop='10px';
-      sv.onclick=function(){sv.disabled=true;api('/api/tcups/'+ID+'/lineup',{eventId:m.eventId,steamIds:pick()}).then(function(){msg('lm',${tq('Lineup saved: its drivers are told.')},true);load()},
+      sv.onclick=function(){sv.disabled=true;api('/api/tcups/'+ID+'/lineup',{eventId:m.eventId,steamIds:pick()}).then(function(){msg('lm',${tq('Lineup saved. The drivers have been notified.')},true);load()},
         function(e){sv.disabled=false;msg('lm',e.message)})};f.appendChild(sv);add(f,el('div','msg'));f.lastChild.id='lm';box.appendChild(f)}}
   account().then(load,load);
   `, env);

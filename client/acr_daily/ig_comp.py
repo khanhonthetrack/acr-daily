@@ -146,7 +146,7 @@ def fetch_board(ig, eid):
                      'shakedown': r.get('shakedownResults') or []}
         except Exception as e:
             waiting_note('standings of %s: %r' % (eid, e))
-            entry = {'rows': None, 'n': 0, 'msg': _("Couldn't load. It tries again in a moment.")}
+            entry = {'rows': None, 'n': 0, 'msg': _('Loading failed. Trying again shortly.')}
         _later(a, lambda: done(entry))
     _thread(go)
 
@@ -355,7 +355,7 @@ def event_detail(ig, ev, w, now, photo=True):
     text, fg = _status(a, ev, now)
     hint = hidden_text(ev)
     if ev.get('locked'):
-        hint = _('Private: enter its code to drive it. Ask its maker for it.')
+        hint = _('Private: enter the code to take part. The organizer provides it.')
     if len(legs) > 1 and not hint and status != 'running':
         hint = _('In the game: %d legs (%s), each set up by CONTINUE when the one before is done.') % (
             len(legs), leagues.legs_text(ev, legs))
@@ -522,7 +522,7 @@ def standings(ig, ev):
     m = _mem(ig)
     title = _('Standings')
     if ev.get('locked'):
-        return col(kicker(title), txt(_('Private: enter its code to drive it. Ask its maker for it.'), 17, 'medium',
+        return col(kicker(title), txt(_('Private: enter the code to take part. The organizer provides it.'), 17, 'medium',
                                       MUTED, pad=[0, 8, 0, 0]))
     b = m['boards'].get(ev['id'])
     if b is None or time.monotonic() - b.get('at', 0) > BOARD_EVERY_S:
@@ -535,7 +535,7 @@ def standings(ig, ev):
     me = ig.app.s.get('steamId')
     warm = shakedown_rows(b.get('shakedown'), me, ev['id'])
     if not rows:
-        return col(kicker(title), txt(_('No times yet. Be the first.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]),
+        return col(kicker(title), txt(_('No times yet.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]),
                    *([sp(h=16)] + warm if warm else []))
     sd = leagues.shakedown_of(ev)
     n = (b.get('n') or len(ev.get('stages') or ())) - sd
@@ -697,7 +697,7 @@ def rally_part(ig, m):
     if n_hidden:
         on = bool(m.get('rshowhid'))
         tools['c']['c'].append(row(sp(fill=1), quiet(tab_id(TAB, 'rshowhid', ''),
-                                                 (_('HIDE THEM AGAIN') if on else _('SHOW HIDDEN (%d)') % n_hidden)),
+                                                 (_('HIDE AGAIN') if on else _('SHOW HIDDEN (%d)') % n_hidden)),
                               pad=[0, 6, 0, 0]))
     evs = sift(every_ev, m, now)
     filtered = rally_filtered(m)
@@ -790,8 +790,8 @@ def champ_detail(ig, m, x):
     def day(ms):
         return i18n.strftime(_('%a %d %b'), time.localtime((ms or 0) / 1000))
     note = {'ask': _('Private: the admins accept drivers.'),
-            'asked': _('You asked to join on %s. The admins answer in your inbox.') % day(x.get('_asked')),
-            'declined': _('Your request was declined. You can ask again from %s.') % day(x.get('_again'))}.get(state)
+            'asked': _('You requested to join on %s. You will receive the decision in your inbox.') % day(x.get('_asked')),
+            'declined': _('Your request was declined. You can submit a new request from %s.') % day(x.get('_again'))}.get(state)
     try:
         banner = a.banner_key(x.get('banner'), lambda: None)
     except Exception:
@@ -801,7 +801,7 @@ def champ_detail(ig, m, x):
               pad=[22, 18, 22, 16], al='f', va='f')
     head = stack(img(_photo(banner, RW, 200, 'leagues'), RW, 200), top)
     act = {'join': (_('JOIN  ›'), 'join'), 'ask': (_('ASK TO JOIN  ›'), 'ask'),
-           'asked': (_('TAKE IT BACK'), 'withdraw')}.get(state)
+           'asked': (_('WITHDRAW THE REQUEST'), 'withdraw')}.get(state)
     button = None
     if act:
         button = (primary if state != 'asked' else quiet)(tab_id(TAB, act[1], x['id']), act[0])
@@ -884,7 +884,7 @@ def h2h_part(ig, m):
         incoming, outgoing, past = _h2h(a)
         me = a.s.get('steamId')
         if not (incoming or outgoing or past):
-            left.append(empty(_('No challenges yet: challenge a driver (above), or wait for one.'), pad=[0, 8, 0, 0]))
+            left.append(empty(_('No challenges yet. You can challenge a driver above.'), pad=[0, 8, 0, 0]))
         for h in incoming[:SHOWN]:
             left.append(challenge_line([quiet(tab_id(TAB, 'decline', h['id']), _('DECLINE'), va='c'),
                                         primary(tab_id(TAB, 'accept', h['id']), _('ACCEPT'), va='c')],
@@ -1111,14 +1111,14 @@ def find_driver(ig, q):
     f = _form(ig)
     q = (q or '').strip()
     if len(q) < 2:
-        f['msg'] = _('Type 2 letters of their name at least.')
+        f['msg'] = _('Please enter at least 2 letters of the name.')
         return
     me = a.s.get('steamId')
 
     def go():
         try:
             found = [p for p in a.api.players(q) if p.get('steamId') != me]
-            msg = '' if found else _('Nobody by that name.')
+            msg = '' if found else _('No driver found with this name.')
         except Exception as e:
             found, msg = [], _('Not found: %s') % e
 
@@ -1132,17 +1132,17 @@ def challenge_of(f, now_ms=None):
     """The event from the form, or a str: what is missing (challengeui.ChallengeDialog.event)."""
     rallies = _rallies(f)
     if not rallies:
-        return _('Pick where.')
+        return _('Please select a location.')
     r = rallies[f['rally'] % len(rallies)]
     picked = picked_stages(rallies, f['picked'])
     if not picked:
-        return _('Pick a stage (or draw some at random).')
+        return _('Please select a stage or draw stages at random.')
     if len(picked) > MAX_STAGES:
         return _('Up to %d stages.') % MAX_STAGES
     values, _l = _car_values(f)
     k = _car_index(f)
     if k < 0:
-        return _('Pick the car.')
+        return _('Please select a car.')
     ws = (f['cat'] or {}).get('weathers') or []
     weather = ws[_weather_index(f)]['id'] if ws else 'Clear'
     first = next((x['name'] for x in rallies if picked[0] in x['stages']), r['name'])
@@ -1156,7 +1156,7 @@ def send_challenge(ig):
     a = ig.app
     f = _form(ig)
     if not f['opp']:
-        f['msg'] = _('Find who you challenge first.')
+        f['msg'] = _('Please select an opponent.')
         return
     ev = challenge_of(f)
     if isinstance(ev, str):
@@ -1178,7 +1178,7 @@ def send_challenge(ig):
 
     def go():
         def sent():
-            ig.say(_('CHALLENGE A DRIVER'), [_('Challenge sent to %s: they have a day to answer.') % opp['name']])
+            ig.say(_('CHALLENGE A DRIVER'), [_('Challenge sent to %s. It can be accepted within 24 hours.') % opp['name']])
             _mem(ig)['form'] = None
             _mem(ig)['pick_h2h'] = None
             fetch_extras(ig, 'h2h')
@@ -1465,7 +1465,7 @@ def join_code(ig):
     m = _mem(ig)
     code = ''.join((m.get('jcode') or '').split())
     if not code:
-        m['jmsg'] = _('Type its code first.')
+        m['jmsg'] = _('Please enter the code first.')
         return
 
     def then(r):
@@ -1508,7 +1508,8 @@ def reveal(ig, ev):
     then DRIVE."""
     a = ig.app
     eid = ev['id']
-    ask = _('%s keeps its %s hidden until it ends.\n\nDRIVE shows them and sets the rally up, so start soon after.\n\nGo?') % (
+    ask = _('%s hides its %s until it ends.\n\nDRIVE reveals them and sets up the rally. Please start soon '
+            'afterwards.\n\nContinue?') % (
         ev['name'], hidden_what(ev['hidden']))
 
     def got(full):
@@ -1541,7 +1542,7 @@ def add_find(ig, cid, q):
     q = (q or '').strip()
     add = m['add'] = {'cid': cid, 'q': q, 'found': [], 'msg': ''}
     if len(q) < 2:
-        add['msg'] = _('Type 2 letters of their name at least.')
+        add['msg'] = _('Please enter at least 2 letters of the name.')
         return
 
     def go():
@@ -1549,7 +1550,7 @@ def add_find(ig, cid, q):
             ps = a.api.players(q) or []
             same = [p for p in ps if (p.get('name') or '').casefold() == q.casefold()]
             found = same or ps
-            msg = '' if ps else _('No driver of that name.')
+            msg = '' if ps else _('No driver found with this name.')
         except Exception as e:
             found, msg = [], str(e)
 
@@ -1575,7 +1576,7 @@ def add_driver(ig, i):
             ig.say(x.get('name') or 'ACR Daily', [str(e)])
             return
         _mem(ig)['add'] = None
-        told = _('%s is in %s: told in their inbox.') % (p.get('name'), x.get('name', ''))
+        told = _('%s has been added to %s and notified.') % (p.get('name'), x.get('name', ''))
         ig.say(x.get('name') or 'ACR Daily', [told])
         a.refresh_leagues()
     ig.ask(x.get('name') or 'ACR Daily', [_('Add %s to %s?') % (p.get('name'), x.get('name', ''))], _('YES'),

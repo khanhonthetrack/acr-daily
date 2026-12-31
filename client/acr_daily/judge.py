@@ -246,7 +246,7 @@ class Judge:
             self.message = _('Not today\'s challenge (%s · %s). Load %s · %s') % (f.track, f.car or '?', stage, self.ch['car'])
             return
         if f.clock_ms <= 0:
-            self.state, self.message = 'armed', _('Ready. The run starts when the stage clock starts.')
+            self.state, self.message = 'armed', _('Ready. Timing starts with the stage clock.')
             return
         if self.state == 'armed' and prev is not None and prev.clock_ms <= 0:
             self._anchor(f)

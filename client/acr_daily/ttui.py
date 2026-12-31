@@ -287,7 +287,7 @@ class TimeTrialUI:
         head.pack(fill='x', padx=20, pady=(0, 0))
         self._lbl(head, week_text(info, time.time() * 1000), font=(c.FONT, 8, 'bold'), fg=TT_COLOUR).pack(side='left')
         self._link(head, _('On the website  ›'), lambda: self.open_page('/tt')).pack(side='right')
-        rule = _('Drive as often as you like this week: your best time counts.')
+        rule = _('Unlimited runs this week. Your best time counts.')
         rule += entry_rule(info.get('stages'))
         if not self.s.get('token'):
             rule += (' ' + _('Sign in with Steam (on the left) to put your times on the board.'))
@@ -475,7 +475,7 @@ class TimeTrialUI:
         ends = ch.get('endsAt') or (self.tt_info or {}).get('endsAt')       # (a private stage: its own close)
         if ends and ends <= time.time() * 1000:
             messagebox.showinfo('ACR Daily', _('TT%d is over.') % slot if ch.get('private') else
-                                _('This week\'s time trial is over. The new one is on its way.'))
+                                _("This week's time trial is over. The next one will be available shortly."))
             self.refresh_tt(full=True)
             return
         if not self._league_before_daily():        # (a league stage being driven: leagueui.py)
@@ -600,15 +600,16 @@ class TimeTrialUI:
             return False
         cr = self.credits or {}
         if cr.get('signedIn') and cr.get('balance') is not None and cr['balance'] < fee:
-            messagebox.showinfo('ACR Daily', _('TT%d\'s entry fee is %d credits and you have %d.\n\nYou get more each day, '
-                                             'and for finishing SS1.') % (slot, fee, cr['balance']))
+            messagebox.showinfo('ACR Daily', _('The entry fee for TT%d is %d credits, and you have %d.\n\nYou earn '
+                                               'credits each day and by finishing SS1.') % (slot, fee, cr['balance']))
             return False
         ends = (self.tt_info or {}).get('endsAt')
         until = i18n.strftime(_('%a %d %b, %H:%M UTC'), time.gmtime(ends / 1000)) if ends else _('the end of the week')
         bal = (' ' + _('You have %d.')) % cr['balance'] if cr.get('balance') is not None else ''
-        if not messagebox.askyesno(_('ACR Daily'), _('Enter TT%d (%s) for %d credits?%s\n\nDrive it as often as you like until '
-                                                '%s: your best time counts. The top half of the drivers with a time share '
-                                                'the pot, more the higher they place. Set no time and the fee comes back.')
+        if not messagebox.askyesno(_('ACR Daily'), _('Enter TT%d (%s) for %d credits?%s\n\nYou can drive it any '
+                                                     'number of times until %s, and your best time counts. The '
+                                                     'faster half of the drivers share the pot according to '
+                                                     'their position. If you set no time, the fee is refunded.')
                                    % (slot, _c().stage_name(ch), fee, bal, until)):
             return False
         self._drive_wait = _('Entering TT%d... DRIVE goes on once the entry is in.') % slot

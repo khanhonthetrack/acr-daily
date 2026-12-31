@@ -1197,7 +1197,7 @@ class InterviewAndRadio(unittest.TestCase):
         questionnaire.tab(app, 'voice')
         self.assertEqual(z['tab'], 'voice')
         questionnaire.send(app, lambda fn, *x: fn(*x))
-        self.assertIn('first', z['err'])                                # (nothing done yet)
+        self.assertIn('Please answer', z['err'])                                # (nothing done yet)
         path = os.path.join(tempfile.mkdtemp(), 'v.wav')
         with open(path, 'wb') as f:
             f.write(b'RIFF' + b'\0' * 100)

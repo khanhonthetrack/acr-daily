@@ -171,7 +171,7 @@ class Party:
             self.msg = _('Finish or leave the stage you are on first.')
             return
         if self.unsent:
-            self.msg = _('The last time is still on its way: one moment.')
+            self.msg = _('The last time is still being processed. Please wait.')
             self._send()
             return
         if not ch.get('route'):

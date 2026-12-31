@@ -62,25 +62,25 @@ export function reportPage(env) {
   const AN = areaNames();
   return shell(t('Report a problem') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily</div><h1>${t('Report a problem')}</h1>
-  <p class="note">${t("Something broke, a time went missing, the game got stuck? Tell us what happened and attach what you can: a screenshot, the game's log, the game's save. We look at every report, and you see here (and in your inbox) how far yours has got.")}</p>
-  <p class="note">${t("Quickest from the game: SETTINGS › Game save › <b>Send diagnostics</b> sends us the app's notes, what it saw of the game and your save in one go, and gives you the report's number. It shows up below too.")}</p></div>
+  <p class="note">${t("Report a problem with the app, the game or this website. Describe what happened and, if possible, attach a screenshot, the game's log and the game's save. Every report is reviewed. Its status is shown here and in your inbox.")}</p>
+  <p class="note">${t("You can also report from the game: SETTINGS › Game save › <b>Send diagnostics</b> sends the app's log, the state of the game and your save, and gives you a report number. The report is also listed below.")}</p></div>
 
   <div class="rp">
   <div id="signin"></div>
   <form id="f" hidden onsubmit="return false">
     <p class="note" id="who"></p>
     <div class="two">
-      <label><span>${t('Where')}</span><select id="area"><option value="">${t('Pick one')}</option>${AREAS.map((a) => `<option value="${esc(a)}">${esc(AN[a] || a)}</option>`).join('')}</select></label>
+      <label><span>${t('Where')}</span><select id="area"><option value="">${t('Please select')}</option>${AREAS.map((a) => `<option value="${esc(a)}">${esc(AN[a] || a)}</option>`).join('')}</select></label>
       <label><span>${t('App version')}</span><input type="text" id="ver" maxlength="20" placeholder="${esc(latest)}">
         <div class="hint">${t('At the bottom of the app window, e.g. v{0}.', esc(latest))}</div></label>
     </div>
-    <label><span>${t('In a few words')}</span><input type="text" id="title" maxlength="${REPORT.title[1]}" placeholder="${t('Stuck on the loading screen after SS2')}"></label>
-    <label><span>${t('What happened')}</span><textarea id="body" maxlength="${REPORT.body[1]}" placeholder="${t('What you did, what you expected, and what happened instead. Step by step if you can. Anything the app or the game said.')}"></textarea></label>
+    <label><span>${t('Summary')}</span><input type="text" id="title" maxlength="${REPORT.title[1]}" placeholder="${t('Stuck on the loading screen after SS2')}"></label>
+    <label><span>${t('Description')}</span><textarea id="body" maxlength="${REPORT.body[1]}" placeholder="${t('What you did, what you expected and what happened instead, including any error messages.')}"></textarea></label>
     <div class="two">
       <label><span>${t('The event, run or page (if any)')}</span><input type="text" id="ev" maxlength="200" placeholder="${t("acrdaily.com/e/24, today's SS1, ...")}"></label>
       <label><span>${t('When')}</span><input type="text" id="when" maxlength="60" placeholder="${t('today about 18:45, after SS2')}"></label>
     </div>
-    <label><span>${t('Your PC (if it may matter)')}</span><input type="text" id="sys" maxlength="200" placeholder="${t('Windows 11, 2560x1440, Fanatec wheel, ...')}"></label>
+    <label><span>${t('PC details (optional)')}</span><input type="text" id="sys" maxlength="200" placeholder="${t('Windows 11, 2560x1440, Fanatec wheel, ...')}"></label>
 
     <div class="drop" id="drop">${t('<b>Add files</b>: click, drop them here, or paste a screenshot (Ctrl+V).')}
       <div class="hint">${t("Up to {0}: screenshots, the game's log and save, ACR Daily's files (see below). Packed in your browser before they go, {1} MB each at most once packed; a long log keeps its end.", REPORT.maxFiles, mb)}</div>
@@ -111,7 +111,7 @@ export function reportPage(env) {
   </div>`, `
   var LATEST=${JSON.stringify(latest)},MAXF=${REPORT.maxFiles},MAXB=${REPORT.maxFileBytes};
   var AREA_NAMES=${JSON.stringify(AN).replace(/</g, '\\u003c')};
-  var ST={'new':${tq('Sent')},'seen':${tq('Being looked at')},'needs-info':${tq('Needs more from you')},'pr':${tq('Fix on the way')},'fixed':${tq('Fixed')},'closed':${tq('Closed')}};
+  var ST={'new':${tq('Sent')},'seen':${tq('Under review')},'needs-info':${tq('More information needed')},'pr':${tq('Fix in progress')},'fixed':${tq('Fixed')},'closed':${tq('Closed')}};
   var KIND={screenshot:${tq('screenshot')},log:${tq('log')},save:${tq('save')},other:${tq('other')}};
   var FILES=[];
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.onclick=function(){var t=b.getAttribute('data-copy');
@@ -154,21 +154,21 @@ export function reportPage(env) {
       return b.size<=MAXB||k===keep.length-1?{blob:b,cut:part.size<f.size}:go(k+1)})}
     return go(0)}
   function sendFile(id,x){return (x.kind==='screenshot'?packImage(x.file):packOther(x.file,x.kind==='log')).then(function(p){
-      if(p.blob.size>MAXB)throw new Error(${tq('too big even packed')});
+      if(p.blob.size>MAXB)throw new Error(${tq('too large even after compression')});
       return fetch('/api/reports/'+id+'/files?kind='+encodeURIComponent(x.kind)+'&name='+encodeURIComponent(x.file.name)+'&size='+x.file.size,
         {method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/octet-stream'},body:p.blob})
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return p.cut})})})}
 
   $('send').onclick=function(){var b=$('send'),body={area:$('area').value,appVersion:$('ver').value.trim().replace(/^v/,''),title:$('title').value,
       body:$('body').value,eventUrl:$('ev').value,happened:$('when').value,system:$('sys').value};
-    if(!body.area){msg('m',${tq('Pick where it happened.')});return}
+    if(!body.area){msg('m',${tq('Please select where the problem occurred.')});return}
     b.disabled=true;msg('m',${tq('Sending...')},true);
     api('/api/reports',body).then(function(r){var id=r.id,failed=[],cut=[];
       return FILES.reduce(function(p,x){return p.then(function(){msg('m',F(${tq('Packing and sending {0}...')},x.file.name),true);
           return sendFile(id,x).then(function(c){if(c)cut.push(x.file.name)},function(e){failed.push(x.file.name+' ('+e.message+')')})})},Promise.resolve())
         .then(function(){FILES=[];drawFiles();['title','body','ev','when','sys'].forEach(function(k){$(k).value=''});
-          msg('m',(failed.length?F(${tq('Thanks! Report #{0} is in, without {1}: attach it to a new report, or send it on Discord.')},id,failed.join(', ')):F(${tq('Thanks! Report #{0} is in.')},id))+
-            (cut.length?' '+F(${tq('(The end of {0} was kept: it was long.)')},cut.join(', ')):''),!failed.length);loadMine()})},
+          msg('m',(failed.length?F(${tq('Thank you. Report #{0} was received without {1}. Please attach it to a new report or send it on Discord.')},id,failed.join(', ')):F(${tq('Thank you. Report #{0} was received.')},id))+
+            (cut.length?' '+F(${tq('({0} was shortened. Only the last part was sent.)')},cut.join(', ')):''),!failed.length);loadMine()})},
       function(e){msg('m',e.message)}).then(function(){b.disabled=false})};
 
   function loadMine(){return api('/api/reports/mine').then(function(j){var t=$('mine');t.innerHTML='';var h=el('tr');

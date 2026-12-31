@@ -201,7 +201,7 @@ code{background:#13213D;padding:2px 6px;word-break:break-all;font-size:15px}
 <h2>LAST BETS</h2><table id="bets"></table>
 <h2>ADDRESSES</h2><div class="d">Streamlabs browser source (Dailies TV scene), with the app's TV feed:</div><p><code id="u1"></code></p>
 <div class="d">Without the app (no "car on TV" hint):</div><p><code id="u2"></code></p>
-</main><script>(function(){${sureJs("'Press again to do it.'")}
+</main><script>(function(){${sureJs("'Press again to confirm.'")}
 var KEY=${JSON.stringify(key)};var NAMES={where:'Driver: where they finish',line:'Driver: beat the line',clean:'Driver: clean run',h2h:'Head to head',record:'Quiet: new fastest time',count:'Quiet: how many new times'};
 function $(i){return document.getElementById(i)}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function ago(t){if(!t)return '';var s=Math.round((Date.now()-t)/1000);return s<90?s+' s ago':Math.round(s/60)+' min ago'}

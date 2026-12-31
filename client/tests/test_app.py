@@ -1852,7 +1852,7 @@ class WagerDaily(unittest.TestCase):
                 mock.patch('acr_daily.app.messagebox.askyesno', side_effect=answers) as q:
             a.drive_click(2)
         texts = [c.args[1] for c in q.call_args_list]
-        return sum('Stake' in x for x in texts), sum('stage you are on ends' in x for x in texts)
+        return sum('Stake' in x for x in texts), sum('ends your current stage' in x for x in texts)
 
     def bare_drive(self, a):
         a._league_before_daily, a._driving = mock.Mock(return_value=True), mock.Mock(return_value=False)
@@ -1918,7 +1918,7 @@ class WagerDaily(unittest.TestCase):
         self.run_threads()
         self.run_ui()
         a._restart_into.assert_not_called()                      # never closed under a run
-        self.assertIn('SS2 stake is in', a.sub_l.configure.call_args.kwargs['text'])
+        self.assertIn('stake for SS2 has been placed', a.sub_l.configure.call_args.kwargs['text'])
 
     def test_yesterdays_stake_is_not_todays(self):
         a = self.app(entered=True, date='2026-10-08')            # after midnight UTC, the credits not fetched again yet
@@ -1952,7 +1952,7 @@ class WagerDaily(unittest.TestCase):
         a.api.credits.return_value = credits()
         then = mock.Mock()
         self.assertEqual(self.ask(a, False, then), (False, 0))   # (the credits asked for first)
-        self.assertIn('Getting your credits', a.sub_l.configure.call_args.kwargs['text'])
+        self.assertIn('Loading your credits', a.sub_l.configure.call_args.kwargs['text'])
         q, t = self.patches(True)
         with q as q, t:
             self.run_ui()                                        # the credits in: the stake asked for, and taken
@@ -2258,7 +2258,7 @@ class ModRuns(unittest.TestCase):
         # the last one; a stage driven for the second time today, its route known: it is still that mod's
         a.api.mod_run.return_value = {'added': True, 'stage': 'Hill 2', 'again': None, 'total': 2, 'done': 2, 'left': [], 'ready': True}
         a._contribute(self.REC)
-        self.assertIn('all of it is driven', a.sub_l.configure.call_args.kwargs['text'])
+        self.assertIn('all required runs are completed', a.sub_l.configure.call_args.kwargs['text'])
         a._contribute(self.REC)
         self.assertEqual(a.api.mod_run.call_count, 2, 'nothing left: nothing sent')
 

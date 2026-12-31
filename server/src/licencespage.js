@@ -167,7 +167,7 @@ export function licencesPage(env) {
   return shell(t('Licences') + ' · ACR Daily', `${CSS}
   <div class="car"><div class="lhero"><div class="bg"></div>
     <div class="txt"><div class="kick">${t('Rally licences')}</div><h1>${t('Licences')}<span>${t('Rookie to World')}</span></h1>
-    <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. A medal on every test, bronze or better, earns the licence and opens the next one; gold on every test, the gold licence.')}</p>
+    <p>${t('Each licence consists of short stages with a fixed car and conditions, and each stage teaches one skill. A medal on every test (bronze or better) earns the licence and unlocks the next one. Gold on every test earns the gold licence.')}</p>
     <div class="steps"><div><b>5</b>${t('Licences')}</div><div><b>75</b>${t('Tests')}</div><div><b>5</b>${t('Countries')}</div><div><b>${t('A medal')}</b>${t('to pass')}</div></div>
     <p style="font-size:14px;color:#a1a1aa">${t('The tests, their stages and the medal times may still change.')}</p>
     <p style="font-size:14px;color:#a1a1aa">${t('Driven in the app: CAREER › LICENCES. Each stage is made on your PC by ACR Remixer from the road written as pace notes.')}</p>
@@ -200,7 +200,7 @@ export function licencesPage(env) {
     x.onclick=function(){SEL=l.id;tabs();card();body()};b.appendChild(x)})}
   function slots(m){var s=el('div','slots');['bronze','silver','gold'].forEach(function(k){s.appendChild(el('i',(RK[m]||0)>=RK[k]?k:''))});return s}
   function board(o,box){box.innerHTML='';add(box,el('div','note',${tq('Loading…')}));
-    api('/api/licences/board?test='+o.test).then(function(b){box.innerHTML='';add(box,el('div','k',${tq('Leaderboard')}));if(!b.entries.length){add(box,el('p','note',${tq('No times yet. Be the first.')}));return}
+    api('/api/licences/board?test='+o.test).then(function(b){box.innerHTML='';add(box,el('div','k',${tq('Leaderboard')}));if(!b.entries.length){add(box,el('p','note',${tq('No times yet.')}));return}
       var tb=el('table','lb'),hr=el('tr');hr.setAttribute('data-nopage','');add(tb,add(hr,el('th',null,'#'),el('th',null,${tq('Driver')}),el('th',null,${tq('Medal')}),el('th','r',${tq('Time')}),el('th','r',${tq('Gap')})));
       b.entries.forEach(function(e){var d=el('td');var a=el('a',null,e.name||'?');a.href='/d/'+e.steamId;d.appendChild(a);
         add(tb,add(el('tr'),el('td',null,String(e.rank)),d,add(el('td'),e.medal?el('span','medal '+e.medal,medalName(e.medal)):el('span','note','–')),

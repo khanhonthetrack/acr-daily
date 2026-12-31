@@ -41,7 +41,7 @@ export const ACHIEVEMENTS = [
     descT: N_('Fly {0} m in one jump, on a run you finished.'), descArgs: () => [JUMP_M.flying], tier: 'gold', glyph: 'wings', got: (s) => s.jump >= JUMP_M.flying },
   { id: 'high-roller', name: N_('High roller'), desc: N_('Finish in the paying half of the wager daily (SS2).'), tier: 'bronze', glyph: 'coin', got: (s) => s.wagers >= 1 },
   { id: 'saver', name: N_('Saver'), desc: N_('Have 1,000 credits.'), tier: 'silver', glyph: 'coins', label: '1K', got: (s) => s.balance >= 1000 },
-  { id: 'dressed-up', name: N_('Dressed up'), desc: N_('Buy a look in the shop.'), tier: 'bronze', glyph: 'sparkle', got: (s) => s.looks >= 1 },
+  { id: 'dressed-up', name: N_('Dressed up'), desc: N_('Buy an item in the shop.'), tier: 'bronze', glyph: 'sparkle', got: (s) => s.looks >= 1 },
   { id: 'duellist', name: N_('Duellist'), desc: N_('Win a 1V1.'), tier: 'bronze', glyph: 'swords', got: (s) => s.duels >= 1 },
   { id: 'gunslinger', name: N_('Gunslinger'), desc: N_('Win 10 1V1s.'), tier: 'gold', glyph: 'swords', label: '10', got: (s) => s.duels >= 10 },
   { id: 'finalist', name: N_('Finalist'), desc: N_('Reach a cup final.'), tier: 'silver', glyph: 'cupline', got: (s) => s.finals >= 1 },

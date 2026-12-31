@@ -163,7 +163,7 @@ class Add(Game):
             z.writestr('Half_P.pak', 'x')
         for paths, words in (([self.zip('t.zip', 'Taken_P')], 'already'), ([two], 'more than one'), ([half], '.ucas'),
                              ([self.zip('g.zip', 'pakchunk0-Windows')], "game's own"), ([self.zip('l.zip', sl.NAME)], "game's own"),
-                             ([self.zip('n.zip', extra=('a.txt',))], 'no .pak'), ([write(os.path.join(self.tmp, 'x.exe'), b'MZ')], "isn't a mod"),
+                             ([self.zip('n.zip', extra=('a.txt',))], 'no .pak'), ([write(os.path.join(self.tmp, 'x.exe'), b'MZ')], 'not a supported mod'),
                              ([os.path.join(self.mods, 'Taken_P.pak')], 'already'), ([self.zip('up.zip', extra=('../../evil.pak',))], 'unpack')):
             with self.assertRaises(addmod.AddError) as e:
                 addmod.add(self.game, paths)

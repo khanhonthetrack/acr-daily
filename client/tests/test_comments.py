@@ -348,7 +348,7 @@ class Offers(unittest.TestCase):
         self.assertEqual(z['tab'], 'text')
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
             questionnaire.send(a, lambda fn, *x: fn(*x))
-        self.assertEqual(z['err'], 'Write a line first.')   # (a game stage: no score, 4 Dec)
+        self.assertEqual(z['err'], 'Please enter a comment.')   # (a game stage: no score, 4 Dec)
         questionnaire.text(a, 'Tricky jump at the end')
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
             questionnaire.send(a, lambda fn, *x: fn(*x))
@@ -422,7 +422,7 @@ class Sending(unittest.TestCase):
         self.assertIn('Comment sent: SS1 · Peïra Cava · 3:21.456', a.sub_l.configure.call_args.kwargs['text'])
         a.refresh_board.assert_called_once()
         self.go(a, o, '')
-        self.assertEqual(a.sub_l.configure.call_args.kwargs['text'], 'Comment taken back.')
+        self.assertEqual(a.sub_l.configure.call_args.kwargs['text'], 'Comment removed.')
 
     def test_a_league_stage_after_its_result(self):
         a = bare_app()

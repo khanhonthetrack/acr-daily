@@ -80,7 +80,7 @@ class Dialog(unittest.TestCase):
         d, a = self.d, self.a
         self.assertNotIn('Nowhere', d.rally.cget('values'))         # (a rally without stages: not offered)
         d.send()
-        self.assertEqual(d.msg.cget('text'), 'Find who you challenge first.')
+        self.assertEqual(d.msg.cget('text'), 'Please select an opponent.')
         d.q.insert(0, 'an')
         d.find()
         a.api.players.assert_called_once_with('an')
@@ -90,7 +90,7 @@ class Dialog(unittest.TestCase):
         click(find(d.who, 'Ann  (FI)'))
         self.assertIn('Ann', texts(d.who))
         d.send()
-        self.assertEqual(d.msg.cget('text'), 'Pick a stage (or draw some at random).')
+        self.assertEqual(d.msg.cget('text'), 'Please select a stage or draw stages at random.')
         with mock.patch('acr_daily.challengeui.random_stages', return_value=[MC[0], MC[3]]):
             click(d.random_b)
         self.assertEqual(d.stage_l.curselection(), (0, 3))

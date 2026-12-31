@@ -42,7 +42,7 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(body, /the top 5 of each group go up and the bottom 10 go down/);
   assert.match(body, /You don't need a licence/);
   assert.doesNotMatch(body, /overdraft|insured|reputation|backer|pitch/i, 'the management that was cut');
-  assert.match(body, /The press/);
+  assert.match(body, /Interviews/);
   assert.doesNotMatch(body, /[Ss]anction/);
   assert.match(html, /calendar\.google\.com\/calendar\/r\?cid=webcal%3A%2F%2Facrdaily\.com%2Fcareer%2Fcal\.ics/);
   assert.match(html, /outlook\.live\.com\/calendar\/0\/addfromweb/);
@@ -91,7 +91,7 @@ test('/career (COMING SOON while closed) and /licences (a page of its own): serv
   assert.match(r, /Road to Pro/);
   assert.match(r, /Coming soon/);
   assert.match(r, /href="\/licences"/);
-  assert.doesNotMatch(r, /The ladder/);
+  assert.doesNotMatch(r, /Tiers/);
   assert.equal((await get('/api/career')).status, 404);
   // LICENCES: not under CAREER (no CAREER tabs), no longer a beta; the old address goes there
   const l = await (await get('/licences')).text();
@@ -103,7 +103,7 @@ test('/career (COMING SOON while closed) and /licences (a page of its own): serv
   assert.equal(old.headers.get('Location'), 'https://acrdaily.com/licences?lang=de');
   // CAREER on: the full page, linking LICENCES
   const on = await (await worker.fetch(new Request('https://acrdaily.com/career'), { ...env, CAREER_FROM: '2026-01-01' }, { waitUntil() {} })).text();
-  assert.match(on, /The ladder/);
+  assert.match(on, /Tiers/);
   assert.match(on, /href="\/licences"/);
 });
 

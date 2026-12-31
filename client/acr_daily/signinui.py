@@ -200,7 +200,7 @@ class SignInUI:
         k = self.root.winfo_fpixels('1i') / 96
         address = em.state == 'address'
         say = _('Your email address. You get a code to type here.') if address else \
-            _('We sent a code to %s. It can take a minute; look in the spam folder too.') % em.email
+            _('We sent a code to %s. Delivery can take a minute. Please also check your spam folder.') % em.email
         tk.Label(fr, text=say, bg=c.PANEL, fg=c.SOFT, font=(c.FONT, 10), justify='left', anchor='w',
                  wraplength=round(380 * k)).pack(anchor='w', pady=(6, 8))
         e = fr._entry = tk.Entry(fr, bg=c.PANEL2, fg=c.WHITE, insertbackground=c.WHITE, relief='flat', width=30 if address else 10,
@@ -215,7 +215,7 @@ class SignInUI:
                      wraplength=round(380 * k)).pack(anchor='w', pady=(8, 0))
         bar = tk.Frame(fr, bg=c.PANEL)
         bar.pack(anchor='w', pady=(12, 8))
-        words = _('ONE MOMENT…') if em.busy else _('SEND ME A CODE') if address else _('SIGN IN')
+        words = _('PLEASE WAIT…') if em.busy else _('SEND ME A CODE') if address else _('SIGN IN')
         for text, bg, cmd in ((words, c.ACC, go), (_('CANCEL') if address else _('ANOTHER ADDRESS'), c.PANEL2,
                                                    lambda _e=None: em.stop() if address else em.open())):
             b = tk.Label(bar, text=text, bg=bg, fg=c.WHITE, font=(c.FONT_C, 12), padx=14, pady=6, cursor='hand2')

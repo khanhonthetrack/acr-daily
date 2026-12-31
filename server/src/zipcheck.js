@@ -38,7 +38,7 @@ export async function refusedInside(bucket, key, name, size) {
     const [, a, b] = /^bytes=(\d+)-(\d+)$/.exec(headers.Range), bytes = await read(+a, +b + 1);
     return new Response(bytes, { status: 206, headers: { 'Content-Range': `bytes ${a}-${b}/${size}` } });
   };
-  const bundle = /\.tcacr$/i.test(name), bad = { error: "we can't look inside that zip: make it again and send it once more" };
+  const bundle = /\.tcacr$/i.test(name), bad = { error: "the zip could not be read. Please create it again and resubmit it" };
   const top = await read(0, Math.min(4, size));
   if (!(top[0] === 0x50 && top[1] === 0x4b && top[2] === 3 && top[3] === 4)) return bad;          // (a program with a zip behind it)
   let list;
@@ -48,10 +48,10 @@ export async function refusedInside(bucket, key, name, size) {
     if (e instanceof Error && e.message === 'not a zip') return bad;
     throw e;                                             // (the bucket didn't answer: nothing is known, asked again)
   }
-  if (list.some((e) => e.locked)) return { error: 'that zip has a password: make one without' };
+  if (list.some((e) => e.locked)) return { error: 'the zip is password-protected. Please submit it without a password' };
   const odd = oddOne(list.map((e) => e.name), bundle);
   const said = odd.replace(/[^\x20-\x7e\u00a0-\u1fff\u2c00-\ud7ff]/g, '?').slice(-80);
-  if (odd) return { error: `${said} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link` };
+  if (odd) return { error: `${said} is not accepted: only mod files, pictures and plain text can be uploaded. Please remove it or use an external link` };
   const has = list.map((e) => e.name.toLowerCase());
-  return (bundle ? has.includes('stage/stage.json') : has.some((n) => /\.(pak|ucas|utoc|tcacr)$/.test(n))) ? null : { error: "there's nothing for the game in that file" };
+  return (bundle ? has.includes('stage/stage.json') : has.some((n) => /\.(pak|ucas|utoc|tcacr)$/.test(n))) ? null : { error: "the file contains no game files" };
 }

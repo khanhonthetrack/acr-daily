@@ -317,7 +317,7 @@ class Pages(unittest.TestCase):
                                          {'t': 'To win.', 'rival': False, 'effect': {'on': 'target', 'pct': 20}},
                                          {'t': 'A clean rally.', 'rival': False, 'effect': {'on': 'sure', 'pct': 5}}]
         words = texts(self.draw(Ig(d), 'press'))
-        for w in ('+20 % if you beat Ben', '+20 % if you reach your target', "-20 % if you don't", '+5 %', 'CALLS OUT A RIVAL'):
+        for w in ('+20 % if you beat Ben', '+20 % if you reach your target', "-20 % if you don't", '+5 %', 'CHALLENGES A RIVAL'):
             self.assertIn(w, words)
         d['press']['next'] = {'target': 40, 'sure': 5, 'beat': [{'name': 'Ben', 'pct': 20}]}
         words = texts(self.draw(Ig(d), 'event'))
@@ -486,7 +486,7 @@ class SideEvents(unittest.TestCase):
         node = ig_career.page(Ig(d, sub='calendar'))
         self.assertEqual(ingamekit.check(node), [])
         words = ' | '.join(texts(node))
-        for w in ('WEEKEND DOUBLE', 'GREECE · WALES', 'TWIST: WEATHER GAMBLE', 'The same stage twice: dry, then turning wet on the way.', '3 stages'):
+        for w in ('WEEKEND DOUBLE', 'GREECE · WALES', 'SPECIAL RULE: WEATHER GAMBLE', 'The same stage twice: dry, then turning wet on the way.', '3 stages'):
             self.assertIn(w, words)
 
 
@@ -505,7 +505,7 @@ class Actions(unittest.TestCase):
             self.assertEqual(ingamekit.check(node), [])
             words = ' | '.join(texts(node))
             for w in ('YOUR TIER', 'your place in the daily ranking decides your tier', 'POINTS AND PROMOTION', 'YOUR SPONSOR AND YOUR RIVAL',
-                      'YOUR CAR AND ITS DAMAGE', 'THE OFF WEEKS', 'picked at random', 'up to €1,400 per event', 'LICENCES PAY',
+                      'YOUR CAR AND ITS DAMAGE', 'THE OFF WEEKS', 'picked at random', 'up to €1,400 per event', 'LICENCE BONUSES',
                       'bronze €150, silver €300, gold €550', 'Start money: €25,000', 'Start money: €556,000'):
                 self.assertIn(w, words)
             self.assertEqual('THE WARM-UP' in words, name == 'preseason')
@@ -1009,7 +1009,7 @@ class Shops(unittest.TestCase):
             got = [int(x) for x in ids(self.draw(ig), 'lot')[::2]]
             self.assertEqual([key(x) for x in sorted(lots, key=lambda x: got.index(x['id']))], sorted(key(x) for x in lots), sort)
         ig_career.click(ig, 'af', 'tier=nobody')                     # (nothing left: said)
-        self.assertIn('No cars match. Take a filter off.', seen(self.draw(ig)))
+        self.assertIn('No cars match these filters.', seen(self.draw(ig)))
 
     def walk(self, n):
         if isinstance(n, dict):
@@ -1032,7 +1032,7 @@ class Shops(unittest.TestCase):
             ig_career.click(ig, 'auf', v)
             node = self.draw(ig)
         words = seen(node)
-        for w in ('THE LAST SALES', 'BY MODEL  ·  LAST 90 DAYS', 'Lancia Fulvia Coupe HF', '€13,400', '3 sold'):
+        for w in ('RECENT SALES', 'BY MODEL  ·  LAST 90 DAYS', 'Lancia Fulvia Coupe HF', '€13,400', '3 sold'):
             self.assertIn(w, words)
         ig = Ig(d)
         ig_career.click(ig, 'sub', 'auctions:3')                     # (a deep link: that lot's page)
@@ -1049,7 +1049,7 @@ class Shops(unittest.TestCase):
         node = self.draw(ig)
         self.assertEqual(ig.app.api.lots_asked, [3], 'once')
         words = seen(node)
-        for w in ('LANCIA FULVIA COUPE HF', 'CONDITION, PART BY PART', 'ENGINE', 'REPAIRS TO AS NEW: €596', 'ITS STORY', 'BIDS', 'YOU', 'S***r', 'M***x',
+        for w in ('LANCIA FULVIA COUPE HF', 'CONDITION, PART BY PART', 'ENGINE', 'REPAIRS TO AS NEW: €596', 'HISTORY', 'BIDS', 'YOU', 'S***r', 'M***x',
                   'RECENTLY SOLD: LANCIA FULVIA COUPE HF', '€13,400', '€12,100', '€15,000', '3 sold in the last 90 days.', '€7,400', '20 MIN'):
             self.assertIn(w, words)
         self.assertIn('career.bid:3', json.dumps(node))

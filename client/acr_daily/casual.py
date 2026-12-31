@@ -123,7 +123,7 @@ class Casual(Copilot):
 
     def _ended(self, l):
         if self.host_left(l):
-            self.leave_stage(_('The host left: back to the lobbies.'))
+            self.leave_stage(_('The host has left the lobby.'))
         self.stop_link()
         self.app.root.after(1500, lambda: self.refresh(force=True))
         tt = getattr(self.app, 'tt', None) or {}

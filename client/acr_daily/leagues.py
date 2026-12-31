@@ -1057,9 +1057,10 @@ def plan(ev, b, events=()):
             # slowest time + its minutes) and the entry goes on (from 0.1.5; leagueui sends them as missed)
             return 'missed', p['done']
         if state == 'this':
-            raise Gone(said_n('the rally in the game has %d stage done, not %d: a stage was driven without ACR Daily '
-                              'watching', 'the rally in the game has %d stages done, not %d: a stage was driven without '
-                              'ACR Daily watching', p['done'], p['done'], done))
+            raise Gone(said_n('the rally in the game has %d completed stage, not %d: a stage was driven without '
+                              'ACR Daily running',
+                              'the rally in the game has %d completed stages, not %d: a stage was driven without '
+                              'ACR Daily running', p['done'], p['done'], done))
         own = own_of_event(b, ev, done)          # set aside as the player's own while the entry was a DNF (reinstated)
         if own:
             return 'unpark-own', own

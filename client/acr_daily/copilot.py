@@ -482,9 +482,9 @@ class Copilot:
         if not self._stage_on():
             self._release()                            # (the co-driver left the stage first: nothing to take back)
         elif ds is not None and ds.get('state') == 'x':
-            self._release(_('Your driver left the stage: back to the lobbies.'))
+            self._release(_('The driver has left the stage. The lobby is closed.'))
         elif now - max(h['at'], (ds or {}).get('at', h['at'])) > SILENT_S or now - h['at'] > HOLD_MAX_S:
-            self._release(_('Your crew\'s stage is over: back to the lobbies.'))
+            self._release(_("Your crew's stage is over."))
 
     def _release(self, why=None):
         """The crew after the finish over: (the co-driver taken back to the lobbies, saying why), then the lobby's end."""
@@ -506,7 +506,7 @@ class Copilot:
     def _ended(self, l):
         """The lobby over (finished, a DNF, closed): its link and voice gone, the day again (the stage revealed)."""
         if self.host_left(l):
-            self.leave_stage(_('Your driver left: back to the lobbies.'))
+            self.leave_stage(_('The driver has left the lobby.'))
         self._say_final(l)
         self.stop_link()
         self.app.root.after(1500, lambda: self.refresh(force=True))

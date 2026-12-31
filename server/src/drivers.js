@@ -97,7 +97,7 @@ export function checkTeamAbout(b) {
     if (!labels.includes(l)) labels.push(l);
   }
   if (labels.length > TEAM.labels) return { error: `${TEAM.labels} labels at most` };
-  if (badWord(about) || labels.some((l) => badWord(l))) return { error: 'no swearing or slurs on a team\'s page: say it another way' };
+  if (badWord(about) || labels.some((l) => badWord(l))) return { error: 'the text contains offensive language. Please rephrase it' };
   return { value: { about, labels } };
 }
 const labelsOf = (t) => { try { return t.labels ? JSON.parse(t.labels) : []; } catch { return []; } };

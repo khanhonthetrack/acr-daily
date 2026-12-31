@@ -1106,7 +1106,7 @@ def _studio(w, entries, now, why=None):
         # (the stage's map beside its facts, as the website's stage map: the user, 24 Nov 2026)
         m = _stage_map(w)
         lines = [row(col(*rows_, fill=1), m, va='t')] if m else rows_
-        foot = why or _('The broadcast picks up the next driver on the stage by itself.')
+        foot = why or _('The broadcast continues automatically with the next driver on the stage.')
     bottom = box(row(size(box(None, bg=RED), w=4, h=16, va='c'), sp(10), txt(foot, 15, 'semi', SOFT, va='c')),
                  bg=NAVY, a=NA, p=[20, 8, 20, 8])
     return size(col(tabs, sp(h=6), head, *lines, size(box(None, bg=RED), h=3), bottom), w=STUDIO_W)
@@ -1174,9 +1174,9 @@ def _tv_notice(n):
     if not n:
         return None
     sub = (_('%s is on the stage there.') % n['name']) if n.get('name') else _('Someone is on the stage there.')
-    when = (_('In %d s') % max(1, round(n['left']))) if n['left'] > 0 else _('On the way…')
+    when = (_('In %d s') % max(1, round(n['left']))) if n['left'] > 0 else _('Loading…')
     return size(col(box(row(size(box(None, bg=WHITE, r=5), w=10, h=10, va='c'), sp(10),
-                            txt(_('NOBODY DRIVING HERE'), 15, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
+                            txt(_('NO DRIVERS ON THIS STAGE'), 15, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
                             txt(when, 15, 'bold', WHITE, va='c')), bg=GREY, p=[20, 8, 20, 8]),
                     box(row(txt(_('MOVING TO'), 18, 'bold', SOFT, sp=140, va='c'), _slash(WHITE, 26, 3),
                             txt((_('STAGE · SS%d') if n.get('ranked') else _('DAILY · SS%d')) % n['to'], 34, 'bold',
@@ -1508,7 +1508,7 @@ def school_overlay(ig, w, now=None):
                          txt('  ' + (getattr(fol, 'car', '') or ''), 16, 'semi', SOFT, va='c')),
                      bg=NAVY, a=NA, p=[18, 8, 18, 8])
     elif not anyone and w.graphics != 'off':
-        bottom = box(txt(_('Nobody is driving freely in the school right now. FREE CAM still flies: F.'), 18,
+        bottom = box(txt(_('No drivers in free drive at the moment. FREE CAM is available with F.'), 18,
                          'semi', WHITE), bg=NAVY, a=NA, p=[18, 10, 18, 10])
     menu = _menu(w, fol) if w.menu is not None else None
     # (the bottom line in the middle: the school's own menu covers the screen's left third as the stage starts, and

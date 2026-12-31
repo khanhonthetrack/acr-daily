@@ -80,10 +80,10 @@ function seatBox(token, seat, me, where) {
   if (seat.why) return me ? box(esc(t(seat.why))) : '';
   if (!me) {
     const back = encodeURIComponent(`/n/${token}?lang=${lang()}`);
-    return box(say(t('Sign in to be named as {0}\'s co-driver in the results. You can read the notes without it.')),
+    return box(say(t('Sign in to be listed as {0}\'s co-driver in the results. The pace notes are also available without signing in.')),
       `<a class="b" href="/login?next=${back}">${esc(seat.byEmail ? t('Sign in') : t('Sign in with Steam'))}</a>`);
   }
-  return box(`${say(t('Be named as {0}\'s co-driver in the results?'))} ${esc(t('You are signed in as {0}.', me.name))}`,
+  return box(`${say(t('Be listed as {0}\'s co-driver in the results?'))} ${esc(t('You are signed in as {0}.', me.name))}`,
     `<button type="button" data-on="1">${esc(t('Sit in as co-driver'))}</button>`);
 }
 

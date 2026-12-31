@@ -133,7 +133,7 @@ ${I18N_JS()}
 
     if(!me.pts.length){   // the telemetry is not kept (a practice run, or after 14 days all but each daily's top 3)
       var gone=el('div',{class:'notice'});gone.appendChild(el('span',{class:'ic'},${tq('No telemetry')}));
-      gone.appendChild(el('span',{},${tq('The map and charts are gone: after 14 days only the top 3 keep them.')}));
+      gone.appendChild(el('span',{},${tq('The map and charts are no longer available. After 14 days they are kept only for the top 3.')}));
       app.appendChild(gone);cmp=null;
     }else{
     // ---- map + key numbers
@@ -203,7 +203,7 @@ ${I18N_JS()}
     var bt=el('button',{class:'btn',type:'button'},${tq('Report this run')});rep.appendChild(bt);var msg=el('span',{style:'margin-left:12px'});rep.appendChild(msg);
     bt.onclick=function(){bt.disabled=true;fetch('/api/runs/'+RUN_ID+'/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reason:ta.value})})
       .then(function(r){return r.json()}).then(function(r){var e=r.error||${tq('could not send the report')};
-        msg.textContent=r.ok?${tq('Thanks, an admin will look at it.')}:e.charAt(0).toUpperCase()+e.slice(1)+'.';if(!r.ok)bt.disabled=false})};
+        msg.textContent=r.ok?${tq('Thank you. An admin will review the report.')}:e.charAt(0).toUpperCase()+e.slice(1)+'.';if(!r.ok)bt.disabled=false})};
     app.appendChild(rep);
   }
 

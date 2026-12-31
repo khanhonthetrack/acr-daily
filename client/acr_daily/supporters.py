@@ -136,7 +136,7 @@ class SupportBar:
         h = max(1, cv.winfo_height())
         words = line_of(self.people)
         if not words:
-            cv.create_text(12, h // 2, text=_('ACR DAILY is free. Like it? Buy us a coffee.'), fill=FG,
+            cv.create_text(12, h // 2, text=_('ACR DAILY is free. You can support the project with a donation.'), fill=FG,
                            font=(self.font, 11), anchor='w')
             self._w = 0
             return

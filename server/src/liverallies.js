@@ -1323,7 +1323,7 @@ async function chatApi(req, env, s, starts, me, post, now) {
   const body = text(typeof b.body === 'string' ? b.body : '', C.maxLen + 1);
   if (!body) return err('write something');
   if (body.length > C.maxLen) return err(`a line is ${C.maxLen} characters at most`);
-  if (badWord(body)) return err('no swearing or slurs in the chat: say it another way');   // (src/wordfilter.js)
+  if (badWord(body)) return err('the message contains offensive language. Please rephrase it');   // (src/wordfilter.js)
   const name = me.name || 'Driver';
   // the gap and the session's limit checked in the insert itself, so two lines sent at once can't both pass
   const r = await env.DB.prepare(`INSERT INTO live_chat (series, starts, steam_id, name, body, created)
@@ -1495,7 +1495,7 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
     return json(await sessionView(env, s, starts, me, now, rand));
   }
   if (action === 'withdraw') {
-    if (now >= starts) return err('the start list is out: just don\'t start', 409);
+    if (now >= starts) return err('the start list has been published, so you can no longer withdraw', 409);
     await env.DB.batch([
       // (a crew event: a driver's co-driver on a phone goes with them; anyone else they were with is on their own again)
       env.DB.prepare('DELETE FROM live_signups WHERE series = ? AND starts = ? AND partner = ? AND paired = 1 AND phone = 1')

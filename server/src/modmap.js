@@ -3,7 +3,7 @@
 // The map asks nobody anything: a stage's line is the road its sender drove (src/mods.js modRun). The satellite pictures
 // need one thing more, where on Earth that road is, and the game's files don't say. The game's own stages were laid on the
 // real roads by hand (tools/gamefiles/geo -> geofits.js); a driver's stage by its sender, on /mods: once they have driven
-// it, "Put it on the map" shows its line on satellite pictures and they pull its two ends onto the real road. What comes
+// it, "Set the map location" shows its line on satellite pictures and they pull its two ends onto the real road. What comes
 // out is what geofits.js holds for the others: [lat, lon, rotDeg, scale] of the game's (0, 0), mirrored in x. An invented
 // place has none, and just has no satellite picture.
 //
@@ -63,16 +63,16 @@ body.placing{overflow:hidden}body.placing #bmc-wbtn{display:none!important}   /*
 
 /** The dialog's own markup, once a page. */
 export const placeHtml = () => `<div class="plc" id="plc" role="dialog" aria-modal="true" aria-labelledby="plc-t" hidden><div class="mp" id="plc-map"></div><div class="sd">
-  <h2 id="plc-t">${t('Put it on the map')}</h2>
+  <h2 id="plc-t">${t('Set the map location')}</h2>
   <label id="plc-w"><span>${t('Stage')}</span><select id="plc-s"></select></label>
-  <label><span>${t('Find the place')}</span><input type="search" id="plc-q" maxlength="80" placeholder="${t('a town, or 48.0320, 7.1204')}"></label>
+  <label><span>${t('Search')}</span><input type="search" id="plc-q" maxlength="80" placeholder="${t('a town, or 48.0320, 7.1204')}"></label>
   <div class="hits" id="plc-h"></div>
-  <ol><li>${t('Find the place, then pull the <b>start</b> {0} onto the real start of the stage.', '<i class="end a"></i>')}</li>
-    <li>${t('Pull the other end {0} until the whole line lies on the real road.', '<i class="end b"></i>')}</li></ol>
-  <label class="tick" id="plc-aw"><input type="checkbox" id="plc-a" checked><span style="all:unset">${t('Its other stages (thin lines) are on the same ground: place them with it')}</span></label>
+  <ol><li>${t('Search for the location, then drag the <b>start</b> marker {0} to the start of the stage.', '<i class="end a"></i>')}</li>
+    <li>${t('Drag the other marker {0} until the line matches the road.', '<i class="end b"></i>')}</li></ol>
+  <label class="tick" id="plc-aw"><input type="checkbox" id="plc-a" checked><span style="all:unset">${t('Move its other stages (thin lines) together with this one')}</span></label>
   <div class="note" id="plc-n"></div>
-  <div class="go"><button class="btn" id="plc-ok" type="button">${t('Save the place')}</button><button class="btn ghost" id="plc-no" type="button">${t('Cancel')}</button>
-    <button class="linkbtn" id="plc-x" type="button" hidden>${t('Take it off the map')}</button></div>
+  <div class="go"><button class="btn" id="plc-ok" type="button">${t('Save the location')}</button><button class="btn ghost" id="plc-no" type="button">${t('Cancel')}</button>
+    <button class="linkbtn" id="plc-x" type="button" hidden>${t('Remove from the map')}</button></div>
   <div class="msg" id="plc-m"></div></div></div>`;
 
 /** Browser code: placeMod(mod id, done). The page has $, el, add, api, msg (the shell's) and earthLL (src/earth.js), and no `L` of its
@@ -84,7 +84,7 @@ export const placeJs = () => `
     c.integrity='sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==';document.head.appendChild(c);
     var s=document.createElement('script');s.crossOrigin='anonymous';s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
     s.integrity='sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==';
-    s.onload=function(){ok()};s.onerror=function(){no(new Error(${tq('The map could not be loaded: try again.')}))};document.head.appendChild(s)})}
+    s.onload=function(){ok()};s.onerror=function(){no(new Error(${tq('The map could not be loaded. Please try again.')}))};document.head.appendChild(s)})}
   // the two ends of a line one pulls: its start, and its finish (a loop's: the point furthest from the start)
   function endsOf(p){var a=p[0],b=p[p.length-1],far=b;p.forEach(function(q){if(dist(a,q)>dist(a,far))far=q});return [a,dist(a,b)>.5*dist(a,far)?b:far]}
   function dist(a,b){return Math.sqrt((a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1]))}
@@ -94,7 +94,7 @@ export const placeJs = () => `
     var k=Math.max(.9,Math.min(1.1,Math.sqrt(e[0]*e[0]+e[1]*e[1])/(Math.sqrt(g[0]*g[0]+g[1]*g[1])||1))),c=Math.cos(r),s=Math.sin(r),x=-a[0]*k,z=a[1]*k,E=x*c-z*s,N=x*s+z*c,lat=A[0]-N/111132.954;
     return [lat,A[1]-E/(111319.49*Math.cos(lat*Math.PI/180)),r*180/Math.PI,k]}
   function placeMod(id,done){return Promise.all([leaflet(),api('/api/mods/'+id+'/map')]).then(function(r){var j=r[1];
-    if(!j.stages.length)throw new Error(${tq('Drive a stage of it first: its line comes from your run.')});
+    if(!j.stages.length)throw new Error(${tq('Drive one of its stages first. The route is taken from your run.')});
     var M=PLC={id:id,j:j,done:done,at:0,fit:null,lines:[],pins:[]};$('plc').hidden=false;document.body.classList.add('placing');msg('plc-m','');
     M.map=L.map('plc-map');L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'}).addTo(M.map);
     var s=$('plc-s');s.innerHTML='';j.stages.forEach(function(x,i){var o=el('option',null,x.name);o.value=i;s.appendChild(o)});
@@ -125,7 +125,7 @@ export const placeJs = () => `
     if(M.lines.length>2)M.j.stages.forEach(function(y,i){if(i!==M.at)M.lines[n++].setLatLngs(y.points.map(ll))});
     var x=M.j.stages[M.at];M.lines[n].setLatLngs(x.points.map(ll));M.lines[n+1].setLatLngs(x.points.map(ll));
     M.pins.forEach(function(m,k){if(k!==moving)m.setLatLng(ll(M.ends[k]))});note()}
-  function note(){var k=PLC.fit[3];$('plc-n').textContent=Math.abs(k-1)<.005?'':F(${tq('Drawn at {0} % of its size in the game to reach both ends. Most stages are 100 %.')},(k*100).toFixed(1))}
+  function note(){var k=PLC.fit[3];$('plc-n').textContent=Math.abs(k-1)<.005?'':F(${tq('Scaled to {0} % of its size in the game. Most stages are at 100 %.')},(k*100).toFixed(1))}
   function find(){var q=$('plc-q').value.trim(),box=$('plc-h'),no=++plcN;box.innerHTML='';if(!q)return;
     var m=/(-?\\d{1,2}\\.\\d+)[,\\s]+(-?\\d{1,3}\\.\\d+)/.exec(q);if(m){drop([+m[1],+m[2]]);return}      // (coordinates, or a map's address with them in it)
     api('/api/places?q='+encodeURIComponent(q)).then(function(j){if(no!==plcN||!PLC)return;if(!j.places.length)box.appendChild(el('div','note',${tq('No place found with that name.')}));

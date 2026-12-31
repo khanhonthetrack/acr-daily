@@ -173,7 +173,7 @@ class DriverPage(Harness):
         a.open_profile('shop')
         a.api.shop.assert_called_once()
         said = texts(a.profile_box)
-        for x in ('BALANCE', 'Sky', 'WORN  ✓', 'Mint', 'WEAR', 'Gold', '400 ', 'Neon', '200 ', 'LOOKS', 'A DAILY OF YOUR OWN'):
+        for x in ('BALANCE', 'Sky', 'WORN  ✓', 'Mint', 'WEAR', 'Gold', '400 ', 'Neon', '200 ', 'LOOKS', 'CUSTOM DAILY'):
             self.assertIn(x, said)
         click(find(a.profile_box, '200 '))                   # Neon: bought (asked first)
         self.assertIn('Buy Neon for 200 credits?', self.ask.call_args.args[1])
@@ -187,7 +187,7 @@ class DriverPage(Harness):
             click(find(a.profile_box, '400 '))               # Gold: 400, I have 300
         a.api.shop_buy.assert_called_once()
         self.assertIn('you have 300', info.call_args.args[1])
-        click(find(a.profile_box, 'A DAILY OF YOUR OWN'))    # a daily of my own: its own part of the shop
+        click(find(a.profile_box, 'CUSTOM DAILY'))    # a daily of my own: its own part of the shop
         click(find(a.profile_box, 'SET IT  ·  5000 '))
         a.api.shop_daily.assert_called_once_with({'date': '2026-11-10', 'track': 'Wales Sweet Lamb', 'car': 'Ford Fiesta Rally2',
                                                   'weather': 'clear', 'time': 'morning'})
@@ -197,7 +197,7 @@ class DriverPage(Harness):
         a.open_profile('customize')
         a.api.countries.assert_called_once()
         said = texts(a.profile_box)
-        for x in ('N A M E', 'F L A G', 'P I C T U R E', 'Y O U R   L O O K', 'CHOOSE A PICTURE…', 'Gravel Foxes  ›'):
+        for x in ('N A M E', 'F L A G', 'P I C T U R E', 'P R E V I E W', 'CHOOSE A PICTURE…', 'Gravel Foxes  ›'):
             self.assertIn(x, said)
         a._name_var.set('Maybe I Will')
         click(find(a.profile_box, 'SAVE'))
@@ -235,7 +235,7 @@ class DriverPage(Harness):
         a.open_page.assert_called_with('/e/12')
         a.api.calendar_reset.return_value = {'ok': True, 'feed': {}}
         click(find(a.profile_box, 'NEW LINK'))               # (asked first)
-        self.assertIn('Make a new link for your calendar?', self.ask.call_args.args[1])
+        self.assertIn('Create a new calendar link?', self.ask.call_args.args[1])
         a.api.calendar_reset.assert_called_once()
         self.assertEqual(a.api.my_calendar.call_count, 2)    # (the new links shown)
 
@@ -243,7 +243,7 @@ class DriverPage(Harness):
         a = self.a
         a.api.my_calendar.return_value = dict(calendar(), events=[])
         a.open_profile('calendar')
-        self.assertTrue(any(t.startswith('Nothing coming yet.') for t in texts(a.profile_box)))
+        self.assertTrue(any(t.startswith('No upcoming events.') for t in texts(a.profile_box)))
 
     def test_signed_out(self):
         a = self.a

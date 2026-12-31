@@ -44,7 +44,7 @@ test('what the form takes', () => {
   assert.ok(!c.error, c.error);
   assert.deepEqual([c.value.kind, c.value.location, c.value.surface, c.value.stages.length, c.value.sha256, c.value.car], ['track', 'Scotland', 'Gravel', 2, FILE.sha256, null]);
   assert.deepEqual(checkMod(CAR).value.car, { id: null, telemetry: null }, 'its id and name: from its sender\'s run');
-  assert.match(checkMod({ ...TRACK, kind: 'other' }).error, /a stage or a car/, 'nothing else');
+  assert.match(checkMod({ ...TRACK, kind: 'other' }).error, /stage or car/, 'nothing else');
   const bad = { kind: { kind: 'virus' }, name: { title: 'x' }, author: { author: '' }, version: { version: '1/0' }, build: { build: 'latest' },
     'no link': { link: '' }, http: { link: 'http://x.com/a.zip' }, script: { link: 'javascript:alert(1)' }, 'a password in it': { link: 'https://a:b@x.com/a.zip' },
     'no file': { file: null }, 'no checksum': { file: { ...FILE, sha256: 'abc' } }, 'a program': { file: { ...FILE, name: 'setup.exe' } }, 'too big': { file: { ...FILE, size: 1e12 } },

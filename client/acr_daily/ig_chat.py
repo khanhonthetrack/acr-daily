@@ -72,7 +72,7 @@ def overlay(ig):
                            txt(x.get('body') or '', 15, 'medium', SOFT_C, wrap=True, fill=1)),
                        bg=NAVY, a=0.78, p=[12, 3, 12, 3]))
     if not lines:
-        out.append(box(txt(_('Nothing said yet.'), 14, 'medium', MUTED_C), bg=NAVY, a=0.78, p=[12, 4, 12, 4]))
+        out.append(box(txt(_('No messages yet.'), 14, 'medium', MUTED_C), bg=NAVY, a=0.78, p=[12, 4, 12, 4]))
     if back:
         out.append(box(txt(_('%d newer below') % back, 12, 'semi', MUTED_C), bg=NAVY, a=0.78, p=[12, 2, 12, 2]))
     if st['note']:

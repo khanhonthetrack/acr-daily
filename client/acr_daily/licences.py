@@ -691,9 +691,9 @@ class Licences:
     # ---- on the stage (ttui's hooks for a stage of its own)
     def start_alert(self):
         ch = self.ch or {}
-        rule = (_('Timed from the start line to the finish line. Keep it clean: a respawn does not count.')
+        rule = (_('Timed from the start line to the finish line. A run with a respawn does not count.')
                 if stage_timed(ch) else
-                _('Only the section after the run-up is timed. Keep it clean: a respawn does not count.'))
+                _('Only the section after the run-up is timed. A run with a respawn does not count.'))
         return ('%s · %s' % (ch.get('code') or NAME, (ch.get('title') or '').upper()),
                 (ch.get('objective') or '', rule, self._medal_line()), 'info')
 

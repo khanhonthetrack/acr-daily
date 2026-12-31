@@ -214,7 +214,7 @@ def page(ig):
                     txt((ch.get('rally') or '').upper(), 16, 'semi', MUTED, va='c'), va='c', pad=[0, 18, 0, 10])
         parts.append(title)
         if not driven(a, slot):
-            parts.append(box(txt(_('Drive this daily first: its interviews open once you have had your go.'), 18,
+            parts.append(box(txt(_('Interviews are available after you have driven this daily.'), 18,
                                  'medium', FG2, wrap=True), bg=PANEL, p=[22, 14, 22, 14]))
             continue
         got = (m.get('by') or {}).get(cid)

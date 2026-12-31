@@ -113,7 +113,7 @@ class Downloads:
              'school': self._school, 'lang': self._lang}[key[0]](key[1])
         s = dict({'state': 'none', 'words': '', 'frac': None, 'button': None, 'remove': False, 'stop': False, 'dot': None}, **s)
         if key in self.queue and s['state'] not in ('busy', 'waiting'):
-            s.update(state='queued', words=_('Waiting for its turn'), button=None, remove=False, stop=True)
+            s.update(state='queued', words=_('Queued'), button=None, remove=False, stop=True)
         elif key in self.why and s['state'] in ('none', 'update'):
             s.update(state='failed', words=self.why[key], button=_('TRY AGAIN'))
         if s['state'] != 'busy':
@@ -137,7 +137,7 @@ class Downloads:
         if state == 'removing':
             return {'state': 'busy', 'words': _('Uninstalling…')}
         if state == 'failed':
-            return {'state': 'failed', 'words': _("Couldn't: %s") % (st.get('error') or '?'), 'button': _('TRY AGAIN'),
+            return {'state': 'failed', 'words': _('Error: %s') % (st.get('error') or '?'), 'button': _('TRY AGAIN'),
                     'remove': bool(c.pack_version(code))}
         if state == 'missing':
             return {'words': mb, 'button': _('DOWNLOAD')}
@@ -227,14 +227,15 @@ class Downloads:
         if not t:
             return ''
         if t.get('ready'):
-            return _('With the admin now, who looks at it before it goes up.')
+            return _('Under review by an admin.')
         if it.get('kind') == 'car':
-            return _('Now drive it: one clean run in it on any stage, start to finish with no resets. Then it goes to the admin.') if here \
-                else _('Install it and do one clean run in it, before it goes to the admin.')
+            return _('Test run required: complete one clean run on any stage without resets. The review begins '
+                     'afterwards.') if here \
+                else _('Install it and complete one clean run. The review begins afterwards.')
         if not here:
-            return n_('Install it and drive its %d stage once, before it goes to the admin.',
-                      'Install it and drive each of its %d stages once, before it goes to the admin.', t['total']) % t['total']
-        return _('Now drive every stage in it once, start to finish with no resets.') + ' ' + drivermods.progress(t)
+            return n_('Install it and complete its %d stage once. The review begins afterwards.',
+                      'Install it and complete each of its %d stages once. The review begins afterwards.', t['total']) % t['total']
+        return _('Test run required: complete each of its stages once without resets.') + ' ' + drivermods.progress(t)
 
     def _livery(self, ident):
         from . import liveries
@@ -336,7 +337,7 @@ class Downloads:
             return {'state': 'failed', 'words': b['error'], 'button': _('TRY AGAIN'), 'remove': made > 0}
         if not n or not (x.get('open') or x.get('earned')):
             return {'state': 'ready' if made and made == n else 'no', 'remove': made > 0,
-                    'words': words if made else _('Opens once the licence before it is earned')}
+                    'words': words if made else _('Requires the previous licence')}
         if made == n:
             return {'state': 'ready', 'words': words, 'remove': True}
         return {'words': words + '  ·  ' + _('about %d GB, made on your PC') % max(1, round(LICENCE_GB * (n - made) / n)),
@@ -682,7 +683,7 @@ class Downloads:
         if self.moving is not None:
             m = self.moving
             f = m['done'] / m['total'] if m['total'] else None
-            words = _('%s of %s') % (_size(m['done']) or '0 MB', _size(m['total'])) if m['total'] else _('Looking at what is there…')
+            words = _('%s of %s') % (_size(m['done']) or '0 MB', _size(m['total'])) if m['total'] else _('Checking the folder…')
             left = self.left('folder', f)
             if left:
                 from .communityui import _span
@@ -872,7 +873,7 @@ class DownloadsPage:
             m.add_command(label=what + ('  (%s)' % _size(n) if n else ''), state='disabled')
             m.add_command(label='%s:  %s' % (words, folder), command=fn)
             m.add_separator()
-        m.add_command(label=_('Keep my downloads somewhere else…'), command=self.change_folder)
+        m.add_command(label=_('Change the download folder…'), command=self.change_folder)
         b = self.folders
         m.update_idletasks()
         m.tk_popup(b.winfo_rootx() + b.winfo_width() - m.winfo_reqwidth(), b.winfo_rooty() - m.winfo_reqheight())
@@ -885,7 +886,7 @@ class DownloadsPage:
             messagebox.showinfo('ACR Daily', why, parent=root)
             return
         now = dlfolder.root()
-        picked = filedialog.askdirectory(parent=root, mustexist=True, title=_('Where to keep your downloads'),
+        picked = filedialog.askdirectory(parent=root, mustexist=True, title=_('Download folder'),
                                          **({'initialdir': now} if os.path.isdir(now) else {}))
         if not picked:
             return
@@ -898,8 +899,8 @@ class DownloadsPage:
             return
         here = _size(dlfolder.size())
         if not messagebox.askyesno('ACR Daily', '\n\n'.join(x for x in (
-                _('Keep your downloads in %s?') % new,
-                _('What you have already (%s) is moved there.') % here if here else '',
+                _('Use %s as the download folder?') % new,
+                _('Existing downloads (%s) will be moved there.') % here if here else '',
                 _("Tracks, cars, liveries and licence stages that are installed stay in the game's folder.")) if x), parent=root):
             return
         why = self.d.cant_move()                             # (the game may have been started over the question)
@@ -961,7 +962,7 @@ class DownloadsPage:
                 self.filter = self.L._dl_filter if tab == 'tracks' else self.L._dl_cars
                 self.tbar = trackfilter.TrackBar(self, self.head, self.filter, self._list, self._track_status, self._refilter, self._off)
                 self.launcher_button(self.tbar.row).pack(side='right', padx=(8, 0))
-                self.L._button(self.tbar.row, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
+                self.L._button(self.tbar.row, _('SUBMIT A MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
                 self.every = self.L._button(self.tbar.row, _('INSTALL ALL'), lambda: self._press_all(tab), size=10)
                 tk.Frame(self.tbar.row, bg=BG, width=1, height=self.every.winfo_reqheight()).pack(side='right')   # (as tall without it)
             else:
@@ -1294,10 +1295,10 @@ class DownloadsPage:
             if not keys:
                 a = self.app
                 text = {'tracks': a.community_msg or (_('Nothing found.') if a._items('tracks') else
-                                                      _('No tracks yet. They will be here as the community makes them.')
+                                                      _('No tracks available yet.')
                                                       if a.community_data is not None else _('Loading…')),
                         'cars': a.community_msg or (_('Nothing found.') if a._items('cars') else
-                                                    _('No cars yet. They will be here as the community makes them.')
+                                                    _('No cars available yet.')
                                                     if a.community_data is not None else _('Loading…')),
                         'liveries': a.liveries_msg or (_('Nothing found.') if self.find.strip() else _('None installed yet.') if a.liveries_data is not None else _('Loading…')),
                         }.get(self.tab, _('Loading…'))
@@ -1617,9 +1618,10 @@ class DownloadsPage:
         if time.monotonic() - self._sized > SIZES_S and not self.d.active():
             self._sized = time.monotonic()
             threading.Thread(target=self._measure, daemon=True).start()
-        tip = {'tracks': _('Install as many as you like, they go one after another. Your new tracks are in the game\'s rally menu.'),
-               'cars': _('Install as many as you like, they go one after another.'),
-               'liveries': _('Install as many as you like, they go one after another.')}.get(self.tab, '')
+        tip = {'tracks': _('You can install several items; they are processed one after another. New tracks '
+                           "appear in the game's rally menu."),
+               'cars': _('You can install several items; they are processed one after another.'),
+               'liveries': _('You can install several items; they are processed one after another.')}.get(self.tab, '')
         put(self.where, text=gone or said or tip, fg=BAD if gone or not well else SOFT if said else MUTED)
         if c is None:
             self.low.pack_forget()
@@ -1627,7 +1629,7 @@ class DownloadsPage:
             name, words, frac, after = c
             self.now_name.configure(text=name, fg=WHITE)
             self.now_words.configure(text=words + ('  ·  %d%%' % int(100 * frac) if frac is not None and '%' not in words else ''))
-            self.after.configure(text=_('In line: %d') % after if after else '')
+            self.after.configure(text=_('Queued: %d') % after if after else '')
             if not self.low.winfo_manager():
                 self.low.pack(side='bottom', fill='x', padx=28, pady=(10, 0), after=self.last)
         for w, on in ((self.stop, c is not None), (self.after, c is not None and c[3] > 0)):

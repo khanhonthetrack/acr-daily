@@ -68,7 +68,7 @@ class ProfileCalendar(unittest.TestCase):
         ig_profile.click(ig, 'calnew', None)
         app.calendar_new.assert_called_once()
         app.calendar_data = dict(calendar(), events=[])
-        self.assertIn('Nothing coming yet', str(ig_profile.part_calendar(ig, {})))
+        self.assertIn('No upcoming events', str(ig_profile.part_calendar(ig, {})))
         app.calendar_data = None
         self.assertIn('Loading your calendar', str(ig_profile.part_calendar(ig, {})))
 

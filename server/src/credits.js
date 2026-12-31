@@ -172,7 +172,7 @@ export async function claimDaily(env, steamId, now) {
 export const LABELS = { welcome: N_('Welcome bonus'), daily: N_('Daily bonus'), finish: N_('Free daily finished'), 'finish-back': N_('Free daily bonus taken back'),
   wager: N_('Wager staked'), 'wager-win': N_('Wager won'), 'wager-refund': N_('Wager refunded'), shop: N_('Shop'),
   'h2h-stake': N_('1V1 stake'), 'h2h-win': N_('1V1 won'), 'h2h-refund': N_('1V1 stake back'),
-  'cup-fee': N_('Cup entry'), 'cup-refund': N_('Cup entry back'), 'cup-prize': N_('Cup prize'), 'daily-set': N_('A daily of your own'),
+  'cup-fee': N_('Cup entry'), 'cup-refund': N_('Cup entry back'), 'cup-prize': N_('Cup prize'), 'daily-set': N_('Custom daily'),
   'tt-fee': N_('Time trial entry'), 'tt-prize': N_('Time trial prize'), 'tt-refund': N_('Time trial entry back'),
   'special-prize': N_('Special event finished'), 'tt-finish': N_('Time trial finished'), 'cp-finish': N_('CODRIVER daily finished'),
   'hc-finish': N_('REMIX finished'), 'school-daily': N_('SCHOOL DAILY time set'), 'school-task': N_('School daily task done') };

@@ -440,7 +440,7 @@ def board(b, me, rows=12, title=None, sid='board'):
     if b is None:
         return col(kicker(title), txt(_('Loading…'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
     if not entries:
-        return col(kicker(title), txt(_('No times yet. Be the first.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
+        return col(kicker(title), txt(_('No times yet.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
     # (n_: "1 DRIVERS" on a board of one, seen in the game 14 Dec 2026)
     head = row(kicker(title), sp(fill=1), kicker(n_('%d driver', '%d drivers', len(entries)) % len(entries)), pad=[0, 0, 0, 6])
     lines, pinned = [], None

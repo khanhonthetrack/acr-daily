@@ -753,7 +753,7 @@ class GhostOverlay:
             self._limit_said = True
             ig = getattr(self.app, 'ingame_app', None)
             if ig is not None:
-                ig.flash(_('FEWER GHOST CARS: YOUR FRAME RATE WAS LOW'), 5.0)   # (not asked for: time to read it)
+                ig.flash(_('FEWER GHOST CARS DUE TO LOW FRAME RATE'), 5.0)   # (not asked for: time to read it)
 
     def _real_cars(self, f, cars, rates):
         """The cars the mod is to show: the nearest (_most) within MAX_DRAW_M (one already shown: within DRAW_OUT_M,
@@ -1022,7 +1022,7 @@ CHECKS = [  # key, label (real cars in the game: always, config)
     ('on', _('Ghost cars on')),
     ('names', _("Drivers' names")),
     ('always', _('Show through trees and hills')),
-    ('glass', _('See-through up close')),
+    ('glass', _('Transparent when close')),
     ('mirror', _('Swap left and right')),
 ]
 

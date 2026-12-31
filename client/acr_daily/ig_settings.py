@@ -116,8 +116,9 @@ def interview_panel(a):
     which = row(*[choice('ask', t, (u'\u2713  ' if t in now else '') + name, t in now, pad=[0 if i == 0 else 6, 0, 0, 0])
                   for i, (t, name) in enumerate(names)])
     return panel(_('POST-RACE INTERVIEW'),
-                 setting(_('Ask me after each stage'),
-                         _('A question, a voice message or a comment about your run. Off: no window to skip.'),
+                 setting(_('Interview after each stage'),
+                         _('Offers a question, a voice message or a comment after each run. When off, this '
+                           'window is not shown.'),
                          switch('interview', on)),
                  setting(_('What to ask'), _('Show only the steps you use. At least one stays on.'),
                          under=which) if on else None)
@@ -129,12 +130,16 @@ def replays_panel(a):
     o = replays.opts(a.s)
     keeps = [(str(n), str(n)) for n in (25, 50, 100, 250, 500)]
     return panel(_('Replays'),
-                 setting(_('Keep a replay of every run'), _('Kept on this PC to watch, send or share. Can prove a finish the game lost.'),
+                 setting(_('Keep a replay of every run'), _('Stored on this PC to watch, send or share. A replay '
+                                                            'can also confirm a finish that the game did not '
+                                                            'save.'),
                          switch('rpl_on', o['on'])),
-                 setting(_('How many'), _('The newest are kept; starred ones and ones sent to you never go.'),
+                 setting(_('How many'), _('The newest replays are kept. Starred and received replays are never '
+                                          'deleted.'),
                          under=choices('rpl_keep', keeps, str(o['keep']))),
-                 setting(_("Stewards' requests"), _("Stewards may ask for a stage's replay: send it by itself, or ask me first."),
-                         under=choices('rpl_send', [('auto', _('SEND BY ITSELF')), ('ask', _('ASK ME FIRST'))], o['send'])))
+                 setting(_("Stewards' requests"), _('Stewards can request the replay of a stage. Choose whether '
+                                                    'it is sent automatically.'),
+                         under=choices('rpl_send', [('auto', _('SEND AUTOMATICALLY')), ('ask', _('ASK FIRST'))], o['send'])))
 
 
 COMMENTARY_VOLUMES = (25, 50, 75, 100)
@@ -152,7 +157,7 @@ def commentary_panel(a):
     note = commentator.pack_note(a.s)
     return panel(_('Commentary'),
                  setting(_('Commentators in WATCH'),
-                         _('Two commentators call the stage while you watch TV, with a reporter out on the stage.'),
+                         _('Two commentators and a stage reporter comment on the TV coverage.'),
                          switch('comm_on', o['on'])),
                  setting(_('Languages'), _('Download the ones you want, then USE one. Each takes space on this PC; '
                                            'UNINSTALL frees it.'),
@@ -181,7 +186,7 @@ def language_rows(a):
                  'downloading': _('Unpacking %d%%…') % int(100 * (st.get('progress') or 0)) if st.get('step') == 'unpack' else
                  _('Downloading %d%% of %d MB') % (int(100 * (st.get('progress') or 0)), mb),
                  'removing': _('Uninstalling…'),
-                 'failed': _("Couldn't: %s") % (st.get('error') or '?')}.get(state, '')
+                 'failed': _('Error: %s') % (st.get('error') or '?')}.get(state, '')
         if code == using:
             words = _('IN USE') + ' · ' + words
         buttons = []
@@ -216,7 +221,7 @@ def motion_panel(a):
                                        o['when'])),
                  setting(_('Strength'), None, under=choices('mot_str', [(str(v), '%d%%' % v) for v in motion.STRENGTHS],
                                                             str(strength))),
-                 setting(_('Turn around'), _('A movement the wrong way round on your rig? Turn it here.'),
+                 setting(_('Invert axes'), _('Inverts movements that are reversed on your motion rig.'),
                          under=row(*[choice('mot_flip', f, label, f in o['flip'], pad=[0 if i == 0 else 6, 0, 0, 0])
                                      for i, (f, label) in enumerate((('pitch', _('PITCH')), ('roll', _('ROLL')),
                                                                      ('surge', _('SURGE')), ('sway', _('SWAY')),
@@ -285,16 +290,19 @@ def timer_panel(a, o):
     return panel(_('Timer'),
                  setting(_('Show the timer'), _("ACR Daily's timer in the game, with the split standings under it."),
                          switch('timer', bool(o.get('visible', True)))),
-                 setting(_('Show split times'), _('Where you stand at each split, for a few seconds under the timer. Your finish always shows.'),
+                 setting(_('Show split times'), _('Shows your position at each split for a few seconds under the '
+                                                  'timer. The finish is always shown.'),
                          switch('splitwin', a.split_window_on())),
-                 setting(_('Show your gap'), _('While you drive: how far you are from the leader, under the timer. Off: only LIVE and how much of the stage is done.'),
+                 setting(_('Show your gap'), _('Shows the gap to the leader under the timer while driving. When '
+                                               'off, only LIVE and the stage progress are shown.'),
                          switch('gapline', a.gap_on())),
-                 setting(_('Size'), _("How big ACR Daily's displays are in the game."), how_big),
+                 setting(_('Size'), _("Size of ACR Daily's displays in the game."), how_big),
                  setting(_('Only on a stage'), _('Hidden in menus.'),
                          switch('only', bool(o.get('onlyOnDaily', True)))),
-                 setting(_('Place in the game'), _("Where ACR Daily's displays sit: by the game's timer, top or bottom."),
+                 setting(_('Place in the game'), _("Position of ACR Daily's displays: next to the game's timer, "
+                                                   'top or bottom.'),
                          under=choices('place', places, a.ingame_place())),
-                 setting(_('Our clock in the game'), _("For when the game's HUD is off."),
+                 setting(_('ACR Daily clock'), _("For when the game's HUD is off."),
                          switch('clock', bool(o.get('inGameClock')))),
                  setting(_('In replays and Photo Mode'), _("Hidden in the game's replay and Photo Mode unless this is on."),
                          switch('replay', bool(o.get('showInReplay')))),
@@ -320,9 +328,9 @@ def displays_panel(a):
                     txt(_('The name over each ghost car.'), 15, 'medium', MUTED, wrap=True),
                     row(txt(_('Show through trees and hills'), 17, 'semi', SOFT, va='c', fill=1),    # (the names)
                         switch('always', bool(cfg.get('always'))), pad=[0, 8, 0, 0]) if names else None,
-                    row(txt(_('See-through up close'), 17, 'semi', SOFT, va='c', fill=1),
+                    row(txt(_('Transparent when close'), 17, 'semi', SOFT, va='c', fill=1),
                         switch('glass', bool(cfg.get('glass', True))), pad=[0, 8, 0, 0]),
-                    txt(_('A ghost near your car turns to glass. Off if it costs you frames.'), 15, 'medium', MUTED,
+                    txt(_('Ghost cars near your car become transparent. Turn this off if it reduces your frame rate.'), 15, 'medium', MUTED,
                         wrap=True),
                     row(txt(_('Most cars at once'), 17, 'semi', SOFT, va='c', fill=1),
                         # (together as wide as ON and OFF over them: narrower, a wheel's DOWN from ON went past them)
@@ -369,7 +377,8 @@ def save_panel():
     return panel(_('Game save'),
                  setting(_('Restore the save'), _('Puts back the save from before the last DRIVE.'),
                          quiet(_id('restore'), _('RESTORE'))),
-                 setting(_('Send diagnostics'), _('A time missing or a wrong DNF? Send us the notes and the save.'),
+                 setting(_('Send diagnostics'), _("Reports a missing time or an incorrect DNF. Sends the app's "
+                                                  "log and the game's save."),
                          quiet(_id('diag'), _('SEND'))))
 
 
@@ -463,7 +472,7 @@ def credits(m):
         rows.append(row(size(txt(what.replace('-', ' ').upper(), 14, 'bold', FG2), w=150, va='c'),
                         link(_id('photo', i), '%s · %s · %s  ›' % (name, author, licence), sz=15, fill=1),
                         pad=[0, 6, 0, 0]))
-    rows.append(txt(_('Cut to size and darkened for the words on them.'), 14, 'medium', MUTED, pad=[0, 8, 0, 0]))
+    rows.append(txt(_('Cropped and darkened for readability.'), 14, 'medium', MUTED, pad=[0, 8, 0, 0]))
     rows.append(row(size(txt(_('SOFTWARE'), 14, 'bold', FG2), w=150, va='c'),
                     link(_id('7zip'), _('7-Zip by Igor Pavlov · GNU LGPL, unRAR restriction · unpacks .rar and .7z '
                                         'liveries') + '  ›', sz=15, fill=1), pad=[0, 10, 0, 0]))

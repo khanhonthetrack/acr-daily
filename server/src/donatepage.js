@@ -58,18 +58,18 @@ export function donatePage(env) {
   return shell(esc(t('Donate')) + ' · ACR Daily', `${CSS}
   <div class="don">
   <div class="top"><div class="kick">${HEART}${esc(t('Community'))}</div><h1>${esc(t('Support ACR Daily'))}</h1>
-  <p class="lead">${esc(t('Keep servers running and features coming.'))}</p></div>
+  <p class="lead">${esc(t('Donations pay for the servers and further development.'))}</p></div>
 
   <div class="ways">
     <div class="way" style="--w:#FFDD00">
       <h2>${CUP}Buy Me a Coffee</h2>
-      <p>${esc(t('A coffee once, or a membership every month. Your name shows in the app\'s thank-you bar.'))}</p>
+      <p>${esc(t('One-time donation or monthly membership. Your name is listed among the supporters in the app.'))}</p>
       <a class="go bmc" href="${BMC_LINK}" target="_blank" rel="noopener"><img src="${BMC_IMG}" alt="Buy Me a Coffee" width="217" height="60"></a>
       <small>buymeacoffee.com/acrdaily</small>
     </div>
     <div class="way" style="--w:#0070BA">
       <h2>${HEART}PayPal</h2>
-      <p>${esc(t('Send any amount you like, straight from your PayPal account or a card.'))}</p>
+      <p>${esc(t('Donate any amount with a PayPal account or a card.'))}</p>
       <a class="go pp" href="${PAYPAL_LINK}" target="_blank" rel="noopener" aria-label="PayPal">${PP}<span><i>Pay</i>Pal</span></a>
       <small>paypal.me/blugyke</small>
     </div>
@@ -78,7 +78,7 @@ export function donatePage(env) {
   <!-- the app's thank-you bar (client/acr_daily/supporters.py): the same list, rolling by; a click opens Buy Me a Coffee -->
   <div class="thanks" id="thanks" role="link" tabindex="0" aria-label="Buy Me a Coffee">
     <h2>${esc(t('THANK YOU TO OUR SUPPORTERS'))}</h2>
-    <div class="roll" id="roll"><div class="empty">${esc(t('ACR DAILY is free. Like it? Buy us a coffee.'))}</div></div>
+    <div class="roll" id="roll"><div class="empty">${esc(t('ACR DAILY is free. You can support the project with a donation.'))}</div></div>
   </div>
   </div>`, `account();
 (function(){var T=document.getElementById('thanks'),R=document.getElementById('roll'),url=${JSON.stringify(BMC_LINK)};

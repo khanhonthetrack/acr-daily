@@ -106,7 +106,7 @@ ${ONLINE_CSS}
   </div>
 </main>
 <script>
-${sureJs("'Press again to do it.'")}
+${sureJs("'Press again to confirm.'")}
 (function(){
 var KEY=null,R=null,TAB='dnfs',D=null,RP=null,CM=null;
 try{KEY=sessionStorage.getItem('acr-admin-key')}catch(e){}
@@ -247,7 +247,7 @@ function supporters(){var p=$('p-supporters');p.innerHTML='';
   SP.forEach(function(s){var it=el('div','item');
     add(it,add(el('div','top'),el('span','t',s.name),el('span','s',[s.kind,s.coffees?s.coffees+' coffee'+(s.coffees===1?'':'s'):null,s.level,when(s.at),s.byHand?'by hand':'Buy Me a Coffee'].filter(Boolean).join(' · '))));
     add(it,add(el('div','chips'),el('span','chip'+(s.shown?'':' flag'),s.shown?'shown in the app':'not shown now')));
-    var a=el('div','acts');a.appendChild(button('Take off','bad',function(b){if(sure(b,'Take '+s.name+' off the list?'))
+    var a=el('div','acts');a.appendChild(button('Remove','bad',function(b){if(sure(b,'Take '+s.name+' off the list?'))
       act(b,'/api/admin/supporters/'+encodeURIComponent(s.id)+'/remove',{},s.name+' taken off.').then(loadSupporters)}));it.appendChild(a);p.appendChild(it)})}
 
 // ---- how many are online (src/onlinechart.js, as /stats shows it)
@@ -441,7 +441,7 @@ function modRuns(it,m,p,kind){var d=m.drive;
     if(kind==='pending')l.appendChild(button('Again','',function(x){var w=prompt('Why does it need another run? (the sender sees it)','');if(w!=null)act(x,p,{action:'redrive',stageId:r.stageId||undefined,note:w},'Asked for again.')}));b.appendChild(l)});
   if(d.left.length)b.appendChild(el('div',null,(d.ready?'Not driven yet (the first clean run opens it for events). Try it in the game before you publish: ':'Still to drive: ')+d.left.join(', ')));it.appendChild(b)}
 function modEdit(m,p){var d=el('details'),s=el('summary','s','Put its card right'),f=modFacts(m),i={};d.style.marginTop='10px';d.appendChild(s);
-  [['title','Name'],['author','Made by'],['version','Version'],['build','Game build']].concat(m.kind==='track'?[['location','Place'],['surface','Surface (Tarmac, Gravel, Snow, Mixed)']]:[]).concat([['link','Link']]).forEach(function(x){
+  [['title','Name'],['author','Author'],['version','Version'],['build','Game build']].concat(m.kind==='track'?[['location','Place'],['surface','Surface (Tarmac, Gravel, Snow, Mixed)']]:[]).concat([['link','Link']]).forEach(function(x){
     var l=el('label','s',x[1]+' '),n=el('input');n.type='text';n.value=f[x[0]]||'';n.style.width='100%';i[x[0]]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)});
   function area(k,words,v){var l=el('label','s',words+' '),n=el('textarea');n.value=v;n.rows=4;n.style.width='100%';i[k]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)}
   area('description','Description',f.description);
@@ -493,7 +493,7 @@ function poolMod(m){var it=el('div','item'),top=el('div','top'),p='/api/admin/po
   function field(k,words,n){var l=el('label','s',words+' ');n.style.width='100%';i[k]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)}
   function pick(k,words,list,v){var n=el('select');[['','-']].concat(list.map(function(x){return [x,x]})).forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];if(x[0]===(v||''))o.selected=true;n.appendChild(o)});field(k,words,n)}
   function line(k,words,v){var n=el('input');n.type='text';n.value=v||'';field(k,words,n)}
-  line('title','Name',m.title);line('author','Made by',m.author);line('author_url','Its maker\\'s page (https)',m.author_url);
+  line('title','Name',m.title);line('author','Author',m.author);line('author_url','Its maker\\'s page (https)',m.author_url);
   if(m.kind==='track'){line('location','Place',m.location);pick('surface','Surface',['Tarmac','Gravel','Snow','Mixed'],m.surface);
     if(m.stages.length){var n=el('textarea');n.rows=4;n.value=stageLines(m.stages);field('stages','Stages\\' names, one a line: id = name',n)}}
   else{line('telemetry','The name the game reports',car.telemetry)}
@@ -517,7 +517,7 @@ function mods(){var p=$('p-mods');p.innerHTML='';var S=MD.storage;
   add(p,el('p','lead',S.on?'Files hosted here: '+S.files+', '+mb(S.bytes)+' of '+mb(S.max)+'.':'No files are hosted here: there is no storage bucket (docs/mods.md).'));
   if(MD.claims.length){add(p,el('h2',null,'Is it their work?'),el('p','lead','People who say a mod is theirs or has their work in it. Answer them by email.'));MD.claims.forEach(function(c){p.appendChild(claimed(c))})}
   [['pending','Mods to look at','Mods drivers sent (/mods), and new versions of the ones that are up, once their senders have driven every stage of them. The file is at its author\\'s link, or hosted here when they chose that: download it, CHECK A DOWNLOAD, try it in the game. Publish: it is on the page and in the app, which installs only the file with this checksum; the sender is told. The catalogue\\'s newest packages are for build '+MD.build+'.','Nothing waiting.'],
-    ['flagged','Reported','What drivers say about ones that are up.','None.'],['published','Published','','None yet.'],['hidden','Taken off','','None.'],['testing','Being driven by their senders','Nothing to do yet: each comes to the top once every stage in it has a clean run.','None.']].forEach(function(s){
+    ['flagged','Reported','What drivers say about ones that are up.','None.'],['published','Published','','None yet.'],['hidden','Removed','','None.'],['testing','Being driven by their senders','Nothing to do yet: each comes to the top once every stage in it has a clean run.','None.']].forEach(function(s){
     add(p,el('h2',null,s[1]),s[2]?el('p','lead',s[2]):null);var l=MD[s[0]];if(!l.length)p.appendChild(el('div','empty',s[3]));l.forEach(function(m){p.appendChild(mod(m,s[0]))})});
   // (what waits for a decision first)
   var rank=function(m){return m.status==='waiting'?0:m.status==='listed'?1:2},pl=MD.pool.mods.slice().sort(function(a,b){return rank(a)-rank(b)});

@@ -133,7 +133,7 @@ class ReplayUI:
         """CHECK MY DNFs (the user, 27 Nov 2026): the server asked now, and 30 days back (its own asks: 3), for the DNFs a
         replay on this PC takes back; done(words) on the app's thread: what came of it."""
         if self._replay_polling:
-            self.root.after(0, lambda: done(_('Checking already…')))
+            self.root.after(0, lambda: done(_('Check in progress…')))
             return
         if not self.s.get('token'):
             self.root.after(0, lambda: done(_('Sign in to ACR DAILY to check your DNFs.')))

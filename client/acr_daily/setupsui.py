@@ -258,7 +258,7 @@ def _on_setup(ig, action, code):
         got = setups.picked(x['car'], x.get('track') or s['stage'])
         if got and got.get('code') == code:
             setups.unpick(x['car'], got.get('stage'))
-        s['msg'] = _('Taken off: DRIVE keeps your own setup.')
+        s['msg'] = _('Setup removed. DRIVE uses your own setup.')
         return
 
     def go():
@@ -305,7 +305,7 @@ def _share(ig, file_only):
     f = s['form']
     title = (f.get('title') or '').strip()
     if len(title) < 2:
-        s['msg'] = _('Give it a name first.')
+        s['msg'] = _('Please enter a name.')
         return
     car = f.get('car') or s['car']
     stage = f['stage'] if 'stage' in f else s['stage']
@@ -493,7 +493,7 @@ class SetupsPane:
         lst, inner = s['list'], self.page.area.inner
         if not lst:
             self._label(inner, (_('Couldn\'t load the setups.') if s['msg'] and not s.get('busy') else _('Loading…')) if lst is None
-                        else _('No setups for this car and stage yet. Share yours: SHARE MY SETUP.'), MUTED, 11, pady=20)
+                        else _('No setups for this car and stage yet. Use SHARE MY SETUP to share yours.'), MUTED, 11, pady=20)
             return
         stars_of = {}
         for x in lst:

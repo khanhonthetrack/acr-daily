@@ -71,7 +71,7 @@ export function liveriesPage(env) {
   const mb = (LIVERY.maxShotBytes / 1e6).toFixed(1);
   return shell(t('Liveries') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily · ${t('community')}</div><h1>${t('Liveries')}</h1>
-  <p class="note">${t('Liveries painted by the drivers, ready to put on your car. Pick the car, look at the previews, download and rate them. The ACR Daily app puts one into the game in one click: <b>DOWNLOADS › LIVERIES</b>.')}</p>
+  <p class="note">${t('Community liveries for all cars, with previews and ratings. The ACR Daily app installs them with one click: <b>DOWNLOADS › LIVERIES</b>.')}</p>
   <div class="lv-top"><a class="btn" href="#send">${t('Publish your livery')}</a>
     <a class="btn ghost" href="${LIVERY_TOOL}" target="_blank" rel="noopener">${t('Get ACR Livery Tool')}</a></div></div>
 
@@ -84,7 +84,7 @@ export function liveriesPage(env) {
   <div class="howto">${t("<b>To put one into the game by hand:</b> unzip it into the car's folder in {0}, one folder per livery (the game takes {1} a car at most). The game sees a new livery when it starts. <b>With the ACR Daily app:</b> DOWNLOADS › LIVERIES › INSTALL does it for you (where the link gives the zip itself: a GitHub release, Dropbox, Google Drive) and takes it out again.", `<code>${esc(LIVERIES_DIR)}\\&lt;car&gt;\\</code>`, LIVERY.perCar)}</div>
 
   <h2 id="send">${t('Publish your livery')}</h2>
-  <p class="note">${t('The file stays where you uploaded it: here goes its card, with your preview and the link. It shows once the admin has published it, and you are told in your inbox.')}</p>
+  <p class="note">${t('The file remains where you uploaded it. ACR Daily lists the livery with your preview and the link after an admin has approved it. You will be notified in your inbox.')}</p>
   <div id="signin"></div>
   <form class="lvform" id="f" hidden onsubmit="return false" novalidate>
     <div class="two">
@@ -94,10 +94,10 @@ export function liveriesPage(env) {
     </div>
     <label><span>${t('Download link (optional)')}</span><input type="url" id="f-link" maxlength="${LIVERY.link}" placeholder="https://">
       <div class="hint">${t('Overtake.gg, Google Drive, Dropbox, MEGA, MediaFire or a GitHub release. Upload the zip of the exported folder (not the .acrlivery project); on Google Drive share it with "Anyone with the link". The app installs it in one click from GitHub, Dropbox and Google Drive. Leave it empty to show it only.')}</div></label>
-    <label><span>${t('Description (optional)')}</span><textarea id="f-desc" maxlength="${LIVERY.description}" placeholder="${t('The inspiration, the sponsors, what makes it special.')}"></textarea></label>
+    <label><span>${t('Description (optional)')}</span><textarea id="f-desc" maxlength="${LIVERY.description}" placeholder="${t('Short description of the livery.')}"></textarea></label>
     <label><span>${t('Preview')}</span><input type="file" id="f-shot" accept="image/png,image/jpeg,image/webp">
-      <div class="hint">${t('A screenshot of the car wearing it, ideally from the game (photo mode) and 16:9. Made smaller in your browser before it goes ({0} MB at most).', mb)}</div><img id="f-prev" alt="" hidden></label>
-    <div class="row" style="margin-top:16px"><button class="btn" id="f-send" type="submit">${t('Send for approval')}</button></div>
+      <div class="hint">${t('A screenshot of the car with the livery, preferably from photo mode and in 16:9. It is resized before the upload ({0} MB maximum).', mb)}</div><img id="f-prev" alt="" hidden></label>
+    <div class="row" style="margin-top:16px"><button class="btn" id="f-send" type="submit">${t('Submit for approval')}</button></div>
     <div class="msg" id="f-msg"></div>
   </form>
 
@@ -148,16 +148,16 @@ export function liveriesPage(env) {
       bd.appendChild(f);var f2=el('div','foot2');
       var fl=el('button','flag',${tq('Link not working?')});fl.type='button';
       fl.onclick=function(){if(!ME){location.href=signin();return}fl.disabled=true;
-        api('/api/liveries/'+l.id+'/flag',{}).then(function(){fl.textContent=${tq('Reported, thanks: we will look into it.')}},function(e){fl.disabled=false;alert(e.message)})};
+        api('/api/liveries/'+l.id+'/flag',{}).then(function(){fl.textContent=${tq('Thank you for the report. We will look into it.')}},function(e){fl.disabled=false;alert(e.message)})};
       f2.appendChild(fl);
       if(l.direct){var ap=el('span','badge app',${tq('App installs it')});ap.title=${tq('The ACR Daily app puts it into the game in one click: DOWNLOADS › LIVERIES')};f2.appendChild(ap)}
       bd.appendChild(f2)}
-    else{f.appendChild(el('span','s',${tq('Shown only: the author has not shared the file')}));bd.appendChild(f)}
+    else{f.appendChild(el('span','s',${tq('Preview only: the author has not shared the file')}));bd.appendChild(f)}
     c.appendChild(bd);return c}
 
   function render(){var box=$('list');box.innerHTML='';
     var list=sorted(L.car?L.all.filter(function(l){return l.car===L.car}):L.all);
-    if(!list.length){box.appendChild(el('div','empty',L.all.length?${tq('No liveries for this car yet.')}:${tq('No liveries yet: publish the first one!')}));return}
+    if(!list.length){box.appendChild(el('div','empty',L.all.length?${tq('No liveries for this car yet.')}:${tq('No liveries yet.')}));return}
     var g=el('div','lv-grid');list.forEach(function(l){g.appendChild(card(l))});box.appendChild(g);
     // 30 a page; "Show all" only under a description the card had to cut (sized once its page is shown)
     paginate(g,'lv|'+L.car+'|'+L.sort,g,30,function(){[].forEach.call(g.querySelectorAll('.desc'),function(p){
@@ -186,24 +186,24 @@ export function liveriesPage(env) {
   var MAX=${LIVERY.maxShotBytes};
   $('f-shot').onchange=function(){var file=this.files[0],pv=$('f-prev');L.shot='';pv.hidden=true;msg('f-msg','');if(!file)return;
     shrink(file,1600,.85).then(function(d){return d.length*.75>MAX?shrink(file,1280,.7):d}).then(function(d){
-      if(d.length*.75>MAX)throw new Error(${tq('That picture is too big even made smaller')});L.shot=d;pv.src=d;pv.hidden=false},function(e){msg('f-msg',e.message)})};
+      if(d.length*.75>MAX)throw new Error(${tq('The picture is too large')});L.shot=d;pv.src=d;pv.hidden=false},function(e){msg('f-msg',e.message)})};
   $('f-send').onclick=function(){var b=this;
-    if(!L.shot){msg('f-msg',${tq('Add the preview picture.')});return}
+    if(!L.shot){msg('f-msg',${tq('Please add a preview picture.')});return}
     var body={car:$('f-car').value,title:$('f-title').value,author:$('f-author').value,link:$('f-link').value,description:$('f-desc').value,shot:L.shot};
     b.disabled=true;msg('f-msg',${tq('Sending…')},true);
     api('/api/liveries',body).then(function(){remember('acr-livery-author',body.author.trim());
       ['f-title','f-link','f-desc','f-shot'].forEach(function(i){$(i).value=''});$('f-prev').hidden=true;L.shot='';
-      msg('f-msg',${tq('Received, thanks! It shows here once the admin has published it (you are told in your inbox).')},true);mine()},
+      msg('f-msg',${tq('Thank you for your submission. The livery will appear here after approval. You will be notified in your inbox.')},true);mine()},
       function(e){msg('f-msg',e.message)}).then(function(){b.disabled=false})};
 
   // ---- my own: where each stands; delete one
-  var SAID={pending:${tq('Waiting for the admin')},published:${tq('Published')},rejected:${tq('Not published')},hidden:${tq('Taken off')}};
+  var SAID={pending:${tq('Awaiting approval')},published:${tq('Published')},rejected:${tq('Not published')},hidden:${tq('Removed')}};
   function mine(){api('/api/liveries/mine').then(function(j){var box=$('mine');box.innerHTML='';$('minebox').hidden=!j.liveries.length;
     j.liveries.forEach(function(l){var it=el('div','item');it.id='l'+l.id;var im=el('img');im.alt='';if(l.status==='published'&&l.shot)im.src=l.shot;
       var d=el('div','grow');add(d,el('div','t',l.title),el('div','s',l.carName+' · '+F(${tq('sent {0}')},day(l.created))+(l.status==='published'?' · '+votesText(l)+' · '+P(DLS,l.clicks,l.clicks):'')));
       if(l.note)d.appendChild(el('div','nt',l.note));
       var r=el('div','r');var st=el('span','st '+l.status,SAID[l.status]||l.status);var del=el('button','linkbtn',${tq('delete')});del.type='button';
-      del.onclick=function(){if(!sure(this,F(${tq('Delete {0}? Its card, votes and downloads go.')},l.title)))return;
+      del.onclick=function(){if(!sure(this,F(${tq('Delete {0}? Its page, ratings and download count will also be deleted.')},l.title)))return;
         api('/api/liveries/'+l.id+'/delete',{}).then(function(){mine();load()},function(e){alert(e.message)})};
       add(r,st,el('br'),del);add(it,im,d,r);box.appendChild(it)})},function(){})}
 

@@ -55,6 +55,6 @@ export function changelogPage(env) {
   <p class="note">${t('The changes in each version of the app, newest first. The app shows a red UPDATE bar when there is a new one.')}
   ${download ? t('Or {0}.', `<a href="${esc(download)}">${esc(t('download it here'))}</a>`) : ''}
   ${t('Each new version is posted in #changelog on {0} too.', `<a href="/discord">${esc(t('our Discord'))}</a>`)}</p></div>
-  ${list || `<p class="note">${esc(t('Nothing here yet.'))}</p>`}
+  ${list || `<p class="note">${esc(t('No entries yet.'))}</p>`}
   </div>`, DAYS_JS, env);
 }

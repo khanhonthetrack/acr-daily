@@ -288,7 +288,8 @@ def menu(ig):
     lics = ((lc.data if lc is not None else None) or {}).get('licences') or []
     mine = next((x for x in lics if held and x['id'] == held['id']), lics[0] if lics else None)   # (none yet: Rookie's)
     lic = face(LIC_PHOTO, _('CAREER'), _('LICENCES'),
-               [_('Five licences, Rookie to World: 75 short tests, one thing to learn each, a medal on every test of a licence to earn it.'), state],
+               [_('Five licences from Rookie to World with 75 short tests. A medal on every test of a licence '
+                  'earns it.'), state],
                _('OPEN NOW'), WHITE, False, card=_card(ig, mine) if mine else None)
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
                sp(24),
@@ -375,7 +376,7 @@ def page(ig):
     else:
         progress = _('%d OF %d WITH A MEDAL') % (lic.get('medalled', lic.get('passed')) or 0, lic.get('total') or 0)
     if not open_:
-        progress += ' · ' + _('OPENS ONCE THE LICENCE BEFORE IT IS EARNED')
+        progress += ' · ' + _('REQUIRES THE PREVIOUS LICENCE')
     left = size(col(kicker(progress, fg=GOOD if lic.get('earned') else MUTED, pad=[0, 0, 0, 12]), _grid(tests, pick, open_, lc),
                     _build_all(lc, lic, open_),
                     txt((_('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
@@ -501,7 +502,7 @@ def _detail(ig, t, open_):
     status = lc.status() if lc is not None and lc.test == t['test'] else ''
     last = (lc.last.get(t['test']) if lc is not None else None) or ''
     drive = primary(tab_id(TAB, 'drive', t['test']), _('DRIVE  ›')) if open_ else \
-        txt(_('Earn the licence before it first.'), 17, 'semi', MUTED)
+        txt(_('The previous licence is required.'), 17, 'semi', MUTED)
     sec = t.get('section')
     whole = stage_timed(t)                       # (timed start line to finish line: no run-up to explain, 13 Dec 2026)
     timed_m = t.get('timedM') if whole else (round(sec[1] - sec[0]) if sec else t.get('sectionM'))

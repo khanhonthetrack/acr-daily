@@ -24,7 +24,7 @@ def item(game, it, rec, build=None, switch=None, notes=None):
     group = it.get('group')
     off = (switch or {}).get(group) == 'off'
     if rec.get('partial'):
-        return BAD, _('Not all of it went in: press REPAIR.')
+        return BAD, _('The installation is incomplete. Press REPAIR.')
     for n in rec.get('files') or ():
         p = os.path.join(community.mods_dir(game), n)
         size = _size(p) if not off else _size(p + stageswitch.OFF) or _size(p)
@@ -113,12 +113,12 @@ def chunks(utoc):
 def files_problem(have, utoc=None):
     """What is wrong with a container's files (have: {extension: size}), or None. utoc: its index's path, looked into."""
     if any(v == 0 for v in have.values()):
-        return _('One of its files is empty: get it again.')
+        return _('One of its files is empty. Please download it again.')
     if ('utoc' in have) != ('ucas' in have) or 'pak' not in have:
         gone = ', '.join('.' + x for x in EXTS if x not in have)
         return _("Its %s file is missing: the game can't load it.") % gone
     if 'utoc' in have and utoc and chunks(utoc) is None:
-        return _('Its files are damaged: get it again.')
+        return _('Its files are damaged. Please download it again.')
     return None
 
 

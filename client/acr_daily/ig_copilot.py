@@ -47,7 +47,7 @@ def page(ig):
 def _daily_page(ig):
     cp = _cp(ig)
     if cp is None:
-        return empty(_('CODRIVER is not in this version of the app.'))
+        return empty(_('CODRIVER is not available in this version of the app.'))
     if ig.mem('casual').get('pick') == 'lang':          # (the languages' picker is CASUAL's: ig_casual.py)
         from . import ig_casual
         return ig_casual._picker(ig, None, 'lang')
@@ -77,7 +77,7 @@ def _stage_card(d):
     else:
         mark = box(txt('?', 70, 'bold', BG, j=1), bg=COLOUR, p=[30, 0, 30, 0], va='c')
         title = _('HIDDEN UNTIL YOU DRIVE IT')
-        sub = _('The stage, the car and the weather: you find out on the start line.')
+        sub = _('The stage, the car and the weather are revealed at the start.')
     from .ig_daily import reward_chip            # (each crew member's, for a finish)
     what = col(row(kicker(_('Today\'s stage'), fg=COLOUR), sp(fill=1), reward_chip(d.get('reward')), va='c'),
                txt(title, 26, 'bold', WHITE, wrap=True),
@@ -131,7 +131,7 @@ def _lobby_part(ig, cp, d):
                _('Your stage is on. Drive it: your co-driver watches your car from inside it and reads the notes.')
                if driver else _("Your driver's stage is on. Up / Down: the notes (Left / Right: five at a time)."))
         go = primary(tab_id(TAB, 'go'), _('DRIVE  ›') if driver else _('TO THE CAR  ›'))
-        warn = _('Leaving now is a DNF for the crew.') if driver else _('Your driver can finish without you.')
+        warn = _('Leaving now is a DNF for the crew.') if driver else _('The driver can finish without you.')
         return _with_qr(cp, box(col(kicker(_('On the stage'), fg=COLOUR), txt(say, 19, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 0]),
                                     txt(RULES, 16, 'semi', SLOW, wrap=True, pad=[0, 8, 0, 0]), note,
                                     row(go, sp(14), quiet(tab_id(TAB, 'leave'), _('LEAVE')), sp(16),
@@ -156,7 +156,7 @@ def _lobby_part(ig, cp, d):
         if cp.on_phone():
             ready = primary(tab_id(TAB, 'phonego'), _('DRIVE WITH %s  ›') % (other.get('name') or '?').upper())
             solo = quiet(tab_id(TAB, 'phoneout'), _('REMOVE'))
-            hint = _('They are your co-driver in the results and read the notes from their phone.')
+            hint = _('This player is listed as your co-driver in the results and reads the pace notes on a phone.')
         return _with_qr(cp, box(col(kicker(_('Your lobby'), fg=COLOUR), code, note,
                                     row(_person(me, _('You')), sp(14), _person(other, _('Your partner')), pad=[0, 6, 0, 0]),
                                     row(ready, sp(14), solo, sp(14) if solo else None, quiet(tab_id(TAB, 'leave'), _('LEAVE')), sp(16),
@@ -168,7 +168,8 @@ def _lobby_part(ig, cp, d):
     both = tries.get('driver') and tries.get('codriver')
     final = txt(cp.final, 18, 'semi', GOOD, wrap=True, pad=[0, 0, 0, 10]) if cp.final else None
     if both:
-        return box(col(note, final, txt(_('You have driven today\'s CODRIVER in both roles. Back tomorrow.'), 19, 'semi', GOOD,
+        return box(col(note, final, txt(_("You have completed today's CODRIVER in both roles. The next one is "
+                                          'available tomorrow.'), 19, 'semi', GOOD,
                                         wrap=True)), bg=PANEL, p=[24, 18, 24, 20])
     role = m.get('role') or ('codriver' if tries.get('driver') else 'driver')
     if tries.get(role):
@@ -188,7 +189,7 @@ def _lobby_part(ig, cp, d):
                 *[pick(r, ROLE_NAMES[r], r == role, bool(tries.get(r))) for r in ('driver', 'codriver')],
                 sp(20), pick('public', _('PUBLIC'), not private), pick('private', _('PRIVATE'), private),
                 sp(fill=1), primary(tab_id(TAB, 'create'), _('SET UP A LOBBY  ›')), va='c', pad=[0, 8, 0, 0])
-    code = row(txt(_('Got a code?'), 17, 'semi', FG2, va='c'), sp(12),
+    code = row(txt(_('Enter a code'), 17, 'semi', FG2, va='c'), sp(12),
                size(box(edit(tab_id(TAB, 'code'), m.get('code') or '', _('CODE')), bg=PANEL2, p=[12, 6, 12, 6], ol=LINE2),
                     w=200),
                sp(10), quiet(tab_id(TAB, 'joincode'), _('JOIN')), va='c', pad=[0, 14, 0, 0])
@@ -216,8 +217,8 @@ def _with_qr(cp, part, m=None):
         return part
     copied = (m or {}).get('copied') == url
     qr = size(box(col(kicker(_('Co-driver on a phone'), fg=COLOUR),
-                      txt(_('Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone '
-                            'as your stage starts. Private: only who has this code.'),
+                      txt(_('Your co-driver can scan this code and sign in to join without the game. The pace '
+                            'notes appear on the phone when your stage starts. Do not share the code publicly.'),
                           15, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 10]),
                       img(path, 220, 220, al='c'),
                       txt(_('Or open:'), 13, 'semi', MUTED, pad=[0, 10, 0, 2]),
@@ -258,7 +259,7 @@ def _browser(ig, cp, d):
         rows.append(box(row(names, lang, row(status, lock, yours, va='c', pad=[10, 0, 0, 0]), sp(14), button, va='c'),
                         bg=PANEL2, p=[16, 8, 16, 8], pad=[0, 6, 0, 0]))
     if not rows:
-        rows = [txt(_('No lobbies yet today: set one up, or ask a friend for their code.'), 17, 'medium', MUTED,
+        rows = [txt(_('No open lobbies today. Create one or join with a code.'), 17, 'medium', MUTED,
                     pad=[0, 6, 0, 0])]
     return box(col(row(kicker(_('Lobbies'), fg=COLOUR), sp(fill=1), quiet(tab_id(TAB, 'refresh'), _('REFRESH'), va='c'),
                        va='c'), *rows), bg=PANEL, p=[24, 18, 24, 20])
@@ -326,8 +327,8 @@ def mic_panel(ig):
                                                          va='c'), choice('micgain', '+', '+', False), sp(20), meter, va='c')
     return panel(_('Microphone'),
                  txt(_('For CODRIVER and your post-race message on TV.'), 15, 'medium', FG2, wrap=True, pad=[0, 12, 0, 0]),
-                 setting(_('Microphone'), _('Click to go through the microphones; TEST shows its level.'), under=microw),
-                 setting(_('My volume'), _('How loud your voice is. The bar moves when the microphone hears you.'),
+                 setting(_('Microphone'), _('Click to change the microphone. TEST shows its level.'), under=microw),
+                 setting(_('My volume'), _('Volume of your voice. The bar shows the microphone level.'),
                          under=mgain))
 
 
@@ -353,12 +354,13 @@ def settings_panel(ig):
                  setting(_('Push to talk'), _('The key (click to change it), and a wheel or pad button (click, then press '
                                               'the button).'), under=keys) if c['talk'] == 'ptt' else None,
                  setting(_('Your partner\'s volume'), None, volume),
-                 setting(_('Pace notes on screen'), _('Where the co-driver\'s notes sit. Over the stage, Enter moves them too.'),
+                 setting(_('Pace notes on screen'), _('Position of the pace notes. During a stage, press Enter '
+                                                      'to move them.'),
                          under=row(*[col(choice('side', k, SIDE_NAMES[k], c['side'] == k), pad=[0 if i == 0 else 6, 0, 0, 0])
                                      for i, k in enumerate(('left', 'middle', 'right'))])),
-                 setting(_('Rally intercom'), _('Your partner sounds like a helmet intercom: a click to start, a hiss to stop.'),
+                 setting(_('Rally intercom'), _("Applies an intercom sound effect to your partner's voice."),
                          under=row(choice('radio', 'on', _('ON'), c['radio']), sp(6), choice('radio', 'off', _('OFF'), not c['radio']))),
-                 txt(_('Use headphones: your speakers in your partner\'s microphone come back as an echo.'), 15, 'medium',
+                 txt(_('Use headphones to avoid echo.'), 15, 'medium',
                      MUTED, wrap=True, pad=[0, 14, 0, 0]))
 
 
@@ -410,11 +412,13 @@ def click(ig, action, arg):
         if code:
             cp.join(code=code)
     elif action == 'alone':
-        ig.ask(_('DRIVE ALONE'), [_('Your one go as the driver today, with nobody in the game beside you. The game\'s own co-driver '
-                                    'stays off: no notes, unless someone reads them from a phone (scan the QR code).')],
+        ig.ask(_('DRIVE ALONE'), [_('This is your one attempt as the driver today, without a co-driver in the '
+                                    "game. The game's own co-driver is off. A co-driver can read the pace notes "
+                                    'on a phone (QR code).')],
                _('DRIVE ALONE'), cp.drive_alone, safe=True)
     elif action == 'phonego':
-        ig.ask(_('DRIVE'), [_('The stage starts now: your one go as the driver today, and %s\'s as the co-driver.')
+        ig.ask(_('DRIVE'), [_('The stage starts now. This is your one attempt as the driver today, and the one '
+                              'attempt of %s as the co-driver.')
                             % ((cp.partner() or {}).get('name') or '?')], _('DRIVE'), lambda: cp.on_phone() and cp.ready(True), safe=True)
     elif action == 'phoneout':
         cp.remove_phone()
@@ -459,7 +463,7 @@ def _ask_code(ig, cp, lobby_id):
         code = ''.join((getattr(ig, '_dialog_words', '') or '').split()).upper()
         if code:
             cp.join(lobby_id=lobby_id, code=code)
-    ig.dialog = {'title': _('PRIVATE LOBBY'), 'lines': [_('Its code (the one who set it up has it):')],
+    ig.dialog = {'title': _('PRIVATE LOBBY'), 'lines': [_('Lobby code (from the host):')],
                  'go': (_('JOIN'), go), 'cancel': _('CANCEL'), 'field': ''}
 
 

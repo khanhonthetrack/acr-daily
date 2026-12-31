@@ -86,7 +86,8 @@ def _unpack(archive, dest, tell=None, stop=None):
     tell, stop = tell or (lambda _f: None), stop or (lambda: False)
     kind = liveries.archive_kind(archive)
     if kind is None:
-        raise AddError(_("%s isn't a mod ACR Daily can read: drop a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files.")
+        raise AddError(_('%s is not a supported mod file. Please use a .zip, .7z or .rar archive, a .tcacr '
+                         'stage, or .pak, .ucas and .utoc files.')
                        % os.path.basename(archive))
     free = shutil.disk_usage(dest).free
     odd = ''
@@ -225,7 +226,7 @@ def check(sets, there, mine=()):
         for x in files:
             n = '%s.%s' % (k, x)
             if (n in there or n + stageswitch.OFF in there) and n not in mine:
-                raise AddError(_('%s is in the game already: take that one out first.') % (v['stem'] + '.' + x))
+                raise AddError(_('%s is already installed. Please remove it first.') % (v['stem'] + '.' + x))
 
 
 def _title(paths, stems):
@@ -293,7 +294,8 @@ def add(game, paths, mans=None, names=None, say=None):
                 raise AddError(_('It holds a stage to build and other mods: unpack it and drop them one at a time.'))
             return _build(game, stages, say)
         if not sets:
-            raise AddError(_('No mod for the game in it: it holds no .pak, .ucas or .utoc files, and no .tcacr stage.'))
+            raise AddError(_('The file contains no mod for the game (no .pak, .ucas or .utoc files and no .tcacr '
+                             'stage).'))
         known = _another(set(sets), mans, names or {})
         if known:
             raise AddError(_('This is %s, but not the zip ACR Daily knows (unpacked, or another version). Press INSTALL on its row in DOWNLOADS.') % known)
@@ -319,7 +321,7 @@ def add(game, paths, mans=None, names=None, say=None):
         except (OSError, AddError) as e:
             for tmp, _n in parts:
                 community._rm(tmp)
-            raise e if isinstance(e, AddError) else AddError(_("Couldn't put it in the game: %s") % e)
+            raise e if isinstance(e, AddError) else AddError(_('Installation failed: %s') % e)
         # (listed before the last step: whatever went in can be taken out)
         d = added(game)
         d[ident] = {'name': title, 'files': [n for _t, n in parts], 'at': int(time.time()), 'build': community.game_build(game)}
@@ -331,7 +333,7 @@ def add(game, paths, mans=None, names=None, say=None):
             for tmp, n in parts:
                 community._rm(tmp)
             remove(game, ident)
-            raise AddError(_("Couldn't put it in the game: %s") % e)
+            raise AddError(_('Installation failed: %s') % e)
         return ident
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -373,4 +375,4 @@ def remove(game, ident):
         d.pop(ident)
     _save(game, d)
     if left:
-        raise AddError(_("Couldn't take out %s.") % ', '.join(left))
+        raise AddError(_("Couldn't remove %s.") % ', '.join(left))

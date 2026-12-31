@@ -30,12 +30,12 @@ export const SHOP_CSS = `<style>
 
 export const SHOP_HTML = () => `
   <h2 id="shop">${t('Shop')}</h2><div class="shop">
-  <p class="note">${t('Colours, badges and frames for your name. Buy once, keep forever. Looks only.')}</p>
+  <p class="note">${t('Colours, badges and frames for your profile. Items are permanent and purely cosmetic.')}</p>
   <div class="msg" id="shm"></div><div class="preview" id="preview"></div>
   <h3>${t('Colours')}</h3><p class="note" style="margin:-6px 0 12px">${t('Your name on the timing sheets, and your dot on the live map.')}</p><div class="looks" id="sh-color"></div>
   <h3>${t('Badges')}</h3><p class="note" style="margin:-6px 0 12px">${t('By your name on the timing sheets and the live map.')}</p><div class="looks" id="sh-badge"></div>
   <h3>${t('Frames')}</h3><p class="note" style="margin:-6px 0 12px">${t('Round your picture on the live map.')}</p><div class="looks" id="sh-frame"></div>
-  <h3>${t('A daily of your own')}</h3><p class="note" style="margin:-6px 0 12px">${t("Pick the stage, car, weather and time of a day's free daily (SS1), at least two days ahead. Your name goes on it. One at a time.")}</p><div class="dset" id="sh-daily"></div></div>`;
+  <h3>${t('Custom daily')}</h3><p class="note" style="margin:-6px 0 12px">${t("Pick the stage, car, weather and time of a day's free daily (SS1), at least two days ahead. Your name goes on it. One at a time.")}</p><div class="dset" id="sh-daily"></div></div>`;
 
 export const SHOP_JS = () => `
   var SHOP=(function(){var S=null,NS='http://www.w3.org/2000/svg',self={load:load,onChange:null};
@@ -58,7 +58,7 @@ export const SHOP_JS = () => `
     // (the live map: the dot in the colour, a gradient's first; the name as on the timing sheets, a gradient too)
     var m=el('div','pvmap');m.appendChild(dot(c&&c.color,f,ME&&ME.avatar));if(bd)m.appendChild(el('span',null,bd));
     var mn=el('span',null,name);if(c)paint(mn,c);else mn.style.color='#5BA8FF';m.appendChild(mn);
-    p.appendChild(m);p.appendChild(el('span','muted took',ME?${tq('How you look now')}:${tq('Sign in to see yourself')}))}
+    p.appendChild(m);p.appendChild(el('span','muted took',ME?${tq('Preview')}:${tq('Sign in to see your preview')}))}
   function card(it){var w=S.worn||{},worn=w[it.kind]===it.id,k=el('div','look'+(worn?' worn':''));
     var pv=el('div','pv'+(it.kind==='badge'?' emoji':''));
     if(it.kind==='color'){var t=el('span',null,ME?ME.name:${tq('Driver')});paint(t,it);pv.appendChild(t)}
@@ -68,10 +68,10 @@ export const SHOP_JS = () => `
     var row=el('div','row');row.appendChild(it.sub?el('span','muted',${tq('Twitch subscribers')}):it.award?el('span','muted',F(${tq('Won at the {0}')},TD(it.award))):cr(it.price));   // (an award: never sold; a sub's: while subscribed)
     if(!S.signedIn||!S.enabled){}
     else if(it.sub&&!it.owned){var tl=el('a','btn ghost',${tq('Link Twitch')});tl.href=ME?'/d/'+ME.steamId+'#twitch':'/login';tl.title=${tq('Link your Twitch on your driver page and subscribe to the channel')};row.appendChild(tl)}
-    else if(worn){var off=el('button','btn ghost',${tq('Take off')});off.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:null},off)};row.appendChild(off)}
+    else if(worn){var off=el('button','btn ghost',${tq('Remove')});off.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:null},off)};row.appendChild(off)}
     else if(it.owned){var wb=el('button','btn',${tq('Wear')});wb.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:it.id},wb)};row.appendChild(wb)}
     else{var bb=el('button','btn',${tq('Buy')});bb.disabled=(S.balance||0)<it.price;bb.title=bb.disabled?${tq('Not enough credits yet')}:'';
-      bb.onclick=function(){if(!sure(this,F(${tq('Buy {0} for {1} credits? It is yours for good.')},TD(it.name),it.price)))return;go('/api/shop/buy',{item:it.id},bb)};row.appendChild(bb)}
+      bb.onclick=function(){if(!sure(this,F(${tq('Buy {0} for {1} credits?')},TD(it.name),it.price)))return;go('/api/shop/buy',{item:it.id},bb)};row.appendChild(bb)}
     k.appendChild(row);return k}
   function go(path,body,b){b.disabled=true;api(path,body).then(function(){msg('shm','');load();if(self.onChange)self.onChange()},function(e){b.disabled=false;msg('shm',e.message)})}
   // a daily of your own: mine (changed for free until two days before), or the form to set one
@@ -97,7 +97,7 @@ export const SHOP_JS = () => `
       b.disabled=true;api('/api/shop/daily',body).then(function(){msg('shm',cur?${tq('Saved.')}:F(${tq('Your daily is set: {0}.')},body.date),true);load();if(self.onChange)self.onChange()},
         function(e){b.disabled=false;msg('dsm',e.message)})}}
   function field(p,label,node){var l=el('label');add(l,el('span',null,label),node);p.appendChild(l);return l}
-  function render(s){S=s;if(!s.enabled)msg('shm',${tq('The shop opens with credits.')});
+  function render(s){S=s;if(!s.enabled)msg('shm',${tq('The shop is not available yet.')});
     preview();
     ['color','badge','frame'].forEach(function(kind){var box=$('sh-'+kind);box.innerHTML='';s.items.filter(function(i){return i.kind===kind}).forEach(function(i){box.appendChild(card(i))})});
     daily(s.daily)}

@@ -45,12 +45,13 @@ CAL_PART = {'league': 'league', 'event': 'event', 'h2h': 'h2h', 'th2h': 'h2h', '
 CAL_COLOUR = {k: COLOUR.get(p, 'F4F4F5') for k, p in CAL_PART.items()}
 CAL_APPS = (('google', _('GOOGLE CALENDAR')), ('outlook', _('OUTLOOK.COM')), ('office', _('OUTLOOK (WORK OR SCHOOL)')),
             ('webcal', _('APPLE CALENDAR')))
-CAL_HOW = (_('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and '
-             'CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.'),
+CAL_HOW = (_('Add all your events to your calendar: championship rounds, rallies, 1V1s, cups, live rallies and '
+             'CUSTOM events. After subscribing, new events and time changes are updated automatically.'),
            _('Google Calendar and Outlook open in your browser to subscribe. Apple Calendar: on a Mac, an iPhone or an iPad. '
              'Other apps: copy the link and add it as a calendar from the internet. Subscribed, it updates by itself '
              '(Google Calendar up to once a day); a downloaded copy never changes.'),
-           _('The link is yours alone: anyone who has it sees your events. Shared it by mistake? Make a new one.'))
+           _('Keep this link private. Anyone who has it can see your events. If you shared it by mistake, create '
+             'a new one.'))
 
 
 def _day(t):
@@ -527,10 +528,11 @@ class ProfileUI:
 
     def calendar_new(self):
         """A new address for my calendar, asked first (the old one stops working)."""
-        if not messagebox.askyesno('ACR Daily', _('Make a new link for your calendar? The old one stops working: subscribe '
-                                                  'again with the new one wherever you used it.')):
+        if not messagebox.askyesno('ACR Daily', _('Create a new calendar link? The old link will stop working, '
+                                                  'and you will need to subscribe again with the new one.')):
             return
-        self._profile_did(_('Not changed'), self.api.calendar_reset, _('A new calendar link: subscribe again with it.'))
+        self._profile_did(_('Not changed'), self.api.calendar_reset, _('New calendar link created. Please subscribe again '
+                                                                       'with this link.'))
 
     def _render_calendar(self, body):
         c = _c()
@@ -563,8 +565,7 @@ class ProfileUI:
         p = self._panel(body, _('Coming up'), row=1, colspan=2)
         evs = d.get('events') or []
         if not evs:
-            tk.Label(p, text=_('Nothing coming yet. Enter a championship, a rally, a cup or a live rally: it shows here and in your '
-                               'calendar.'), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 10), justify='left',
+            tk.Label(p, text=_('No upcoming events. Events you enter are shown here and in your calendar.'), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 10), justify='left',
                      wraplength=round(860 * k)).pack(anchor='w', padx=14, pady=(0, 12))
             return
         now = time.time() * 1000
@@ -659,13 +660,13 @@ class ProfileUI:
         tk.Label(head, text=_('BALANCE'), bg=c.BG, fg=c.MUTED, font=(c.FONT, 8, 'bold')).pack(side='left', padx=(0, 8), pady=(6, 0))
         tk.Label(head, text='%d ' % (shop.get('balance') or 0), image=self.coin_img or '', compound='right', bg=c.BG, fg=c.WHITE,
                  font=(c.FONT_C, 20)).pack(side='left')
-        for inner, text in (('daily', _('A DAILY OF YOUR OWN')), ('looks', _('LOOKS'))):    # (right to left)
+        for inner, text in (('daily', _('CUSTOM DAILY')), ('looks', _('LOOKS'))):    # (right to left)
             on = inner == self.shop_inner
             l = tk.Label(head, text=text, font=(c.FONT_C, 10), padx=12, pady=3, cursor='hand2', highlightthickness=1,
                          bg=c.WHITE if on else c.BG, fg=c.BG if on else c.FG2, highlightbackground=c.WHITE if on else c.LINE2)
             l.bind('<Button-1>', lambda _e, i=inner: self._shop_show(i))
             l.pack(side='right', padx=(6, 0))
-        note = self._lbl(head, _('Looks change nothing on the stage. Credits are only ever earned.'), fg=c.MUTED, font=(c.FONT, 9))
+        note = self._lbl(head, _('Items are cosmetic and do not affect your times. Credits cannot be bought.'), fg=c.MUTED, font=(c.FONT, 9))
         if under:                                      # (a narrow window: under the balance, no room beside it)
             note.pack(side='bottom', anchor='w', pady=(4, 0), before=head.pack_slaves()[0])
         else:
@@ -745,13 +746,13 @@ class ProfileUI:
         if balance < it['price']:
             messagebox.showinfo('ACR Daily', _('%s is %d credits: you have %d.') % (it['name'], it['price'], balance))
             return
-        if not messagebox.askyesno('ACR Daily', _('Buy %s for %d credits? You wear it straight away.') % (it['name'], it['price'])):
+        if not messagebox.askyesno('ACR Daily', _('Buy %s for %d credits? It will be equipped immediately.') % (it['name'], it['price'])):
             return
-        self._profile_did(_('Not bought'), lambda: self.api.shop_buy(it['id']), _('You bought %s: you are wearing it.') % it['name'])
+        self._profile_did(_('Not bought'), lambda: self.api.shop_buy(it['id']), _('%s has been purchased and equipped.') % it['name'])
 
     def _shop_wear(self, it, item):
         self._profile_did(_('Not changed'), lambda: self.api.shop_wear(it['kind'], item),
-                          (_('You are wearing %s.') % it['name']) if item else (_('You took %s off.') % it['name']))
+                          (_('%s equipped.') % it['name']) if item else (_('%s removed.') % it['name']))
 
     def _render_own_daily(self, body, shop, k):
         """A daily of one's own: the free daily (SS1) of a day at least two days ahead, set by the driver (the stage, the
@@ -765,7 +766,7 @@ class ProfileUI:
             p.grid(row=1, column=0, sticky='new', padx=(20, 6))
         hd = tk.Frame(p, bg=c.PANEL)
         hd.pack(fill='x', padx=14, pady=(12, 6))
-        self._k(hd, _('A daily of your own'), bg=c.PANEL).pack(side='left')
+        self._k(hd, _('Custom daily'), bg=c.PANEL).pack(side='left')
         self._lbl(p, _('SS%s of a day of your choice: its stage, car, weather and time of day. It names you ("set by"). '
                   'One at a time; change it for free until two days before.') % dd.get('slot', 1), fg=c.FG2, font=(c.FONT, 9),
                   bg=c.PANEL, wraplength=round(380 * k)).pack(anchor='w', padx=14)
@@ -887,7 +888,7 @@ class ProfileUI:
             self._btn(acts, _('USE MY STEAM PICTURE'), lambda: self._profile_did(_('Not changed'), self.api.remove_avatar,
                                                                                _('Your Steam picture is back.')), surface=c.PANEL).pack(side='left', padx=(8, 0))
         # what they wear, their team
-        p = self._panel(body, _('Your look'), row=1, col=1, right=(_('Shop  ›'), lambda: self.profile_show_part('shop')))
+        p = self._panel(body, _('Preview'), row=1, col=1, right=(_('Shop  ›'), lambda: self.profile_show_part('shop')))
         worn = [(N_('Colour'), look.get('color')), (N_('Badge'), look.get('badge')),
                 (N_('Frame'), (look.get('frame') or {}).get('color'))]
         for word, v in worn:
@@ -896,7 +897,7 @@ class ProfileUI:
             tk.Label(row, text=_(word), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9), width=8, anchor='w').pack(side='left')
             if v and word != 'Badge':
                 tk.Label(row, text='■', bg=c.PANEL, fg=v, font=(c.FONT, 12)).pack(side='left')
-            text = (v if word == 'Badge' else '') if v else _('none (the shop has them)')
+            text = (v if word == 'Badge' else '') if v else _('none')
             try:
                 tk.Label(row, text=text, bg=c.PANEL, fg=c.WHITE if v else c.MUTED, font=(c.FONT, 9)).pack(side='left', padx=(4, 0))
             except tk.TclError:
@@ -912,16 +913,16 @@ class ProfileUI:
     def _set_name(self, name):
         if name is not None and not name:
             name = None
-        ask = (_('Your name: %s?') % name) if name else _('Use your Steam name again?')
+        ask = (_('Change your name to %s?') % name) if name else _('Use your Steam name again?')
         if messagebox.askyesno('ACR Daily', ask + ('\n\n' + _('One change a week.'))):
             def done(r):
                 if isinstance(r, dict) and r.get('name'):    # (the name as shown now, on the card at once)
                     self.s['name'] = r['name']
-            self._profile_did(_('Not changed'), lambda: self.api.set_name(name), _('Your name is changed.'), after=done)
+            self._profile_did(_('Not changed'), lambda: self.api.set_name(name), _('Your name has been changed.'), after=done)
 
     def _set_country(self, name):
         code = None if name == _('No flag') else next((cc for cc, n in (self.countries or []) if n == name), None)
-        self._profile_did(_('Not changed'), lambda: self.api.set_country(code), _('Your flag is changed.') if code else _('No flag now.'))
+        self._profile_did(_('Not changed'), lambda: self.api.set_country(code), _('Your flag has been changed.') if code else _('Flag removed.'))
 
     def _choose_picture(self):
         path = filedialog.askopenfilename(parent=self.root, title=_('A picture of your own'),
@@ -934,4 +935,4 @@ class ProfileUI:
         except Exception as e:      # (not a picture Pillow can read, or no file)
             messagebox.showwarning('ACR Daily', _('That picture can\'t be used: %s') % e)
             return
-        self._profile_did(_('Not changed'), lambda: self.api.set_avatar(data, kind), _('Your picture is changed.'))
+        self._profile_did(_('Not changed'), lambda: self.api.set_avatar(data, kind), _('Your picture has been changed.'))

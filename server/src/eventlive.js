@@ -88,8 +88,8 @@ export const EVENT_LIVE_JS = () => `
       var x=maps[key];if(x&&x.m)drawLive(x,{drivers:all.filter(function(d){return d.stageNo+1===sel})},j.now);
       on.innerHTML='';add(on,ss(sel)+(nameOf(sel)?' · ':''),nameOf(sel)?el('span','nm',nameOf(sel)):null,' · ');
       if(c[sel])add(on,FN(P(${tqp('{1} driver on the stage now', '{1} drivers on the stage now')},c[sel],'{1}'),'',el('b',null,'● '+c[sel])));
-      else if(live.length)add(on,${tq('Nobody on this stage right now.')});
-      else{add(on,${tq('Nobody is on a stage right now.')}+' ');var mbtn=el('button','mapbtn',box.classList.contains('open')?${tq('Hide the map')}:${tq('Show the map')});
+      else if(live.length)add(on,${tq('No drivers on this stage at the moment.')});
+      else{add(on,${tq('No drivers on a stage at the moment.')}+' ');var mbtn=el('button','mapbtn',box.classList.contains('open')?${tq('Hide the map')}:${tq('Show the map')});
         mbtn.type='button';mbtn.onclick=function(){box.classList.toggle('open');feed(last)};on.appendChild(mbtn)}
       if(j.privateMap)add(on,el('div','pv',${tq('Only the organisers and the drivers who have pressed DRIVE see this map: the stage names are hidden from everyone else until the event ends.')}))}
     // the stages hidden from me: no map (it would show them), but who is on which stage, and why
@@ -102,7 +102,7 @@ export const EVENT_LIVE_JS = () => `
       var busy=Object.keys(c).length>0;box.classList.toggle('on',busy);box.classList.toggle('idle',!busy);label(busy);
       on.innerHTML='';add(on,el('div','why',o.secret||${tq('The live map stays hidden with the stage names until the event ends (a driver sees it once they press DRIVE in the app). Who is on which stage:')}));
       var ks=Object.keys(by).map(Number).sort(function(a,b){return a-b});
-      if(!ks.length)add(on,el('div','who',${tq('Nobody is on a stage right now.')}));
+      if(!ks.length)add(on,el('div','who',${tq('No drivers on a stage at the moment.')}));
       ks.forEach(function(k){var r=el('div','who');add(r,el('b',null,ss(k)));
         by[k].forEach(function(d){var x=el('span','d');if(typeof flag==='function')flag(x,d.country);add(x,el('span','nm',d.name||'?'));
           if(d.state!=='live')add(x,el('small',null,d.state==='finished'?${tq('finished')}:${tq('DNF')}));r.appendChild(x)});

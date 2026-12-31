@@ -1214,7 +1214,7 @@ class LiveRallyUI:
         elif v.get('event'):
             self._lr_rally_part(box, key, v, me, now)
         else:
-            self._lbl(box, _('Nobody registered for this one.'), fg=c.SOFT, bg=c.PANEL).pack(anchor='w', padx=16, pady=(4, 14))
+            self._lbl(box, _('No drivers registered for this session.'), fg=c.SOFT, bg=c.PANEL).pack(anchor='w', padx=16, pady=(4, 14))
 
     def _lr_signup_part(self, box, key, v):
         """Before the hour: when it all comes out, WITHDRAW, and who registered: their country, rating and world rank,
@@ -1359,7 +1359,7 @@ class LiveRallyUI:
         body = tk.Frame(box, bg=c.PANEL)
         body.pack(fill='x', padx=16, pady=(0, 14))
         if not rows:
-            self._lbl(body, _('Nobody yet: drivers join this queue %d minutes after they finish the stage before.') % round(
+            self._lbl(body, _('The queue is empty. Drivers join it %d minutes after finishing the previous stage.') % round(
                 liverally.rules_of(v)['breakS'] / 60) if tab else _('Nobody yet.'), fg=c.MUTED, bg=c.PANEL,
                 font=(c.FONT, 9)).pack(anchor='w', padx=8, pady=8)
         for i, ((at, _nm, car, what, col, mine_), q) in enumerate(zip(rows[:SHOWN_ROWS], people)):
@@ -1437,7 +1437,7 @@ class LiveRallyUI:
                 tk.Label(win, text=liverally.fmt_time(w.get('totalMs')), bg=bg, fg=c.FG2, font=(c.FONT_C, 11)).pack(side='left', padx=(10, 0))
                 cells.append(win)
             else:
-                cells.append(self._lbl(table, _('nobody finished'), fg=c.MUTED, bg=bg, font=(c.FONT, 9)))
+                cells.append(self._lbl(table, _('no finishers'), fg=c.MUTED, bg=bg, font=(c.FONT, 9)))
             me = s.get('me')
             if me and me.get('rank'):
                 you, fg = _('P%d of %d') % (me['rank'], s.get('drivers') or 0), liverally.COLOUR

@@ -60,8 +60,8 @@ class Words(unittest.TestCase):
         self.assertEqual(tabsui.challenge_text(c['outgoing'][0], 'challenger'), 'Bob · Wales · 1 stage · friendly')
         self.assertEqual(tabsui.result_text(c['past'][0], ME), 'WON vs Ann (by 1.250 s)')
         self.assertEqual(tabsui.result_text(dict(c['past'][0], winner=ANN, note=None), ME), 'LOST vs Ann')
-        self.assertEqual(tabsui.result_text(dict(c['past'][0], winner=None, note='nobody finished'), ME),
-                         'NO CONTEST vs Ann (nobody finished)')
+        self.assertEqual(tabsui.result_text(dict(c['past'][0], winner=None, note='no finishers'), ME),
+                         'NO CONTEST vs Ann (no finishers)')
         # the other driver's team tag first (server src/drivers.js withTeams)
         inc = c['incoming'][0]
         inc = dict(inc, challenger=dict(inc['challenger'], team={'tag': 'GFX', 'color': '#7BE07B'}))
@@ -377,7 +377,7 @@ class FirstStart(Harness):
         self.assertEqual(shown(a._intro_box), ['pack'])
         self.assertEqual(self.root.pack_slaves().index(a._intro_box), self.root.pack_slaves().index(a._view_end) + 1)
         with mock.patch('acr_daily.app.settings.save'):
-            click(find(a._intro_box, 'GOT IT'))              # dismissed: the timing sheet in their place
+            click(find(a._intro_box, 'OK'))              # dismissed: the timing sheet in their place
         self.assertEqual(shown(a.daily_box), ['pack'])
         a.nav('home')
         a.nav('events')

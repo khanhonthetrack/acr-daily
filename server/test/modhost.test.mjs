@@ -126,8 +126,8 @@ test('what is refused before anything is uploaded', async () => {
   assert.equal((await begin(big(6.1e9))).status, 413);
   assert.equal((await begin(big(6e9, 'a'))).status, 200);
   assert.equal((await begin(big(6e9, 'b'))).status, 200);
-  assert.match((await begin(big(4e9))).data.error, /you can keep 15 GB here/);
-  assert.match((await begin(big(1e9))).data.error, /already have an upload running/);
+  assert.match((await begin(big(4e9))).data.error, /storage limit is 15 GB/);
+  assert.match((await begin(big(1e9))).data.error, /another upload is in progress/);
   env.MODS_MAX_GB = '13';
   assert.deepEqual([(await begin(big(2e9), 2)).status, (await begin(big(0.5e9), 2)).status], [507, 200], 'the whole site has its limit');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM mod_uploads').get().n, 3);
@@ -261,18 +261,18 @@ test('no programs in a file kept here: looked at once it is all in, by its list'
   const kept = MODS.objects.size;
   for (const bad of ['Install.exe', 'Mod/plugin.DLL', 'run.bat', 'Read me.lnk', 'page.html', 'more.zip', 'manual.pdf', 'HillRoad.pak.exe', 'noending', 'desktop.ini', 'a.exe:b.txt', '../up.txt', 'C:/x.txt', 'x.txt. ', 'gpj\u202etxt.txt']) {
     const x = await send([pak, [bad, 'MZ']]);
-    assert.deepEqual([x.status, / can't be in it: only mod files, pictures and plain text/.test(x.data.error)], [422, true], bad + ': ' + JSON.stringify(x.data));
+    assert.deepEqual([x.status, / is not accepted: only mod files, pictures and plain text/.test(x.data.error)], [422, true], bad + ': ' + JSON.stringify(x.data));
   }
-  assert.match((await send([pak, ['Mod/plugin.dll', 'MZ']])).data.error, /^Mod\/plugin\.dll can't/, 'which one is said');
-  assert.match((await send([['readme.txt', 'hi']])).data.error, /nothing for the game/);
+  assert.match((await send([pak, ['Mod/plugin.dll', 'MZ']])).data.error, /^Mod\/plugin\.dll is not accepted/, 'which one is said');
+  assert.match((await send([['readme.txt', 'hi']])).data.error, /no game files/);
   // a stage bundle has formats of its own, but no programs
   assert.equal((await send([['stage/stage.json', '{}'], ['stage/tex/a.dds', 'd'], ['stage/mesh.glb', 'g']], { name: 'Hill.tcacr' })).data.done, true);
   assert.equal((await send([['stage/stage.json', '{}'], ['stage/a.ps1', 'x']], { name: 'Hill.tcacr' })).status, 422);
-  assert.match((await send([['a.dds', 'd']], { name: 'Hill.tcacr' })).data.error, /nothing for the game/);
+  assert.match((await send([['a.dds', 'd']], { name: 'Hill.tcacr' })).data.error, /no game files/);
   // a list that isn't all there is, a program in front of the zip, a password, no zip at all
   const good = zip([pak, ['x.txt', 'x'.repeat(900)]], { store: true }), end = good.length - 22, less = Buffer.from(good), lock = Buffer.from(good), cd = good.readUInt32LE(end + 16);
   less.writeUInt16LE(1, end + 10); lock.writeUInt16LE(1, cd + 8);
-  for (const [raw, says] of [[less, /can't look inside/], [Buffer.concat([Buffer.from('MZ'), good]), /can't look inside/], [Buffer.concat([good, Buffer.from('more')]), /can't look inside/], [lock, /has a password/], [Buffer.alloc(1300, 1), /can't look inside/]]) {
+  for (const [raw, says] of [[less, /could not be read/], [Buffer.concat([Buffer.from('MZ'), good]), /could not be read/], [Buffer.concat([good, Buffer.from('more')]), /could not be read/], [lock, /password-protected/], [Buffer.alloc(1300, 1), /could not be read/]]) {
     const x = await send([], { raw });
     assert.deepEqual([x.status, says.test(x.data.error)], [422, true], JSON.stringify(x.data));
   }

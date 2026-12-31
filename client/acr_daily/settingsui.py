@@ -158,18 +158,19 @@ class SettingsUI:
         self._set_row(p, _('Show the timer'), _("ACR Daily's timer in the game, with the split standings under it."),
                       lambda r: self._switch(r, lambda: bool(o.get('visible', True)),
                                              lambda: self.toggle_overlay(not o.get('visible', True))))
-        self._set_row(p, _('Show split times'), _('Where you stand at each split, for a few seconds under the timer. Your '
-                      'finish always shows.'), lambda r: self._switch(r, self.split_window_on, lambda: self.toggle_split_window()))
-        self._set_row(p, _('Show your gap'), _('While you drive: how far you are from the leader, under the timer. Off: only LIVE and how much of the stage is done.'),
+        self._set_row(p, _('Show split times'), _('Shows your position at each split for a few seconds under the '
+                                                  'timer. The finish is always shown.'), lambda r: self._switch(r, self.split_window_on, lambda: self.toggle_split_window()))
+        self._set_row(p, _('Show your gap'), _('Shows the gap to the leader under the timer while driving. When '
+                                               'off, only LIVE and the stage progress are shown.'),
                       lambda r: self._switch(r, self.gap_on, lambda: self.toggle_gap()))
-        self._set_row(p, _('Size'), _("How big ACR Daily's displays are in the game."), self._size_buttons)
+        self._set_row(p, _('Size'), _("Size of ACR Daily's displays in the game."), self._size_buttons)
         self._set_row(p, _('Only on a stage'), _("ACR Daily's displays show only while a daily's, an event's or a time trial "
                       'stage is loaded in the game.'),
                       lambda r: self._switch(r, lambda: bool(o.get('onlyOnDaily', True)), lambda: self.toggle_only_daily()))
         self._set_row(p, _('Place in the game'), _("The game draws ACR Daily's displays next to its own HUD, with the game mod "
                       'the app adds (UE4SS): nothing sits over the game, and they show in VR. Their place: by the '
                       "game's timer, top or bottom."), self._ingame_controls)
-        self._set_row(p, _('Our clock in the game'), _("Only if you hide the game's HUD: ACR Daily's clock under its displays."),
+        self._set_row(p, _('ACR Daily clock'), _("Only if you hide the game's HUD: ACR Daily's clock under its displays."),
                       lambda r: self._switch(r, lambda: bool(o.get('inGameClock')), lambda: self.toggle_ingame_clock()))
         self._set_row(p, _('In replays and Photo Mode'), _("ACR Daily's displays are hidden in the game's replay and Photo "
                       'Mode unless this is on.'),
@@ -189,8 +190,9 @@ class SettingsUI:
         p = self._set_panel(right, _('Game save'))
         self._set_row(p, _('Restore the save'), _('DRIVE keeps a backup of the game\'s save before each set-up: this puts back the '
                       'one from before the last.'), lambda r: self._btn(r, _('RESTORE'), lambda: self.restore_click(), surface=c.PANEL))
-        self._set_row(p, _('Send diagnostics'), _('A time did not arrive, or a run went in as a DNF for no reason? Send ACR Daily '
-                      "the app's notes and the game's save, with a line on what happened. You get a number to quote."),
+        self._set_row(p, _('Send diagnostics'), _('Reports a missing time or an incorrect DNF. This sends the '
+                                                  "app's log and the game's save together with your description. "
+                                                  'You receive a report number.'),
                       lambda r: self._btn(r, _('SEND'), lambda: self.diagnostics_click(), surface=c.PANEL))
 
         p = self._set_panel(right, _('About'))
@@ -323,7 +325,7 @@ class SettingsUI:
             self._lbl(row, what.replace('-', ' ').upper(), fg=c.FG2, font=(c.FONT_C, 10), width=12).pack(side='left', anchor='n')
             text = '%s · %s · %s' % (title.rsplit('.', 1)[0] if title.lower().endswith('.jpg') else title, author, licence)
             self._link(row, text + '  ›', lambda u=url: c.webbrowser.open(u) if u else None).pack(side='left', anchor='w')
-        self._lbl(w, _('Cut to size and darkened for the words on them.'), fg=c.MUTED, font=(c.FONT, 8)).pack(
+        self._lbl(w, _('Cropped and darkened for readability.'), fg=c.MUTED, font=(c.FONT, 8)).pack(
             anchor='w', padx=20, pady=(6, 16))
         row = tk.Frame(w, bg=c.BG)                       # (bundled software: its licence said, liveries.seven_zip)
         row.pack(fill='x', padx=20, pady=(0, 12))

@@ -63,7 +63,7 @@ export function reminderMessage(ev, lg, site, rows) {
       author: author(lg, site), color: AMBER, url: link(site, `/e/${ev.id}`),
       title: `24 hours left: ${clean(ev.name)}`.slice(0, 250),
       description: `Closes ${ts(ev.closes, 'F')} (${ts(ev.closes, 'R')}).\n` +
-        (rows.length ? `${plural(fin, 'driver has', 'drivers have')} finished, ${going} still on the way.` : 'Nobody has started yet.') +
+        (rows.length ? `${plural(fin, 'driver has', 'drivers have')} finished, ${going} still on the way.` : 'No driver has started yet.') +
         '\nNot driven it yet? There is still time.',
       footer: footer(site, brand(lg)),
     }],

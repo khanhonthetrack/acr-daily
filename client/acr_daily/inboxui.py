@@ -239,7 +239,7 @@ class InboxUI:
         for n in shown:
             self._notice_row(box, n, now)
         if not notices:
-            self._lbl(box, _('Nothing yet. Challenges, cup matches and their results are told here.'), fg=c.MUTED,
+            self._lbl(box, _('No notifications yet. Challenges, cup matches and results are listed here.'), fg=c.MUTED,
                       font=(c.FONT, 9), wraplength=c.px(box, 400)).pack(anchor='w', padx=20, pady=(2, 12))
         self._rule(box, padx=20)
         head = tk.Frame(box, bg=c.BG)
@@ -350,7 +350,7 @@ class InboxUI:
         if msgs is None:
             t.insert('end', self.inbox_msg or _('Loading…'), ('note',))
         elif not msgs:
-            t.insert('end', _('No messages yet: write the first one below.'), ('note',))
+            t.insert('end', _('No messages yet.'), ('note',))
         for m in msgs or []:
             side = 'mine' if m.get('mine') else 'theirs'
             t.insert('end', '%s · %s\n' % (_('You') if m.get('mine') else who.get('name') or _('Driver'),

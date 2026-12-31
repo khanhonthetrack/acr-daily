@@ -117,8 +117,8 @@ def spec(ig, key):
         asks = len(asks) if isinstance(asks, list) else 0
         last = rows[0] if rows else None
         info = [('%s · %s' % (last.get('track') or '', last.get('car') or ''), 'info')] if last else []
-        return {'title': _('REPLAY'), 'photo': 'replay', 'badge': (_('%d ASKED') % asks, ACC) if asks else None,
-                'lines': [(_('Every run kept: watch, send, share'), 'sub')] + info}
+        return {'title': _('REPLAY'), 'photo': 'replay', 'badge': (_('REQUESTS: %d') % asks, ACC) if asks else None,
+                'lines': [(_('Watch, send and share your runs'), 'sub')] + info}
     if key == 'watch':
         try:
             from . import ig_watchlist
