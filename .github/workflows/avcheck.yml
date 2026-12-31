@@ -25,7 +25,7 @@ jobs:
           $tag = gh release view --json tagName --jq .tagName          # (the newest that isn't a test build)
           if ($LASTEXITCODE -or $tag -notmatch '^v\d+\.\d+\.\d+$') { throw "the release out now: '$tag'?" }
           "Release $tag" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
-          gh release download $tag -p '*.exe' -p 'ACR-Daily-*.zip' -D $d
+          gh release download $tag -p '*.exe' -p 'ACR-Daily-*.zip' -p 'UE4SS_*.zip' -D $d     # (UE4SS: the game mod's loader, fetched by the app)
           if ($LASTEXITCODE) { throw 'the release could not be fetched' }
           $m = Select-String -Path client/acr_daily/remix.py -Pattern "^INSTALLER = '(.+)'"
           gh release download "remixer-v$($m.Matches[0].Groups[1].Value)" -p 'stagegen-backend.exe' -D $d
