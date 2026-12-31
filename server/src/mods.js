@@ -682,6 +682,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     }
     const same = !!row && [row.sha256, (parse(row.next) || {}).sha256].includes(v.sha256);      // (its words changed, the file as it was)
     if (!same && !OPEN_RE.test(v.file_name)) return err("make it a .zip: we can't look inside a .7z or .rar", 422);
+    if (!same && v.file_size < 1000) return err("there's nothing for the game in that file", 422);      // (an empty zip is 22 bytes: one came, 31 Dec 2026)
     if (!same && b.entry === 'none') return err("the file with the stage list isn't in it: nobody would see the stage in the game", 422);
     if (!same && v.answers && v.answers.length < ANSWERS[v.kind].length) return err('go through the list and tick each line', 422);
     if (same && !v.answers) v.answers = parse(row.answers);

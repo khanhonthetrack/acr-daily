@@ -173,7 +173,7 @@ export function modSendPage(env) {
   function between(v,a,b){return v.length>=a&&v.length<=b}
   // what is still missing on this step, said at the field itself -> true: not on to the next one yet
   function wrong(S){
-    if(S==='file'){if(F0.entry==='none')return err(${tq("The file with the stage list isn't in here, so nobody would see the stage in the game. Add it, make the zip again and pick it here.")});if(F0.busy)return err(${tq('Still reading your file, one moment.')});if(!F0.file)return err(${tq('Pick your file first.')});if(F0.packed)return err(${tq('Make the zip again first, as it says above.')})}
+    if(S==='file'){if(F0.empty&&F0.raw)return err(${tq("We can't find anything for the game in there (.pak, .ucas, .utoc or .tcacr). Is it the right file?")});if(F0.entry==='none')return err(${tq("The file with the stage list isn't in here, so nobody would see the stage in the game. Add it, make the zip again and pick it here.")});if(F0.busy)return err(${tq('Still reading your file, one moment.')});if(!F0.file)return err(${tq('Pick your file first.')});if(F0.packed)return err(${tq('Make the zip again first, as it says above.')})}
     if(S==='get'){var l=val('link');if(!l&&!hosted())return err(${tq('Add your download link.')},$('f-link'));if(l&&!/^https:\\/\\/[^\\s.]+\\.[^\\s]+$/i.test(l))return err(${tq("That link doesn't look right. It should start with https://")},$('f-link'))}
     if(S==='about'){if(!between(val('title'),2,${MOD.title[1]}))return err(${tq('Give it a name.')},$('f-title'));if(!between(val('author'),2,${MOD.author[1]}))return err(${tq('Who made it?')},$('f-author'));
       if(kind()==='track'){if(!between(val('location'),2,${MOD.location[1]}))return err(${tq('Which country or region is it in?')},$('f-location'));if(!val('surface'))return err(${tq('Choose the surface.')},$('f-surface'))}
@@ -210,7 +210,7 @@ export function modSendPage(env) {
   drop($('dz-file'),take);drop($('got'),take);
   function told(i){var n=i.stages.length;gotFile(size(F0.file.size)+(n?' · '+P(${tqp('{0} stage inside', '{0} stages inside')},n,n):''));err('');
     if(i.read&&!i.game)warn(${tq("We can't find anything for the game in there (.pak, .ucas, .utoc or .tcacr). Is it the right file?")});
-    F0.packed=!!i.packed;F0.entry=i.entry||null;
+    F0.empty=!!i.read&&!i.game;F0.packed=!!i.packed;F0.entry=i.entry||null;
     if(i.packed)warn(${tq("This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.")});
     if(i.entry==='none')warn(${tq("Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.")});
     if(F0.raw)sheetIn(F0.raw).then(function(x){if(x.sheet)fill(x.sheet);if(x.cover&&!F0.shot)takeShot(x.cover)});

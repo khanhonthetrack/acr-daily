@@ -20,14 +20,16 @@ const ID = 'HillRoadFullForward', FILE = { name: 'Hill.zip', size: 25e7, sha256:
 const TRACK = { kind: 'track', title: 'Hill Road', author: 'Ann', version: '1.0', location: 'Scotland', surface: 'Gravel', link: 'https://github.com/a/b/releases/download/v1/Hill.zip',
   file: FILE, rights: true, shot: SHOT, stages: [{ stageId: ID, name: 'Hill Road' }] };
 
-test('a round closes each Friday at 20:00 UTC, its answers are out by Sunday; none before 4 January 2027', () => {
+test('a round closes each Monday at 23:59 in Poland, summer and winter, its answers are out by Wednesday; none before 4 January 2027', () => {
   const r = (s, env) => { const x = roundOf(at(s), env); return [iso(x.closes), iso(x.answer)]; };
-  assert.deepEqual(r('2026-12-31T16:00Z'), ['2027-01-08T20:00', '2027-01-10T20:00'], 'before the first: in the first');
-  assert.deepEqual(r('2027-01-08T19:59:30Z'), ['2027-01-08T20:00', '2027-01-10T20:00'], 'the last minute counts');
-  assert.deepEqual(r('2027-01-08T20:00Z'), ['2027-01-15T20:00', '2027-01-17T20:00'], 'a minute later: the next');
-  assert.deepEqual(r('2027-01-13T10:00Z', { MODS_ROUND_DAY: '3', MODS_ROUND_ANSWER: '1' }), ['2027-01-13T20:00', '2027-01-14T20:00'], 'other days by the settings');
-  assert.deepEqual(r('2027-01-13T10:00Z', { MODS_ROUND_DAY: 'x', MODS_ROUND_ANSWER: '9' }), ['2027-01-15T20:00', '2027-01-17T20:00'], 'a slip in them: the usual ones');
-  assert.deepEqual(rounds(at('2027-02-27T00:00Z'), 3).map((x) => iso(x.closes).slice(5, 10)), ['03-05', '03-12', '03-19']);
+  assert.deepEqual(r('2026-12-31T16:00Z'), ['2027-01-04T22:59', '2027-01-06T22:59'], 'before the first: in the first');
+  assert.deepEqual(r('2027-01-04T22:58:30Z'), ['2027-01-04T22:59', '2027-01-06T22:59'], 'the last minute counts');
+  assert.deepEqual(r('2027-01-04T22:59Z'), ['2027-01-11T22:59', '2027-01-13T22:59'], 'then: the next');
+  assert.deepEqual(r('2027-01-04T23:30Z'), ['2027-01-11T22:59', '2027-01-13T22:59'], 'Tuesday there already, Monday in UTC');
+  assert.deepEqual(r('2027-07-08T10:00Z'), ['2027-07-12T21:59', '2027-07-14T21:59'], 'summer time');
+  assert.deepEqual(rounds(at('2027-03-20T00:00Z'), 3).map((x) => iso(x.closes)), ['2027-03-22T22:59', '2027-03-29T21:59', '2027-04-05T21:59'], 'across the change of the clocks (28 March)');
+  assert.deepEqual(r('2027-01-13T10:00Z', { MODS_ROUND_DAY: '3', MODS_ROUND_ANSWER: '1', MODS_ROUND_ZONE: 'UTC' }), ['2027-01-13T23:59', '2027-01-14T23:59'], 'other days by the settings');
+  assert.deepEqual(r('2027-01-13T10:00Z', { MODS_ROUND_DAY: 'x', MODS_ROUND_ANSWER: '9', MODS_ROUND_ZONE: 'Nowhere/At_all' }), ['2027-01-18T22:59', '2027-01-20T22:59'], 'a slip in them: the usual ones');
 });
 
 test('the template: a zip that opens, holds nothing the site refuses, and says nothing by itself', async () => {
@@ -81,7 +83,7 @@ const publish = (call, id) => call(`/api/admin/mods/${id}`, { admin: true, body:
 
 test('its maker\'s list: every line, for each new file; only what can be looked into, with its stage list', async () => {
   const { call } = world(), send = (o) => call('/api/mods', { me: 1, body: { ...TRACK, ...o } });
-  for (const [o, words] of [[{ file: { ...FILE, name: 'Hill.rar' } }, /\.zip/], [{ file: { ...FILE, name: 'Hill.7z' } }, /\.zip/], [{ entry: 'none' }, /stage list/],
+  for (const [o, words] of [[{ file: { ...FILE, name: 'Hill.rar' } }, /\.zip/], [{ file: { ...FILE, name: 'Hill.7z' } }, /\.zip/], [{ entry: 'none' }, /stage list/], [{ file: { ...FILE, size: 22 } }, /nothing for the game/],
     [{ answers: [] }, /tick/], [{ answers: ['driven', 'clear'] }, /tick/]]) {
     const r = await send(o);
     assert.deepEqual([r.status, words.test(r.data.error)], [422, true], JSON.stringify(r.data));

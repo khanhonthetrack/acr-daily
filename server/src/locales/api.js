@@ -534,6 +534,7 @@ export const API_MESSAGES = [
   "it stays what it is, a stage or a car: share the other one as a new mod",
   "a car keeps its name: online events know it by it",
   "make it a .zip: we can't look inside a .7z or .rar",
+  "there's nothing for the game in that file",
   "the file with the stage list isn't in it: nobody would see the stage in the game",
   "go through the list and tick each line",
   "a new file needs a new version number",
@@ -730,6 +731,5 @@ export const API_MESSAGES = [
   "the workbook has no sheet",
   "we can't look inside that zip: make it again and send it once more",
   "that zip has a password: make one without",
-  "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link",
-  "there's nothing for the game in that file"
+  "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link"
   ];

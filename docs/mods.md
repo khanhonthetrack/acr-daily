@@ -18,10 +18,10 @@ page before the form: the dates, what a mod needs, a template of the zip, how it
 
 | When | What |
 |---|---|
-| Friday 20:00 UTC | The round closes. What comes later is in the next one. |
-| Until Sunday 20:00 UTC | Everything in the round is installed, loaded and driven, and gets its answer. |
+| Monday 23:59 in Poland | The round closes. What comes later is in the next one. |
+| Until Wednesday 23:59 | Everything in the round is installed, loaded and driven, and gets its answer. |
 
-- The days are in `server/src/modrounds.js`; `MODS_ROUND_DAY`, `MODS_ROUND_ANSWER` and `MODS_ROUNDS_FROM` (2027-01-04) in `wrangler.toml` change them.
+- The days are in `server/src/modrounds.js`; `MODS_ROUND_DAY`, `MODS_ROUND_ZONE`, `MODS_ROUND_ANSWER` and `MODS_ROUNDS_FROM` (2027-01-04) in `wrangler.toml` change them.
   The form's last word, *Your mods* and the Mods tab say which round a mod is in. Nothing is published or turned down by itself.
 - **The template** (`/mods/template/stage.zip`, `car.zip`; `server/src/modtemplate.js`) holds a folder for the mod's files, `mod.json`, a README, a licence and the
   checklist. The form reads `mod.json` and `cover.jpg` out of the zip and fills itself in (`sheetIn` in `modfile.js`). Neither has to be there.

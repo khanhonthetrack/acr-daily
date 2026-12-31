@@ -110,7 +110,7 @@ test('an upload that was cut off goes on where it was; its parts and who may sen
   assert.deepEqual([MODS.objects.get('mods/' + id).equals(BYTES), (await begin()).data], [true, { id, done: true }]);
   assert.equal((await put(id, 1, BYTES.subarray(0, 1000))).status, 409, 'finished: nothing of it can be changed');
   assert.match((await call('/api/mods', { me: 2, body: { ...FORM, upload: id } })).data.error, /can't find that file/, "somebody else's file");
-  assert.match((await call('/api/mods', { me: 1, body: { ...FORM, upload: id, file: fileOf(Buffer.from('x')) } })).data.error, /not the file you uploaded/);
+  assert.match((await call('/api/mods', { me: 1, body: { ...FORM, upload: id, file: fileOf(Buffer.alloc(1200)) } })).data.error, /not the file you uploaded/);
   const b = (await begin(1, { file: fileOf(Buffer.alloc(1500, 3)) })).data;
   await call(`/api/mods/upload/${b.id}/cancel`, { me: 1, body: {} });
   assert.deepEqual([MODS.ups.size, (await call(`/api/mods/upload/${b.id}/done`, { me: 1, body: {} })).status], [0, 404]);
