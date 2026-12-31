@@ -66,6 +66,21 @@ export const MODFILE_JS = String.raw`
     if(e.method===0)return part.arrayBuffer();if(e.method!==8||typeof DecompressionStream==='undefined')throw new Error('zip');
     return new Response(part.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()}).then(function(a){return new Uint8Array(a)})}
 
+  // the sheet a maker filled in (mod.json, src/modtemplate.js) and the picture beside it (cover.jpg, .png, .webp): {sheet: {what is filled in} or null,
+  // cover: a Blob or null}. Whatever is wrong with them: as if they weren't there, the form asks for the rest
+  function sheetIn(file){var no={sheet:null,cover:null};if(!/\.zip$/i.test(file.name))return Promise.resolve(no);
+    return zipList(file).then(function(l){if(!l)return no;
+      function named(re,max){return l.filter(function(e){var p=e.name.split('/');return p.length<=3&&re.test(p[p.length-1])&&e.size>0&&e.size<=max}).sort(function(a,b){return a.name.split('/').length-b.name.split('/').length})[0]}
+      var j=named(/^mod\.json$/i,65536),c=named(/^cover\.(jpe?g|png|webp)$/i,20971520),out={sheet:null,cover:null};
+      return (j?zipRead(file,j).then(function(b){out.sheet=sheetOf(JSON.parse(new TextDecoder().decode(b).replace(/^\ufeff/,'')))}).catch(function(){}):Promise.resolve())
+        .then(function(){return c?zipRead(file,c).then(function(b){out.cover=new Blob([b],{type:/png$/i.test(c.name)?'image/png':/webp$/i.test(c.name)?'image/webp':'image/jpeg'})}).catch(function(){}):null}).then(function(){return out})}).catch(function(){return no})}
+  // (only what is a text of a sensible length, and nothing the template itself says in <...>)
+  function sheetOf(j){if(!j||typeof j!=='object')return null;function s(v,n){v=typeof v==='string'||typeof v==='number'?String(v).trim():'';return v&&v.length<=n&&!/^<.*>$/.test(v)?v:''}
+    var out={kind:j.kind==='car'||j.kind==='stage'?j.kind==='car'?'car':'track':'',title:s(j.name,60),version:s(j.version,40),author:s(j.made_by,60),location:s(j.country_or_region,30),
+      surface:['Tarmac','Gravel','Snow','Mixed'].filter(function(x){return x.toLowerCase()===s(j.surface,20).toLowerCase()})[0]||'',description:s(j.description,2000),link:/^https:\/\//.test(s(j.page,500))?s(j.page,500):'',build:/^\d{6,12}$/.test(s(j.game_build,12))?s(j.game_build,12):'',
+      stages:(Array.isArray(j.stages)?j.stages:[]).slice(0,24).map(function(x){return {stageId:s(x&&x.id,60),name:s(x&&x.name,60)}}).filter(function(x){return x.name})};
+    return out}
+
   function holds(b,hex){var w=hex.match(/../g).map(function(x){return parseInt(x,16)}),i=-1;
     while((i=b.indexOf(w[0],i+1))>=0){for(var k=1;k<w.length&&b[i+k]===w[k];k++);if(k===w.length)return true}return false}
   // the id the app gives a .tcacr's stage, from its stage.json's SHA-256 (client tcstage.stage_id)

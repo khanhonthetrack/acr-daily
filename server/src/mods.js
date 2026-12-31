@@ -16,6 +16,8 @@
 //      its link gives that file, the game loads it, and each stage's id, name in the game and route are the game's own.
 //      A car's id and name come from its run too: that run is what puts it in the pool ("driving
 //      once with the car, to put it in the pool", the user, 24 Dec 2026). Another file later: all of them again.
+//      Since 31 Dec 2026 there is a page before the form (/mods/submit, src/modcallpage.js): what a mod needs, a template of the zip, and the weekly
+//      rounds of the check (src/modrounds.js). Its maker ticks a list (ANSWERS), and only a .zip or .tcacr is taken: both can be looked into.
 //   3. All driven, the admin looks at it (the /admin page's Mods tab, tools/admin.py mods) and publishes it or says why
 //      not. The sender is told in their inbox. A new version goes the same way: the one that is up stays up until then.
 //   4. Published, it is on /mods and in the app's DOWNLOADS (GET /api/community lists it as an item, mod-<id>). INSTALL
@@ -38,7 +40,7 @@
 //   POST /api/mods/:id/run                  {sha256, stageId, carId, track, car, clockMs, points} from the app: my clean run
 //                                           on it -> {added, stage, total, done, left, ready, again}
 //   POST /api/mods/:id/vote                 {stars: 1..5, text} (0: my rating taken back) -> {votes, stars, mine}
-//   POST /api/mods/:id/flag                 {reason: link|changed|broken|stolen, text} (once a driver, until the admin has looked)
+//   POST /api/mods/:id/flag                 {reason: link|changed|broken|stolen|hit|road|notes, text} (once a driver, until the admin has looked)
 //   ... /api/mods/upload, /api/mods/file, /api/mods/claim: src/modhost.js
 //   POST /api/mods/:id/delete               my own one, gone
 // Admin (Bearer ADMIN_KEY):
@@ -69,6 +71,7 @@ import { cleanFiles, learn } from './modprints.js';
 import { adminClaims, claim, dropUploads, filePath, filesHere, hosted, hostedFile, NOT_YET, startUpload, UPLOAD_RE, uploadRefused, uploadStep } from './modhost.js';
 import { poolItems, poolRows } from './poolmods.js';
 import { ratings } from './ratings.js';
+import { roundOf } from './modrounds.js';
 
 export const MOD = {
   perDay: 5,                 // new mods a driver can send in 24 hours
@@ -85,8 +88,14 @@ export const SURFACES = ['Tarmac', 'Gravel', 'Snow', 'Mixed'];
 // taken off by the admin; removed: taken back by its sender after it was up (its words and link are gone, its stages' names
 // stay for the results driven on them)
 export const STATUSES = ['testing', 'pending', 'published', 'rejected', 'hidden', 'removed'];
-/** Why a driver reports one: the link is dead, the file isn't the approved one, it breaks the game, it is someone else's. */
-export const REASONS = ['link', 'changed', 'broken', 'stolen'];
+/** Why a driver reports one: the link is dead, the file isn't the approved one, it breaks the game, it is someone else's; and what spoils a stage
+ *  (issue #242): somebody or something you can't avoid hitting, something left on the road, pace notes that are wrong or stop. */
+export const REASONS = ['link', 'changed', 'broken', 'stolen', 'hit', 'road', 'notes'];
+/** SPOILS of them take the "Checked" mark away once ENOUGH drivers say the same, and its maker is told. */
+const SPOILS = ['broken', 'hit', 'road', 'notes'], ENOUGH = 2;
+const SPOILT = { broken: 'crashes or breaks the game', hit: 'has somebody or something in the way that can\'t be avoided', road: 'has something left on the road', notes: 'has wrong or missing pace notes' };
+/** What its maker says of it before it is sent (/mods/new's last step, words there: src/modsendpage.js): all of these for its kind. */
+export const ANSWERS = { track: ['driven', 'clear', 'notes', 'alone'], car: ['driven', 'alone'] };
 export const HOSTS = { ...LIVERY_HOSTS, 'patreon.com': 'Patreon', 'nexusmods.com': 'Nexus Mods', 'ko-fi.com': 'Ko-fi',
   'onedrive.live.com': 'OneDrive', '1drv.ms': 'OneDrive', 'gofile.io': 'Gofile', 'pixeldrain.com': 'Pixeldrain' };
 // (sites whose addresses may end in the file's name but show a page, never the file)
@@ -98,6 +107,8 @@ const SAID = { published: 'is published: it is on the mods page and in the app',
   hidden: 'was taken off the mods page' };
 
 export const FILE_RE = /\.(zip|7z|rar|tcacr)$/i;
+/** What can be looked into before anybody drives it: all that is taken since 31 Dec 2026 (a .rar and a .7z came without their stage list, unseen). */
+export const OPEN_RE = /\.(zip|tcacr)$/i;
 const STAGE_RE = /^[A-Za-z][A-Za-z0-9_]{2,59}$/;
 const CAR_RE = /^[A-Za-z][A-Za-z0-9_]{1,59}$/;
 const ownCar = (id) => CARS.find((c) => c.id.toLowerCase() === String(id || '').toLowerCase()) || null;
@@ -151,7 +162,8 @@ export function checkMod(b) {
   if (!FILE_RE.test(name)) return { error: 'the file: a .zip, .7z or .rar with the mod in it, or a .tcacr stage' };
   if (size > MOD.maxFileBytes) return { error: 'that file is too big' };
   const v = { kind, title, author, version, build: build || null, location: null, surface: null, description: description || null, link: link || null, upload,
-    file_name: name, file_size: size, sha256, stages: null, car: null, access: b.access === 'members' ? 'members' : null };
+    file_name: name, file_size: size, sha256, stages: null, car: null, access: b.access === 'members' ? 'members' : null,
+    answers: Array.isArray(b.answers) ? ANSWERS[kind].filter((a) => b.answers.includes(a)) : null };
   // (for its maker's supporters: the site gives everyone the page where they get it, and never the file's own address)
   if (v.access && upload) return { error: "a supporters-only mod can't be uploaded here: link the page where they get it" };
   if (v.access && fileUrl(link)) return { error: 'for supporters only: the link of the page where they get it (Patreon, Ko-fi...), not of the file itself' };
@@ -213,14 +225,15 @@ export const itemId = (id) => `mod-${id}`;
 /** The place events list its stages under: its own, or beside the game's own places, never mixed with their stages. */
 export const placeOf = (location) => (EVENT_RALLIES.some((r) => r.toLowerCase() === String(location || '').toLowerCase()) ? `${location} (mods)` : location || null);
 
-const FIELDS = ['kind', 'title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'file_name', 'file_size', 'sha256', 'stages', 'car', 'access', 'upload'];
+const FIELDS = ['kind', 'title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'file_name', 'file_size', 'sha256', 'stages', 'car', 'access', 'upload', 'answers'];
 const COLS = `m.id, m.steam_id, ${FIELDS.map((f) => 'm.' + f).join(', ')}, m.events, m.earth, m.status, m.note, m.next, m.next_ready, m.clicks, m.votes, m.stars_sum, m.flags,
-  m.shot_v, m.created, m.updated, m.published, p.name AS sender`;
+  m.shot_v, m.created, m.updated, m.published, p.name AS sender,
+  (SELECT COUNT(*) FROM mod_flags f WHERE f.mod_id = m.id AND f.reason IN (${SPOILS.map((s) => `'${s}'`).join(', ')}) GROUP BY f.reason ORDER BY 1 DESC LIMIT 1) AS spoilt`;
 const low = (s) => String(s == null ? '' : s).toLowerCase();
 /** Where its stages are on Earth: {stage id in small letters: [lat, lon, rotDeg, scale]} (src/modmap.js). */
 const placed = (r) => parse(r.earth, {}) || {};
 /** A row's or a waiting version's fields, its lists read. */
-const fieldsOf = (r) => ({ ...Object.fromEntries(FIELDS.map((f) => [f, r[f] == null ? null : r[f]])), stages: parse(r.stages, []) || [], car: parse(r.car) });
+const fieldsOf = (r) => ({ ...Object.fromEntries(FIELDS.map((f) => [f, r[f] == null ? null : r[f]])), stages: parse(r.stages, []) || [], car: parse(r.car), answers: parse(r.answers) });
 
 /** A row as the page and the app see it. roads: its sender's runs with that file ([{stage, length, line}]): each stage's length
  *  and its line, thinned, for the page's cards; earth: where it is (src/modmap.js), once its sender has placed it. */
@@ -232,6 +245,8 @@ export function modOut(r, origin = '', mine = null, roads = null) {
       return { ...s, ...(x ? { track: x.track, lengthM: Math.round(x.length), line: parse(x.line, []) } : {}), ...(at ? { earth: at } : {}) }; }) : f.stages, car: f.car,
     // (in the pool now, for community time trials and organizers' events: a stage once it is up and somebody has driven it; a car unless the admin has taken it out)
     rally: r.status === 'published' && (f.kind === 'track' ? !roads || roads.length > 0 : !!r.events),
+    // (issue #242: a mark, not a ban. Somebody has driven all of it cleanly to the finish, and no two drivers say the same is wrong with it)
+    checked: r.status === 'published' && !(r.spoilt >= ENOUGH) && (f.kind === 'track' ? !!roads && f.stages.length > 0 && f.stages.every((s) => roads.some((y) => low(y.stage) === low(s.stageId) && y.by !== 'game-files')) : !!(f.car && f.car.id)),
     by: { steamId: r.steam_id, name: r.sender || null }, direct: !!(f.upload || (f.link && fileUrl(f.link))),
     shot: r.shot_v ? `${origin}/api/mods/${r.id}/shot?v=${r.shot_v}` : null, go: f.link || f.upload ? `${origin}/api/mods/${r.id}/go` : null,
     clicks: r.clicks, votes: r.votes, stars: avg(r), mine: (mine && mine.stars) || 0, mineText: (mine && mine.body) || '',
@@ -275,6 +290,8 @@ async function buildMods(env) {
   // (what the game calls them, once driven: the app's own entry for a stage whose package brings none says the same, client stageentry.py)
   const known = new Map(tracks.filter((x) => !x[2]).map(([track, id]) => [low(id), track]));
   for (const it of own) it.stages = it.stages.map((s) => (known.has(low(s.stageId)) ? { ...s, track: known.get(low(s.stageId)) } : s));
+  // ("Checked", as modOut says it on the site)
+  own.forEach((it, i) => { it.mod.checked = it.mod.live && !(results[i].spoilt >= ENOUGH) && (it.kind === 'track' ? it.stages.length > 0 && it.stages.every((s) => known.has(low(s.stageId))) : !!it.mod.car); });
   return { items, tracks };
 }
 /** The stages and cars the site has had all along (src/community.js: Neyte's, Oxmod's, ACR DAILY London...), as the /mods page
@@ -527,7 +544,7 @@ async function taken(env, v, id = 0) {
   }
   return {};
 }
-const stored = (v) => FIELDS.map((f) => (f === 'stages' || f === 'car' ? (v[f] ? JSON.stringify(v[f]) : null) : v[f]));
+const stored = (v) => FIELDS.map((f) => (['stages', 'car', 'answers'].includes(f) ? (v[f] ? JSON.stringify(v[f]) : null) : v[f] === undefined ? null : v[f]));
 const shotStmt = (env, id, waiting, s, now) => env.DB.prepare(`INSERT INTO mod_shots (mod_id, waiting, type, data, created) VALUES (?, ?, ?, ?, ?)
   ON CONFLICT (mod_id, waiting) DO UPDATE SET type = excluded.type, data = excluded.data, created = excluded.created`).bind(id, waiting, s.type, s.bytes.buffer, now);
 const goneStmts = (env, id, tables) => tables.map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE mod_id = ?`).bind(id));
@@ -551,7 +568,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
       env.DB.prepare(`SELECT x.mod_id, x.stage, x.track, x.length, x.line FROM mod_runs x JOIN mods m ON m.id = x.mod_id AND m.sha256 = x.sha256
         WHERE m.status = 'published' AND x.line IS NOT NULL`),
       // (the stages somebody else opened, once it was up)
-      env.DB.prepare(`SELECT m.id AS mod_id, r.stage_id AS stage, r.track, r.length, r.points FROM mods m, json_each(m.stages) s
+      env.DB.prepare(`SELECT m.id AS mod_id, r.stage_id AS stage, r.track, r.length, r.points, r.contributed_by AS by FROM mods m, json_each(m.stages) s
           JOIN routes r ON lower(r.stage_id) = lower(json_extract(s.value, '$.stageId'))
         WHERE m.status = 'published' AND m.kind = 'track'
           AND NOT EXISTS (SELECT 1 FROM mod_runs x WHERE x.mod_id = m.id AND x.sha256 = m.sha256 AND lower(x.stage) = lower(r.stage_id))`),
@@ -612,7 +629,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     // (edit: what the form starts from: the version waiting when there is one; drive: what is left to drive of it; events: how many that are open or
     // coming need it; lost: its file isn't kept here any more)
     return json({ mods: results.map((r) => { const n = parse(r.next), v = n || fieldsOf(r); return { ...modOut(r, origin), status: r.status, note: r.note || '',
-      waiting: n ? n.version : null, edit: v, drive: toDrive(v, runs[r.id]), asked: !!n && !r.next_ready, events: events.get(r.id) || 0, ...(v.upload && !here.has(v.upload) ? { lost: true } : {}),
+      waiting: n ? n.version : null, ...(r.status === 'pending' || n ? { round: roundOf(r.updated, env) } : {}), edit: v, drive: toDrive(v, runs[r.id]), asked: !!n && !r.next_ready, events: events.get(r.id) || 0, ...(v.upload && !here.has(v.upload) ? { lost: true } : {}),
       // (its stages: the line of each one driven, where it is on Earth once they have placed it: src/modmap.js)
       road: v.kind === 'track' ? v.stages.map((s) => { const x = runsWith(v, runs[r.id]).find((y) => low(y.stage) === low(s.stageId)), at = placed(r)[low(s.stageId)];
         return { name: s.name, ...(x ? { lengthM: Math.round(x.length), line: parse(x.line, []) } : {}), ...(at ? { earth: at } : {}) }; }) : null }; }) });
@@ -657,12 +674,17 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     const c = checkMod({ ...b, car: null });      // (what the game calls a car: its run says, never the form)
     if (c.error) return err(c.error);
     const v = c.value, id = em ? +em[1] : 0;
-    const row = em ? await env.DB.prepare('SELECT id, steam_id, status, sha256, version, kind, title, car, published, upload, next FROM mods WHERE id = ?').bind(id).first() : null;
+    const row = em ? await env.DB.prepare('SELECT id, steam_id, status, sha256, version, kind, title, car, published, upload, next, answers FROM mods WHERE id = ?').bind(id).first() : null;
     if (em && (!row || row.steam_id !== me.steam_id || row.status === 'removed')) return err('no such mod of yours', 404);
     if (row && row.published) {                          // (events and results know it as what it is)
       if (v.kind !== row.kind) return err('it stays what it is, a stage or a car: share the other one as a new mod', 422);
       if (row.kind === 'car' && v.title !== row.title) return err('a car keeps its name: online events know it by it', 422);
     }
+    const same = !!row && [row.sha256, (parse(row.next) || {}).sha256].includes(v.sha256);      // (its words changed, the file as it was)
+    if (!same && !OPEN_RE.test(v.file_name)) return err("make it a .zip: we can't look inside a .7z or .rar", 422);
+    if (!same && b.entry === 'none') return err("the file with the stage list isn't in it: nobody would see the stage in the game", 422);
+    if (!same && v.answers && v.answers.length < ANSWERS[v.kind].length) return err('go through the list and tick each line', 422);
+    if (same && !v.answers) v.answers = parse(row.answers);
     const clash = await taken(env, v, id);
     if (clash.error) return err(clash.error, 409);
     const no2 = await uploadRefused(env, me, v, row && ((parse(row.next) || {}).upload || row.upload));
@@ -690,7 +712,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
         ...(shot ? [shotStmt(env, id, up ? 1 : 0, shot, now)] : []),
       ]);
       if (!up) await modsChanged(env, now);              // (one taken off, sent again: off the names' list too until it is up)
-      return json({ id, status: up ? 'published' : status, waiting: true, drive: up ? { ...drive, ready: true } : drive });
+      return json({ id, status: up ? 'published' : status, waiting: true, round: roundOf(now, env), drive: up ? { ...drive, ready: true } : drive });
     }
     const day = now - 86400000, drive = toDrive(v, []), status = drive.ready ? 'pending' : 'testing';
     // the limits in the insert itself: two sent at once can't both slip under them
@@ -708,7 +730,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
       await env.DB.prepare('DELETE FROM mods WHERE id = ?').bind(made).run();
       throw e;
     }
-    return json({ id: made, status, drive });
+    return json({ id: made, status, drive, round: roundOf(now, env) });
   }
 
   const am = path.match(/^\/api\/mods\/(\d+)\/(vote|flag|delete)$/);
@@ -716,7 +738,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     const no = need();
     if (no) return no;
     const id = +am[1];
-    const row = await env.DB.prepare('SELECT id, steam_id, status, published, upload, next FROM mods WHERE id = ?').bind(id).first();
+    const row = await env.DB.prepare('SELECT id, steam_id, title, status, published, upload, next FROM mods WHERE id = ?').bind(id).first();
     if (am[2] === 'delete') {
       if (!row || row.steam_id !== me.steam_id || row.status === 'removed') return err('no such mod of yours', 404);
       await removeMod(env, row, now);
@@ -729,6 +751,13 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
       if (reason === 'stolen' && !(note && note.length >= 10)) return err('tell us whose work it is and where the original is', 422);
       const f = await env.DB.prepare('INSERT OR IGNORE INTO mod_flags (mod_id, steam_id, reason, note, created) VALUES (?, ?, ?, ?, ?)').bind(id, me.steam_id, reason, note, now).run();
       if (f.meta.changes) await env.DB.prepare('UPDATE mods SET flags = flags + 1 WHERE id = ?').bind(id).run();
+      if (f.meta.changes && SPOILS.includes(reason)) {
+        const n = (await env.DB.prepare('SELECT COUNT(*) AS n FROM mod_flags WHERE mod_id = ? AND reason = ?').bind(id, reason).first()).n;
+        if (n === ENOUGH) {
+          await noticeStmt(env, row.steam_id, 'mod', `Your mod ${row.title}: ${n} drivers say it ${SPOILT[reason]}. Put it right and send the new version.`, `mod:${id}`, now).run();
+          await modsChanged(env, now);
+        }
+      }
       return json({ flagged: true });
     }
     const stars = Number(b.stars);
@@ -809,6 +838,7 @@ async function adminMods(req, env, path, url, now, { json, err }) {
       reasons: Object.fromEntries(flags.results.filter((f) => f.mod_id === r.id).map((f) => [f.reason, f.n])), fileAt: file(r),
       said: said.results.filter((f) => f.mod_id === r.id).map((f) => ({ reason: f.reason, text: f.note, by: { steamId: f.steam_id, name: f.name } })),
       shot: `/api/admin/mods/${r.id}/shot`,
+      answers: v.answers || null, round: roundOf(r.updated, env),
       // (its sender's runs with the version to look at: the waiting one when there is one)
       drive: toDrive(v, runs[r.id]), check: verdict(v, toDrive(v, runs[r.id]), twin(r, v)), runs: runsWith(v, runs[r.id]).map((x) => ({ stageId: x.stage || null, name: ((v.stages || []).find((s) => low(s.stageId) === low(x.stage)) || {}).name || null,
         track: x.track, car: x.car, carId: x.car_id, length: Math.round(x.length), clockMs: x.clock_ms, at: x.created })),

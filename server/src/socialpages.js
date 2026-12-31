@@ -212,7 +212,7 @@ export function inboxPage(env) {
     var a=el('div','actions'),ch=el('a','btn ghost small',${tq('Challenge')});ch.href='/1v1?to='+j.with.steamId+'&name='+encodeURIComponent(j.with.name);
     ch.title=${tq('A 1V1: an event of your making, maybe with a stake')};var pg=el('a','btn ghost small',${tq('Driver page')});pg.href='/d/'+j.with.steamId;add(a,pg,ch);
     var bb=el('button','btn small '+(j.blocked?'ghost':'danger'),j.blocked?${tq('Unblock')}:${tq('Block')});bb.id='bb';
-    bb.onclick=function(){var on=!CONV.blocked;if(on&&!confirm(F(${tq("Block {0}? They won't be able to message or challenge you.")},j.with.name)))return;
+    bb.onclick=function(){var on=!CONV.blocked;
       bb.disabled=true;api('/api/inbox/block',{steamId:j.with.steamId,block:on}).then(function(){bb.disabled=false;CONV.blocked=on;head(CONV);load()},function(e){bb.disabled=false;msg('sm',e.message)})};
     a.appendChild(bb);h.appendChild(a);blocked(j)}
   function blocked(j){var b=$('blk');b.innerHTML='';if(j.blocked)add(b,el('div','blocked',F(${tq("You have blocked {0}: they can't write to you or challenge you.")},j.with.name)))}
@@ -274,14 +274,14 @@ export function h2hPage(env) {
     var r=el('div','hr');
     if(kind==='incoming'){add(r,el('span',null,F(${tq('Answer by {0}')},when(x.answerBy))+(left(x.answerBy)?' ('+F(${tq('{0} left')},left(x.answerBy))+')':'')));
       var a=el('div','actions'),ok=el('button','btn',${tq('Accept')}),no=el('button','btn ghost',${tq('Decline')});
-      ok.onclick=function(){if(!confirm(F(${tq('Accept {0} against {1}?')},x.name,o.name)+(x.stake?' '+F(${tq('Your stake of {0} credits is taken now; the winner takes both.')},x.stake):'')))return;
+      ok.onclick=function(){if(x.stake&&!sure(this,F(${tq('Your stake of {0} credits is taken now; the winner takes both.')},x.stake)))return;
         ok.disabled=no.disabled=true;api('/api/h2h/'+x.id+'/accept',{}).then(function(j){msg('m',${tq('Accepted: drive it in the app, under 1V1.')},true);load();balance()},
           function(e){ok.disabled=no.disabled=false;msg('m',e.message)})};
-      no.onclick=function(){if(!confirm(F(${tq('Decline {0}?')},x.name)))return;ok.disabled=no.disabled=true;
+      no.onclick=function(){ok.disabled=no.disabled=true;
         api('/api/h2h/'+x.id+'/decline',{}).then(function(){load()},function(e){ok.disabled=no.disabled=false;msg('m',e.message)})};
       add(a,ok,no);r.appendChild(a)}
     else if(kind==='outgoing'){add(r,el('span',null,F(${tq('Waiting for {0} · until {1}')},o.name,when(x.answerBy))));
-      var cb=el('button','btn ghost small',${tq('Cancel')});cb.onclick=function(){if(!confirm(F(${tq('Cancel {0}?')},x.name)+(x.stake?' '+${tq('Your stake comes back.')}:'')))return;cb.disabled=true;
+      var cb=el('button','btn ghost small',${tq('Cancel')});cb.onclick=function(){cb.disabled=true;
         api('/api/h2h/'+x.id+'/cancel',{}).then(function(){load();balance()},function(e){cb.disabled=false;msg('m',e.message)})};r.appendChild(cb)}
     else if(kind==='active'){var on=Date.now()>=x.opens;
       add(r,el('span',null,on?F(${tq('Closes {0}')},when(x.closes))+(left(x.closes)?' ('+F(${tq('{0} left')},left(x.closes))+')':''):F(${tq('Opens {0}')},when(x.opens))));
@@ -289,7 +289,7 @@ export function h2hPage(env) {
     else{r.appendChild(result(x));if(x.eventId){var lk=el('a','btn ghost small',${tq('The match ›')});lk.href='/e/'+x.eventId;r.appendChild(lk)}
       // a rematch: the same again (stages, car, rules, stake), open as long, from now
       if(x.status==='settled'){var rb=el('button','btn small',${tq('Rematch')});rb.onclick=function(){
-        if(!confirm(x.stake?F(${tq('Rematch {0}: the same stages, car and rules, {1} credits each (yours is taken now)?')},o.name,x.stake):F(${tq('Rematch {0}: the same stages, car and rules, a friendly?')},o.name)))return;rb.disabled=true;
+        if(x.stake&&!sure(this,F(${tq('Rematch {0}: the same stages, car and rules, {1} credits each (yours is taken now)?')},o.name,x.stake)))return;rb.disabled=true;
         api('/api/h2h/'+x.id+'/rematch',{}).then(function(){msg('m',F(${tq('Rematch sent to {0}.')},o.name),true);load();balance()},function(e){rb.disabled=false;msg('m',e.message)})};r.appendChild(rb)}}
     add(it,g,r);return it}
   function result(x){var o=other(x),me=ME&&ME.steamId;
@@ -326,7 +326,7 @@ export function h2hPage(env) {
     else picker(box,function(p){OPP=p;opp()},${tq('Find a driver by name')});
     var fn=$('fn');if(fn)fn.placeholder=namePh()}
   function send(){var b=this,st=stakeNow();
-    if(+st&&!confirm(F(${tq('Challenge {0} with {1} credits each?')},OPP.name,st)))return;
+    if(+st&&!sure(b,F(${tq('Challenge {0} with {1} credits each?')},OPP.name,st)))return;
     b.disabled=true;var to=OPP;
     api('/api/h2h',{opponent:to.steamId,stake:+st,event:B.body()}).then(function(){b.disabled=false;OPP=null;opp();msg('hm',F(${tq('Sent: {0} has {1} hours to answer.')},to.name,${hours}),true);
       load().then(function(){$('outgoing').scrollIntoView({behavior:'smooth',block:'center'})});balance()},function(e){b.disabled=false;msg('hm',e.message)})}
@@ -379,7 +379,7 @@ export function cupsPage(env) {
         pot:c.pot?cell(cr(c.pot),FN(${tq('pot {0}')},cr(c.pot))):null,when:cell(whenN,whenW)}};
     if(kind==='open'&&ME&&C.mine.indexOf(c.id)<0&&c.entrants<c.size&&Date.now()<c.starts){var j=el('button','btn small',${tq('Join')});j.onclick=function(){join(c,j)};r.x=j}
     return r}
-  function join(c,b){if(!confirm(F(${tq('Join {0}?')},c.name)+(c.fee?' '+F(${tq('Entry fee: {0} credits.')},c.fee):'')))return;
+  function join(c,b){if(c.fee&&!sure(b,F(${tq('Entry fee: {0} credits.')},c.fee)))return;
     b.disabled=true;api('/api/cups/'+c.id+'/join',{}).then(function(){msg('m',F(${tq('You are in {0}.')},c.name),true);load()},function(e){b.disabled=false;msg('m',e.message)})}
 
   // ---- a new cup: its settings, then what every match races (the league event builder, without a window)
@@ -486,14 +486,14 @@ export function cupPage(id, env, meta = {}) {
     if(c.nations&&!c.me.entered&&!c.me.country){var nf=el('p','note');var dl=el('a',null,${tq('your driver page')});dl.href=ME?'/d/'+ME.steamId:'/';
       add(nf,FN(${tq('You race for your country here: pick your flag on {0} first.')},dl));a.appendChild(nf);return}
     if(c.me.entered){add(a,el('span','badge upcoming',${tq("you're in")}));if(NC)add(a,' ',FN(${tq('for {0}')},NCN(NC)),' ');var lv=el('button','btn ghost small',${tq('Leave')});
-      lv.onclick=function(){if(!confirm(F(${tq('Leave {0}?')},c.name)+(c.fee?' '+F(${tq('Your entry fee of {0} credits comes back.')},c.fee):'')))return;lv.disabled=true;
+      lv.onclick=function(){lv.disabled=true;
         api('/api/cups/'+id+'/leave',{}).then(load,function(e){lv.disabled=false;msg('am',e.message)})};a.appendChild(lv)}
     else if(!c.nations&&c.entrants.length>=c.size)add(a,el('span','muted',${tq('The cup is full.')}));
     else{var j=NC?add(el('button','btn'),FN(${tq('Join for {0}')},NCN(NC)),c.fee?' · ':null,c.fee?cr(c.fee):null):add(el('button','btn'),${tq('Join')},c.fee?' · ':null,c.fee?cr(c.fee):null);
-      j.onclick=function(){if(!confirm(F(${tq('Join {0}?')},c.name)+(NC?' '+F(${tq('You race for {0} for the whole cup, even if you change your flag later.')},NCN(NC).textContent.trim()):'')+(c.fee?' '+F(${tq('Entry fee: {0} credits.')},c.fee):'')))return;
+      j.onclick=function(){var q=[NC?F(${tq('You race for {0} for the whole cup, even if you change your flag later.')},NCN(NC).textContent.trim()):'',c.fee?F(${tq('Entry fee: {0} credits.')},c.fee):''].filter(Boolean).join(' ');if(q&&!sure(this,q))return;
         j.disabled=true;api('/api/cups/'+id+'/join',{}).then(function(){msg('am',${tq('You are in. The draw is made at the start.')},true);load()},function(e){j.disabled=false;msg('am',e.message)})};a.appendChild(j)}
     if(c.me.owner){var cx=el('button','btn danger small',${tq('Call the cup off')});
-      cx.onclick=function(){if(!confirm(F(${tq('Call {0} off? Every entry fee goes back and the drivers are told.')},c.name)))return;cx.disabled=true;
+      cx.onclick=function(){if(!sure(this,F(${tq('Call {0} off? Every entry fee goes back and the drivers are told.')},c.name)))return;cx.disabled=true;
         api('/api/cups/'+id+'/cancel',{}).then(load,function(e){cx.disabled=false;msg('am',e.message)})};a.appendChild(cx)}}
 
   // ---- the bracket: a column a round (stacked on a phone), each match its two sides, the winner marked

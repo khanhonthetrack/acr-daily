@@ -16,7 +16,8 @@ import { placeHtml, placeJs } from './modmap.js';
 import { cardJs, HERO, MODS_CSS } from './modcard.js';
 import { CLAIM, hosting } from './modhost.js';
 
-const CSS = `<style>${MODS_CSS}</style>`;
+const CSS = `<style>${MODS_CSS}
+.ckd{display:flex;align-items:center;gap:8px;margin:0;color:var(--fg);cursor:pointer}.ckd input{width:18px;height:18px;margin:0;accent-color:#30D158}.ckd span{margin:0;font:600 14px/1 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--fg)}</style>`;
 
 // The boards along a rally stage, in their colours: the clock of the time control, the start's flag, STOP, the chequered
 // flag of the finish, and the end of the control
@@ -34,7 +35,7 @@ export function modsPage(env) {
   return shell(t('Mods') + ' · ACR Daily', `${CSS}<div class="mds">
   <section class="mh"><div class="bg"></div><div class="tx"><div class="kick">${t('Community')}</div><h1>${t('Mods')}</h1>
     <p>${t('Stages and cars made by drivers, for everyone. Install them from the ACR Daily app, then race them in community time trials, rallies and championships.')}</p>
-    <div class="act"><a class="btn" href="/mods/new">${t('Share your mod')}</a><a class="btn ghost" href="#how">${t('How it works')}</a></div></div>
+    <div class="act"><a class="btn" href="/mods/submit">${t('Share your mod')}</a><a class="btn ghost" href="#how">${t('How it works')}</a></div></div>
     <div class="bar"><div id="nums"></div><em>${t('In the picture: {0}, by {1}', HERO.stage, HERO.by)}</em></div></section>
 
   <div id="minebox" hidden><h2>${t('Your mods')}</h2><div id="mine"></div></div>
@@ -42,18 +43,19 @@ export function modsPage(env) {
   <h2>${t('Stages and cars')}</h2>
   <div class="mt"><div class="tabs" id="kinds"></div>
     <input type="search" id="q" maxlength="60" placeholder="${t('Search: a place, a maker, a car')}" aria-label="${t('Search')}">
-    <select id="sort" aria-label="${t('Sort by')}"><option value="top">${t('Top rated')}</option><option value="new">${t('Newest')}</option><option value="clicks">${t('Most downloaded')}</option></select></div>
+    <select id="sort" aria-label="${t('Sort by')}"><option value="top">${t('Top rated')}</option><option value="new">${t('Newest')}</option><option value="clicks">${t('Most downloaded')}</option></select>
+    <label class="ckd"><input type="checkbox" id="ckd"><span>${t('Checked only')}</span></label></div>
   <div id="list"><div class="empty">${t('Loading…')}</div></div>
 
   <h2 id="how">${t('How it works')}</h2>
   <div class="road">
     <div>${BOARDS.clock}<b>${t('Share it')}</b>${here ? t('Upload your stage or car, or link to where it already is.') : t('Tell us about your stage or car, and link to where people can download it.')}</div>
     <div>${BOARDS.flag}<b>${t('Drive it')}</b>${t("A stage or a car opens for rallies with its first clean run, yours or anyone's.")}</div>
-    <div>${BOARDS.stop}<b>${t('We check it')}</b>${t('We try it too. Until it is published, nobody else can see it.')}</div>
+    <div>${BOARDS.stop}<b>${t('We check it')}</b>${t('Once a week we try all that came in. Until it is published, nobody else can see it.')}</div>
     <div>${BOARDS.finish}<b>${t('Race on it')}</b>${t('Now anyone can use it in rallies, championships and community time trials. Dailies and ranked never need a mod.')}</div>
     <div>${BOARDS.end}<b>${t('Hear what they think')}</b>${t('Drivers give it stars and leave a few words.')}</div>
   </div>
-  <div class="act2"><a class="btn" href="/mods/new">${t('Share your mod')}</a></div>
+  <div class="act2"><a class="btn" href="/mods/submit">${t('Share your mod')}</a></div>
 
   <h2 id="claim">${t('Is this your work?')}</h2>
   <div class="claim"><p class="note">${t("If someone shared your work here without asking you, tell us and we'll sort it out. You don't need an account.")}</p>
@@ -68,7 +70,7 @@ export function modsPage(env) {
   <div class="zoom" id="zoom" hidden><img id="zoomimg" alt=""></div>`, `
   ${earthJs()}
   ${placeJs()}
-  var LIST={all:[],shelf:[],kind:'',sort:'top',q:'',mine:[]};
+  var LIST={all:[],shelf:[],kind:'',sort:'top',q:'',mine:[],checked:false};
   function remember(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function recall(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
   var params=new URLSearchParams(location.search);
@@ -88,10 +90,10 @@ export function modsPage(env) {
   function render(){var box=$('list');box.innerHTML='';var q=LIST.q.trim().toLowerCase(),fits=function(l){return (!LIST.kind||l.kind===LIST.kind)&&(!q||
       [l.title,l.author,l.location,l.description,l.by&&l.by.name].concat(l.stages.map(function(s){return s.name})).join(' ').toLowerCase().indexOf(q)>=0)};
     // (best rated: all of them; else the drivers' own in the order picked, then the ones the app has had all along)
-    var all=LIST.all.filter(fits),shelf=LIST.shelf.filter(fits),list=LIST.sort==='top'?sorted(all.concat(shelf)):sorted(all).concat(shelf);
+    var all=LIST.all.filter(function(l){return fits(l)&&(!LIST.checked||l.checked)}),shelf=LIST.shelf.filter(fits),list=LIST.sort==='top'?sorted(all.concat(shelf)):sorted(all).concat(shelf);
     if(!list.length){box.appendChild(el('div','empty',${tq('Nothing like that here yet.')}));return}
     var g=el('div','mg');list.forEach(function(l){g.appendChild(card(l))});box.appendChild(g);
-    paginate(g,'md|'+LIST.kind+'|'+LIST.sort+'|'+q,g,12,clamp)}
+    paginate(g,'md|'+LIST.kind+'|'+LIST.sort+'|'+(LIST.checked?1:0)+'|'+q,g,12,clamp)}
   function clamp(){[].forEach.call(document.querySelectorAll('.mg .desc'),function(p){if(p.offsetParent&&!p.classList.contains('open'))p.nextSibling.hidden=p.scrollHeight<=p.clientHeight+1})}
   // /mods#m12: that one in front of the others, whatever is picked at the top
   function open(){var m=/^#m(\\d+)$/.exec(location.hash);if(!m)return;var l=LIST.all.filter(function(x){return x.id===+m[1]})[0];if(!l)return;
@@ -102,6 +104,7 @@ export function modsPage(env) {
   $('zoom').onclick=function(){$('zoom').hidden=true};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$('zoom').hidden=true});
   $('sort').onchange=function(){LIST.sort=this.value;remember('acr-mod-sort',LIST.sort);render()};
+  $('ckd').onchange=function(){LIST.checked=this.checked;render()};
   $('q').oninput=function(){LIST.q=this.value;render()};
 
   // ---- my own: where each stands; change or take back one
@@ -117,6 +120,7 @@ export function modsPage(env) {
     j.mods.sort(function(a,b){return (b.status==='testing')-(a.status==='testing')}).forEach(function(l){var it=el('div','my'),hd=el('div','hd'),im=el('img');im.alt='';if(l.shot)im.src=l.shot;
       var d=el('div','grow');add(d,el('div','t',l.title),el('div','s',KIND[l.kind]+' · '+F(${tq('version {0}')},l.version)+' · '+F(${tq('sent {0}')},FDATE(l.created))+(l.status==='published'?' · '+votesText(l)+' · '+P(DLS,l.clicks,l.clicks):'')));
       if(l.waiting&&!l.asked)d.appendChild(el('div','nt',F(${tq('Your update (version {0}) is being checked.')},l.waiting)));
+      if(l.round)d.appendChild(el('div','nt',F(${tq('In the round that closes on {0}. You hear from us by {1}.')},FDATE(l.round.closes),FDATE(l.round.answer))));
       if(l.note)d.appendChild(el('div','nt',l.note));
       if(l.lost)d.appendChild(el('div','nt',${tq("The file is gone: we delete it when a mod hasn't been available for 30 days. Press Edit to upload it again.")}));
       add(hd,im,d,el('span','st '+l.status,SAID[l.status]||l.status));it.appendChild(hd);
@@ -128,7 +132,7 @@ export function modsPage(env) {
       if(lines.length){var pb=el('button','btn small ghost',put===lines.length?${tq('Move it on the map')}:${tq('Put it on the map')});pb.type='button';pb.title=${tq("Gives it a satellite picture. Skip it if the place isn't real.")};
         pb.onclick=function(){pb.disabled=true;placeMod(l.id,function(){mine();load()}).catch(function(e){alert(e.message)}).then(function(){pb.disabled=false})};ac.appendChild(pb)}
       ac.appendChild(del);if(put&&put<lines.length)ac.appendChild(el('span','s',F(${tq('On the map: {0} of {1}')},put,lines.length)));
-      del.onclick=function(){if(!confirm(F(${tq('Delete {0}? Its page, stars and reviews go too.')},l.title)+(l.events?'\\n\\n'+P(${tqp("{0} open or upcoming event uses it. Drivers who don't have it yet won't be able to install it.", "{0} open or upcoming events use it. Drivers who don't have it yet won't be able to install it.")},l.events,l.events):'')))return;
+      del.onclick=function(){if(!sure(this,F(${tq('Delete {0}? Its page, stars and reviews go too.')},l.title)+(l.events?'\\n\\n'+P(${tqp("{0} open or upcoming event uses it. Drivers who don't have it yet won't be able to install it.", "{0} open or upcoming events use it. Drivers who don't have it yet won't be able to install it.")},l.events,l.events):'')))return;
         api('/api/mods/'+l.id+'/delete',{}).then(function(){mine();load()},function(e){alert(e.message)})};
       it.appendChild(ac);box.appendChild(it)})},function(){})}
 

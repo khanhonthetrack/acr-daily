@@ -37,7 +37,7 @@ const TRACK = { kind: 'track', title: 'Hill Road', author: 'Ann', version: '1.0'
   link: 'https://github.com/a/b/releases/download/v1/HillRoad_1.0.zip', file: FILE, rights: true, shot: SHOT,
   stages: [{ stageId: ID, name: 'Hill Road' }, { stageId: ID2, name: 'Hill Road Reverse' }] };
 const CAR = { kind: 'car', title: 'Skoda 130 RS', author: 'Ben', version: '0.9', link: 'https://www.overtake.gg/downloads/skoda.99/', description: '',
-  file: { name: 'Skoda.7z', size: 90e6, sha256: SHA('car') }, rights: true, shot: SHOT };
+  file: { name: 'Skoda.zip', size: 90e6, sha256: SHA('car') }, rights: true, shot: SHOT };
 
 test('what the form takes', () => {
   const c = checkMod(TRACK);
@@ -248,7 +248,9 @@ test('a new version waits while the one that is up stays; turned down or publish
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...TRACK, file: file2 } })).status, 422, 'another file, the same version');
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, version: '1.1' } })).status, 422, 'it stays a stage');
   const v2 = { ...TRACK, version: '1.1', file: file2, shot: undefined };
-  assert.deepEqual((await call(`/api/mods/${id}`, { me: 1, body: v2 })).data, { id, status: 'published', waiting: true,
+  const { round, ...sent2 } = (await call(`/api/mods/${id}`, { me: 1, body: v2 })).data;
+  assert.ok(round.closes < round.answer);
+  assert.deepEqual(sent2, { id, status: 'published', waiting: true,
     drive: { total: 2, done: 0, left: ['Hill Road', 'Hill Road Reverse'], ready: true } }, 'another file: with the admin at once');
   assert.equal((await inApp(call))[0].package.version, '1.0');
   assert.equal((await inApp(call, undefined, 2))[0].package.version, '1.0');
@@ -414,8 +416,9 @@ test('what is told of a waiting mod by itself: OK, not OK, or needs a try, and w
   assert.equal((await up(call, id)).data.status, 'published');
   assert.deepEqual([(await inApp(call, '0.2.37')).length, (await inApp(call, '0.2.38')).length], [0, 1], 'an app that cannot make its entry is not told of it');
   // nobody would see it in the game
-  const bad = await send({ title: 'No List', stages: [{ stageId: 'SomeRoadForward', name: 'Some Road' }], entry: 'none', file: { ...FILE, sha256: 'b'.repeat(64) } });
-  assert.deepEqual([(await look(bad)).check.say, (await look(bad)).check.why[0].ok], ['no', false]);
+  const bad = await call('/api/mods', { me: 1, body: { ...TRACK, title: 'No List', stages: [{ stageId: 'SomeRoadForward', name: 'Some Road' }], entry: 'none', file: { ...FILE, sha256: 'b'.repeat(64) } } });
+  assert.equal(bad.status, 422);
+  assert.match(bad.data.error, /stage list/);
   // one the site has already, by its name
   const twin = await send({ title: 'ACRP Czarna Gora v0.5', stages: [{ stageId: 'AcrXsOo82xdfbfe1feFullForward', name: 'Czarna Gora' }], entry: 'list', file: { ...FILE, sha256: 'c'.repeat(64) } });
   assert.match((await look(twin)).check.why.at(-1).text, /same as Czarna Góra/);

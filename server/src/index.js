@@ -129,6 +129,8 @@ import { modCarNames, newRoad, poolAdmin, poolCleanup, poolRun, poolStageId, roa
 import { watchLauncher } from './launcherwatch.js';
 import { modsPage } from './modspage.js';
 import { modSendPage } from './modsendpage.js';
+import { modCallPage } from './modcallpage.js';
+import { templateResponse } from './modtemplate.js';
 import { modOfStage, ownModStage } from './modset.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
@@ -2199,6 +2201,8 @@ async function route(req, env, ctx, L) {
     if (path === '/stats') return html(inLang(L, () => onlinePage(env)));     // how many are online (src/onlinepage.js)
     if (path === '/donate') return html(inLang(L, () => donatePage(env)));   // support ACR Daily (src/donatepage.js)
     if (path === '/mods') return html(inLang(L, () => modsPage(env)));   // the drivers' mods (src/modspage.js)
+    if (path === '/mods/submit') return html(inLang(L, () => modCallPage(env, Date.now())));   // what a mod needs, the rounds, the template (src/modcallpage.js)
+    if (path.startsWith('/mods/template/')) { const z = templateResponse(path); if (z) return z; }
     if (path === '/mods/new') return html(inLang(L, () => modSendPage(env)));   // sharing one, step by step (src/modsendpage.js)
     if (path === '/liveries') return html(inLang(L, () => liveriesPage(env)));   // the drivers' liveries (src/liverypage.js)
     if (path.startsWith('/api/replays')) {             // REPLAYS: proofs of a run, shared runs (src/replays.js)

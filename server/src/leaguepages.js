@@ -19,6 +19,7 @@ import { escMeta, metaTags } from './pagemeta.js';
 import { PAGER_CSS, PAGER_JS } from './pager.js';
 import { STARS_CSS, STARS_JS } from './stars.js';
 import { STEPS_CSS, STEPS_JS } from './steps.js';
+import { SURE_CSS, sureJs } from './sure.js';
 
 const CSS = `
 :root{--bg:#0A0A0B;--panel:#111113;--line:#1F1F23;--line2:#2B2B31;--fg:#F4F4F5;--fg2:#A1A1AA;--fg3:#85858E;--acc:#E30613;--acct:#FF4655;--bad:#FF453A;--slow:#FF9F0A;--good:#30D158;--steam:#171A21}
@@ -275,6 +276,7 @@ const JS = () => `
 ${I18N_JS()}
 ${PAGER_JS()}
 ${STARS_JS()}
+${sureJs(tq('Press again to do it.'))}
 function $(id){return document.getElementById(id)}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function add(p){for(var i=1;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(Array.isArray(c)){add.apply(null,[p].concat(c));continue}p.appendChild(typeof c==='string'?document.createTextNode(c):c)}return p}
@@ -397,7 +399,7 @@ ${metaTags({ ...meta, title: meta.title ? meta.title + ' · ACR Daily' : title.r
 <link rel="icon" href="${FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>${CSS}${STEPS_CSS}${HEADER_CSS}${BONUS_CSS}${LANG_CSS}</style>
+<style>${CSS}${STEPS_CSS}${SURE_CSS}${HEADER_CSS}${BONUS_CSS}${LANG_CSS}</style>
 </head>
 <body>
 ${siteHeader(env)}
@@ -604,7 +606,7 @@ export function leaguePage(id, env, meta = {}) {
     else if(!l.me.member&&l.public){var j=el('button','btn',${tq('Join this championship')});j.onclick=function(){j.disabled=true;
       api('/api/leagues/'+id+'/join',{}).then(load,function(e){j.disabled=false;msg('am',e.message)})};a.appendChild(j)}
     else if(!l.me.member)askBox(a,l);
-    else if(!l.me.owner){var lv=el('button','btn ghost small',${tq('Leave')});lv.onclick=function(){if(!confirm(F(${tq('Leave {0}?')},l.name)))return;
+    else if(!l.me.owner){var lv=el('button','btn ghost small',${tq('Leave')});lv.onclick=function(){
       api('/api/leagues/'+id+'/leave',{}).then(function(){location.href='/rallies'},function(e){msg('am',e.message)})};a.appendChild(lv)}
     if(l.me.staff){var ne=el('a','btn',${tq('New event')});ne.href='/l/'+id+'/new';a.appendChild(ne)}
     // a hidden one (0058): its staff hand out its invite, the only way in
@@ -636,7 +638,7 @@ export function leaguePage(id, env, meta = {}) {
     A.forEach(function(x){var it=el('div','item'),d=el('div'),tt=el('div','t');tt.style.fontSize='17px';flag(tt,x.country);driverName(tt,x);
       add(d,tt,el('div','s',FDATE(x.at)+(x.message?' · '+x.message:'')));it.appendChild(d);var act=el('div','actions');
       var ok=el('button','btn small',${tq('Accept')});ok.onclick=function(){answer(x,'accept',ok)};
-      var no=el('button','btn ghost small',${tq('Decline')});no.onclick=function(){if(confirm(F(${tq('Decline {0}?')},x.name)))answer(x,'decline',no)};
+      var no=el('button','btn ghost small',${tq('Decline')});no.onclick=function(){answer(x,'decline',no)};
       add(act,ok,no);it.appendChild(act);c.appendChild(it)});
     add(c,el('div','msg'));c.lastChild.id='rqm';
     add(c,el('h3',null,${tq('Add a driver')}));var r=el('div','row'),inp=el('input');inp.type='text';inp.placeholder=${tq('Driver name')};
@@ -675,7 +677,7 @@ export function leaguePage(id, env, meta = {}) {
     var dr=el('div','row'),dv=el('input');dv.type='text';dv.placeholder='PRO, AM';dv.value=l.divisions.join(', ');dv.style.flex='1';dv.style.width='auto';dv.style.minWidth='200px';
     var dsv=el('button','btn small',${tq('Save divisions')});dsv.onclick=function(){var keep=dv.value.split(',').map(function(x){return x.trim().toLowerCase()});
       var gone=l.divisions.filter(function(x){return keep.indexOf(x.toLowerCase())<0&&l.members.some(function(m){return m.division===x})});
-      if(gone.length&&!confirm(F(${tq('Drivers in {0} will be in no division. Go on?')},gone.join(', '))))return;
+      if(gone.length&&!sure(this,F(${tq('Drivers in {0} will be in no division. Go on?')},gone.join(', '))))return;
       api('/api/leagues/'+id+'/divisions',{divisions:dv.value}).then(function(){GSEL='';load()},function(e){msg('dvm',e.message)})};
     add(dr,dv,dsv);c.appendChild(dr);add(c,el('div','msg'));c.lastChild.id='dvm';
     teamSettings(c,l);
@@ -714,7 +716,7 @@ export function leaguePage(id, env, meta = {}) {
     if(l.banner){pv=el('img','prev');pv.alt='';pv.src=l.banner}else pv=el('div','none',${tq('No banner yet')});
     var side=el('div'),pick=el('span','btn ghost small filebtn',l.banner?${tq('Change picture')}:${tq('Choose a picture')});
     var fi=el('input');fi.type='file';fi.accept='image/png,image/jpeg,image/webp';pick.appendChild(fi);side.appendChild(pick);
-    if(l.banner){var rm=el('button','btn ghost small',${tq('Remove')});rm.style.marginLeft='6px';rm.onclick=function(){if(!confirm(${tq('Remove the banner?')}))return;
+    if(l.banner){var rm=el('button','btn ghost small',${tq('Remove')});rm.style.marginLeft='6px';rm.onclick=function(){
       api('/api/leagues/'+id+'/banner',{remove:true}).then(load,function(e){msg('bm',e.message)})};side.appendChild(rm)}
     add(side,el('p','note',${tq('A wide picture, cropped to 3:1. Nothing offensive.')}));
     add(wrap,pv,side);c.appendChild(wrap);add(c,el('div','msg'));c.lastChild.id='bm';
@@ -842,7 +844,7 @@ export function leaguePage(id, env, meta = {}) {
       if(tg)body.teamChamp=tg();if(bg)body.budget=bg();
       api(s?'/api/seasons/'+s.id+'/edit':'/api/leagues/'+id+'/seasons',body).then(function(j){if(!s)SEL=j.id;load()},function(e){sv.disabled=false;msg('sfm',e.message)})};
     var cn=el('button','btn ghost small',${tq('Cancel')});cn.onclick=function(){box.innerHTML=''};add(r,sv,cn);
-    if(s){var dl=el('button','btn danger small',${tq('Delete season')});dl.onclick=function(){if(!confirm(F(${tq('Delete {0}? Its events stay, as one-offs, with their results.')},s.name)))return;
+    if(s){var dl=el('button','btn danger small',${tq('Delete season')});dl.onclick=function(){if(!sure(this,F(${tq('Delete {0}? Its events stay, as one-offs, with their results.')},s.name)))return;
       api('/api/seasons/'+s.id+'/delete',{}).then(function(){SEL=null;load()},function(e){msg('sfm',e.message)})};r.appendChild(dl)}
     f.appendChild(r);add(f,el('div','msg'));f.lastChild.id='sfm';f.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
@@ -864,7 +866,7 @@ export function leaguePage(id, env, meta = {}) {
         rb.title=m.role==='admin'?${tq('No longer an admin')}:${tq('Admins run events, seasons, members and stewarding')};
         rb.onclick=function(){api('/api/leagues/'+id+'/role',{steamId:m.steamId,role:m.role==='admin'?'member':'admin'}).then(load,function(e){msg('mm',e.message)})};act.appendChild(rb)}
       if(!me&&(l.me.owner&&m.role!=='owner'||l.me.role==='admin'&&m.role==='member')){
-        var rm=el('button','btn ghost small',${tq('Remove')});rm.onclick=function(){if(!confirm(F(${tq('Remove {0} from the championship? Their results stay.')},m.name)))return;
+        var rm=el('button','btn ghost small',${tq('Remove')});rm.onclick=function(){if(!sure(this,F(${tq('Remove {0} from the championship? Their results stay.')},m.name)))return;
           api('/api/leagues/'+id+'/remove',{steamId:m.steamId}).then(load,function(e){msg('mm',e.message)})};
         var bn=el('button','btn danger small',${tq('Ban')});bn.onclick=function(){var why=prompt(F(${tq("Ban {0}: removed, and they can't join again. Why? (they see it if they try to join)")},m.name),'');if(why==null)return;
           api('/api/leagues/'+id+'/remove',{steamId:m.steamId,ban:true,reason:why}).then(load,function(e){msg('mm',e.message)})};
@@ -889,7 +891,7 @@ const DISCORD_BOX_JS = () => `
     if(l.discord&&l.discord.set){add(r,el('span','muted',F(${tq('Connected (webhook …{0})')},l.discord.hint)));
       var tb=el('button','btn ghost small',${tq('Send a test message')});tb.onclick=function(){tb.disabled=true;
         api(to,{test:true}).then(function(){tb.disabled=false;msg('dcm',${tq('Sent: have a look in the channel.')},true)},function(e){tb.disabled=false;msg('dcm',e.message)})};
-      var dc=el('button','btn ghost small',${tq('Disconnect')});dc.onclick=function(){if(!confirm(${tq('Stop posting in that Discord channel?')}))return;
+      var dc=el('button','btn ghost small',${tq('Disconnect')});dc.onclick=function(){
         api(to,{remove:true}).then(after,function(e){msg('dcm',e.message)})};
       add(r,tb,dc)}
     else{var inp=el('input');inp.type='text';inp.placeholder='https://discord.com/api/webhooks/…';inp.style.flex='1';inp.style.minWidth='240px';inp.style.width='auto';
@@ -912,11 +914,11 @@ const DISCORD_BOX_JS = () => `
     sb.onclick=function(){sb.disabled=true;api(to,{url:inp.value}).then(after,function(e){sb.disabled=false;msg('shm',e.message)})};add(r,inp,sb);
     if(h.set){var tb=el('button','btn ghost small',${tq('Send a test')});tb.onclick=function(){tb.disabled=true;
         api(to,{test:true}).then(function(){tb.disabled=false;msg('shm',${tq('Sent: your site answered.')},true)},function(e){tb.disabled=false;msg('shm',e.message)})};
-      var rm=el('button','btn ghost small',${tq('Disconnect')});rm.onclick=function(){if(!confirm(${tq('Stop sending results to your website?')}))return;
+      var rm=el('button','btn ghost small',${tq('Disconnect')});rm.onclick=function(){
         api(to,{remove:true}).then(after,function(e){msg('shm',e.message)})};add(r,tb,rm)}
     c.appendChild(r);
     if(h.set){var k=el('div','row');add(k,el('span','muted',${tq('Signing key')}),el('code',null,h.key));
-      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!confirm(${tq('Make a new key? Your site must use it from now on.')}))return;
+      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!sure(this,${tq('Make a new key? Your site must use it from now on.')}))return;
         api(to,{url:h.url,newKey:true}).then(after,function(e){msg('shm',e.message)})};k.appendChild(nk);c.appendChild(k)}
     add(c,el('div','msg'));c.lastChild.id='shm'}`;
 
@@ -951,7 +953,6 @@ const TEAMS_JS = () => `${CHAMP_JS()}
     c.appendChild(g);$('tsrc').value=T.source||'';$('tpick').value=T.pick||'admins';$('tmax').value=String(T.max||10);$('ttr').value=T.transfers||'open';
     function vis(){[].forEach.call(g.querySelectorAll('.tlg'),function(x){x.style.display=$('tsrc').value==='league'?'':'none'})}$('tsrc').onchange=vis;vis();
     var sv=el('button','btn small',${tq('Save teams')});sv.style.marginTop='12px';sv.onclick=function(){var src=$('tsrc').value;
-      if(!src&&T.source&&!confirm(${tq('Turn teams off? The team standings go (back when teams are on again).')}))return;
       api('/api/leagues/'+id+'/teams',src?{source:src,pick:$('tpick').value,max:$('tmax').value,transfers:$('ttr').value}:{off:true}).then(load,function(e){msg('tsm',e.message)})};
     c.appendChild(sv);add(c,el('div','msg'));c.lastChild.id='tsm'}
   function teamsSec(l){var box=$('teamsec');box.innerHTML='';var T=l.teams;if(!T)return;
@@ -976,7 +977,7 @@ const TEAMS_JS = () => `${CHAMP_JS()}
       var act=el('div','actions');
       if(T.source==='league'&&l.me.member){
         if(T.pick==='drivers'&&t.id!==myTeam){var jb=el('button','btn ghost small',${tq('Join')});jb.onclick=function(){api('/api/leagues/'+id+'/teamset',{steamId:ME.steamId,teamId:t.id}).then(load,function(e){msg('tm',e.message)})};act.appendChild(jb)}
-        if(t.id===myTeam){var lb=el('button','btn ghost small',${tq('Leave')});lb.onclick=function(){if(!confirm(F(${tq('Leave {0}?')},t.name)))return;api('/api/leagues/'+id+'/teamset',{steamId:ME.steamId,teamId:null}).then(load,function(e){msg('tm',e.message)})};act.appendChild(lb)}
+        if(t.id===myTeam){var lb=el('button','btn ghost small',${tq('Leave')});lb.onclick=function(){api('/api/leagues/'+id+'/teamset',{steamId:ME.steamId,teamId:null}).then(load,function(e){msg('tm',e.message)})};act.appendChild(lb)}
         if(T.pick==='managers'&&T.runs.indexOf(t.id)>=0){var free=l.members.filter(function(m){return !m.teamId&&m.teamInvite!==t.id});
           if(free.length){var sel=el('select','div');var o0=el('option',null,${tq('Invite a driver…')});o0.value='';sel.appendChild(o0);
             free.forEach(function(m){var o=el('option',null,m.name);o.value=m.steamId;sel.appendChild(o)});
@@ -984,7 +985,7 @@ const TEAMS_JS = () => `${CHAMP_JS()}
           invited.forEach(function(m){var cb=el('button','btn ghost small',F(${tq('Take back the invite to {0}')},m.name));cb.onclick=function(){api('/api/leagues/'+id+'/teaminvite',{steamId:m.steamId,teamId:null}).then(load,function(e){msg('tm',e.message)})};act.appendChild(cb)})
           t.drivers.forEach(function(sid){var xb=el('button','btn ghost small',F(${tq('Release {0}')},nameOf(sid)));xb.onclick=function(){api('/api/leagues/'+id+'/teamset',{steamId:sid,teamId:null}).then(load,function(e){msg('tm',e.message)})};act.appendChild(xb)})}}
       if(T.source==='league'&&(l.me.staff||T.runs.indexOf(t.id)>=0)){var eb=el('button','btn ghost small',${tq('Edit')});eb.onclick=function(){teamForm(t)};act.appendChild(eb)}
-      if(T.source==='league'&&l.me.staff){var db=el('button','btn danger small',${tq('Delete')});db.onclick=function(){if(!confirm(F(${tq('Delete {0}? Its drivers are in no team; its points leave the team standings.')},t.name)))return;
+      if(T.source==='league'&&l.me.staff){var db=el('button','btn danger small',${tq('Delete')});db.onclick=function(){if(!sure(this,F(${tq('Delete {0}? Its drivers are in no team; its points leave the team standings.')},t.name)))return;
         api('/api/leagues/'+id+'/teamdelete',{teamId:t.id}).then(load,function(e){msg('tm',e.message)})};act.appendChild(db)}
       it.appendChild(act);box.appendChild(it)});
     add(box,el('div','msg'));box.lastChild.id='tm';
@@ -1191,7 +1192,7 @@ export function eventPage(id, env, meta = {}) {
     var a=$('acts');a.innerHTML='';
     if(e.me.staff){var ed=el('a','btn ghost small',${tq('Edit event')});ed.href=rk?'/rallies/new?edit='+id:'/e/'+id+'/edit';
       var cp=el('a','btn ghost small',rk?${tq('Copy as a new rally')}:${tq('Copy as the next round')});cp.href=rk?'/rallies/new?from='+id:'/l/'+e.league.id+'/new?from='+id;cp.title=${tq('A new event like this one, opening when this one closes')};
-      var dl=el('button','btn danger small',${tq('Delete event')});dl.onclick=function(){if(!confirm(F(${tq('Delete {0} and its results?')},e.name)))return;
+      var dl=el('button','btn danger small',${tq('Delete event')});dl.onclick=function(){if(!sure(this,F(${tq('Delete {0} and its results?')},e.name)))return;
         api('/api/events/'+id+'/delete',{}).then(function(){location.href=rk?'/rallies':'/l/'+e.league.id},function(x){msg('am',x.message)})};
       var an=el('button','btn ghost small',${tq('Message the drivers')});an.onclick=function(){announce(e)};add(a,ed,cp,an,dl)}
     if(rk&&e.league.code){var iv=el('div','row');iv.style.width='100%';var link=location.origin+'/join/'+e.league.code;     // (its maker: a private rally's link)
@@ -1385,7 +1386,7 @@ export function eventPage(id, env, meta = {}) {
     e.stages.forEach(function(s){if(s.shakedown)return;var o=el('option',null,ssn(e,s.no)+' · '+s.name);o.value=String(s.no);$('ps').appendChild(o)});
     ab.onclick=function(){api('/api/events/'+id+'/penalty',{steamId:$('pd').value,stage:$('ps').value,seconds:$('pt').value.replace(',','.'),reason:$('pr').value})
       .then(load,function(er){msg('swm',er.message)})};
-    qb.onclick=function(){var nm=$('pd').options[$('pd').selectedIndex].text;if(!confirm(F(${tq('Disqualify {0} from {1}? The reason is shown to everyone.')},nm,e.name)))return;
+    qb.onclick=function(){var nm=$('pd').options[$('pd').selectedIndex].text;if(!sure(this,F(${tq('Disqualify {0} from {1}? The reason is shown to everyone.')},nm,e.name)))return;
       api('/api/events/'+id+'/dsq',{steamId:$('pd').value,reason:$('pr').value}).then(load,function(er){msg('swm',er.message)})};
     // DNFs (24 Nov 2026): take a DNF back (the driver goes on from their next stage, the app with the car as it finished
     // the stage before), retire an entry, or set a stage's time (a finish the game lost: the entry moves on; or a
@@ -1398,7 +1399,7 @@ export function eventPage(id, env, meta = {}) {
     var cb2=el('button','btn danger small',${tq('Cancel the stage')});add(bt2,cb2);
     cb2.onclick=function(){var no=+$('ps').value;if(!no){msg('swm',${tq('Pick the stage to cancel.')});return}
       var on=!!(e.stages[no-1]&&e.stages[no-1].cancelled);
-      if(!confirm(on?F(${tq('Count SS{0} again for everyone?')},no-sdOf(e)):F(${tq('Cancel SS{0} for everyone? Nobody\'s time on it counts, and the drivers out on it go on. The reason is shown to everyone.')},no-sdOf(e))))return;
+      if(!sure(this,on?F(${tq('Count SS{0} again for everyone?')},no-sdOf(e)):F(${tq('Cancel SS{0} for everyone? Nobody\'s time on it counts, and the drivers out on it go on. The reason is shown to everyone.')},no-sdOf(e))))return;
       api('/api/events/'+id+'/steward',{op:on?'uncancel':'cancel',stage:no,reason:$('pr').value}).then(load,function(er){msg('swm',er.message)})};
     $('ps').onchange=function(){var s=e.stages[(+$('ps').value)-1];cb2.textContent=s&&s.cancelled?${tq('Count the stage again')}:${tq('Cancel the stage')}};two.appendChild(f2);box.insertBefore(bt2,$('swm'));
     // (REPLAYS, src/replays.js: the driver's app sends that stage's replay by itself; the ones sent listed under)
@@ -1412,7 +1413,7 @@ export function eventPage(id, env, meta = {}) {
     function stw(body){return api('/api/events/'+id+'/steward',Object.assign({steamId:$('pd').value,reason:$('pr').value},body)).then(load,function(er){msg('swm',er.message)})}
     function parseT(s){var m=/^\\s*(?:(\\d+):)?(\\d+(?:[.,]\\d+)?)\\s*$/.exec(s||'');return m?Math.round(((+(m[1]||0))*60+parseFloat(m[2].replace(',','.')))*1000):NaN}
     rb2.onclick=function(){stw({op:'reinstate'})};
-    xb2.onclick=function(){var nm=$('pd').options[$('pd').selectedIndex].text;if(!confirm(F(${tq('Retire {0} from {1} (DNF)? The reason is shown to everyone.')},nm,e.name)))return;stw({op:'retire'})};
+    xb2.onclick=function(){var nm=$('pd').options[$('pd').selectedIndex].text;if(!sure(this,F(${tq('Retire {0} from {1} (DNF)? The reason is shown to everyone.')},nm,e.name)))return;stw({op:'retire'})};
     tb2.onclick=function(){if(!$('ps').value){msg('swm',${tq('Pick the stage the time is for.')});return}
       var t=parseT($('pst').value);if(!(t>0)){msg('swm',${tq('Give the stage time as m:ss.sss')});return}
       stw({op:'time',stage:+$('ps').value,timeMs:t,penaltyMs:Math.round((parseFloat(($('psp').value||'0').replace(',','.'))||0)*1000)})};

@@ -715,7 +715,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     i.setAttribute('aria-label',${tq('Your bid')});b.type='submit';add(f,i,b);d.appendChild(f);
     f.onsubmit=function(e){e.preventDefault();var n=/^[\\s€.,\\d]+$/.test(i.value)?Math.round(+i.value.replace(/[^\\d]/g,'')):NaN;
       if(!(n>=x.next)){toast(F(${tq('Enter at least {0}.')},eur(x.next)));i.focus();return}
-      if(!confirm(F(${tq('Bid {0} for the {1}? The money is held until you are outbid or the auction ends. If you win, the car is yours as it is.')},eur(n),x.name)))return;
+      if(!sure(b,F(${tq('Bid {0} for the {1}? The money is held until you are outbid or the auction ends. If you win, the car is yours as it is.')},eur(n),x.name)))return;
       b.disabled=i.disabled=true;api('/api/career/auction/bid',{id:x.id,amount:n}).then(function(o){mine(o);shopMe(o);toast(F(${tq('Your bid of {0} leads.')},eur(n)))},
         function(e){if(e.status===401)toast(${tq('Sign in with Steam to bid.')},true);else toast(e.message)}).then(function(){return relots(true)}).then(function(){b.disabled=i.disabled=false})};
     return d}

@@ -34,6 +34,11 @@ crons = ["*/5 * * * *"]
 
 [vars]
 # MODS_MAX_GB = "200"
+# The mods' weekly check (src/modrounds.js; the user, 31 Dec 2026): a round closes on this day (5: Friday) at 20:00 UTC, its answers are out so many
+# days later (2: Sunday), and none closes before the first day here.
+MODS_ROUND_DAY = "5"
+MODS_ROUND_ANSWER = "2"
+MODS_ROUNDS_FROM = "2027-01-04"
 # The app version people get. Bump it only once GitHub has published that release (see SETUP.md).
 LATEST_VERSION = "0.2.40"
 # The oldest app whose runs, live positions and routes the server takes (older ones get 426 and their UPDATE bar),

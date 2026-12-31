@@ -100,6 +100,7 @@ path.r0{stroke:#000;stroke-opacity:.6;stroke-width:5}path.r1{stroke:#fff;stroke-
 .road b{display:block;margin-bottom:6px;font:800 21px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--fg)}
 @media(max-width:940px){.road{grid-template-columns:minmax(0,1fr);gap:24px}.road:before{left:31px;right:auto;top:0;bottom:0;width:3px;height:auto;background:repeating-linear-gradient(180deg,#3A3A42 0 22px,transparent 22px 36px)}
   .road>div{padding-left:86px;min-height:64px}.road svg{position:absolute;left:0;top:0;margin:0}}
+.tg .chk{background:#30D158!important;color:#06210D!important}.tg .new{background:#2A2A30!important;color:#D5D5DC!important}
 /* my own */
 .st{display:inline-block;border:1px solid var(--line2);padding:4px 8px;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--fg2)}
 .st.published{border-color:var(--good);color:var(--good)}
@@ -165,11 +166,11 @@ export const cardJs = () => `
   function reviews(l,box){return api('/api/mods/'+l.id+'/reviews').then(function(j){box.innerHTML='';
     if(!j.reviews.length)box.appendChild(el('div','rv',${tq('Nobody has written anything yet.')}));
     j.reviews.forEach(function(r){var d=el('div','rv');add(d,el('b',null,r.by.name||''),' ',el('i',null,'★★★★★'.slice(0,r.stars)),' · '+FDATE(r.at)+'\\n'+r.text);box.appendChild(d)})})}
-  var WHY=[['link',${tq('The link does not work')}],['changed',${tq('It is not the file described here')}],['broken',${tq('It crashes or breaks the game')}],['stolen',${tq("It is someone else's work")}]];
+  var WHY=[['link',${tq('The link does not work')}],['changed',${tq('It is not the file described here')}],['broken',${tq('It crashes or breaks the game')}],['hit',${tq("You can't avoid hitting somebody or something")}],['road',${tq('Something is left on the road')}],['notes',${tq('The pace notes are wrong or stop')}],['stolen',${tq("It is someone else's work")}]];
   function report(l,slot,btn){slot.innerHTML='';var a=el('div','ask'),s=el('select'),r=el('div','row'),ok=el('button','btn small',${tq('Report')}),no=el('button','lk',${tq('Cancel')});
     WHY.forEach(function(w){var o=el('option',null,w[1]);o.value=w[0];s.appendChild(o)});ok.type=no.type='button';no.onclick=function(){slot.innerHTML=''};
-    var w=el('textarea');w.maxLength=${MOD.review};w.placeholder=${tq("Whose work is it, and where can we see the original?")};w.setAttribute('aria-label',w.placeholder);w.hidden=true;s.onchange=function(){w.hidden=s.value!=='stolen'};
-    ok.onclick=function(){ok.disabled=true;api('/api/mods/'+l.id+'/flag',{reason:s.value,text:s.value==='stolen'?w.value:''}).then(function(){slot.innerHTML='';btn.disabled=true;
+    var w=el('textarea');w.maxLength=${MOD.review};var says=function(){var own=s.value==='stolen';w.hidden=!own&&['hit','road','notes','broken'].indexOf(s.value)<0;w.placeholder=own?${tq("Whose work is it, and where can we see the original?")}:${tq('Where on the stage, and what happens? (optional)')};w.setAttribute('aria-label',w.placeholder)};s.onchange=says;says();
+    ok.onclick=function(){ok.disabled=true;api('/api/mods/'+l.id+'/flag',{reason:s.value,text:w.hidden?'':w.value}).then(function(){slot.innerHTML='';btn.disabled=true;
       btn.textContent=${tq('Reported, thanks: we will look into it.')}},function(e){ok.disabled=false;alert(e.message)})};
     add(r,ok,no);add(a,s,w,r);slot.appendChild(a)}
 
@@ -201,6 +202,8 @@ export const cardJs = () => `
     else if(sample)pic.appendChild(el('div','none',${tq('Your picture goes here')}));
     if(l.kind==='car')tg.appendChild(el('span',null,KIND.car));
     else{var sf=el('span',null,SURF[l.surface]||KIND.track);if(SFC[l.surface])sf.style.setProperty('--sf',SFC[l.surface]);add(tg,sf,total?el('span',null,km(total)):null,many?el('span',null,P(${tqp('{0} stage', '{0} stages')},l.stages.length,l.stages.length)):null)}
+    // (somebody has driven all of it cleanly to the finish: src/mods.js modOut)
+    if(!sample&&!l.shelf){var ok=el('span',l.checked?'chk':'new',l.checked?${tq('Checked')}:${tq('New')});ok.title=l.checked?${tq('Driven from start to finish without a problem.')}:${tq('Nobody has driven all of it to the finish yet.')};tg.appendChild(ok)}
     if(l.members){var sup=el('span',null,${tq('Supporters only')});sup.style.cssText='background:#F96854;color:#0A0A0B';tg.appendChild(sup)}
     add(nm,el('h3',null,l.title||${tq('Its name')}),l.location?el('div',null,l.location):null);add(pic,tg,nm);c.appendChild(pic);
 

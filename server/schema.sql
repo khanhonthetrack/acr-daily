@@ -936,7 +936,8 @@ CREATE TABLE IF NOT EXISTS mods (
   updated     INTEGER NOT NULL,
   published   INTEGER,                   -- first shown
   access      TEXT,                      -- NULL: anyone's / members: for its maker's supporters only, whose link is their page (0113)
-  upload      TEXT                       -- mod_uploads.id: hosted here, as its author chose; NULL: at its author's link (0115)
+  upload      TEXT,                      -- mod_uploads.id: hosted here, as its author chose; NULL: at its author's link (0115)
+  answers     TEXT                      -- what its maker ticked before sending it (src/mods.js ANSWERS): JSON ["driven", ...]; NULL: before 31 Dec 2026
 );
 CREATE INDEX IF NOT EXISTS mods_status ON mods (status, kind);
 CREATE INDEX IF NOT EXISTS mods_driver ON mods (steam_id, created);

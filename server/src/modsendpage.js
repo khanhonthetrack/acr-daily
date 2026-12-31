@@ -60,6 +60,7 @@ const CSS = `<style>${MODS_CSS}
 .und{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:16px 0 0}
 .wz .ck{display:flex;gap:11px;align-items:flex-start;margin:20px 0 0;color:var(--fg);font-size:15px;line-height:1.45;cursor:pointer}
 .wz .ck input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--mods)}.wz .ck span{all:unset}
+#f-ans{margin:24px 0 0;padding:16px 18px;border:1px solid var(--line2)}#f-ans>b{font:600 15px/1.2 Barlow,sans-serif;color:var(--fg)}#f-ans .ck{margin-top:12px}
 .wz .er{min-height:20px;margin:18px 0 0;color:var(--bad);font-size:14px;line-height:1.4}
 .look{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;margin:22px 0 0;align-items:start}
 .look .md .foot,.look .md .zm{display:none}.look .md{padding-bottom:16px}
@@ -80,6 +81,7 @@ export function modSendPage(env) {
   <a class="bk" href="/mods">‹ ${t('All mods')}</a>
   <h1 id="ttl">${t('Share your mod')}</h1>
   <p class="sub" id="sub">${t('Made a stage or a car? Share it here, and other drivers can install it and race on it.')}</p>
+  <p class="sub"><a href="/mods/submit">${t('What a mod needs, and a zip to start from')}</a></p>
 
   <div class="box" id="out" hidden style="margin-top:24px"><h2>${t('Sign in first')}</h2><p>${t('That way drivers know who made it, and you can update it later.')}</p>
     <div class="end" id="steam"></div></div>
@@ -88,7 +90,7 @@ export function modSendPage(env) {
   <ol class="stp" id="stp"></ol>
   <form class="box" id="f" novalidate>
     <section data-step="file"><h2>${t('Pick your file')}</h2><p>${t('One file with the whole mod in it.')}</p>
-      <label class="dz" id="dz-file"><b>${t('Drop it here')}</b><span class="btn ghost">${t('Choose a file')}</span><em>.zip, .7z, .rar, .tcacr</em><input type="file" id="f-file" accept=".zip,.7z,.rar,.tcacr" aria-label="${t('Choose a file')}"></label>
+      <label class="dz" id="dz-file"><b>${t('Drop it here')}</b><span class="btn ghost">${t('Choose a file')}</span><em>.zip, .tcacr</em><input type="file" id="f-file" accept=".zip,.tcacr" aria-label="${t('Choose a file')}"></label>
       <div class="got" id="got" hidden><div class="ln" style="border:0;padding:0"><div><b id="got-n"></b><small id="got-s"></small></div><button class="btn ghost" type="button" id="got-b">${t('Choose another')}</button></div>
         <div class="pb" id="got-p" hidden><i></i></div></div>
       <div id="f-warn"></div>
@@ -126,7 +128,12 @@ export function modSendPage(env) {
 
     <section data-step="send"><h2 id="send-h">${t('Ready to send?')}</h2><p>${t('This is how drivers will see it.')}</p>
       <div class="look"><div id="see"></div><div id="rows"></div></div>
+      <div id="f-ans"><b>${t('Your check')}</b>
+        ${[['driven', 'track', t('I installed this very file and drove every stage from start to finish, without a respawn.')], ['driven', 'car', t('I installed this very file and drove the car from start to finish, without a respawn.')],
+    ['clear', 'track', t('Nobody and nothing is in the way: no marshal at the start or the stop, no bales on the road.')], ['notes', 'track', t('The pace notes are right and go on to the finish.')],
+    ['alone', '', t("Nothing else is in the file: no installer, no second version to pick from.")]].map(([k, f, w]) => `<label class="ck"${f ? ` data-for="${f}"` : ''}><input type="checkbox" class="ans" value="${k}"><span>${w}</span></label>`).join('')}</div>
       <label class="ck"><input type="checkbox" id="f-rights"><span data-host="link">${t("It's my mod, or its author said I can share it.")}</span><span data-host="here">${t("It's my mod, or its author said I can share it. ACR Daily can keep the file and pass it on until I delete it.")}</span></label>
+      <span class="tip">${t('We try every mod in the game before it goes up, also with tools that drive and look by themselves (AI).')}</span>
       <div id="up" hidden><div class="pb"><i></i></div><span class="tip" id="up-t"></span></div></section>
 
     <div class="er" id="er" role="alert"></div>
@@ -166,7 +173,7 @@ export function modSendPage(env) {
   function between(v,a,b){return v.length>=a&&v.length<=b}
   // what is still missing on this step, said at the field itself -> true: not on to the next one yet
   function wrong(S){
-    if(S==='file'){if(F0.busy)return err(${tq('Still reading your file, one moment.')});if(!F0.file)return err(${tq('Pick your file first.')});if(F0.packed)return err(${tq('Make the zip again first, as it says above.')})}
+    if(S==='file'){if(F0.entry==='none')return err(${tq("The file with the stage list isn't in here, so nobody would see the stage in the game. Add it, make the zip again and pick it here.")});if(F0.busy)return err(${tq('Still reading your file, one moment.')});if(!F0.file)return err(${tq('Pick your file first.')});if(F0.packed)return err(${tq('Make the zip again first, as it says above.')})}
     if(S==='get'){var l=val('link');if(!l&&!hosted())return err(${tq('Add your download link.')},$('f-link'));if(l&&!/^https:\\/\\/[^\\s.]+\\.[^\\s]+$/i.test(l))return err(${tq("That link doesn't look right. It should start with https://")},$('f-link'))}
     if(S==='about'){if(!between(val('title'),2,${MOD.title[1]}))return err(${tq('Give it a name.')},$('f-title'));if(!between(val('author'),2,${MOD.author[1]}))return err(${tq('Who made it?')},$('f-author'));
       if(kind()==='track'){if(!between(val('location'),2,${MOD.location[1]}))return err(${tq('Which country or region is it in?')},$('f-location'));if(!val('surface'))return err(${tq('Choose the surface.')},$('f-surface'))}
@@ -174,8 +181,12 @@ export function modSendPage(env) {
     if(S==='stages'){var bad=null;all('.sg',function(r){var i=r.querySelector('.id'),n=r.querySelector('.nm');if(bad)return;if(!i.value.trim()&&!n.value.trim())return;if(!i.value.trim())bad=[i,${tq('This stage needs its ID from the game.')}];else if(!between(n.value.trim(),2,${MOD.stageName[1]}))bad=[n,${tq('Give this stage a name.')}]});
       if(bad){if(bad[0].className.indexOf('id')>=0)ids(true);return err(bad[1],bad[0])}if(!stagesNow().length)return err(${tq('Add at least one stage.')})}
     if(S==='pic'&&!F0.shot&&!F0.edit)return err(${tq('Add a picture first.')},$('dz-shot'));
+    if(S==='send'){var no=asks()&&answers(false)[0];if(no)return err(${tq('Go through the list and tick each line.')},no)}
     if(S==='send'&&!$('f-rights').checked)return err(${tq('Please tick the box first.')},$('f-rights'));
     return false}
+  // its maker's own check: asked for each new file (the server's list: src/mods.js ANSWERS)
+  function answers(on){return [].filter.call(document.querySelectorAll('.ans'),function(x){return !x.parentNode.hidden&&x.checked===on})}
+  function asks(){return !F0.edit||!F0.file||F0.file.sha256!==F0.edit.edit.sha256}
   $('bk').onclick=function(){var S=steps(),i=S.indexOf(AT);if(ONE)go('send');else if(i)go(S[i-1]);else location.href='/mods'};
   // (all of it once more before it goes: another file may have brought other stages)
   function missing(){return steps().some(function(s){if(!wrong(s))return false;if(s!==AT){ONE=true;show(s);history.pushState({s:s},'');wrong(s)}return true})}
@@ -187,7 +198,7 @@ export function modSendPage(env) {
   function warn(s){$('f-warn').appendChild(el('p','warn',s))}
   function gotFile(sub){$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=F0.file?F0.file.name:'';$('got-s').textContent=sub}
   function take(file){var me=++F0.pick;F0.file=F0.raw=null;F0.odd='';F0.packed=false;F0.entry=null;$('f-warn').innerHTML='';err('');$('f-is').hidden=true;
-    if(!/\\.(zip|7z|rar|tcacr)$/i.test(file.name)){$('dz-file').hidden=false;$('got').hidden=true;err(${tq("That kind of file won't work. It has to be a .zip, .7z, .rar or .tcacr.")});return}
+    if(!/\\.(zip|tcacr)$/i.test(file.name)){$('dz-file').hidden=false;$('got').hidden=true;err(/\\.(7z|rar)$/i.test(file.name)?${tq("Please make it a .zip. We can't look inside a .7z or .rar.")}:${tq("That kind of file won't work. It has to be a .zip or a .tcacr.")});return}
     F0.busy=true;$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=file.name;$('got-s').textContent=${tq('Reading your file...')};var b=$('got-p');b.hidden=false;b.firstChild.style.width='0';
     var gone=function(){return me!==F0.pick},inside=lookInside(file);
     // (may it be kept here: known before it goes up, src/zipcheck.js. One that can't be read: the site says)
@@ -202,12 +213,19 @@ export function modSendPage(env) {
     F0.packed=!!i.packed;F0.entry=i.entry||null;
     if(i.packed)warn(${tq("This zip is packed in a way most programs can't open. Windows does that with big files. Make it again with 7-Zip, as a .zip or .7z, then pick it here.")});
     if(i.entry==='none')warn(${tq("Drivers wouldn't see this stage in the game: the file with the stage list isn't in here. Add it (often called registry or menu), or ask in our Discord.")});
+    if(F0.raw)sheetIn(F0.raw).then(function(x){if(x.sheet)fill(x.sheet);if(x.cover&&!F0.shot)takeShot(x.cover)});
     if(i.twice)warn(${tq("The same file is in there more than once. If it's several versions, please share each one on its own.")});
     if(i.kind&&!F0.edit)setKind(i.kind);$('f-is').hidden=!!F0.edit;F0.read=i.read;
     if(n){var had={};stagesNow().forEach(function(s){had[s.stageId.toLowerCase()]=s.name});
       setStages(i.stages.slice(0,${MOD.stages}).map(function(s){return{stageId:s.stageId,name:had[s.stageId.toLowerCase()]||s.name||nameOf(s.stageId)}}));if(!val('title'))$('f-title').value=(i.stages[0].name||nameOf(i.stages[0].stageId)).slice(0,${MOD.title[1]});ids(false)}
     else if(i.read&&i.game&&!i.kind)warn(${tq("We didn't find a new stage or car in it. If it's a stage, you can type its ID in later.")});
     bar()}
+  // the sheet in the template's zip (mod.json): into every field that is still empty
+  function fill(j){if(F0.edit){if(j.version)$('f-version').value=j.version;return}
+    var was=val('title'),auto=stagesNow().some(function(s){return s.name===was});if(j.title&&(!was||auto))$('f-title').value=j.title;
+    [['version',j.version],['location',j.location],['surface',j.surface],['desc',j.description],['link',j.link],['build',j.build]].forEach(function(x){if(x[1]&&!val(x[0]))$('f-'+x[0]).value=x[1]});if(j.author)$('f-author').value=j.author;if(j.build)$('f-more').open=true;
+    var l=stagesNow();if(l.length&&j.stages.length)setStages(l.map(function(s,i){var m=j.stages.filter(function(x){return x.stageId&&x.stageId.toLowerCase()===s.stageId.toLowerCase()})[0]||(l.length===j.stages.length&&!j.stages.some(function(x){return x.stageId})?j.stages[i]:null);return {stageId:s.stageId,name:m?m.name:s.name}}));
+    $('got-s').textContent+=' · '+${tq('filled in from your mod.json')}}
   function setKind(k){all('input[name=kind]',function(x){x.checked=x.value===k});all('[data-for]',function(x){x.hidden=x.getAttribute('data-for')!==k});$('by').classList.toggle('w3',k==='car');bar()}
   all('input[name=kind]',function(x){x.onchange=function(){setKind(this.value)}});
   // a name to start from: AcrXsLn01WestminsterBridgeFullForward -> Westminster Bridge
@@ -248,7 +266,7 @@ export function modSendPage(env) {
   $('f-shot').onchange=function(){if(this.files[0])takeShot(this.files[0]);this.value=''};drop($('dz-shot'),takeShot);
 
   // ---- the last look
-  function look(){var k=kind(),old=F0.edit&&F0.edit.road||[],st=k==='track'?stagesNow():[];$('see').innerHTML='';
+  function look(){$('f-ans').hidden=!asks();var k=kind(),old=F0.edit&&F0.edit.road||[],st=k==='track'?stagesNow():[];$('see').innerHTML='';
     $('see').appendChild(card({kind:k,title:val('title'),author:val('author'),version:val('version'),location:k==='track'?val('location'):'',surface:val('surface'),description:val('desc'),members:$('f-members').checked,
       shot:F0.shot||(F0.edit&&F0.edit.shot)||'',stages:st.map(function(s,i){return{name:s.name,line:old[i]&&old[i].line,earth:old[i]&&old[i].earth,lengthM:old[i]&&old[i].lengthM}})},true));
     var box=$('rows');box.innerHTML='';function line(s,what,sub){var r=el('div','ln'),d=el('div'),b=el('button','btn ghost small',${tq('Edit')});b.type='button';b.setAttribute('aria-label',b.textContent+': '+NAMES[s]);b.onclick=function(){ONE=true;go(s)};add(d,what);if(sub)d.appendChild(el('small',null,sub));add(r,d,b);box.appendChild(r)}
@@ -272,10 +290,10 @@ export function modSendPage(env) {
     var kept=hosted()&&ed&&!ed.lost&&ed.edit.upload&&ed.edit.sha256===F0.file.sha256?ed.edit.upload:null;
     if(hosted()&&!kept&&!F0.raw){ONE=true;go('file');err(${tq('Pick your file once more so we can upload it.')});return}
     if(k==='track'){body.location=val('location');body.surface=val('surface');body.stages=stagesNow();if(F0.entry)body.entry=F0.entry}
-    if(F0.shot)body.shot=F0.shot;err('');locked(true);
-    (hosted()&&!kept?sendFile(body):Promise.resolve(kept)).then(function(up){body.upload=up;return api('/api/mods'+(ed?'/'+ed.id:''),body)}).then(function(j){remember('acr-mod-author',body.author);sent(j.drive,k)},function(e){locked(false);err(e.message)})}
-  function sent(d,k){F0.up=false;F0.sent=true;$('wz').hidden=$('sub').hidden=true;$('done').hidden=false;var l=$('done-l');l.innerHTML='';
-    $('done-p').textContent=d.ready?${tq("We'll take a look and put it up. You'll get a message in your inbox.")}:${tq('Before anyone else gets it, drive it yourself:')};var more=d.left.length&&!ed;l.hidden=d.ready&&!more;   // (a change: nothing to ask of them)
+    if(F0.shot)body.shot=F0.shot;if(asks())body.answers=answers(true).map(function(x){return x.value});err('');locked(true);
+    (hosted()&&!kept?sendFile(body):Promise.resolve(kept)).then(function(up){body.upload=up;return api('/api/mods'+(ed?'/'+ed.id:''),body)}).then(function(j){remember('acr-mod-author',body.author);sent(j.drive,k,j.round)},function(e){locked(false);err(e.message)})}
+  function sent(d,k,rd){F0.up=false;F0.sent=true;$('wz').hidden=$('sub').hidden=true;$('done').hidden=false;var l=$('done-l');l.innerHTML='';
+    $('done-p').textContent=d.ready?rd?F(${tq('It is in the round that closes on {0}. You hear from us in your inbox by {1}.')},FDATE(rd.closes),FDATE(rd.answer)):${tq("We'll take a look and put it up. You'll get a message in your inbox.")}:${tq('Before anyone else gets it, drive it yourself:')};var more=d.left.length&&!F0.edit;l.hidden=d.ready&&!more;   // (a change: nothing to ask of them)
     if(d.ready&&!more){scrollTo(0,0);return}
     if(d.ready){l.appendChild(el('li',null,k==='car'?${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and do one clean run in it, on any stage. Or leave it: the first driver to do that opens it.")}:${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and drive each stage once, start to finish, without a reset. Or leave it: the first driver to do that opens it.")}));scrollTo(0,0);return}
     [${tq('Install it from DOWNLOADS in the ACR Daily app. Only you can see it there for now.')},k==='car'?${tq('Do one clean run in it, on any stage.')}:P(${tqp('Drive it once, start to finish, without a reset.', 'Drive each of the {0} stages once, start to finish, without a reset.')},d.left.length,d.left.length),

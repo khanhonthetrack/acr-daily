@@ -71,7 +71,7 @@ export const SHOP_JS = () => `
     else if(worn){var off=el('button','btn ghost',${tq('Take off')});off.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:null},off)};row.appendChild(off)}
     else if(it.owned){var wb=el('button','btn',${tq('Wear')});wb.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:it.id},wb)};row.appendChild(wb)}
     else{var bb=el('button','btn',${tq('Buy')});bb.disabled=(S.balance||0)<it.price;bb.title=bb.disabled?${tq('Not enough credits yet')}:'';
-      bb.onclick=function(){if(!confirm(F(${tq('Buy {0} for {1} credits? It is yours for good.')},TD(it.name),it.price)))return;go('/api/shop/buy',{item:it.id},bb)};row.appendChild(bb)}
+      bb.onclick=function(){if(!sure(this,F(${tq('Buy {0} for {1} credits? It is yours for good.')},TD(it.name),it.price)))return;go('/api/shop/buy',{item:it.id},bb)};row.appendChild(bb)}
     k.appendChild(row);return k}
   function go(path,body,b){b.disabled=true;api(path,body).then(function(){msg('shm','');load();if(self.onChange)self.onChange()},function(e){b.disabled=false;msg('shm',e.message)})}
   // a daily of your own: mine (changed for free until two days before), or the form to set one
@@ -93,7 +93,7 @@ export const SHOP_JS = () => `
     if(cur)b.textContent=${tq('Save changes')};else{add(b,FN(${tq('Set it for {0}')},price));b.disabled=(S.balance||0)<d.price;if(b.disabled)add(go,el('span','muted',F(${tq('You have {0}.')},(S.balance||0).toLocaleString(LOC))))}
     var m=el('div','msg');m.id='dsm';box.appendChild(m);
     b.onclick=function(){var body={date:di.value,track:ts.value,car:cs.value,weather:ws.value,time:tm.value};
-      if(!cur&&!confirm(F(${tq('Set the {0} free daily for {1} credits? You can change it until two days before.')},body.date,d.price.toLocaleString(LOC))))return;
+      if(!cur&&!sure(b,F(${tq('Set the {0} free daily for {1} credits? You can change it until two days before.')},body.date,d.price.toLocaleString(LOC))))return;
       b.disabled=true;api('/api/shop/daily',body).then(function(){msg('shm',cur?${tq('Saved.')}:F(${tq('Your daily is set: {0}.')},body.date),true);load();if(self.onChange)self.onChange()},
         function(e){b.disabled=false;msg('dsm',e.message)})}}
   function field(p,label,node){var l=el('label');add(l,el('span',null,label),node);p.appendChild(l);return l}

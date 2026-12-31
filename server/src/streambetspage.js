@@ -8,6 +8,8 @@
 //                             and the top, 28 / 110), sfx=0 (no chime for a new bet), vol=0..1, demo=1 (a pretend bet,
 //                             to place the source), bg=1 (a stand-in picture behind it, to look at it in a browser).
 //   /broadcast/bets/control?key=   pause, resume, a bet now, refund the bet now, which kinds; the last bets.
+import { SURE_CSS, sureJs } from './sure.js';
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const BETS_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff',
@@ -176,7 +178,7 @@ export function betsControlPage(q) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ACR DAILY: Predictions control</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap">
-<style>
+<style>${SURE_CSS}
 body{margin:0;background:#0A1428;color:#fff;font-family:"Barlow Condensed",system-ui,sans-serif;font-size:19px}
 main{max-width:860px;margin:0 auto;padding:22px}
 h1{margin:0 0 4px;font-size:34px;letter-spacing:.04em}h1 span{color:#BF94FF}
@@ -199,7 +201,7 @@ code{background:#13213D;padding:2px 6px;word-break:break-all;font-size:15px}
 <h2>LAST BETS</h2><table id="bets"></table>
 <h2>ADDRESSES</h2><div class="d">Streamlabs browser source (Dailies TV scene), with the app's TV feed:</div><p><code id="u1"></code></p>
 <div class="d">Without the app (no "car on TV" hint):</div><p><code id="u2"></code></p>
-</main><script>(function(){
+</main><script>(function(){${sureJs("'Press again to do it.'")}
 var KEY=${JSON.stringify(key)};var NAMES={where:'Driver: where they finish',line:'Driver: beat the line',clean:'Driver: clean run',h2h:'Head to head',record:'Quiet: new fastest time',count:'Quiet: how many new times'};
 function $(i){return document.getElementById(i)}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function ago(t){if(!t)return '';var s=Math.round((Date.now()-t)/1000);return s<90?s+' s ago':Math.round(s/60)+' min ago'}
@@ -224,6 +226,6 @@ function draw(){var j=A;if(j.error&&!j.bets){$('st').textContent=j.error;return}
     r.appendChild(el('td','d',pts.toLocaleString('en-US')+' pts'));bt.appendChild(r)});
   $('u1').textContent=j.overlayApp;$('u2').textContent=j.overlay}
 function post(b){b.key=KEY;fetch('/api/broadcast/bets/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j.error)alert(j.error);load()})}
-document.querySelectorAll('button[data-a]').forEach(function(b){b.onclick=function(){var a=b.getAttribute('data-a');if(a==='skip'&&!confirm('Cancel the running bet? Everyone gets their points back.'))return;post({action:a})}});
+document.querySelectorAll('button[data-a]').forEach(function(b){b.onclick=function(){var a=b.getAttribute('data-a');if(a==='skip'&&!sure(b,'Cancel the running bet? Everyone gets their points back.'))return;post({action:a})}});
 load();setInterval(load,4000)})();</script></body></html>`;
 }

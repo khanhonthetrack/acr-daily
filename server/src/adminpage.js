@@ -7,6 +7,7 @@
 import { FAVICON, logoSvg } from './logo.js';
 import { ONLINE_CSS, onlineJs } from './onlinechart.js';
 import { modFileJs } from './modfile.js';
+import { SURE_CSS, sureJs } from './sure.js';
 
 export const ADMIN_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; " +
   "font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
@@ -23,6 +24,7 @@ export function adminPage() {
 <link rel="icon" href="${FAVICON}">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+${SURE_CSS}
 :root{--bg:#0A0A0B;--panel:#111113;--line:#1F1F23;--line2:#2B2B31;--fg:#F4F4F5;--fg2:#A1A1AA;--fg3:#85858E;--acc:#E30613;--acct:#FF4655;--good:#30D158;--warn:#FF9F0A}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
@@ -104,6 +106,7 @@ ${ONLINE_CSS}
   </div>
 </main>
 <script>
+${sureJs("'Press again to do it.'")}
 (function(){
 var KEY=null,R=null,TAB='dnfs',D=null,RP=null,CM=null;
 try{KEY=sessionStorage.getItem('acr-admin-key')}catch(e){}
@@ -161,7 +164,7 @@ function replaysPart(p){add(p,el('h2',null,'Replays sent (last 30 days)'),el('p'
     var act_=r.action||'';if((r.why==='dnf'||r.why==='missing')&&!/^(DNF taken back|Result put in|SS\\d)/.test(act_)){var a=el('div','acts'),pen=el('input');
       pen.placeholder='penalty s (blank: the replay\\'s, or 10 s a respawn)';pen.style.width='300px';
       add(a,pen,button('Accept: take the DNF back','go',function(b){var v=pen.value.trim(),body={};if(v){var s=Number(v.replace(',','.'));if(!(s>=0)){say('The penalty: seconds, 0 or more.',true);return}body.penaltyMs=Math.round(s*1000)}
-        if(confirm('Take back '+(r.name||'the driver')+'\\'s DNF on '+(r.ref||r.kind)+' with the finish in replay '+r.code+' ('+ms(r.finMs)+(body.penaltyMs!=null?' + '+ms(body.penaltyMs):'')+')?'))
+        if(sure(b,'Take back '+(r.name||'the driver')+'\\'s DNF on '+(r.ref||r.kind)+' with the finish in replay '+r.code+' ('+ms(r.finMs)+(body.penaltyMs!=null?' + '+ms(body.penaltyMs):'')+')?'))
           act(b,'/api/admin/replays/'+r.code+'/accept',body,'Taken back.')}));it.appendChild(a)}
     p.appendChild(it)})}
 function stageOf(r){return r.date+' · SS'+r.slot+' · '+(r.track||'')+(r.car?' · '+r.car:'')}
@@ -180,7 +183,7 @@ function dnfs(){var p=$('p-dnfs');p.innerHTML='';
     var a=el('div','acts');
     if(r.canReinstate){var pen=el('input');pen.placeholder='penalty s (blank: 10 s a respawn)';pen.style.width='240px';
       add(a,pen,button('Put on the board','go',function(b){var v=pen.value.trim(),body={};if(v){var s=Number(v.replace(',','.'));if(!(s>=0)){say('The penalty: seconds, 0 or more.',true);return}body.penaltyMs=Math.round(s*1000)}
-        if(confirm('Put run '+r.id+' ('+(r.name||'')+') on the board with '+ms(r.clockMs+(body.penaltyMs!=null?body.penaltyMs:r.resets*10000))+'?'))
+        if(sure(b,'Put run '+r.id+' ('+(r.name||'')+') on the board with '+ms(r.clockMs+(body.penaltyMs!=null?body.penaltyMs:r.resets*10000))+'?'))
           act(b,'/api/admin/runs/'+r.id+'/reinstate',body,'Run '+r.id+' is on the board.')}))}
     add(a,button('Keep the DNF','',function(b){act(b,'/api/admin/runs/'+r.id+'/reviewed',{},'Run '+r.id+' stays a DNF.')}));
     it.appendChild(a);p.appendChild(it)});
@@ -244,7 +247,7 @@ function supporters(){var p=$('p-supporters');p.innerHTML='';
   SP.forEach(function(s){var it=el('div','item');
     add(it,add(el('div','top'),el('span','t',s.name),el('span','s',[s.kind,s.coffees?s.coffees+' coffee'+(s.coffees===1?'':'s'):null,s.level,when(s.at),s.byHand?'by hand':'Buy Me a Coffee'].filter(Boolean).join(' · '))));
     add(it,add(el('div','chips'),el('span','chip'+(s.shown?'':' flag'),s.shown?'shown in the app':'not shown now')));
-    var a=el('div','acts');a.appendChild(button('Take off','bad',function(b){if(confirm('Take '+s.name+' off the list?'))
+    var a=el('div','acts');a.appendChild(button('Take off','bad',function(b){if(sure(b,'Take '+s.name+' off the list?'))
       act(b,'/api/admin/supporters/'+encodeURIComponent(s.id)+'/remove',{},s.name+' taken off.').then(loadSupporters)}));it.appendChild(a);p.appendChild(it)})}
 
 // ---- how many are online (src/onlinechart.js, as /stats shows it)
@@ -322,8 +325,8 @@ function messages(){var p=$('p-messages');p.innerHTML='';add(p,el('h2',null,'Rep
     it.appendChild(el('div','body',m.gone?'(the message is gone)':m.body));
     var r=el('div','top');r.style.marginTop='8px';add(r,el('span','s','Reported by'),drv(m.by),el('span','s',when(m.reported)+(m.reason?' · "'+m.reason+'"':'')));it.appendChild(r);
     var a=el('div','acts');add(a,button('Dismiss','',function(b){act(b,'/api/admin/message',{id:m.id,action:'dismiss'},'Report dismissed.')}),
-      m.gone?null:button('Delete the message','bad',function(b){if(confirm('Delete this message?'))act(b,'/api/admin/message',{id:m.id,action:'delete'},'Message deleted.')}),
-      m.from.steamId&&!m.from.banned?button('Ban '+(m.from.name||'the sender'),'bad',function(b){if(confirm('Ban '+(m.from.name||m.from.steamId)+'?'))act(b,'/api/admin/ban',{steamId:m.from.steamId,banned:true},'Banned.')}):null);
+      m.gone?null:button('Delete the message','bad',function(b){if(sure(b,'Delete this message?'))act(b,'/api/admin/message',{id:m.id,action:'delete'},'Message deleted.')}),
+      m.from.steamId&&!m.from.banned?button('Ban '+(m.from.name||'the sender'),'bad',function(b){if(sure(b,'Ban '+(m.from.name||m.from.steamId)+'?'))act(b,'/api/admin/ban',{steamId:m.from.steamId,banned:true},'Banned.')}):null);
     it.appendChild(a);p.appendChild(it)})}
 
 // ---- drivers: find one, put their name or picture back to Steam's, ban or unban
@@ -343,10 +346,10 @@ function find(){var out=$('found');if(!LAST)return;out.innerHTML='';
       // a Community organizer makes championships (anyone makes rallies); the rank is the admin's to give
       add(a,button(d.organizer?'Not an organizer':'Make organizer',d.organizer?'':'go',function(b){act(b,'/api/admin/organizer',{steamId:d.steamId,on:!d.organizer},
         d.organizer?'No longer a Community organizer.':'Now a Community organizer.').then(find)}));
-      add(a,d.customName?button('Reset name','',function(b){if(confirm('Put '+d.name+'\\'s name back to their Steam name?'))act(b,'/api/admin/driver',{steamId:d.steamId,name:true,avatar:false},'Name reset.').then(find)}):null,
-        d.ownAvatar?button('Reset picture','',function(b){if(confirm('Put '+d.name+'\\'s picture back to their Steam picture?'))act(b,'/api/admin/driver',{steamId:d.steamId,name:false,avatar:true},'Picture reset.').then(find)}):null,
+      add(a,d.customName?button('Reset name','',function(b){if(sure(b,'Put '+d.name+'\\'s name back to their Steam name?'))act(b,'/api/admin/driver',{steamId:d.steamId,name:true,avatar:false},'Name reset.').then(find)}):null,
+        d.ownAvatar?button('Reset picture','',function(b){if(sure(b,'Put '+d.name+'\\'s picture back to their Steam picture?'))act(b,'/api/admin/driver',{steamId:d.steamId,name:false,avatar:true},'Picture reset.').then(find)}):null,
         d.banned?button('Unban','go',function(b){act(b,'/api/admin/ban',{steamId:d.steamId,banned:false},'Unbanned.').then(find)})
-          :button('Ban','bad',function(b){if(confirm('Ban '+d.name+'? They can\\'t drive, post or join anything.'))act(b,'/api/admin/ban',{steamId:d.steamId,banned:true},'Banned.').then(find)}));
+          :button('Ban','bad',function(b){if(sure(b,'Ban '+d.name+'? They can\\'t drive, post or join anything.'))act(b,'/api/admin/ban',{steamId:d.steamId,banned:true},'Banned.').then(find)}));
       it.appendChild(a);out.appendChild(it)})},function(e){say(e.message,true)})}
 
 // ---- teams: close one (an offensive name or tag)
@@ -354,7 +357,7 @@ function teams(){var p=$('p-teams');p.innerHTML='';add(p,el('h2',null,'Teams'),e
   if(!R.teams.length){p.appendChild(el('div','empty','No teams yet.'));return}
   R.teams.forEach(function(t){var it=el('div','item'),top=el('div','top');var tg=el('span','tag','['+t.tag+']');tg.style.color=t.color;
     add(top,tg,link(t.name,'/t/'+encodeURIComponent(t.id)),el('span','s',t.members+(t.members===1?' driver':' drivers')+' · captain'),drv(t.captain),el('span','s','since '+when(t.created)));
-    it.appendChild(top);var a=el('div','acts');a.appendChild(button('Close the team','bad',function(b){if(confirm('Close '+t.name+' ['+t.tag+']? Its '+t.members+' drivers become teamless.'))act(b,'/api/admin/team-delete',{team:t.id},'Team closed.')}));
+    it.appendChild(top);var a=el('div','acts');a.appendChild(button('Close the team','bad',function(b){if(sure(b,'Close '+t.name+' ['+t.tag+']? Its '+t.members+' drivers become teamless.'))act(b,'/api/admin/team-delete',{team:t.id},'Team closed.')}));
     it.appendChild(a);p.appendChild(it)})}
 
 // ---- banned drivers, and a league banner to take down
@@ -365,7 +368,7 @@ function banned(){var p=$('p-banned');p.innerHTML='';add(p,el('h2',null,'Banned 
   add(p,el('h2',null,'A league banner'),el('p','lead','Take down a league\\'s (or a cup\\'s) banner by its id, the 8 characters in /l/<id>; its owner can set another.'));
   var f=el('form','row'),q=el('input');q.placeholder='League id';q.maxLength=8;var go=el('button','b bad','Take it down');go.type='submit';add(f,q,go);p.appendChild(f);
   f.onsubmit=function(ev){ev.preventDefault();var id=q.value.trim();if(!/^[a-z0-9]{8}$/.test(id)){say('A league id is 8 letters or digits.',true);return}
-    if(confirm('Take down the banner of '+id+'?'))act(go,'/api/admin/league-banner',{league:id},'Banner taken down.').then(function(){q.value='';go.disabled=false})}}
+    if(sure(go,'Take down the banner of '+id+'?'))act(go,'/api/admin/league-banner',{league:id},'Banner taken down.').then(function(){q.value='';go.disabled=false})}}
 
 // ---- liveries drivers sent (src/liveries.js): publish or turn down; a published one's link reported as not working
 // (mend it, it is fine, take it off). The preview comes with the key, shown as a data: address (no blob: in the CSP).
@@ -391,7 +394,7 @@ function livery(l,kind){var it=el('div','item'),top=el('div','top');
     button('Mend the link','',function(b){var u=prompt('The new link (https://...)',l.link||'');if(u==null)return;act(b,p,{action:'clear',link:u},'Link changed.')}),
     button('Take it off','bad',function(b){var why=prompt('Why is '+l.title+' taken off? (the sender sees it)','');if(why==null)return;
       act(b,p,{action:'hide',note:why},l.title+' taken off.')}));
-  acts.appendChild(button('Delete','bad',function(b){if(confirm('Delete '+l.title+' for good (its votes and downloads too)?'))act(b,p,{action:'delete'},'Deleted.')}));
+  acts.appendChild(button('Delete','bad',function(b){if(sure(b,'Delete '+l.title+' for good (its votes and downloads too)?'))act(b,p,{action:'delete'},'Deleted.')}));
   it.appendChild(acts);return it}
 function liveries(){var p=$('p-liveries');p.innerHTML='';
   add(p,el('h2',null,'Liveries to publish'),el('p','lead','Liveries drivers sent (/liveries). Publish: it shows on the page and in the app, the sender is told. Turn down: the sender sees why. Look at the link before publishing: the app downloads the zip itself where the link gives it.'));
@@ -409,7 +412,7 @@ function liveries(){var p=$('p-liveries');p.innerHTML='';
 // are in, and they are its routes), publish it or say why not; a new version of one that is up waits here beside it; reports with their reasons; what is wrong on a card put right; a car taken out of the pool, or put back.
 function loadMods(){return Promise.all(['pending','flagged','published','hidden','testing'].map(function(s){return api('/api/admin/mods?status='+s)}).concat(api('/api/admin/poolmods'),api('/api/admin/mods/claims')))
   .then(function(x){MD={pool:x[5],claims:x[6].claims,storage:x[0].storage,pending:x[0].mods,flagged:x[1].mods,published:x[2].mods,hidden:x[3].mods,testing:x[4].mods,build:x[0].build};mods();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
-var MODWHY={link:'the link does not work',changed:'not the file described',broken:'crashes or breaks the game',stolen:"someone else's work"};
+var MODWHY={link:'the link does not work',changed:'not the file described',broken:'crashes or breaks the game',stolen:"someone else's work",hit:'somebody or something in the way',road:'something left on the road',notes:'pace notes wrong or missing'};
 function mb(n){return n>=1e9?(n/1e9).toFixed(2)+' GB':(n/1e6).toFixed(1)+' MB'}
 function stageLines(l){return (l||[]).map(function(s){return s.stageId+' = '+s.name}).join('\\n')}
 // what one version says, whichever way it comes (the card's own, or the one waiting: the table's names)
@@ -457,23 +460,24 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
   (m.said||[]).forEach(function(s){var l=el('div','body',(MODWHY[s.reason]||s.reason)+', says ');l.appendChild(drv(s.by));l.appendChild(document.createTextNode(': '+s.text));it.appendChild(l)});
   modBody(it,modFacts(m));if(m.note)it.appendChild(el('div','body','Said to the sender: '+m.note));
   if(next&&kind==='pending'){it.appendChild(el('h3',null,'The new version waiting'));var im2=el('img');im2.alt='';im2.style.cssText=img.style.cssText;shot(im2,m.next.shot);im2.onerror=function(){im2.remove()};it.appendChild(im2);modBody(it,next,modFacts(m))}
+  if(kind==='pending'&&m.round)it.appendChild(el('div','s','Round closing '+new Date(m.round.closes).toUTCString().slice(0,16)+', answer due '+new Date(m.round.answer).toUTCString().slice(0,16)));
   if((kind==='pending'||kind==='testing')&&m.check){var ck=el('div','chips');ck.appendChild(el('span','chip'+(m.check.say==='no'?' rep':''),{ok:'OK',no:'NOT OK',try:'NEEDS A TRY'}[m.check.say]));it.appendChild(ck);
     m.check.why.forEach(function(w){it.appendChild(el('div','body',(w.ok===true?'✓ ':w.ok===false?'✗ ':'? ')+w.text))})}
   if(kind==='pending'||kind==='testing')modRuns(it,m,p,kind);
   var acts=el('div','acts'),why=function(q){return prompt(q+' (the sender sees it)','')};
   if(kind==='pending')add(acts,button(next?'Publish the new version':'Publish','go',function(b){var v=next||m;
-      if(m.kind==='car'&&!m.published&&v.car&&v.car.id&&!confirm('The game reports '+m.title+' as "'+v.car.telemetry+'". Publishing it puts it in the pool for community time trials and organizers, for events all in it. All right?'))return;
+      if(m.kind==='car'&&!m.published&&v.car&&v.car.id&&!sure(b,'The game reports '+m.title+' as "'+v.car.telemetry+'". Publishing it puts it in the pool for community time trials and organizers, for events all in it. All right?'))return;
       act(b,p,{action:'publish'},m.title+' published.')}),
     button('Turn down','bad',function(b){var w=why('Why is '+m.title+' not published?');if(w!=null)act(b,p,{action:'reject',note:w},m.title+' turned down.')}));
   if(kind==='flagged')acts.appendChild(button('It is fine: clear the reports','go',function(b){act(b,p,{action:'clear'},'Reports cleared.')}));
   if(kind==='hidden')acts.appendChild(button('Put it back up','go',function(b){act(b,p,{action:'publish'},m.title+' is up again.')}));
   if(m.status==='published'){if(m.car&&m.car.id)acts.appendChild(button(m.events?'Take it out of the pool':'Put it in the pool','',function(b){
-      if(m.events||confirm('The game reports '+m.title+' as "'+m.car.telemetry+'". An event can then be all in it. All right?'))act(b,p,{action:'set',events:!m.events},'Saved.')}));
+      if(m.events||sure(b,'The game reports '+m.title+' as "'+m.car.telemetry+'". An event can then be all in it. All right?'))act(b,p,{action:'set',events:!m.events},'Saved.')}));
     acts.appendChild(button('Take it off','bad',function(b){var w=why('Why is '+m.title+' taken off?');if(w!=null)act(b,p,{action:'hide',note:w},m.title+' taken off.')}))}
   if(m.votes)acts.appendChild(button('Reviews','',function(b){api('/api/mods/'+m.id+'/reviews').then(function(j){var box=el('div','body');
     if(!j.reviews.length)box.textContent='No words, stars only.';j.reviews.forEach(function(r){var l=el('div',null,r.stars+' stars · '+(r.by.name||'')+': '+r.text+' ');
       l.appendChild(button('Take the words down','bad',function(x){act(x,p,{action:'unreview',steamId:r.by.steamId},'Taken down.')}));box.appendChild(l)});b.disabled=true;it.appendChild(box)},function(e){say(e.message,true)})}));
-  acts.appendChild(button('Delete','bad',function(b){if(confirm('Delete '+m.title+' for good (its stars and reviews too)?'))act(b,p,{action:'delete'},'Deleted.')}));
+  acts.appendChild(button('Delete','bad',function(b){if(sure(b,'Delete '+m.title+' for good (its stars and reviews too)?'))act(b,p,{action:'delete'},'Deleted.')}));
   it.appendChild(acts);it.appendChild(modEdit(m,p));return it}
 // ---- the pool's stages and cars the app doesn't install (src/poolmods.js, docs/acr-launcher.md): ACR Launcher's library, read every
 // hour, and what drivers have in their own games. What to do here: say a car's class, put a found one's name and place right, list or hide it.

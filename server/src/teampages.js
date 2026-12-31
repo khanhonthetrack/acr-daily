@@ -113,20 +113,20 @@ export function teamH2hPage(env) {
     var r=el('div','hr'),runs=H.team.runs;
     if(kind==='incoming'){add(r,el('span',null,F(${tq('Answer by {0}')},when(x.answerBy))+(left(x.answerBy)?' ('+F(${tq('{0} left')},left(x.answerBy))+')':'')));
       if(runs){var a=el('div','actions'),ok=el('button','btn',${tq('Accept')}),no=el('button','btn ghost',${tq('Decline')});
-        ok.onclick=function(){if(!confirm(F(${tq('Accept {0} against {1}?')},x.name,o.name)))return;ok.disabled=no.disabled=true;
+        ok.onclick=function(){ok.disabled=no.disabled=true;
           api('/api/th2h/'+x.id+'/accept',{}).then(function(){msg('m',${tq('Accepted: your drivers drive it in the app, under 1V1.')},true);load()},function(e){ok.disabled=no.disabled=false;msg('m',e.message)})};
-        no.onclick=function(){if(!confirm(F(${tq('Decline {0}?')},x.name)))return;ok.disabled=no.disabled=true;
+        no.onclick=function(){ok.disabled=no.disabled=true;
           api('/api/th2h/'+x.id+'/decline',{}).then(load,function(e){ok.disabled=no.disabled=false;msg('m',e.message)})};add(a,ok,no);r.appendChild(a)}
       else add(r,el('span','muted',${tq('Your captain or a manager answers it.')}))}
     else if(kind==='outgoing'){add(r,el('span',null,F(${tq('Waiting for {0} · until {1}')},o.name,when(x.answerBy))));
-      if(runs){var cb=el('button','btn ghost small',${tq('Cancel')});cb.onclick=function(){if(!confirm(F(${tq('Cancel {0}?')},x.name)))return;cb.disabled=true;
+      if(runs){var cb=el('button','btn ghost small',${tq('Cancel')});cb.onclick=function(){if(!sure(this,F(${tq('Cancel {0}?')},x.name)))return;cb.disabled=true;
         api('/api/th2h/'+x.id+'/cancel',{}).then(load,function(e){cb.disabled=false;msg('m',e.message)})};r.appendChild(cb)}}
     else if(kind==='active'){var on=Date.now()>=x.opens;
       add(r,el('span',null,on?F(${tq('Closes {0}')},when(x.closes))+(left(x.closes)?' ('+F(${tq('{0} left')},left(x.closes))+')':''):F(${tq('Opens {0}')},when(x.opens))));
       if(x.eventId){var mt=el('a','btn small',${tq('The match ›')});mt.href='/e/'+x.eventId;r.appendChild(mt)}else add(r,el('span','muted',${tq('The match is being set up.')}));
       if(runs&&x.scoring.lineup==='named'&&x.eventId)lineupEd(g,x)}
     else{r.appendChild(result(x));if(x.eventId){var lk=el('a','btn ghost small',${tq('The match ›')});lk.href='/e/'+x.eventId;r.appendChild(lk)}
-      if(x.status==='settled'&&runs){var rb=el('button','btn small',${tq('Rematch')});rb.onclick=function(){if(!confirm(F(${tq('Rematch {0}: the same stages, car, rules and scoring?')},o.name)))return;rb.disabled=true;
+      if(x.status==='settled'&&runs){var rb=el('button','btn small',${tq('Rematch')});rb.onclick=function(){rb.disabled=true;
         api('/api/th2h/'+x.id+'/rematch',{}).then(function(){msg('m',F(${tq('Rematch sent to {0}.')},o.name),true);load()},function(e){rb.disabled=false;msg('m',e.message)})};r.appendChild(rb)}}
     add(it,g,r);return it}
   function lineupEd(g,x){var me=mine(x),cur=(x.teams||[]).filter(function(t){return t.id===me.id})[0],have=cur?cur.drivers.map(function(d){return d.steamId}):[];
@@ -260,13 +260,13 @@ export function teamCupPage(id, env) {
     var T=me.team;
     if(open&&T&&T.runs&&!T.entered&&c.teams.length<c.size){var j=el('button','btn',${tq('Sign up your team')});j.onclick=function(){rosterForm(c,true)};a.appendChild(j)}
     if(open&&T&&T.runs&&T.entered){var ch=el('button','btn ghost small',${tq('Change the roster')});ch.onclick=function(){rosterForm(c,false)};
-      var lv=el('button','btn ghost small',${tq('Take the team out')});lv.onclick=function(){if(!confirm(F(${tq('Take {0} out of {1}?')},T.name,c.name)))return;
+      var lv=el('button','btn ghost small',${tq('Take the team out')});lv.onclick=function(){
         api('/api/tcups/'+ID+'/leave',{}).then(load,function(e){msg('m',e.message)})};add(a,ch,lv)}
-    if(open&&me.onRoster){var wd=el('button','btn ghost small',${tq('Take me off the roster')});wd.onclick=function(){if(!confirm(${tq("Take yourself off your team's roster?")}))return;
+    if(open&&me.onRoster){var wd=el('button','btn ghost small',${tq('Take me off the roster')});wd.onclick=function(){if(!sure(this,${tq("Take yourself off your team's roster?")}))return;
       api('/api/tcups/'+ID+'/withdraw',{}).then(load,function(e){msg('m',e.message)})};a.appendChild(wd)}
     if(open&&!T)add(a,el('span','muted',${tq("Join a team to take part: its captain or a manager signs it up.")}));
     else if(open&&T&&!T.runs&&!T.entered)add(a,el('span','muted',${tq("Your team's captain or a manager signs it up.")}));
-    if(open&&me.owner){var cb=el('button','btn danger small',${tq('Call it off')});cb.onclick=function(){if(!confirm(F(${tq('Call {0} off? Every team is told.')},c.name)))return;
+    if(open&&me.owner){var cb=el('button','btn danger small',${tq('Call it off')});cb.onclick=function(){if(!sure(this,F(${tq('Call {0} off? Every team is told.')},c.name)))return;
       api('/api/tcups/'+ID+'/cancel',{}).then(load,function(e){msg('m',e.message)})};a.appendChild(cb)}}
   function rosterForm(c,join){var box=$('sign');box.innerHTML='';var T=c.me.team,mine=c.teams.filter(function(t){return t.id===T.id})[0];
     var f=el('div','lineup');add(f,el('h3',null,join?F(${tq('Sign up {0}')},T.name):${tq('The roster')}),

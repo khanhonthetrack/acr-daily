@@ -224,7 +224,7 @@ test('its sender is told how many events need it; the migrations give what the s
   assert.equal((await call('/api/mods/mine', { me: 1 })).data.mods[0].events, 1);
   const whole = fakeD1().db, db = new DatabaseSync(':memory:'), sql = (n) => readFileSync(new URL(`../migrations/${n}`, import.meta.url), 'utf8'), cols = (d, t) => d.prepare(`SELECT name FROM pragma_table_info('${t}')`).all().map((r) => r.name).sort();
   db.exec(whole.prepare("SELECT sql FROM sqlite_master WHERE name = 'routes'").get().sql);
-  for (const n of ['0112_mods.sql', '0113_pool_mods.sql', '0114_mod_files.sql', '0115_mod_uploads.sql']) db.exec(sql(n));
+  for (const n of ['0112_mods.sql', '0113_pool_mods.sql', '0114_mod_files.sql', '0115_mod_uploads.sql', '0126_mod_answers.sql']) db.exec(sql(n));
   for (const t of ['mods', 'mod_flags', 'mod_uploads', 'mod_upload_parts', 'mod_claims', 'mod_files', 'run_files', 'file_sets']) assert.deepEqual(cols(db, t), cols(whole, t), t);
 });
 

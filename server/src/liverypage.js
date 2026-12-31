@@ -203,7 +203,7 @@ export function liveriesPage(env) {
       var d=el('div','grow');add(d,el('div','t',l.title),el('div','s',l.carName+' · '+F(${tq('sent {0}')},day(l.created))+(l.status==='published'?' · '+votesText(l)+' · '+P(DLS,l.clicks,l.clicks):'')));
       if(l.note)d.appendChild(el('div','nt',l.note));
       var r=el('div','r');var st=el('span','st '+l.status,SAID[l.status]||l.status);var del=el('button','linkbtn',${tq('delete')});del.type='button';
-      del.onclick=function(){if(!confirm(F(${tq('Delete {0}? Its card, votes and downloads go.')},l.title)))return;
+      del.onclick=function(){if(!sure(this,F(${tq('Delete {0}? Its card, votes and downloads go.')},l.title)))return;
         api('/api/liveries/'+l.id+'/delete',{}).then(function(){mine();load()},function(e){alert(e.message)})};
       add(r,st,el('br'),del);add(it,im,d,r);box.appendChild(it)})},function(){})}
 

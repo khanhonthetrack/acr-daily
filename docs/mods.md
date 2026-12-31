@@ -11,6 +11,28 @@ This is one of several ways a mod gets into the pool: ACR Launcher's library is 
 
 App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get the drivers' mods in their lists.
 
+## The weekly check
+
+Since January 2027 the check runs in rounds, like the submissions of a conference (31 December 2026). `/mods/submit` (`server/src/modcallpage.js`) is the
+page before the form: the dates, what a mod needs, a template of the zip, how it is checked and what the answer can be.
+
+| When | What |
+|---|---|
+| Friday 20:00 UTC | The round closes. What comes later is in the next one. |
+| Until Sunday 20:00 UTC | Everything in the round is installed, loaded and driven, and gets its answer. |
+
+- The days are in `server/src/modrounds.js`; `MODS_ROUND_DAY`, `MODS_ROUND_ANSWER` and `MODS_ROUNDS_FROM` (2027-01-04) in `wrangler.toml` change them.
+  The form's last word, *Your mods* and the Mods tab say which round a mod is in. Nothing is published or turned down by itself.
+- **The template** (`/mods/template/stage.zip`, `car.zip`; `server/src/modtemplate.js`) holds a folder for the mod's files, `mod.json`, a README, a licence and the
+  checklist. The form reads `mod.json` and `cover.jpg` out of the zip and fills itself in (`sheetIn` in `modfile.js`). Neither has to be there.
+- **The maker's list.** The form's last step asks them to tick each line: driven with this very file, nobody in the way, pace notes to the finish, nothing else in
+  the file (`ANSWERS` in `mods.js`, kept in `mods.answers`). It's their word, not a proof: the Mods tab shows it beside the check.
+- **Only a .zip or a .tcacr**, for each new file. In a .7z or .rar nobody can see that the stage list is missing, which was the most common fault. A file whose
+  stage list isn't in it is refused by the form and by the server.
+- **"Checked"** is a mark on the card, not a condition: every stage has been driven cleanly to the finish by somebody (a car: once, anywhere). The others say
+  "New". *Checked only* on `/mods` leaves those out. Once two drivers report the same fault (it crashes, something can't be avoided, something is left
+  on the road, the pace notes are wrong), the mark goes and the maker gets a message. *Clear* on the Mods tab, or a new version, takes the reports away.
+
 ## End to end
 
 1. **Sending one.** On `/mods/new` (*Share your mod*), signed in, one small step at a time with Back and Next: the file, how people get it, the details, its stages' names, a picture, and a last look at the card. What it asks for: a stage or a car; the file; its link, or *Upload it here*; name, author,

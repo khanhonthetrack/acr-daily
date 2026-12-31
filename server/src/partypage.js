@@ -50,7 +50,7 @@ setInterval(function(){if(!document.hidden)load()},${POLL_MS});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
 function say(text,label,fn,ghost){var a=$('act');add(a,el('p',null,text));if(label){var b=el('button','btn'+(ghost?' ghost':''),label);b.type='button';
   b.onclick=function(){b.disabled=true;Promise.resolve(fn()).then(function(){b.disabled=false},function(){b.disabled=false})};a.appendChild(b)}}
-function leave(){return confirm(${tq('Leave this party?')})?post('leave'):null}
+function leave(){return post('leave')}
 function pay(w,o){return api(w.pay==='tt'?'/api/tt/enter':'/api/credits/wager',w.pay==='tt'?{slot:w.slot}:{}).then(function(){return post('ready')},function(e){$('bad').textContent=e.message;throw e})}
 function mine(p){var a=$('act');a.innerHTML='';$('mine').hidden=false;
   if(p.state!=='open'){say(${tq('This party is over.')});return}

@@ -215,7 +215,7 @@ export function timeTrialPage(env, opts = {}) {
       api('/api/comments/mine?on='+encodeURIComponent(on)).then(function(j){var t=j&&j.comments&&j.comments[on];if(!t||!mine.isConnected)return;
         var cm=el('div','cmt','“'+t+'”');cm.appendChild(el('span','only',' · '+${tq('only you see it until the week is over')}));mine.appendChild(cm)},function(){})}
     if(b.prizes)tw.appendChild(el('p','note',b.settled?F(${tq('Paid out {0}.')},when(b.settled)):F(${tq('The prizes as the pot stands now: paid once the week is over (the top {0} of {1}).')},paid,b.entries.length)))}
-  function enter(s,b){if(!confirm(F(${tq('Enter TT{0} ({1}) for {2} credits?')},s.slot,s.menuName||s.stageName,s.fee)+'\\n\\n'+${tq('Drive it as often as you like this week: your best time counts. The top half of the drivers with a time win a share of the pot.')}))return;
+  function enter(s,b){if(!sure(b,F(${tq('Enter TT{0} ({1}) for {2} credits?')},s.slot,s.menuName||s.stageName,s.fee)))return;
     b.disabled=true;api('/api/tt/enter',{slot:s.slot}).then(function(){msg('m',F(${tq("You are in TT{0}. Drive it from the app's TIME TRIAL tab.")},s.slot),true);load()},
       function(e){b.disabled=false;msg('m',e.message)})}
   // the live maps: both stages in one request, every LIVE_BUSY s while someone is on one, every LIVE_IDLE s otherwise,

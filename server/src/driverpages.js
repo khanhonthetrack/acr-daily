@@ -218,7 +218,7 @@ export function driverPage(sid, env, meta = {}) {
     if(/^7656119/.test(d.steamId)){var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp)}
     else if(d.me){var ls=el('a','btn',${tq('Link Steam')});ls.href='/auth/link/steam';ls.title=${tq('Your results come along.')};
       var da=el('button','btn ghost small',${tq('Delete my account')});da.type='button';
-      da.onclick=function(){if(confirm(${tq('Delete your account? Your email address, name, picture and messages are gone for good. Your results stay, without your name.')}))
+      da.onclick=function(){if(sure(this,${tq('Delete your account? Your email address, name, picture and messages are gone for good. Your results stay, without your name.')}))
         api('/auth/email/delete',{sure:true}).then(function(){location.href='/'},function(e){alert(e.message)})};add(a,ls,da)}
     twitch(d,a,s);
     [].forEach.call(document.querySelectorAll('#dtabs button[data-t="calendar"],#dtabs button[data-t="page"]'),function(b){b.hidden=!d.me});
@@ -243,7 +243,7 @@ export function driverPage(sid, env, meta = {}) {
     if(!d.me||!d.twitchOn)return;
     if(!tw){var ln=el('a','btn small twitch',${tq('Link Twitch')});ln.id='twitch';ln.href='/auth/twitch/link';
       ln.title=${tq('Subscribers to ACR Daily on Twitch get a badge by their name, Twitch looks in the shop and an achievement. Your Twitch name shows on this page.')};a.appendChild(ln)}
-    else{var ul=el('button','btn ghost small',${tq('Unlink Twitch')});ul.onclick=function(){if(!confirm(${tq('Unlink your Twitch? The badge and the Twitch looks go; the achievement stays.')}))return;
+    else{var ul=el('button','btn ghost small',${tq('Unlink Twitch')});ul.onclick=function(){
       ul.disabled=true;api('/api/me/twitch/unlink',{}).then(load,function(e){ul.disabled=false;msg('m',e.message)})};a.appendChild(ul)}
     var q=/[?&]twitch=(linked|taken|cancelled)/.exec(location.search);if(q){msg('m',TW[q[1]],q[1]==='linked');history.replaceState(null,'',location.pathname)}}
 
@@ -359,7 +359,7 @@ export function driverPage(sid, env, meta = {}) {
     card.appendChild(el('p','note',F(${tq('{0} to {1} characters, not taken by anyone else.')},${NAME.min},${NAME.max})+' '+(soon?F(${tq('One change a week (next: {0}).')},FDATE(me.nextNameChange)):${tq('One change a week.')})));
     if(soon){sv.disabled=true;rs.disabled=true}
     sv.onclick=function(){if(!ni.value.trim()&&!me.customName){msg('em',${tq('Type a name first.')});return}sv.disabled=true;api('/api/me/name',{name:ni.value}).then(function(){msg('em',${tq('Saved.')},true);load();account()},function(e){sv.disabled=false;msg('em',e.message)})};
-    rs.onclick=function(){if(!confirm(${tq('Go back to your Steam name? That counts as your change for the week.')}))return;rs.disabled=true;api('/api/me/name',{name:null}).then(function(){load();account()},function(e){rs.disabled=false;msg('em',e.message)})};
+    rs.onclick=function(){if(!sure(this,${tq('Go back to your Steam name? That counts as your change for the week.')}))return;rs.disabled=true;api('/api/me/name',{name:null}).then(function(){load();account()},function(e){rs.disabled=false;msg('em',e.message)})};
     sec(${tq('Your picture')});var av=el('div','avset');card.appendChild(av);if(d.avatar){var img=el('img');img.alt='';img.src=d.avatar;av.appendChild(img)}else av.appendChild(el('span','none',d.name.slice(0,2).toUpperCase()));
     var fb=el('span','btn ghost small filebtn',${tq('Upload a picture')});var fi=el('input');fi.type='file';fi.accept='image/png,image/jpeg,image/webp';fb.appendChild(fi);av.appendChild(fb);
     if(me.ownAvatar){var sa=el('button','btn ghost small',${tq('Use my Steam picture')});sa.onclick=function(){sa.disabled=true;
@@ -388,7 +388,7 @@ export function driverPage(sid, env, meta = {}) {
     function draw(r){top(r);b.innerHTML='';add(b,el('h3',null,${tq('Sign in by email too')}));var row=el('div','row');b.appendChild(row);
       if(r.email){var rm=el('button','btn ghost small',${tq('Remove')}),ch=el('button','btn ghost small',${tq('Another address')});b.insertBefore(el('strong','addr',r.email),row);add(row,r.on?ch:null,rm);
         ch.onclick=function(){ask(r)};
-        rm.onclick=function(){if(!confirm(${tq('Remove your email address? You then sign in with Steam only.')}))return;rm.disabled=true;
+        rm.onclick=function(){if(!sure(this,${tq('Remove your email address? You then sign in with Steam only.')}))return;rm.disabled=true;
           api('/auth/email/remove',{}).then(function(x){x.on=r.on;draw(x);msg('em',${tq('Removed.')},true)},err(rm))};
         b.appendChild(el('p','note',${tq('This address opens your account, as Steam does. Only you see it.')}));return}
       var ad=el('button','btn small',${tq('Add an email address')});row.appendChild(ad);ad.onclick=function(){ask(r)};
@@ -422,7 +422,7 @@ export function driverPage(sid, env, meta = {}) {
       cp.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(f.ics):Promise.reject()).then(function(){msg('cm',${tq('Link copied. In your calendar app, add a calendar from the internet (a subscription) and paste it.')},true)},function(){prompt(${tq('Your calendar link')},f.ics)})};
       b(${tq('Download a copy (.ics)')},f.download,'ghost',true,bm);
       var nw=el('button','btn ghost small',${tq('New link')});bm.appendChild(nw);
-      nw.onclick=function(){if(!confirm(${tq('Make a new link? The old one stops working: subscribe again with the new one wherever you used it.')}))return;
+      nw.onclick=function(){if(!sure(this,${tq('Make a new link? The old one stops working: subscribe again with the new one wherever you used it.')}))return;
         nw.disabled=true;api('/api/me/calendar/reset',{}).then(function(){calendar();msg('cm',${tq('A new link: subscribe again with it.')},true)},function(e){nw.disabled=false;msg('cm',e.message)})};
       how.innerHTML='';[${tq('Google Calendar: opens it on a computer and adds this calendar (Android phones then show it too).')},
         ${tq('Outlook: Outlook.com for a personal account, work or school for Microsoft 365.')},
@@ -553,7 +553,7 @@ export function teamPage(id, env, meta = {}) {
     var ab=$('about');aboutText(ab,t.about);ab.hidden=!t.about;
     var a=$('acts');a.innerHTML='';var me=t.me;
     if(me&&me.member){add(a,el('span','k',${tq('Invite code')}),el('span','code',t.code));
-      var lv=el('button','btn ghost small',${tq('Leave the team')});lv.onclick=function(){if(!confirm(F(${tq('Leave {0}?')},t.name)+(me.captain&&t.members.length>1?' '+${tq('The captaincy goes to the driver who has been in it longest.')}:t.members.length===1?' '+${tq('You are its last driver: the team closes.')}:'')))return;
+      var lv=el('button','btn ghost small',${tq('Leave the team')});lv.onclick=function(){if(!sure(this,F(${tq('Leave {0}?')},t.name)+(me.captain&&t.members.length>1?' '+${tq('The captaincy goes to the driver who has been in it longest.')}:t.members.length===1?' '+${tq('You are its last driver: the team closes.')}:'')))return;
         lv.disabled=true;api('/api/teams/'+ID+'/leave',{}).then(function(j){location.href=j.closed?'/teams':'/t/'+ID},function(e){lv.disabled=false;msg('m',e.message)})};a.appendChild(lv)}
     else if(me){var jl=el('a','btn',${tq('Join with its invite code')});jl.href='/teams'+(new URLSearchParams(location.search).get('code')?'?code='+encodeURIComponent(new URLSearchParams(location.search).get('code')):'');a.appendChild(jl)}
     else a.appendChild(steamBtn());
@@ -562,9 +562,9 @@ export function teamPage(id, env, meta = {}) {
       flag(d,m.country);tag(d,t);var l=el('a',null,m.name);l.href='/d/'+m.steamId;d.appendChild(l);if(m.captain)add(d,' ',el('span','badge owner',${tq('captain')}));
       if(m.manager)add(d,' ',el('span','badge',${tq('manager')}));
       add(tr,d,el('td','r tot',m.rating!=null?String(m.rating):'–'),el('td','r muted',String(m.races)));var ac=el('td','r');
-      if(me&&me.captain&&m.steamId!==me.steamId){var cp=el('button','btn ghost small',${tq('Make captain')});cp.onclick=function(){if(!confirm(F(${tq('Make {0} the captain?')},m.name)))return;
+      if(me&&me.captain&&m.steamId!==me.steamId){var cp=el('button','btn ghost small',${tq('Make captain')});cp.onclick=function(){if(!sure(this,F(${tq('Make {0} the captain?')},m.name)))return;
           api('/api/teams/'+ID+'/captain',{steamId:m.steamId}).then(load,function(e){msg('m',e.message)})};
-        var kk=el('button','btn danger small',${tq('Remove')});kk.onclick=function(){if(!confirm(F(${tq('Remove {0} from the team?')},m.name)))return;
+        var kk=el('button','btn danger small',${tq('Remove')});kk.onclick=function(){if(!sure(this,F(${tq('Remove {0} from the team?')},m.name)))return;
           api('/api/teams/'+ID+'/kick',{steamId:m.steamId}).then(load,function(e){msg('m',e.message)})};
         var mg=el('button','btn ghost small',m.manager?${tq('Not a manager')}:${tq('Make manager')});mg.title=${tq('Managers sign the team up for team cups, send and answer team 1V1s and name who drives')};
         mg.onclick=function(){api('/api/teams/'+ID+'/manager',{steamId:m.steamId,on:!m.manager}).then(load,function(e){msg('m',e.message)})};add(ac,mg,' ',cp,' ',kk)}
@@ -656,7 +656,7 @@ export function teamPage(id, env, meta = {}) {
     var sv=el('button','btn',${tq('Save')});var rn=el('button','btn ghost',${tq('New invite code')});var row=el('div','row');row.style.marginTop='14px';add(row,sv,rn);c.appendChild(row);
     sv.onclick=function(){sv.disabled=true;var b=fields();b.about=at.value;b.labels=li.value;api('/api/teams/'+ID+'/edit',b)
       .then(function(){sv.disabled=false;msg('m',${tq('Saved.')},true);load()},function(e){sv.disabled=false;msg('m',e.message)})};
-    rn.onclick=function(){if(!confirm(${tq('A new invite code? The old one stops working.')}))return;api('/api/teams/'+ID+'/code',{}).then(load,function(e){msg('m',e.message)})}}
+    rn.onclick=function(){if(!sure(this,${tq('A new invite code? The old one stops working.')}))return;api('/api/teams/'+ID+'/code',{}).then(load,function(e){msg('m',e.message)})}}
   account().then(load,load);
   `, env, meta);
 }

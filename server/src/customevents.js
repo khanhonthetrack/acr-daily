@@ -649,7 +649,7 @@ export function customPage(env, id) {
       F(e.crew?${tq('{0} crews at most.')}:${tq('{0} drivers at most.')},e.maxDrivers)].join(' ')));
     if(e.mine){var tools=el('div','row');tools.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin:10px 0';
       if(e.phase!=='running'&&e.phase!=='over'&&!e.cancelled){var ed=el('a','btn ghost small',${tq('Edit')});ed.href='/c/'+e.id+'/edit';tools.appendChild(ed);
-        var cn=el('button','btn ghost small',${tq('Call it off')});cn.onclick=function(){if(confirm(${tq('Call this event off? Nobody can register or drive it.')}))api('/api/custom/'+e.id+'/cancel',{}).then(load)};tools.appendChild(cn)}
+        var cn=el('button','btn ghost small',${tq('Call it off')});cn.onclick=function(){if(sure(this,${tq('Call this event off? Nobody can register or drive it.')}))api('/api/custom/'+e.id+'/cancel',{}).then(load)};tools.appendChild(cn)}
       if(!e.public&&e.code){var inv=location.origin+'/c/'+e.id+'?code='+e.code;add(tools,el('span','note',F(${tq('Code {0} · invite link: {1}')},e.showCode,inv)))}
       p.appendChild(tools);if(e.siteHook)siteBox(p,e)}
     if(e.stagesList){add(p,el('h2',null,${tq('Stages')}));var st=el('table','cut');add(st,add(el('tr'),el('th',null,'SS'),el('th',null,${tq('Stage')}),el('th',null,${tq('Length')}),el('th',null,${tq('Weather')}),el('th',null,${tq('Time of day')})));
@@ -689,11 +689,11 @@ export function customPage(env, id) {
     sb.onclick=function(){sb.disabled=true;api(to,{url:inp.value}).then(function(){SHD=null;return load()},function(x){sb.disabled=false;msg('shm',x.message)})};add(r,inp,sb);
     if(h.set){var tb=el('button','btn ghost small',${tq('Send a test')});tb.onclick=function(){tb.disabled=true;
         api(to,{test:true}).then(function(){tb.disabled=false;msg('shm',${tq('Sent: your site answered.')},true)},function(x){tb.disabled=false;msg('shm',x.message)})};
-      var rm=el('button','btn ghost small',${tq('Disconnect')});rm.onclick=function(){if(!confirm(${tq('Stop sending results to your website?')}))return;
+      var rm=el('button','btn ghost small',${tq('Disconnect')});rm.onclick=function(){
         api(to,{remove:true}).then(load,function(x){msg('shm',x.message)})};add(r,tb,rm)}
     c.appendChild(r);
     if(h.set){var k=el('div','row');k.style.cssText='display:flex;gap:10px;align-items:center;margin-top:8px';add(k,el('span','muted',${tq('Signing key')}),el('code',null,h.key));
-      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!confirm(${tq('Make a new key? Your site must use it from now on.')}))return;
+      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!sure(this,${tq('Make a new key? Your site must use it from now on.')}))return;
         api(to,{url:h.url,newKey:true}).then(load,function(x){msg('shm',x.message)})};k.appendChild(nk);c.appendChild(k)}
     add(c,el('div','msg'));c.lastChild.id='shm'}
   function signup(p){if(!V||E.phase!=='signup'&&E.phase!=='upcoming')return;var me=V.me||{},c=V.crew||{};add(p,el('h2',null,${tq('Register')}));

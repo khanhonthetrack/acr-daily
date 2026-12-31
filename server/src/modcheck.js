@@ -36,6 +36,8 @@ export function verdict(v, drive, twin = null) {
   }
   if (drive.total && drive.done === drive.total) say(true, `its sender drove ${drive.total > 1 ? `all ${drive.total}` : 'it'} to the finish with this very file: it installs, loads, and the id is the game's`);
   else say(null, `not driven by its sender yet: ${drive.done} of ${drive.total}`);
+  // (what its maker ticked before sending: a promise, no proof. Sent before there was a list: nothing said)
+  if (v.answers) say(v.answers.includes('driven') ? true : null, `its maker ticked: ${v.answers.join(', ') || 'nothing'}`);
   if (!drive.ready) say(null, 'an update of what is open already, not driven by its sender: it goes up with its road from its files (--roads), or with --same if nothing moved');
   if (twin) say(null, `may be the same as ${twin}, which is on the site already`);
   return { say: why.some((x) => x.ok === false) ? 'no' : why.every((x) => x.ok) ? 'ok' : 'try', why };
