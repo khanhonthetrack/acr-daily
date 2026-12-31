@@ -79,6 +79,7 @@ export const CHANGELOG = [
     changes: [
       BETTER(N_("DOWNLOADS opens almost at once and no longer freezes twice a second while it is open, so scrolling is smooth.")),
       BETTER(N_("The app freezes far less in the first seconds after you start it.")),
+      FIX(N_("Two bad faults fixed: the app could freeze after a rally stage, and our game mod could crash the game in its main menu.")),
       BETTER(N_("In the game, pages with long results lists cost far less frame rate. DAILIES no longer causes regular hitches.")),
       BETTER(N_("The mouse wheel scrolls about three rows a turn in the game, not one, and further in the app's window.")),
       NEW(N_("Long boards in the game show the first 100 drivers, with SHOW ALL under them. Your own time stays in view.")),

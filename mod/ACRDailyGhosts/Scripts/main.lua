@@ -274,11 +274,24 @@ local function app_to_here(app_t, t)
     return app_t + offset
 end
 
+-- What the player's pawn is, by the game's own classes. (Never by asking it for a name only a car has: UE4SS answers any name with an
+-- object that is there and not valid, so the main menu's camera went for a car of yours, its livery was asked for every 2 s, and what
+-- that read now and then crashed the game, past any pcall: a return to the menu, 31 Dec 2026.) Global: main is at Lua's 200 locals.
+PAWN = {CAR = "/Script/dmphysics.CarAvatar", MENU = "/Script/acr.OrbitCameraPawnBase", cls = {}}
+function PAWN.is(p, path, unknown)
+    local c = PAWN.cls[path]
+    if not (c and c:IsValid()) then
+        c = StaticFindObject(path)
+        if not (c and c:IsValid()) then return unknown end          -- (another version of the game: as before)
+        PAWN.cls[path] = c
+    end
+    return p:IsA(c)
+end
 local function pawn()
     local pc = UEHelpers.GetPlayerController()
     if pc and pc:IsValid() then
         local p = pc.Pawn
-        if p and p:IsValid() and p.SetInputEnabled then return p, pc end
+        if p and p:IsValid() and not PAWN.is(p, PAWN.MENU, false) then return p, pc end
         return nil, pc
     end
 end
@@ -1060,9 +1073,9 @@ function LOOK.anim(actor)
     -- looked up once per car: the scan below goes through every object)
     LOOK.cls = LOOK.cls or StaticFindObject("/Script/acr.CarDestructionAnimInstance")
     local ok, ai = pcall(function()
-        local mesh = actor.DeformableCollider
-        local tag = actor.CarDestruction.LinkedAnimInstanceTag
-        return mesh:GetLinkedAnimGraphInstanceByTag(tag)
+        local mesh, dest = actor.DeformableCollider, actor.CarDestruction
+        if not (mesh and mesh:IsValid() and dest and dest:IsValid()) then return nil end
+        return mesh:GetLinkedAnimGraphInstanceByTag(dest.LinkedAnimInstanceTag)
     end)
     if ok and ai and ai.IsValid and ai:IsValid() and LOOK.cls and ai:IsA(LOOK.cls) then return ai end
     -- (the scan: never while your car drives, and not again for 5 s after one found nothing: LOOK.write asks twice a
@@ -1573,11 +1586,11 @@ end
 -- game never saves the run's result.
 penalty_now = nil                -- {ms, disqualified 0/1}, or nil (no stage, none found)
 local pen_obj, pen_name, pen_look, penalty_seen = nil, nil, -1e9, nil
-local function read_penalty(t)
+local function read_penalty(t, held)      -- (held: no car of yours on, so only the one already found, while it is there)
     if t - pen_look < 0.25 then return end
     pen_look = t
     local ok_s, same = pcall(function() return pen_obj and pen_obj:IsValid() and pen_obj:GetFullName() == pen_name end)
-    if not (ok_s and same) and not may_search("penalty") then
+    if not (ok_s and same) and (held or not may_search("penalty")) then
         pen_obj, penalty_now = nil, nil
         return
     end
@@ -1587,7 +1600,7 @@ local function read_penalty(t)
         local mine = nil
         pcall(function()
             local ps = UEHelpers.GetPlayerController().PlayerState
-            mine = ps:GetFullName():match("^%S+%s+(.+)$")
+            if ps and ps:IsValid() then mine = ps:GetFullName():match("^%S+%s+(.+)$") end
         end)
         if mine then
             for _, x in ipairs(FindAllOf("RacePenaltyPlayerData") or {}) do
@@ -1622,7 +1635,10 @@ local function tell_livery(me, t)
     if t - livery_look < 2.0 then return end
     livery_look = t
     if rawget(_G, "watching") then return end          -- (WATCH paints your car in theirs: not yours)
-    local ok, id = pcall(function() return me.LiveryCustomization.CurrentLivery.ID:ToString() end)
+    local ok, id = pcall(function()
+        local c = me.LiveryCustomization                 -- (IsValid before anything is asked of it: a car just made has none yet)
+        return c and c:IsValid() and c.CurrentLivery.ID:ToString() or nil
+    end)
     if not ok or not id or id == "" or id == "None" or id == livery_said then return end
     local f = io.open(LIVERY_FILE, "w")
     if f then
@@ -3105,20 +3121,22 @@ local function tick()
     elseif SLOW.stage_frames > 0 then
         SLOW.stage_frames, SLOW.moving, SLOW.miss, SLOW.was = 0, false, {}, nil
     end
+    local car = me and PAWN.is(me, PAWN.CAR, true) and me or nil       -- (not the Service Park's own, nor a camera)
     if me then
         SLOW.run("penalty", read_penalty, t)
-        SLOW.run("livery", tell_livery, me, t)
+        if car then SLOW.run("livery", tell_livery, car, t) end
         SLOW.run("co-driver", codriver_off, t)                         -- (COPILOT: the game's co-driver kept off)
         SLOW.run("cockpit", COCKPIT.tick, pc, t)                     -- (COCKPIT: enforce interior cameras + report K tag)
         SLOW.run("steering", STEERING.tick, me, pc, t)               -- (STEERING: wheel, pad or keys, the T tag)
     else
-        penalty_now = nil
+        -- (a camera of the game's on, as over a stage's results: a penalty given after the finish line still counts)
+        if pc and pen_obj then SLOW.run("penalty", read_penalty, t, true) else penalty_now = nil end
         codriver_now = nil
         cockpit_now = nil
         steer_now = nil
     end
-    SLOW.run("damage", write_damage, me, t)
-    if not watching then SLOW.run("look", LOOK.write, me, t) end   -- (your own car only: WATCH moves other cars, not yours)
+    SLOW.run("damage", write_damage, car, t)
+    if not watching then SLOW.run("look", LOOK.write, car, t) end   -- (your own car only: WATCH moves other cars, not yours)
     local t_cam = os.clock()
     local cam = write_camera(pc)
     SLOW.note("camera", (os.clock() - t_cam) * 1000)
