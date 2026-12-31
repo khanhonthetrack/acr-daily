@@ -56,7 +56,8 @@ Source: "dist\ACR-Daily\*"; DestDir: "{app}"; Flags: recursesubdirs createallsub
 
 [Icons]
 Name: "{autoprograms}\ACR Daily"; Filename: "{app}\ACR-Daily.exe"
-Name: "{autodesktop}\ACR Daily"; Filename: "{app}\ACR-Daily.exe"; Tasks: desktopicon
+; (not by an update: it put the one its owner had thrown away back each time. One that is there stays)
+Name: "{autodesktop}\ACR Daily"; Filename: "{app}\ACR-Daily.exe"; Tasks: desktopicon; Check: not IsUpdate
 
 [Run]
 Filename: "{app}\ACR-Daily.exe"; Description: "Start ACR Daily"; Flags: nowait postinstall skipifsilent

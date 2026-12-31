@@ -115,6 +115,13 @@ class UpdaterTest(unittest.TestCase):
             self.assertEqual(updater.download_setup(self.base + 'ACR-Daily.exe'), name())
             self.assertEqual(os.listdir(temp), [os.path.basename(name())])               # (the others cleared away)
 
+    def test_an_update_leaves_the_desktop_as_it_is(self):
+        """The shortcut came back with every update, for everyone who had thrown it away (Discord, 31 Dec 2026)."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'installer.iss'), encoding='utf-8') as f:
+            icons = [x for x in f.read().split('[Icons]')[1].split('[')[0].splitlines() if '{autodesktop}' in x]
+        self.assertEqual(len(icons), 1)
+        self.assertIn('Check: not IsUpdate', icons[0])
+
     def test_an_old_versions_folder_goes_once_nothing_has_it_open(self):
         d = os.path.dirname(updater.exe_path())
         for n in ('_internal.old', '_internal.old2', '_internal'):
