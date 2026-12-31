@@ -966,7 +966,7 @@ def garage(ig, d, cr, m):
             if own:
                 acts.append(quiet(tab_id(TAB, 'auctionit', c['id']), _('SELL IT  ›'), sz=15))     # (at the auction house)
             elif c.get('source') == 'rent':
-                acts.append(quiet(tab_id(TAB, 'return', c['id']), _('RETURN'), sz=15))
+                acts.append(quiet(tab_id(TAB, 'return', c['id']), _('RETURN') + bill(c), sz=15))
         est = c.get('estimate') or {}
         chips = row(chip(_('RACING'), bg=ACC) if c.get('active') else None, sp(8) if c.get('active') else None,
                     chip(_('AT AUCTION'), fg=BG, bg=SLOW) if listed else None, sp(8) if listed else None,
@@ -1884,6 +1884,13 @@ def packs(ig, d, cr, m):
 
 
 # ---------------------------------------------------------------------- clicks
+def bill(car):
+    """'  ·  €450': what returning a borrowed car costs, on its button ('' for one without damage)."""
+    q = car.get('repair') or {}
+    pay = q.get('pay', q.get('total')) or 0
+    return '  ·  %s' % eur(pay) if pay else ''
+
+
 def click(ig, action, arg):
     """CAREER's actions (ig_career.click sends them here). -> True when it was one of them."""
     cr = _cr(ig)
@@ -1903,9 +1910,7 @@ def click(ig, action, arg):
     elif action == 'borrow':
         car = next((c for c in (d.get('dealer') or {}).get('new') or [] if c['car'] == arg), None)
         if car:
-            ig.ask(_('BORROW'), [_('%s, for the off weeks. It costs %s per event.') % (car['name'], eur(car.get('rent'))),
-                                 _('You pay for its damage when you return it.')],
-                   _('BORROW'), lambda: cr.act('car/borrow', {'car': arg}, _('Done: the %s is in your garage.') % car['name']))
+            cr.act('car/borrow', {'car': arg}, _('Done: the %s is in your garage.') % car['name'])
     elif action == 'loan':
         cr.act('car/loan', {}, _('Done: the loan car is in your garage.'))
     elif action == 'sign':                       # (one of the season's three sponsor offers)
@@ -1921,8 +1926,7 @@ def click(ig, action, arg):
         c = cr.car(int(cid)) if cid.isdigit() else None
         line = next((x for x in ((c or {}).get('repair') or {}).get('lines') or [] if x['part'] == part), None)
         if line:
-            ig.ask(_('REPAIR'), [_('%s: repair the %s for %s?') % (c['name'], part_name(part), eur(line.get('pay', line['cost'])))],
-                   _('REPAIR'), lambda: cr.act('car/repair', {'id': c['id'], 'parts': [part]}, _('Done: %s repaired.') % part_name(part)))
+            cr.act('car/repair', {'id': c['id'], 'parts': [part]}, _('Done: %s repaired.') % part_name(part))
     elif action in ('bid', 'bidlo'):
         lot = next((x for x in (d.get('auction') or {}).get('lots') or [] if str(x['id']) == str(arg)), None)
         if lot:
@@ -1953,20 +1957,14 @@ def click(ig, action, arg):
         if action == 'select':
             cr.act('car/select', {'id': c['id']}, _('Done: you race the %s.') % c['name'])
         elif action == 'repair':
-            q = c.get('repair') or {}
-            ig.ask(_('REPAIR ALL'), [_('%s: repair %s for %s?') % (c['name'], ', '.join(part_name(x['part']) for x in q.get('lines') or []) if len(q.get('lines') or []) <= 5
-                                                                  else _('all %d parts') % len(q['lines']),
-                                                                         eur(q.get('pay', q.get('total'))))],
-                   _('REPAIR'), lambda: cr.act('car/repair', {'id': c['id']}, _('Done: %s repaired.') % c['name']))
+            cr.act('car/repair', {'id': c['id']}, _('Done: %s repaired.') % c['name'])
         elif action == 'sell':
             ig.ask(_('SELL NOW'), [_('Sell the %s to the auction house for %s?') % (c['name'], eur(c.get('house'))),
                                             _('Its auction estimate is %s to %s.') % (eur((c.get('estimate') or {}).get('lo')),
                                                                                            eur((c.get('estimate') or {}).get('hi')))],
                    _('SELL'), lambda: cr.act('car/sell', {'id': c['id']}, _('Done: sold.')), safe=True)
         elif action == 'return':
-            q = c.get('repair') or {}
-            ig.ask(_('RETURN'), [_('Return the %s? Repairs: %s.') % (c['name'], eur(q.get('pay', q.get('total'))))], _('RETURN'),
-                   lambda: cr.act('car/return', {'id': c['id']}, _('Done: returned.')), safe=True)
+            cr.act('car/return', {'id': c['id']}, _('Done: returned.'))
         else:
             m['sub'], m['auf'], m['lcar'], m['lot'] = 'auctions', 'sell', c['id'], None
     elif action == 'mylots':

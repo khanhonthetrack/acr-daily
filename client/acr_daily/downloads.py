@@ -390,9 +390,8 @@ class Downloads:
             return True
         if how == 'manager' and st in ('install', 'ready', 'update') and man:
             size = community.size_text((man.get('zip') or {}).get('size') or 0)
-            return bool(messagebox.askyesno('ACR Daily', '\n\n'.join(x for x in (
-                _('Install %s? %s to download.') % (it.get('name', it['id']), size),
-                _('Its terms: %s') % it['terms'] if it.get('terms') else '') if x)))
+            return not it.get('terms') or bool(messagebox.askyesno('ACR Daily', '\n\n'.join((      # (only its terms need a yes)
+                _('Install %s? %s to download.') % (it.get('name', it['id']), size), _('Its terms: %s') % it['terms']))))
         act = action(a, it, st)
         if act and act[0] == 'window':
             (a.community_find_tool(it) if st == 'notool' else a.community_find_wrcg())
@@ -415,18 +414,17 @@ class Downloads:
         if not self.status(key)['remove'] or key == self.now or self.moving:
             return
         if kind == 'item':
-            a.community_remove(self.item(ident))             # (it asks)
+            a.community_remove(self.item(ident))
         elif kind == 'livery':
             a.livery_remove(self.livery(ident))
         elif kind == 'comm':
             from . import commentator
-            if messagebox.askyesno('ACR Daily', _('Uninstall %s?') % self.name(key)):
-                commentator.packs.uninstall(ident)
+            commentator.packs.uninstall(ident)
         elif kind == 'school':
             from . import school
             if saveslot.game_running():
                 messagebox.showinfo('ACR Daily', _('Close the game first.'))
-            elif messagebox.askyesno('ACR Daily', _('Uninstall %s? Your progress in it stays.') % self.name(key)):
+            else:
                 school.of(a).uninstall()
         elif kind == 'lang':
             from . import langpack

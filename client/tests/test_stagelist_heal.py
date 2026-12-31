@@ -217,7 +217,7 @@ class Card(unittest.TestCase):
     def setUp(self):
         from acr_daily import downloads
         a = mock.Mock(_community_busy={}, _community_cancel={}, _community_pending={}, _community_man={},
-                      _lists_busy=False, _lists_tools_busy=False, _lists_tools_frac=None)
+                      _lists_busy=False, _lists_tools_busy=False, _lists_tools_frac=None, _community_game=None)
         a._items.side_effect = lambda cat: [FRENCQ] if cat == 'tracks' else []
         a._community_status.return_value = 'installed'
         self.a, self.d = a, downloads.Downloads(a)

@@ -278,7 +278,7 @@ class Private(Harness):
         a._set_tt(week(private=[private(3, endsAt=int(time.time() * 1000) - 1000)]), '')
         with mock.patch('acr_daily.ttui.messagebox.showinfo') as said, \
                 mock.patch('acr_daily.ttui.saveslot.game_running', return_value=False):
-            a._league_before_daily = mock.Mock(return_value=False)
+            a._league_before_daily = mock.Mock(return_value=True)
             a._drive_wait, a._waiting_text, a.league_run = None, lambda: None, None
             a.community_missing = lambda ch, what: False
             a.tt_drive(3)
@@ -289,7 +289,7 @@ class Private(Harness):
         a = self.a
         car = {'id': 'RallyGoat', 'name': 'Rally Goat', 'telemetry': 'Rally Goat', 'requires': 'mod-3'}
         a._set_tt(week(private=[private(3, modCar=car)]), '')
-        a._tt_setup_and_launch, a._league_before_daily = mock.Mock(), mock.Mock(return_value=False)
+        a._tt_setup_and_launch, a._league_before_daily = mock.Mock(), mock.Mock(return_value=True)
         a._drive_wait, a._waiting_text, a.league_run = None, lambda: None, None
         asked = []
         a.community_missing = lambda ch, what: asked.append((ch.get('requires'), what)) or 'telemetry' in ch
@@ -308,7 +308,7 @@ class Entry(Harness):
         a = self.a
         a._set_tt(week(), '')
         a._tt_setup_and_launch = mock.Mock()
-        a._league_before_daily = mock.Mock(return_value=False)
+        a._league_before_daily = mock.Mock(return_value=True)
         with mock.patch('acr_daily.ttui.saveslot.game_running', return_value=False), \
                 mock.patch('acr_daily.ttui.messagebox.askyesno', return_value=answer) as ask, \
                 mock.patch('acr_daily.ttui.messagebox.showinfo') as info:
@@ -340,7 +340,7 @@ class Entry(Harness):
         a = self.a
         a.api.time_trial.return_value = week(stages=[stage(1, me={'entered': True}), stage2(fee=0)])
         a._set_tt(a.api.time_trial.return_value, '')
-        a._tt_setup_and_launch, a._league_before_daily = mock.Mock(), mock.Mock(return_value=False)
+        a._tt_setup_and_launch, a._league_before_daily = mock.Mock(), mock.Mock(return_value=True)
         with mock.patch('acr_daily.ttui.saveslot.game_running', return_value=False), \
                 mock.patch('acr_daily.ttui.messagebox.askyesno') as ask:
             a.tt_drive(1)

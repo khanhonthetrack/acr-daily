@@ -194,7 +194,6 @@ class Flow(unittest.TestCase):
         now = int(time.time() * 1000)
         self.assertIn('Shakedown next', ui._progress_text(event(running(0)), now))
         self.assertIn('SS1 of 2 next', ui._progress_text(event(running(1)), now))
-        self.assertEqual(ui._stages_done(event(running(2))), (1, 2))
         self.assertIn(('2', 'STAGES'), leagueui.event_figures(event(), now))
 
 

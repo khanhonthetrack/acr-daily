@@ -57,13 +57,6 @@ def click(ig, action, arg):
 
 
 def ask_drive(ig, slot):
-    a = ig.app
-    t = a.tt.get(slot)
-    if not t:
-        return
-    ch = t['ch']
-    from . import ingamedrive
-    words = (_('Straight to the Service Park of TT%d: %s · %s · %s.') if ingamedrive.ready(a) else
-             _('The game restarts on TT%d: %s · %s · %s.'))
-    ig.ask('TT%d' % slot, [words % (slot, stage_name(ch), ch.get('car', ''), conditions(ch))],
-           _('DRIVE'), lambda: a.tt_drive(slot, confirm=False))
+    """START on its set-up screen: it goes (credits for its entry are asked about as it does: ttui._tt_entry_first)."""
+    if ig.app.tt.get(slot):
+        ig.app.tt_drive(slot)

@@ -354,7 +354,7 @@ class Shown(Folder):
             raise community.CommunityError('download', 'cancelled')
         get, run = self.get(side_effect=coming)
         get.assert_called_once()
-        self.assertEqual((run.called, self.web.called, self.ask.call_count), (False, False, 2))
+        self.assertEqual((run.called, self.web.called, self.ask.call_count), (False, False, 1))
 
     def test_on_linux_its_own_version_from_its_page(self):
         """A Linux program since 0.1.21, outside the prefix: its Windows setup is never put there from here."""

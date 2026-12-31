@@ -1000,14 +1000,14 @@ class CommitToOfficialRally(unittest.TestCase):
         a = self.app()
         a._driven, a._drive_wait, a._waiting_text = (lambda slot: False), None, (lambda: None)
         a.community_missing = lambda ch, label: False
-        a._league_before_daily = lambda weekend: False
+        a._league_before_daily, a._driving = (lambda: True), (lambda: True)
         a._tt_running = lambda: False
         order = []
         with mock.patch('acr_daily.app.messagebox.showwarning', side_effect=lambda *x: order.append('rules')), \
                 mock.patch('acr_daily.app.saveslot.game_running', return_value=True), \
-                mock.patch('acr_daily.app.messagebox.askyesno', side_effect=lambda *x: order.append('restart') and False):
+                mock.patch('acr_daily.app.messagebox.askyesno', side_effect=lambda *x: order.append('ends') and False):
             a.drive_click(1)
-        self.assertEqual(order, ['restart'])
+        self.assertEqual(order, ['ends'])                       # (a practice stage is on: only that is asked)
         self.assertFalse(hasattr(app_mod, 'RULES_WARNING'))
         with mock.patch('acr_daily.app.rallyweekend.write_daily'), mock.patch('acr_daily.app.saveslot.launch_game'), \
                 mock.patch.object(App, 'commit_offer') as offer, mock.patch.object(App, '_show_active'), \
@@ -1844,24 +1844,24 @@ class WagerDaily(unittest.TestCase):
         self.assertEqual(self.ask(a, True), (False, 0))
         a.api.wager.assert_not_called()
 
-    def drive(self, a, restart_answer=True):
-        """DRIVE on SS2 with the game running: the restart question, then the stake (its request left on its way).
-        -> (stake questions, restart questions)"""
+    def drive(self, a, answers=(True,)):
+        """DRIVE on SS2 with the game running: the stake (its request left on its way), and before it whether a stage that is on
+        may end. -> (stake questions, those of a stage that ends)"""
         _, t = self.patches(True, sync=False)
         with t, mock.patch('acr_daily.app.saveslot.game_running', return_value=True), \
-                mock.patch('acr_daily.app.messagebox.askyesno', side_effect=[restart_answer, True]) as q:
+                mock.patch('acr_daily.app.messagebox.askyesno', side_effect=answers) as q:
             a.drive_click(2)
         texts = [c.args[1] for c in q.call_args_list]
-        return sum('Stake' in x for x in texts), sum('is running' in x for x in texts)
+        return sum('Stake' in x for x in texts), sum('stage you are on ends' in x for x in texts)
 
     def bare_drive(self, a):
-        a._league_before_daily = mock.Mock(return_value=False)
+        a._league_before_daily, a._driving = mock.Mock(return_value=True), mock.Mock(return_value=False)
         a._restart_into, a._setup_and_launch = mock.Mock(), mock.Mock()
 
     def test_drive_clicks_while_the_stake_is_on_its_way_wait_and_nothing_is_asked_twice(self):
         a = self.app()
         self.bare_drive(a)
-        self.assertEqual(self.drive(a), (1, 1))                  # restart question, then the stake
+        self.assertEqual(self.drive(a), (1, 0))                  # the stake alone: nothing about the restart (issue #241)
         self.assertEqual(self.drive(a), (0, 0))                  # clicked again meanwhile: nothing asked, nothing done
         self.assertIn('Staking on SS2', a.sub_l.configure.call_args.kwargs['text'])
         a._league_before_daily.assert_called_once()              # ("set your rally aside?" said once)
@@ -1874,10 +1874,11 @@ class WagerDaily(unittest.TestCase):
         a._restart_into.assert_called_once_with(2)               # DRIVE goes on, without its questions again
         a._league_before_daily.assert_called_once()
 
-    def test_declining_the_restart_takes_no_stake(self):
+    def test_a_stage_that_is_on_never_ends_unasked_and_no_takes_no_stake(self):
         a = self.app()
         self.bare_drive(a)
-        self.assertEqual(self.drive(a, restart_answer=False), (0, 1))
+        a._driving.return_value = True
+        self.assertEqual(self.drive(a, (False,)), (0, 1))
         a.api.wager.assert_not_called()
 
     def test_a_drive_stopped_after_the_stake_says_it_stands(self):
@@ -1885,6 +1886,7 @@ class WagerDaily(unittest.TestCase):
         self.bare_drive(a)
         self.drive(a)
         a.dailies[2]['judge'] = mock.Mock(state='running')       # a run started in the game meanwhile
+        a._driving.return_value = True
         a.refresh_credits = mock.Mock()
         self.run_threads()
         self.run_ui()

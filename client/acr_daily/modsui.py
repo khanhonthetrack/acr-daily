@@ -6,7 +6,7 @@ import threading
 import time
 import tkinter as tk
 
-from . import addmod, community, modfind, modhealth, problemfile, stagelist, stageswitch
+from . import addmod, community, drivermods, modfind, modhealth, problemfile, stagelist, stageswitch
 from .dropfiles import Drop
 from .i18n import _, n_
 
@@ -158,7 +158,10 @@ class Mods:
 
     def remove(self, ident, name):
         from tkinter import messagebox
-        if self.busy or not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % name):
+        if self.busy:
+            return
+        # (one its maker took off the site can't be got again: the only one asked about, issue #241)
+        if ident in drivermods.orphans(self.app._community_game, ()) and not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % name):
             return
         try:
             addmod.remove(self.app._community_game, ident)

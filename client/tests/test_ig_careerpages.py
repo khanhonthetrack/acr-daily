@@ -255,8 +255,6 @@ class Pages(unittest.TestCase):
         line = car['repair']['lines'][0]
         self.assertIn('career.fix:%s:%s' % (car['id'], line['part']), node)
         ig_career.click(ig, 'fix', '%s:%s' % (car['id'], line['part']))
-        self.assertIn(career.eur(line['cost']), ig.asked[1][0])
-        ig.asked[3]()
         self.assertEqual(ig.app.api.posted, [('car/repair', {'id': car['id'], 'parts': [line['part']]})])
         ig_career.click(ig, 'fix', '999:Engine')                   # (not my car: nothing asked)
         # no money: no button, the free patch-up said
@@ -556,8 +554,6 @@ class Actions(unittest.TestCase):
         self.assertIn(career.eur(new['price']), ig.asked[1][0])
         ig.asked[3]()
         ig_career.click(ig, 'repair', str(car['id']))
-        self.assertIn(career.eur(car['repair']['total']), ig.asked[1][0])
-        ig.asked[3]()
         ig_career.click(ig, 'select', str(car['id']))              # (no question)
         self.assertEqual(ig.app.api.posted, [('car/buy', {'car': new['car']}), ('car/repair', {'id': car['id']}),
                                              ('car/select', {'id': car['id']})])
@@ -579,16 +575,16 @@ class Actions(unittest.TestCase):
         self.assertIn(side['car']['name'], texts(cal))
         self.assertIn('career.borrow:' + car, json.dumps(cal))
         ig_career.click(ig, 'borrow', car)
-        self.assertIn(career.eur(rent), ig.asked[1][0])
         self.assertLessEqual(rent, 1400)
-        ig.asked[3]()
+        self.assertIsNone(ig.asked)                                  # (its price is on the button)
         self.assertEqual(ig.app.api.posted, [('car/borrow', {'car': car})])
         e = json.loads(json.dumps(d))
         e['cars'].append(dict(e['cars'][0], id=77, car='MiniCooperS1275', source='rent', active=False, fits=False, historic=True, rent=1400, estimate=None))
         ig = Ig(e, sub='garage', api=Api(e))
         self.assertIn('career.return:77', json.dumps(self.picked(e, 77)))
+        bill = e['cars'][-1]['repair']['total']
+        self.assertIn('RETURN  ·  %s' % career.eur(bill), json.dumps(self.picked(e, 77), ensure_ascii=False))
         ig_career.click(ig, 'return', '77')
-        ig.asked[3]()
         self.assertEqual(ig.app.api.posted, [('car/return', {'id': 77})])
 
     def test_the_store_a_pack_opened_card_by_card(self):
@@ -798,7 +794,7 @@ class Actions(unittest.TestCase):
         self.assertIn('REPAIR  ·  %s' % career.eur(line['pay']), json.dumps(node, ensure_ascii=False))
         self.assertIn('  card %s' % career.eur(line['pay'] - line['cost'], True), texts(node))
         ig_career.click(ig, 'fix', '%s:%s' % (d['cars'][0]['id'], line['part']))
-        self.assertIn(career.eur(line['pay']), ig.asked[1][0])
+        self.assertEqual(ig.app.api.posted[0][0], 'car/repair')          # (its price is on the button: not asked, issue #241)
 
     def test_the_servers_no_said_in_red(self):
         d = load('settled')

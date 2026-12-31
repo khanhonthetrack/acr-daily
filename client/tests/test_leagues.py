@@ -1102,54 +1102,40 @@ class Following(TempDirs):
         self.assertEqual((a.league_run['over'], a.drive_target, self.ev['entry']['reason']), (True, 'daily', 'SS2 started again'))
 
     def test_a_daily_sets_the_league_rally_aside(self):
+        """Said, not asked (issue #241): CONTINUE puts it back."""
         a = self.a
         self.ev['entry'] = running(1)
         self.write(done=1)
-        with mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=True), \
+        with mock.patch('acr_daily.leagueui.messagebox.askyesno') as ask, \
                 mock.patch('acr_daily.saveslot.backup_dir', return_value=tempfile.mkdtemp()):
             self.assertTrue(a._league_park_for_daily())
+        ask.assert_not_called()
         with open(self.save, 'rb') as f:
             self.assertIsNone(rw.progress(f.read()))
         self.assertTrue(leagues.is_parked(2))
-        with mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=False):
-            self.write(done=1)
-            self.assertFalse(a._league_park_for_daily())             # said no: the daily is not set up
+        self.assertIn('is set aside: CONTINUE on it puts it back', a.sub_l.configure.call_args.kwargs['text'])
 
-    def test_drive_on_a_daily_says_it_once_and_never_during_a_league_stage(self):
+    def test_drive_on_a_daily_never_during_a_league_stage(self):
         a = self.a
         self.ev['entry'] = running(1)
         self.write(done=1)
         a.league_run['judge'].state = 'running'                      # on a league stage: the daily waits
         with mock.patch('acr_daily.leagueui.messagebox.showinfo') as info:
-            self.assertIsNone(a._league_before_daily(True))
+            self.assertFalse(a._league_before_daily())
         self.assertIn('it will be a DNF', info.call_args.args[1])
         a.league_run['judge'].state = 'waiting'
-        with mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=False), \
-                mock.patch('acr_daily.saveslot.game_running', return_value=False):
-            self.assertIsNone(a._league_before_daily(True))         # said no
-        with mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=True) as ask, \
-                mock.patch('acr_daily.saveslot.game_running', return_value=True):
-            self.assertTrue(a._league_before_daily(True))
-        self.assertIn('Nothing is lost', ask.call_args.args[1])
-        self.assertIn('The game will restart', ask.call_args.args[1])
-        with mock.patch('acr_daily.leagueui.messagebox.askyesno') as ask, \
-                mock.patch('acr_daily.saveslot.backup_dir', return_value=tempfile.mkdtemp()):
-            self.assertTrue(a._league_park_for_daily())              # set aside without asking again
+        with mock.patch('acr_daily.leagueui.messagebox.askyesno') as ask:
+            self.assertTrue(a._league_before_daily())
         ask.assert_not_called()
-        self.assertTrue(leagues.is_parked(2))
-        self.assertFalse(a._league_before_daily(False))            # a single-stage daily: the rally stays
 
     def test_a_daily_sets_the_players_own_rally_aside_and_put_back_returns_it(self):
         a = self.a
         with saving(self.save) as f:
             f.write(fake_save(THREE_DAYS, done=2))                    # a rally of their own: 2 of its 6 stages done
-        with mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=True) as ask, \
-                mock.patch('acr_daily.saveslot.game_running', return_value=False):
-            self.assertTrue(a._league_before_daily(True))
-        self.assertIn('Your own Rally Weekend is in progress (Wales, 2 of 6 stages)', ask.call_args.args[1])
         with mock.patch('acr_daily.leagueui.messagebox.askyesno') as ask, \
                 mock.patch('acr_daily.saveslot.backup_dir', return_value=tempfile.mkdtemp()):
-            self.assertTrue(a._league_park_for_daily())              # said once: set aside without asking again
+            self.assertTrue(a._league_park_for_daily())
+        self.assertIn('PUT BACK returns it', a.sub_l.configure.call_args.kwargs['text'])
         ask.assert_not_called()
         with open(self.save, 'rb') as f:
             self.assertIsNone(rw.progress(f.read()))
@@ -1636,7 +1622,7 @@ class Matches(TempDirs):
 
     def test_public_championships_in_the_list_to_join(self):
         """RALLIES: the public championships I'm not in are rows too (GET /api/leagues): picked, JOIN over the list (a
-        double click joins, asked first); joined, their rounds come into the list."""
+        double click joins); joined, their rounds come into the list."""
         a = self.a
         a.league_view = True
         a._show_board_title = a._fill_tree = mock.Mock()
@@ -1659,11 +1645,11 @@ class Matches(TempDirs):
         self.assertIn('JOIN  ›', said)
         self.assertEqual(t.selection(), ('L:abcd2345',))
         a.refresh_leagues = mock.Mock()
-        with mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=True) as asked, \
+        with mock.patch('acr_daily.leagueui.messagebox.askyesno') as asked, \
                 mock.patch('acr_daily.leagueui.threading.Thread', side_effect=lambda target, daemon: mock.Mock(start=target)), \
                 mock.patch('acr_daily.app.ui', side_effect=lambda w, fn, *x: fn(*x)):
             a._browse_drive()                                                      # a double click (or Enter): JOIN
-        self.assertIn('Join Winter Series?', asked.call_args.args[1])
+        asked.assert_not_called()
         a.api.league_join.assert_called_once_with('abcd2345')
         a.refresh_leagues.assert_called_once()
         self.assertEqual([x['id'] for x in a.champ_rows], ['zzzz9999'])
@@ -1884,9 +1870,10 @@ class Matches(TempDirs):
         self.assertEqual((a.auto_lbl.cget('fg'), track()), (app_mod.FG2, app_mod.BG))           # off
         with mock.patch('acr_daily.autodrive.player_keys', return_value={}), \
                 mock.patch('acr_daily.autodrive.describe_keys', return_value='Enter'), \
-                mock.patch('acr_daily.app.messagebox.askyesno', return_value=True) as ask:
+                mock.patch('acr_daily.app.messagebox.askyesno') as ask:
             click(a.auto_sw)
-        self.assertIn('every DRIVE (dailies, leagues, 1V1s, cups)', ask.call_args.args[1])
+        ask.assert_not_called()
+        self.assertIn('keys: Enter', a.sub_l.configure.call_args.kwargs['text'])
         settled()
         self.assertTrue(a.s['autoDrive'])
         self.assertEqual((a.auto_lbl.cget('fg'), track()), (app_mod.WHITE, app_mod.ACC))      # on: red

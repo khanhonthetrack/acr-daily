@@ -276,8 +276,8 @@ class SettingsUI:
         return f
 
     def set_language(self, code):
-        """The language picked: saved, and the app starts again in it now (asked, in that language), or the next time
-        it starts. -> False when nothing changed."""
+        """The language picked: saved, and the app starts again in it now, or, on a stage, the next time it starts. -> False when
+        nothing changed."""
         if code not in i18n.CODES or code == self.s.get('lang', i18n.lang()) and code == i18n.lang():
             return False
         self.s['lang'] = code
@@ -289,10 +289,8 @@ class SettingsUI:
                                                                           self._waiting_text())
         if busy:
             messagebox.showinfo('ACR Daily', say('ACR Daily will be in %s the next time it starts.') % name)
-        elif messagebox.askyesno('ACR Daily', say('Start ACR Daily again now, in %s?') % name):
-            self.restart()
         else:
-            messagebox.showinfo('ACR Daily', say('ACR Daily will be in %s the next time it starts.') % name)
+            self.restart()
         return True
 
     def restart(self):

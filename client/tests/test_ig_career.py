@@ -139,18 +139,10 @@ class Career(unittest.TestCase):
             c.get('t') == 'row' and any(x.get('s') == 'CREST' for x in c.get('c') or []) for c in n.get('c') or []))
         self.assertEqual(legend.get('al'), 'f', 'the rows across the map: TIMED and CREST apart')
 
-    def test_drive_is_asked_first(self):
+    def test_drive_goes_without_a_question(self):
+        """The page says it all already (issues #228, #241)."""
         ig = Ig()
-        ig.app.licences.at_once = lambda t: False
-        with mock.patch('acr_daily.ingamedrive.ready', return_value=False):
-            ig_career.click(ig, 'drive', 'rookie-01')
-        self.assertEqual(ig.asked[0], 'R1')
-        with mock.patch.object(ig.app.licences, 'drive') as d:
-            ig.asked[3]()
-        d.assert_called_once_with('rookie-01')
-        # (nothing at stake: no question, issue #228)
         ig.asked = None
-        ig.app.licences.at_once = lambda t: True
         with mock.patch.object(ig.app.licences, 'drive') as d:
             ig_career.click(ig, 'drive', 'rookie-01')
         d.assert_called_once_with('rookie-01')

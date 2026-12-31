@@ -487,11 +487,10 @@ class CommunityUI:
 
     def _launcher_get(self):
         """ACR Launcher isn't on this PC: its setup downloaded from its own page and opened, once the player says yes. Pressed again
-        meanwhile: stopped, if they want."""
+        meanwhile: stopped."""
         now = self._launcher_getting
         if now is not None:
-            if messagebox.askyesno('ACR Daily', _('ACR Launcher is being downloaded. Stop it?')):
-                now['stop'] = True
+            now['stop'] = True
             return
         if not messagebox.askyesno('ACR Daily', _(
                 "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
@@ -1387,8 +1386,6 @@ class CommunityUI:
     def community_remove(self, it):
         game = self._community_game
         if not game:
-            return
-        if not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % it.get('name', it['id'])):
             return
         try:
             community.remove(game, it)
@@ -2343,10 +2340,6 @@ class CommunityUI:
     def community_export_stop_all(self):
         """STOP ALL: the one being made stops (the game keeps what it had), the ones waiting are taken off; INSTALL ALL's
         tracks still to go in too (the one going in finishes)."""
-        if not messagebox.askyesno('ACR Daily', _(
-                'Stop installing? The one going in now finishes (a stage being made stops: the game keeps the stages '
-                'it had), and the ones waiting are taken off.')):
-            return
         if getattr(self, '_all_queue', None):
             self._all_queue = []
             self._all_exports = []
@@ -2431,6 +2424,7 @@ class CommunityUI:
         if community.game_running():
             messagebox.showinfo('ACR Daily', CLOSE_GAME)
             return
+        # (made on this PC, about 40 minutes a stage: not back with one click)
         if not confirmed and not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % it.get('name', it['id'])):
             return
         self._export_relaunch = relaunch
@@ -3066,8 +3060,7 @@ class CommunityUI:
                 self._community_redraw(queue[0]['id'])
                 self.community_export(queue[0])
             return
-        if mine != 'now' or not messagebox.askyesno('ACR Daily', _('Stop %s? The game keeps the stages it had.')
-                                                    % it.get('name', it['id'])):
+        if mine != 'now':
             return
         state = self._export_now
         state['stop'] = True
@@ -3447,8 +3440,6 @@ class CommunityUI:
             messagebox.showwarning('ACR Daily', _("Couldn't install %s: %s") % (name, e))
 
     def livery_remove(self, lv):
-        if not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % lv.get('title', '')):
-            return
         try:
             liveries.uninstall(lv['id'])
         except OSError as e:

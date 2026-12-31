@@ -278,7 +278,6 @@ class LeaguesUI:
         self._league_lock = threading.Lock()
         self._league_at = 0.0
         self._route_cache = {}         # track -> route of the league stages fetched so far
-        self._park_said = None         # the event whose rally a daily's DRIVE said it sets aside
         # league stages left waiting for the game's official result when the app last closed (_league_check_restored)
         self._league_restored = [dict(x, known=leagues.known_from_json(x['known']) if x.get('known') is not None else None,
                                       closed=0, other=None) for x in waiting.load('league')]
@@ -861,12 +860,9 @@ class LeaguesUI:
         threading.Thread(target=go, daemon=True).start()
 
     def champ_join(self, cid):
-        """JOIN a public championship (asked first): then its rounds are in the list, to DRIVE."""
+        """JOIN a public championship: then its rounds are in the list, to DRIVE."""
         x = self._champ(cid)
         if x is None or not self.s.get('token'):
-            return
-        if not messagebox.askyesno('ACR Daily', _('Join %s? Its rounds then show in RALLIES, to drive when they open.')
-                                   % x.get('name', '')):
             return
         self._bg(lambda: self.api.league_join(cid), lambda _r, e: self._champ_joined(x, e))
 
@@ -899,9 +895,9 @@ class LeaguesUI:
         self._bg(lambda: self.api.league_apply(cid, word.strip()[:200]), done)
 
     def champ_withdraw(self, cid):
-        """My request to join taken back (asked first)."""
+        """My request to join taken back."""
         x = self._champ(cid)
-        if x is None or not messagebox.askyesno('ACR Daily', _('Take back your request to join %s?') % x.get('name', '')):
+        if x is None:
             return
 
         def done(_r, e):
@@ -1112,9 +1108,7 @@ class LeaguesUI:
                 return
             if self._league_drive_in_game(ev, car, b if state is not None else None):
                 return
-            if not messagebox.askyesno('ACR Daily', _('Assetto Corsa Rally is running.\n\nACR Daily will close it, set up '
-                                       '%s (%s, %d stages) and start it again. This takes about a minute.\n\nGo?')
-                                       % (ev['name'], ev['rally'], len(ev['stages']) - leagues.shakedown_of(ev))):
+            if not self._ends_stage():
                 return
             self._restart_into_league(ev, car)
             return
@@ -1431,12 +1425,7 @@ class LeaguesUI:
                 action, details = leagues.plan(ev, b, self.league_events)
                 if action not in ('park-other', 'park-own'):
                     break
-                other = details
-                ask = (self._own_text(other, ev['name']) if action == 'park-own' else
-                       _('The game holds your rally for %s (%d of %d stages done).\n\nACR Daily will set it aside and put '
-                       'it back when you click CONTINUE on it.') % (other['name'], *self._stages_done(other)))
-                if not messagebox.askyesno('ACR Daily', ask + ('\n\n' + _('Go on?'))):
-                    return
+                self._aside_said(None if action == 'park-own' else details['name'])
                 b = leagues.apply_plan(ev, car, action, details, b)   # (it waits in its own file; the save is written once)
                 changed = True
                 self._render_strip()
@@ -1564,77 +1553,43 @@ class LeaguesUI:
         except (OSError, saveslot.SaveError):
             return None
 
-    @staticmethod
-    def _stages_done(ev):
-        """(stages done, of how many): the shakedown not one of them."""
-        sd = leagues.shakedown_of(ev)
-        return max(0, (ev.get('entry') or {}).get('done', 0) - sd), len(ev['stages']) - sd
-
     def _league_say(self, text):
         """A line under the app's status about a stage of an event (the shakedown by its name: leagues.named)."""
         self.sub_l.configure(text=leagues.named(text))
 
-    @staticmethod
-    def _set_aside_text(ev):
-        return (_('Your rally %s is in progress (%d of %d stages).\n\nIt will be set aside for the daily. Nothing is '
-                'lost: CONTINUE on the event puts it back.') % (ev['name'], *LeaguesUI._stages_done(ev)))
+    def _aside_said(self, name=None):
+        """A rally in progress was set aside for what DRIVE sets up (name: the event's; None: the player's own). Nothing of it is
+        lost, so it is said, not asked (issue #241); the strip has it from then on, with its button."""
+        self.sub_l.configure(text=_('%s is set aside: CONTINUE on it puts it back.') % name if name else
+                             _('Your own rally is set aside: PUT BACK returns it.'))
 
-    @staticmethod
-    def _own_text(info, what=_('the daily')):
-        return (_('Your own Rally Weekend is in progress (%s, %d of %d stages).\n\nIt will be set aside for %s. Nothing '
-                'is lost: PUT BACK returns it.') % (info['location'], info['done'], info['stages'], what))
-
-    def _league_before_daily(self, weekend):
-        """DRIVE on a daily, before anything changes. A league stage being driven comes first: the daily's set-up closes
-        the game, and that stage would be a DNF. A rally in progress in the game (a league event's, or the player's
-        own) is set aside for a daily set up as a Rally Weekend: said once, here. -> None to stop, else whether the
-        driver was told (then the game-is-running question is not asked again)."""
-        self._park_said = None
+    def _league_before_daily(self):
+        """DRIVE on a daily, before anything changes: a league stage being driven comes first, as the daily's set-up closes the
+        game, and that stage would be a DNF. -> whether to go on."""
         run = self.league_run
         if run and not run.get('over') and (run['judge'].state == 'running' or run.get('wait')):
             messagebox.showinfo('ACR Daily', _('Finish your stage of %s first, or it will be a DNF.') % run['ev']['name'])
-            return None
-        h = self._held() if weekend else None
-        if h and getattr(self, 'ingame_app', None) is not None and ingamedrive.ready(self):
-            # (0.2: the game running in its menus with nothing kept in its rally in progress, no stage of it finished:
-            # the set-up made in the game takes its place, nothing to set aside, no restart. The user, 21 Nov 2026)
             return False
-        if h and h[0] == 'league' and (h[1].get('entry') or {}).get('status') == 'running':
-            text, said = self._set_aside_text(h[1]), h[1]['id']
-        elif h and h[0] == 'own':
-            text, said = self._own_text(h[1]), 'own'
-        else:
-            return False
-        more = ('\n\n' + _('The game will restart.')) if saveslot.game_running() else ''
-        if not messagebox.askyesno('ACR Daily', text + more + ('\n\n' + _('Drive the daily?'))):
-            return None
-        self._park_said = said
         return True
 
     def _league_park_for_daily(self):
         """Before a daily is set up as a Rally Weekend: a rally in progress is set aside, a league event's or the
-        player's own (asked first, unless _league_before_daily did; a league event not started yet, with no stage
-        driven, needs no question). -> False to stop the daily's set-up."""
+        player's own (said: _aside_said). -> False to stop the daily's set-up."""
         try:
             b = saveslot.read_save()
         except OSError:
             return True
         h = self._held(b)
-        said, self._park_said = getattr(self, '_park_said', None), None
         if not h:
             return True
         kind, x = h
-        if kind == 'own':
-            ask = said != 'own' and self._own_text(x)
-        else:
-            ask = (x.get('entry') or {}).get('status') == 'running' and said != x['id'] and self._set_aside_text(x)
-        if ask and not messagebox.askyesno('ACR Daily', ask + ('\n\n' + _('Go on?'))):
-            return False
         try:
             saveslot.replace(leagues.park_own(b) if kind == 'own' else leagues.park(b, x['id']))
         except saveslot.SaveError as e:
             messagebox.showwarning('ACR Daily', str(e))
             return False
+        if kind == 'own' or (x.get('entry') or {}).get('status') == 'running':
+            self._aside_said(None if kind == 'own' else x['name'])
         self._render_strip()
         return True
 
@@ -1653,8 +1608,7 @@ class LeaguesUI:
             messagebox.showinfo('ACR Daily', self._waiting_text())
             return
         if saveslot.game_running():
-            if not messagebox.askyesno('ACR Daily', _('Assetto Corsa Rally is running.\n\nACR Daily will close it, put your '
-                                                    'rally back and start it again. This takes about a minute.\n\nGo?')):
+            if not self._ends_stage():
                 return
             self._close_game_then(_('your rally'), lambda: self._put_back_now(path))
             return
@@ -1665,11 +1619,6 @@ class LeaguesUI:
             if not os.path.exists(saveslot.SAVE):
                 raise saveslot.SaveError(_('No game save found.'))
             b = saveslot.read_save()
-            h = self._held(b)
-            if h and h[0] == 'league' and (h[1].get('entry') or {}).get('status') == 'running' and \
-                    not messagebox.askyesno('ACR Daily', _('Your rally %s is in progress in the game. ACR Daily sets '
-                                                         'it aside (CONTINUE on it in RALLIES puts it back). Go on?') % h[1]['name']):
-                return
             new, _moved = leagues.put_back(b, path, self.league_events)
             saveslot.replace(new)
             leagues.forget_own(path)

@@ -589,14 +589,4 @@ def click(ig, action, arg):
         t = lc.test_of(arg)
         if not t:
             return
-        if lc.at_once(arg):                       # (nothing at stake: the page says it all already, #228)
-            lc.drive(arg)
-            return
-        from . import ingamedrive
-        words = [_('%s · %s: %s · %s · %s.') % (t.get('code'), t.get('title'), t.get('stageName'), t.get('car'), conditions(t)),
-                 (_('Timed from the start line to the finish line; a respawn does not count.') if stage_timed(t) else
-                  _('Only the section after the run-up is timed; a respawn does not count.')),
-                 _('Its stage is made on this PC by ACR Remixer the first time (a minute or two), then the game restarts '
-                   'with it in.') if not ingamedrive.ready(ig.app) else
-                 _('If its stage is not in the running game yet, the game restarts with it in.')]
-        ig.ask(t.get('code') or _('LICENCE'), words, _('DRIVE'), lambda: lc.drive(arg), safe=True)
+        lc.drive(arg)                             # (the page says it all already: #228, #241)

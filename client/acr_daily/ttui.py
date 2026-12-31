@@ -478,13 +478,9 @@ class TimeTrialUI:
                                 _('This week\'s time trial is over. The new one is on its way.'))
             self.refresh_tt(full=True)
             return
-        told = self._league_before_daily(True)     # a league stage or rally in progress (leagueui.py)
-        if told is None:
+        if not self._league_before_daily():        # (a league stage being driven: leagueui.py)
             return
-        c = _c()
-        if saveslot.game_running() and confirm and not told and not messagebox.askyesno(
-                'ACR Daily', _('The game is running. ACR Daily will restart it with TT%d (%s · %s · %s).\n\nGo?')
-                             % (slot, c.stage_name(ch), ch.get('car'), c.conditions(ch))):
+        if confirm and not self._ends_stage():
             return
         if self._tt_entry_first(slot, lambda: self._tt_drive_go(slot)):
             self._tt_drive_go(slot)

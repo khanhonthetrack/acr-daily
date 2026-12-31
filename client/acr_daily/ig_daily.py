@@ -226,23 +226,20 @@ def click(ig, action, arg):
 
 
 def ask_drive(ig, slot):
+    """START on its set-up screen: it goes; only credits staked on it are asked about."""
     a = ig.app
     d = a.dailies.get(slot)
     if not d:
         return
     ch = d['ch']
-    from . import ingamedrive
-    words = (_('Straight to the Service Park of SS%d: %s · %s · %s.') if ingamedrive.ready(a) else
-             _('The game restarts on SS%d: %s · %s · %s.'))
-    lines = [words % (slot, stage_name(ch), ch.get('car', ''), conditions(ch))]
-    agreed = False
     try:
         offer = a._stake_offer(slot)
     except Exception:
         offer = None
     if offer and offer[0] != 'no' and (ch.get('wager') or {}).get('stake'):
         w, c = ch['wager'], a.credits or {}
-        lines.append(_('Stake %d credits on SS%d? You have %d. The faster half get %d back.')
-                     % (w['stake'], slot, c.get('balance') or 0, 2 * w['stake']))
-        agreed = True
-    ig.ask('SS%d' % slot, lines, _('DRIVE'), lambda: a.drive_click(slot, confirm=False, agreed=agreed))
+        ig.ask('SS%d' % slot, [_('Stake %d credits on SS%d? You have %d. The faster half get %d back.')
+                               % (w['stake'], slot, c.get('balance') or 0, 2 * w['stake'])],
+               _('DRIVE'), lambda: a.drive_click(slot, agreed=True))
+        return
+    a.drive_click(slot)

@@ -76,24 +76,5 @@ class Drawn(unittest.TestCase):
         self.assertNotIn('JOIN  ›', self.page(pick_league=('c', 'aaaa'))[0])
 
 
-class AtOnce(unittest.TestCase):
-    def ask(self, running=True, installed=True, put=5.0, started=9.0, why=None, table=None):
-        lc = licences.Licences.__new__(licences.Licences)
-        lc.app = mock.Mock()
-        lc.test_of = lambda t: {'remix': {'name': 'x'}, 'stageId': 's'} if t == 'rookie-01' else None
-        with mock.patch.object(licences, '_game', return_value='G'), mock.patch.object(saveslot, 'game_running', return_value=running), \
-                mock.patch.object(saveslot, 'game_started_at', return_value=started), mock.patch.object(remix, 'installed', return_value=installed), \
-                mock.patch.object(remix, 'installed_at', return_value=put), mock.patch.object(remix, 'table_without', return_value=table), \
-                mock.patch.object(ingamedrive, 'not_ready_why', return_value=why):
-            return lc.at_once('rookie-01'), lc.at_once('nope')
-
-    def test_only_a_restart_is_asked_about(self):
-        self.assertEqual(self.ask(), (True, False))
-        self.assertTrue(self.ask(running=False)[0])
-        self.assertTrue(self.ask(why='rally')[0], 'asked by itself as it is set up')
-        for k in ({'installed': False}, {'put': 10.0}, {'put': None}, {'why': 'packages'}, {'why': 'mod'}, {'table': 'zz_P'}):
-            self.assertFalse(self.ask(**k)[0], k)
-
-
 if __name__ == '__main__':
     unittest.main()

@@ -501,7 +501,7 @@ def click(ig, action, arg):
         if arg in dict(SUBS):
             ig.mem(TAB)['sub'] = arg
     elif action == 'lang':
-        ask_language(ig, arg)
+        ig.app.set_language(arg)
     elif action == 'interview':                      # (after a run: questionnaire.py)
         from . import questionnaire
         if on != questionnaire.wanted(a):
@@ -695,22 +695,6 @@ def text(ig, field, words):
         if words != (cfg.get('liveServer') or ''):
             cfg['liveServer'] = words
             ig.app.save_settings()
-
-
-def ask_language(ig, code):
-    """The window's set_language, asked in the game first: YES starts the app again in it (set_language with its
-    question answered), NO changes nothing. Driving, or a run waiting for its time: set_language says it comes next
-    time."""
-    a = ig.app
-    if code not in i18n.CODES or code == a.s.get('lang', i18n.lang()) and code == i18n.lang():
-        return
-    busy = (getattr(a, '_driving', None) and a._driving()) or (getattr(a, '_waiting_text', None) and a._waiting_text())
-    if busy:
-        a.set_language(code)
-        return
-    question = i18n.word_in(code, 'Start ACR Daily again now, in %s?') % i18n.NAMES[code]
-    ig.ask(i18n.NAMES[code], [question], _('YES'),
-           lambda: ig.run(lambda: a.set_language(code), {('ACR Daily', question): True}), _('NO'))
 
 
 def set_ghosts(a, on):

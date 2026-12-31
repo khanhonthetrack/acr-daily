@@ -1491,10 +1491,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 messagebox.showwarning('ACR Daily', _('Auto-drive can\'t be used: %s. DRIVE still sets everything up; '
                                                     'go through the game\'s menus by hand.') % e)
                 return
-            if not messagebox.askyesno('ACR Daily', _('AUTO clicks through the game\'s menus after every DRIVE (dailies, '
-                                       'leagues, 1V1s, cups) and stops at the Service Park. You press START STAGE.\n\n'
-                                       'Keys: %s.\n\nTouch the keyboard or mouse to take over. Turn it on?') % keys):
-                return
+            self.sub_l.configure(text=_('AUTO goes through the game\'s menus after DRIVE, up to START STAGE (keys: %s). Touch the '
+                                        'keyboard or mouse to take over.') % keys)
         self.s['autoDrive'] = on
         settings.save(self.s)
         self._slide_auto_switch(on)
@@ -2301,13 +2299,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if self.community_missing(ch, 'SS%d' % slot):   # a community track not installed yet (communityui.py)
             return
         self.mod_files_read([ch])                  # (which version of it: sent with the time, modprint.py)
-        told = self._league_before_daily(is_weekend(ch))   # a league stage or rally in progress (leagueui.py)
-        if told is None:
+        if not self._league_before_daily():        # (a league stage being driven: leagueui.py)
             return
         # the game only reads the set-up when it starts (and writes its save when it exits), so: close it the
-        # normal way, set the daily up, start it again. One click, no need to quit by hand.
-        if saveslot.game_running() and confirm and not told and not messagebox.askyesno(
-                'ACR Daily', _('The game is running. ACR Daily will restart it with SS%d (%s · %s · %s).\n\nGo?') % (slot, stage_name(ch), ch['car'], conditions(ch))):
+        # normal way, set the daily up, start it again. One click, no need to quit by hand, and none to be sure (issue #241).
+        if confirm and not self._ends_stage():
             return
         # every question answered: the stake last (the wager daily, credits), then nothing more is asked
         if self._wager_first(slot, lambda: self._drive_go(slot), agreed):
@@ -2896,6 +2892,12 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             elif launch or (self.update_info or {}).get('ask'):   # (asked as the app started, not answered yet: still)
                 offer['ask'] = True
             self.update_info = offer
+
+    def _ends_stage(self):
+        """Before the game is closed or set up anew: a stage that is on (one driven for practice: a counted one is refused before
+        this) is never ended by a click alone. -> whether to go on."""
+        return not (saveslot.game_running() and self._driving()) or messagebox.askyesno(
+            'ACR Daily', _('The stage you are on ends. Go on?'))
 
     def _driving(self):
         run = self.league_run
