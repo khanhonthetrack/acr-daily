@@ -5397,4 +5397,5 @@ export default {
   "Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.": "Linux: ACR Daily uruchomione przez protontricks-launch teraz samo się aktualizuje i otwiera ponownie. Podziękowania dla woldendans.",
   "of Steam players": "graczy na Steam",
   "% of Steam players": "% graczy na Steam",
+  "Two bad faults fixed: the app could freeze after a rally stage, and our game mod could crash the game in its main menu.": "Naprawione dwa poważne błędy: aplikacja mogła się zawiesić po odcinku rajdu, a nasz mod mógł wywalić grę w menu głównym.",
 };
