@@ -77,7 +77,9 @@ LATEST_VERSION = "0.3.1"
 # 0.2.40 from the 2027-01-01 dailies (the user, 31 Dec 2026: "mandatory from tomorrow"): 0.2.39 can freeze after a rally stage (#246), and its
 # game mod can crash the game in its main menu.
 # 0.3.0 from the same 2027-01-01 dailies (the user, 31 Dec 2026: "release 0.3.0 and make it mandatory from tomorrow"), in place of 0.2.40's rule.
-MIN_APP_VERSION = "0.3.0"
+# 0.3.1 from the same 2027-01-01 dailies (the user, 31 Dec 2026: "make 0.3.1 mandatory from tomorrow and deploy"), in place of 0.3.0's rule: older
+# apps look for the live server at its old address, so they have no ghost cars and no WATCH (#248).
+MIN_APP_VERSION = "0.3.1"
 MIN_APP_FROM = "2027-01-01"
 # The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
 # lift today's. Raising the minimum: the two above move down here.

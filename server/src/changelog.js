@@ -80,6 +80,7 @@ export const CHANGELOG = [
       FIX(N_("Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.")),
       BETTER(N_("CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.")),
       BETTER(N_("Send diagnostics now also says whether the app reached our live server, and if not, why.")),
+      NOTE(N_("This version is required from the dailies of 1 January.")),
     ],
   },
   {
@@ -89,7 +90,6 @@ export const CHANGELOG = [
       NEW(N_("From 1 January you can choose a sponsor and buy your first car. Season 1 and its first rally start on Tuesday 5 January.")),
       BETTER(N_("More than 800 texts in the app and on the website have been rewritten in clear, neutral language.")),
       BETTER(N_("The new texts are available in all ten languages.")),
-      NOTE(N_("This version is required from the dailies of 1 January.")),
     ],
   },
   {
