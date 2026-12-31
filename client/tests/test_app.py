@@ -1881,6 +1881,33 @@ class WagerDaily(unittest.TestCase):
         self.assertEqual(self.drive(a, (False,)), (0, 1))
         a.api.wager.assert_not_called()
 
+    def test_a_practice_stage_is_noticed(self):
+        """Seen in the game, 31 Dec 2026: nothing judged a practice stage, so DRIVE went on as if there was none."""
+        a = self.app()
+        menus = mock.Mock(return_value=False)
+        a._pulse = lambda: mock.Mock(in_menus=menus)
+        a.replays, a._clean_run = mock.Mock(run={'head': {}}), None
+        a.last_frame = mock.Mock(track='Wales Banc Gwyn', clock_ms=31278)
+        self.assertTrue(a._clock_on())
+        a.last_frame.clock_ms = 0                                # (at the start line, or watching from it)
+        self.assertFalse(a._clock_on())
+        a.last_frame.clock_ms = 180500
+        a._clean_run = ('Wales Banc Gwyn', 180400)               # (over the finish, its results on screen)
+        self.assertFalse(a._clock_on())
+        a._clean_run = None
+        a.replays.run['ended'] = 5.0                             # (a judged run that is over)
+        self.assertFalse(a._clock_on())
+        a.replays.run = None
+        menus.return_value = True
+        self.assertFalse(a._clock_on())
+        # agreed that it ends: the game restarts into the daily, with no second question from the running game
+        self.bare_drive(a)
+        menus.return_value, a._drive_in_game = False, mock.Mock()
+        with mock.patch('acr_daily.app.saveslot.game_running', return_value=True):
+            a._drive_go(2)
+        a._drive_in_game.assert_not_called()
+        a._restart_into.assert_called_once_with(2)
+
     def test_a_drive_stopped_after_the_stake_says_it_stands(self):
         a = self.app()
         self.bare_drive(a)

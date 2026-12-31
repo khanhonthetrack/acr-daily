@@ -5321,6 +5321,7 @@ export default {
   "A mod its maker sent again as a new one now takes the old one's place, instead of saying a file is in the way.": "作者以新模组重新提交的模组，现在会直接替换旧的，而不是提示有文件冲突。",
   "DOWNLOADS: sort by newest or last updated, see which version you have, and look through all liveries in one list.": "下载：可按最新或最近更新排序，可查看你已安装的版本，并可在一个列表中浏览全部涂装。",
   "Far fewer \"are you sure?\" windows: DRIVE just goes. The app asks before the stage you are on ends or your credits are spent.": "“确定吗？”窗口大大减少：点“出发”就直接开始。只有在你所在的赛段会结束或要花费积分之前，应用才会询问。",
+  "REPLAY › WATCH also works with a mod's car, free camera included, if you have the mod. If not, it says which one you need.": "回放的“观看”现在也支持模组赛车，包括自由视角，前提是你已安装该模组。如果没有，会提示你需要哪一个。",
   "Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.": "Linux：使用 protontricks-launch 打开的 ACR Daily 现在可以自行更新并重新打开。感谢 woldendans。",
   "of Steam players": "占 Steam 玩家",
   "% of Steam players": "占 Steam 玩家的百分比",

@@ -5357,6 +5357,7 @@ export default {
   "A mod its maker sent again as a new one now takes the old one's place, instead of saying a file is in the way.": "Eine Mod, die ihr Ersteller als neue noch einmal geschickt hat, ersetzt jetzt die alte, statt zu melden, dass eine Datei im Weg ist.",
   "DOWNLOADS: sort by newest or last updated, see which version you have, and look through all liveries in one list.": "DOWNLOADS: nach Neuesten oder zuletzt Aktualisierten sortieren, sehen, welche Version du hast, und alle Lackierungen in einer Liste ansehen.",
   "Far fewer \"are you sure?\" windows: DRIVE just goes. The app asks before the stage you are on ends or your credits are spent.": "Viel weniger „Bist du sicher?“-Fenster: FAHREN legt einfach los. Die App fragt, bevor die Prüfung endet, auf der du bist, oder deine Credits ausgegeben werden.",
+  "REPLAY › WATCH also works with a mod's car, free camera included, if you have the mod. If not, it says which one you need.": "REPLAY › ZUSCHAUEN geht jetzt auch mit dem Auto einer Mod, samt freier Kamera, wenn du die Mod hast. Wenn nicht, steht da, welche du brauchst.",
   "Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.": "Linux: Über protontricks-launch gestartet, aktualisiert sich ACR Daily jetzt selbst und öffnet sich wieder. Danke an woldendans.",
   "of Steam players": "der Steam-Spieler",
   "% of Steam players": "% der Steam-Spieler",

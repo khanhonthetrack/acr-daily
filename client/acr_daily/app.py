@@ -2313,7 +2313,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """DRIVE once its questions are answered: set it up in the running game (0.2: ingamedrive.py), or restart the
         game into the daily, or set it up and start the game."""
         if saveslot.game_running():
-            if self._drive_in_game(slot):
+            if not self._clock_on() and self._drive_in_game(slot):     # (on a stage, agreed that it ends: _ends_stage)
                 return
             self._restart_into(slot)
         else:
@@ -2896,8 +2896,17 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
     def _ends_stage(self):
         """Before the game is closed or set up anew: a stage that is on (one driven for practice: a counted one is refused before
         this) is never ended by a click alone. -> whether to go on."""
-        return not (saveslot.game_running() and self._driving()) or messagebox.askyesno(
+        return not (saveslot.game_running() and (self._driving() or self._clock_on())) or messagebox.askyesno(
             'ACR Daily', _('The stage you are on ends. Go on?'))
+
+    def _clock_on(self):
+        """A stage's clock is running in the game, whatever it is driven for (_driving knows the judged ones): not in the menus, not
+        over the finish."""
+        f = getattr(self, 'last_frame', None)
+        if f is None or not (getattr(f, 'clock_ms', None) or 0) > 0 or self._pulse().in_menus():
+            return False
+        run, done = getattr(getattr(self, 'replays', None), 'run', None), getattr(self, '_clean_run', None)
+        return not (run and run.get('ended')) and not (done and done[0] == f.track and abs(f.clock_ms - done[1]) < 2000)
 
     def _driving(self):
         run = self.league_run
@@ -4039,6 +4048,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self._replay_feed(f, now)          # (before the judges: their start / end tag the run being recorded)
         if self.auto_rec.state == 'done':
             self._contribute(self.auto_rec.saved)
+            self._clean_run = (f.track, f.clock_ms) if f is not None else None     # (over the finish: _clock_on)
             self.auto_rec = RouteRecorder()
         if self.recorder:
             self.recorder.feed(f, now)

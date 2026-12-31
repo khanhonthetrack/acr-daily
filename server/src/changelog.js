@@ -86,6 +86,7 @@ export const CHANGELOG = [
       FIX(N_("A mod its maker sent again as a new one now takes the old one's place, instead of saying a file is in the way.")),
       NEW(N_("DOWNLOADS: sort by newest or last updated, see which version you have, and look through all liveries in one list.")),
       BETTER(N_("Far fewer \"are you sure?\" windows: DRIVE just goes. The app asks before the stage you are on ends or your credits are spent.")),
+      NEW(N_("REPLAY › WATCH also works with a mod's car, free camera included, if you have the mod. If not, it says which one you need.")),
       FIX(N_("Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.")),
     ],
   },

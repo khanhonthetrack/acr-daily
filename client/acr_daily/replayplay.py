@@ -6,6 +6,7 @@ engine heard (ghostui / main.lua, as a live driver). Nobody from the relay meanw
 Its clock is the viewer's: PLAY / PAUSE, 0.5x to 8x (the mod told the speed: the "wrate" line), back / on 10 s, to the
 start; the broadcast's time shows the replay's own clock and the gap to the day's #1 where known."""
 import collections
+import re
 import time
 
 from . import livelink, replays
@@ -231,7 +232,7 @@ def mod_car(a, name):
     """A mod's car's id by its name in the telemetry: from the site (its pool's, the waiting ones too), else from the mods in
     this game, whose files say it ('Toyota GR Yaris Rally1 2026' is ToyotaGRYarisRally1). None: neither knows it."""
     from . import community
-    from .names import norm, same_car
+    from .names import same_car
     try:
         known = a.api._req('GET', '/api/mod-cars', timeout=8) or []
     except Exception:                                    # (no connection, or a server without it)
@@ -239,9 +240,21 @@ def mod_car(a, name):
     for c in known:
         if c.get('id') and same_car(name, {'car': c.get('telemetry'), 'carId': c['id'], 'carAliases': [c.get('name')]}):
             return c['id']
-    said = norm(name)
-    ids = [i for i in community.mod_cars(_game(a)) if len(i) >= 6 and is_mod(i) and said.startswith(norm(i))]
+    ids = [i for i in community.mod_cars(_game(a)) if is_mod(i) and spelled(name, i)]
     return max(ids, key=len) if ids else None
+
+
+def spelled(name, ident):
+    """Whether a car's name in the telemetry has all the words of a mod's id, in their order: 'Ford Focus RS WRC 06' is
+    FordFocusWRC06 (seen in the game, 31 Dec 2026). One word alone ('Wheel') says too little."""
+    from .names import norm
+    words, said, at = re.findall(r'[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+', str(ident)), norm(name), 0
+    for w in words:
+        i = said.find(norm(w), at)
+        if i < 0 or not at and i:                        # (it starts with the maker)
+            return False
+        at = i + len(norm(w))
+    return len(words) >= 2 and at >= 6
 
 
 def lookup_ids(a, h, stage_id=None, car_id=None):

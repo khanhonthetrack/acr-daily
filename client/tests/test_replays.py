@@ -301,6 +301,10 @@ class Playback(Base):
             self.assertEqual(rp.lookup_ids(app, h), ('AlsaceA', 'ToyotaGRYarisRally1'))
             self.assertEqual(rp.lookup_ids(app, dict(h, car='Lancia Stratos')), ('AlsaceA', 'LanciaStratos'))
             self.assertEqual(rp.lookup_ids(app, dict(h, car='Impreza')), ('AlsaceA', None))
+            community.mod_cars.return_value = ['FordFocusWRC01', 'FordFocusWRC06', 'FordFocusWRC06Wheel', 'Focus', 'ToyotaGRYarisRally1']
+            self.assertEqual(rp.lookup_ids(app, dict(h, car='Ford Focus RS WRC 06')), ('AlsaceA', 'FordFocusWRC06'))   # (as the game says it)
+            self.assertEqual(rp.lookup_ids(app, dict(h, car='Ford Focus RS WRC 03')), ('AlsaceA', None))
+            self.assertEqual(rp.lookup_ids(app, dict(h, car='Toyota GR Yaris Rally1 2026')), ('AlsaceA', 'ToyotaGRYarisRally1'))
             self.assertEqual(rp.lookup_ids(app, dict(h, car='Impreza'), None, 'SubaruS14'), ('AlsaceA', 'SubaruS14'))  # (its own id stays)
             known.append({'id': 'SubaruS14', 'telemetry': 'Impreza', 'name': 'Subaru Impreza S14'})
             self.assertEqual(rp.lookup_ids(app, dict(h, car='Impreza')), ('AlsaceA', 'SubaruS14'))
@@ -319,19 +323,17 @@ class Playback(Base):
             ready.assert_called_once()
 
     def test_a_mods_cars_id_is_kept(self):
+        """As the game's mod says it, never from the save: that one still had the car before (in the game, 31 Dec 2026)."""
         from acr_daily import replayui
-        asked = []
 
-        def ui(car, last=20000):
-            u = N(replays=N(run={'head': {'car': car}, 'last': last}), _save_says=lambda rec, w: asked.append(rec['car']) or ('S', 'SubaruS14'))
-            with mock.patch.object(replayui.threading, 'Thread', lambda target, daemon: N(start=target)):   # (here and now)
-                for _n in range(3):
-                    replayui.ReplayUI._replay_car(u)
-            return u.replays.run['head']
-        self.assertEqual(ui('Subaru S14')['carId'], 'SubaruS14')
-        self.assertEqual(asked, ['Subaru S14'])                   # (once a run)
-        self.assertNotIn('carId', ui('Lancia Stratos'))           # (the game's own: its name says it)
-        self.assertNotIn('carId', ui('Subaru S14', last=3000))    # (too early)
+        def head(says, **h):
+            u = N(replays=N(run={'head': dict({'car': 'X'}, **h)}), _pulse=lambda: N(car=lambda: says))
+            replayui.ReplayUI._replay_car(u)
+            return u.replays.run['head'].get('carId')
+        self.assertEqual(head('FordFocusWRC06'), 'FordFocusWRC06')
+        self.assertIsNone(head('Fiat124Abarth'))                  # (the game's own: its name says it)
+        self.assertIsNone(head(None))
+        self.assertEqual(head('FordFocusWRC06', carId='Peugeot206'), 'Peugeot206')     # (a judged run's stays)
 
     def test_the_mods_look_file(self):
         from acr_daily import ingamedrive

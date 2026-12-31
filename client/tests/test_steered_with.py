@@ -35,6 +35,12 @@ class Read(unittest.TestCase):
                                ('', None), (' T w046DC29A', None), (' T x 5', None), (' K 13 5', None)):
                 self.assertEqual(ingamehud.ModPulse._steering_of(line(said)), want, said)
 
+    def test_the_car_the_player_sits_in(self):
+        """"B <name>" (main.lua LOOK.car): a replay in a mod's car needs its id, which the telemetry and the save don't say."""
+        of = ingamehud.ModPulse._car_of
+        self.assertEqual(of(line(' K 12 5 T k 5 B FordFocusWRC06 5')), 'FordFocusWRC06')
+        self.assertEqual((of(line(' T k 5')), of(line(' B FordFocusW'))), (None, None))
+
     def test_the_longest_line_is_read_whole(self):
         s = '1234567'
         long = ('CAM %s -381234.56 -381234.56 -381234.56 -179.1234 -179.1234 -179.1234 100.1234 %s M weekend %s N 1 %s S 11111111 %s '

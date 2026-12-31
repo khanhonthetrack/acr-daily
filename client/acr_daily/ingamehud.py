@@ -427,6 +427,7 @@ class ModPulse:
         self._camera = None
         self._steering = None
         self._replay = False
+        self._car = None
 
     def alive(self, now=None):
         now = time.monotonic() if now is None else now
@@ -449,6 +450,7 @@ class ModPulse:
                         self._codriver = self._digits(line, 'C', ('off',))
                         self._camera = self._digits(line, 'K', CAMERA)
                         self._steering = self._steering_of(line)
+                        self._car = self._car_of(line)
                         self._replay = (self._digits(line, 'R', ('on',)) or {}).get('on') == 1
             except (OSError, ValueError):
                 self.close()
@@ -477,6 +479,13 @@ class ModPulse:
         if not vals or len(vals) != 1 or len(vals[0]) != len(keys) or not vals[0].isdigit():
             return None
         return dict(zip(keys, (int(v) for v in vals[0])))
+
+    @staticmethod
+    def _car_of(line):
+        """The camera line -> the car the player sits in, as its files name it (main.lua LOOK.car: "B <name>"), or None."""
+        text = line.decode('ascii', 'replace') if isinstance(line, bytes) else line
+        vals = camera_groups(text.split('\n', 1)[0].split()).get('B')
+        return vals[0] if vals and len(vals) == 1 else None
 
     @staticmethod
     def _penalty_of(line):
@@ -539,6 +548,10 @@ class ModPulse:
     def settings(self, now=None):
         """The race's settings on the loaded stage as the game runs them ({SETTINGS key: number}), or None."""
         return self._settings if self.alive(now) else None
+
+    def car(self, now=None):
+        """The car the player sits in, as its files name it ('FordFocusWRC06'), or None (no car, no mod, an older one)."""
+        return self._car if self.alive(now) else None
 
     def in_menus(self, now=None):
         """Is the game in its menus (the mod running and saying no stage is loaded)? Then nothing of a stage is shown."""

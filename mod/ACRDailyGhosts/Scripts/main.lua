@@ -1719,6 +1719,20 @@ function LOOK.write(me, t)
     L.f:flush()
 end
 
+-- The car you sit in, as its files name it (BC_<name>_C), or nil: for a replay in a mod's car. (Its name in the telemetry isn't its
+-- id, and the game's save has the car before: written only as a stage is left, seen 31 Dec 2026.) Asked once a car.
+function LOOK.car(pc)
+    local p = pc.Pawn
+    if not (p and p:IsValid()) then return nil end
+    local at = p:GetAddress()
+    if LOOK.car_of ~= at then
+        LOOK.car_of = at
+        local name = p:GetClass():GetFName():ToString():match("^BC_(%w+)_C$")
+        LOOK.car_name = name and #name <= 40 and not name:find("ServicePark", 1, true) and name or nil
+    end
+    return LOOK.car_name
+end
+
 local function write_camera(pc)
     local cm = pc and pc.PlayerCameraManager
     if not (cm and cm:IsValid()) then return end
@@ -1750,6 +1764,9 @@ local function write_camera(pc)
     if LOAD.s.max then line = line .. string.format(" G %d %d", LOAD.s.max, cam_seq) end
     -- the game's own replay or Photo Mode on screen (hud.lua say_replay): "R 1 <seq>". The clock is the replay's then (#226)
     if rawget(_G, "ACRDAILY_REPLAY") then line = line .. string.format(" R 1 %d", cam_seq) end
+    -- the car you sit in: "B <name> <seq>" (LOOK.car)
+    local okb, mine = pcall(LOOK.car, pc)
+    if okb and mine and #line < 200 then line = line .. string.format(" B %s %d", mine, cam_seq) end
     local shot = rawget(_G, "ACRDAILY_SHOT")
     if shot then line = line .. string.format(" W %s %d", shot, cam_seq) end
     -- the cars hidden in your car (near_hide, last frame): "H <id>... <seq>", so the app draws no name over them either

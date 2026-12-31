@@ -11,8 +11,6 @@ from .i18n import _, n_
 POLL_S = 600.0                    # the server asked what it wants this often
 AFTER_RUN_S = (40.0, 150.0, 400.0)  # ... and this long after a counted run ended (its DNF, if any, is in by then)
 
-CAR_MS, CAR_WAIT_S = 15000, 20.0    # a mod's car: its id read from the game's save this far into the run, tried this long (_replay_car)
-
 
 class ReplayUI:
     replays = None                # the Recorder (replays.py)
@@ -47,25 +45,15 @@ class ReplayUI:
                 traceback.print_exc()
 
     def _replay_car(self):
-        """A run in a mod's car: the car's id from the game's save into its replay, once (CAR_MS into it: the game has left its save
-        alone by then). Its name in the telemetry may say nothing of it ('Impreza'), so nobody could set the replay up."""
+        """A run in a mod's car: the car's id, as the game's mod says it, into its replay. (Its name in the telemetry may say nothing
+        of it, 'Impreza', and nobody could set the replay up.)"""
         r = self.replays.run
-        if r is None or r.get('car_asked') or r['last'] < CAR_MS or r['head'].get('carId'):
+        if r is None or r['head'].get('carId'):
             return
-        r['car_asked'] = True
-        from . import commentator, replayplay
-        name = r['head'].get('car')
-        if not name or commentator.car_id(name):         # (the game's own: found by its name)
-            return
-
-        def go():
-            try:
-                car = self._save_says({'car': name}, CAR_WAIT_S)[1]
-            except Exception:
-                return
-            if car and replayplay.is_mod(car):
-                r['head'].setdefault('carId', car)
-        threading.Thread(target=go, daemon=True).start()
+        car = self._pulse().car()
+        from . import replayplay
+        if car and replayplay.is_mod(car):               # (the game's own: found by its name)
+            r['head']['carId'] = car
 
     # ---- what the judges say
     def _replay_tag(self, kind, ref, title, counted, **extra):

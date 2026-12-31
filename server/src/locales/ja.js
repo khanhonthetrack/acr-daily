@@ -5321,6 +5321,7 @@ export default {
   "A mod its maker sent again as a new one now takes the old one's place, instead of saying a file is in the way.": "作者が新しいMODとして送り直したものは、ファイルが邪魔だと表示される代わりに、古いものと入れ替わるようになりました。",
   "DOWNLOADS: sort by newest or last updated, see which version you have, and look through all liveries in one list.": "ダウンロード: 新しい順や最近の更新順で並べ替え、入っているバージョンの確認、すべてのカラーリングの一覧表示ができます。",
   "Far fewer \"are you sure?\" windows: DRIVE just goes. The app asks before the stage you are on ends or your credits are spent.": "「本当によろしいですか？」の確認が大幅に減り、「ドライブ」はすぐに始まります。走行中のステージが終わる前や、クレジットを使う前には確認します。",
+  "REPLAY › WATCH also works with a mod's car, free camera included, if you have the mod. If not, it says which one you need.": "リプレイの「観戦」が、MOD の車でも使えるようになりました（フリーカメラも可）。その MOD が入っていない場合は、必要な MOD を表示します。",
   "Linux: ACR Daily opened with protontricks-launch now updates itself and opens again. Thanks to woldendans.": "Linux：protontricks-launch で起動した ACR Daily が自動で更新され、再び開くようになりました。woldendans さんに感謝します。",
   "of Steam players": "Steamプレイヤー比",
   "% of Steam players": "Steamプレイヤーに占める割合（%）",

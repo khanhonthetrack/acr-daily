@@ -487,7 +487,7 @@ class TimeTrialUI:
 
     def _tt_drive_go(self, slot):
         if saveslot.game_running():
-            if self._tt_drive_in_game(slot):           # (0.2: set up in the running game, ingamedrive.py)
+            if not self._clock_on() and self._tt_drive_in_game(slot):           # (0.2: set up in the running game, ingamedrive.py)
                 return
             self._close_game_then('TT%d' % slot, lambda: self._tt_setup_and_launch(slot))
         else:
