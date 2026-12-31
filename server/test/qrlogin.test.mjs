@@ -65,9 +65,9 @@ test('the phone says yes: the PC gets a session of its own, once; the driver is 
 
   let page = await (await call('GET', `/q/${code}`)).text();          // signed out on the phone: Steam first, back here
   assert.ok(page.includes(`/login?next=${encodeURIComponent('/q/' + code)}`));
-  assert.ok(!page.includes(check));
+  assert.ok(!page.includes(`<b>${check}</b>`)); // (its own place: four digits alone are in a page by chance)
   page = await (await call('GET', `/q/${code}`, null, asPhone)).text();
-  assert.ok(page.includes(check) && page.includes('Ann'), 'the check code and who signs in');
+  assert.ok(page.includes(`<b>${check}</b>`) && page.includes('Ann'), 'the check code and who signs in');
 
   const yes = await call('POST', '/auth/qr/approve', { code }, asPhone);
   assert.deepEqual(await yes.json(), { ok: true, name: 'Ann' });

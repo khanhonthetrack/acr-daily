@@ -41,7 +41,7 @@ MODS_ROUND_ZONE = "Europe/Warsaw"
 MODS_ROUND_ANSWER = "2"
 MODS_ROUNDS_FROM = "2027-01-04"
 # The app version people get. Bump it only once GitHub has published that release (see SETUP.md).
-LATEST_VERSION = "0.2.40"
+LATEST_VERSION = "0.3.0"
 # The oldest app whose runs, live positions and routes the server takes (older ones get 426 and their UPDATE bar),
 # for the dailies from MIN_APP_FROM on: a day already under way keeps the apps it started with.
 # 0.1.6 from the 2026-11-21 dailies (the user, 20 Nov 2026): the game's 0.7 content (Sweden, the two Lancia Delta S4s)
@@ -74,7 +74,8 @@ LATEST_VERSION = "0.2.40"
 # 0.2.39 from the same 2026-12-31 dailies (the user, 30 Dec 2026: "i want 0.2.39 as required"), in place of 0.2.38's rule.
 # 0.2.40 from the 2027-01-01 dailies (the user, 31 Dec 2026: "mandatory from tomorrow"): 0.2.39 can freeze after a rally stage (#246), and its
 # game mod can crash the game in its main menu.
-MIN_APP_VERSION = "0.2.40"
+# 0.3.0 from the same 2027-01-01 dailies (the user, 31 Dec 2026: "release 0.3.0 and make it mandatory from tomorrow"), in place of 0.2.40's rule.
+MIN_APP_VERSION = "0.3.0"
 MIN_APP_FROM = "2027-01-01"
 # The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
 # lift today's. Raising the minimum: the two above move down here.
