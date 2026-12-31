@@ -289,6 +289,50 @@ class Playback(Base):
         self.assertEqual(d.look_now(), '')                            # (back to the start: as new again)
         self.assertIsNone(replayplay.ReplayDriver({'head': {}, 'rows': rows}).look_now())   # (an older replay)
 
+    def test_a_mods_car(self):
+        """Issue #244: a practice run in the Toyota GR Yaris Rally1 mod: "isn't known to ACR DAILY"."""
+        from acr_daily import community, replayplay as rp
+        known, told = [], []
+        site = {'/api/routes': [{'track': 'Alsace A', 'stageId': 'AlsaceA'}], '/api/cars': [{'name': 'Lancia Stratos', 'id': 'LanciaStratos'}],
+                '/api/mod-cars': known}
+        app = N(api=N(_req=lambda _m, path, **_k: site[path]), _community_game='G')
+        h = {'track': 'Alsace A', 'car': 'Toyota GR Yaris Rally1 2026'}
+        with mock.patch.object(community, 'mod_cars', return_value=['ToyotaGRYaris', 'ToyotaGRYarisRally1', 'Wheel']):
+            self.assertEqual(rp.lookup_ids(app, h), ('AlsaceA', 'ToyotaGRYarisRally1'))
+            self.assertEqual(rp.lookup_ids(app, dict(h, car='Lancia Stratos')), ('AlsaceA', 'LanciaStratos'))
+            self.assertEqual(rp.lookup_ids(app, dict(h, car='Impreza')), ('AlsaceA', None))
+            self.assertEqual(rp.lookup_ids(app, dict(h, car='Impreza'), None, 'SubaruS14'), ('AlsaceA', 'SubaruS14'))  # (its own id stays)
+            known.append({'id': 'SubaruS14', 'telemetry': 'Impreza', 'name': 'Subaru Impreza S14'})
+            self.assertEqual(rp.lookup_ids(app, dict(h, car='Impreza')), ('AlsaceA', 'SubaruS14'))
+        # the viewer hasn't got it: said, and the game left alone
+        ig = N(app=app, say=lambda t, lines: told.append(lines[0]), note=lambda *_a: None)
+        doc = {'head': dict(h, carId='ToyotaGRYarisRally1', stageId='AlsaceA'), 'rows': [[100, 0, 0, 0, 0, 0, 0, 0, 1, 900, 0, 0, 0, 0]] * 30}
+        with mock.patch.object(replays, 'path_of', return_value='x'), mock.patch.object(replays, 'read', return_value=doc), \
+                mock.patch.object(community, 'pack_of', return_value=None), mock.patch('acr_daily.ig_watch._when_ready') as ready:
+            rp.start(ig, 'x')
+            self.assertIn('Toyota GR Yaris Rally1 2026', told[0])
+            ready.assert_not_called()
+            community.pack_of.return_value = ('car_P', [])
+            with mock.patch.object(rp, 'route_of', return_value=None), mock.patch('acr_daily.ig_watch.watch_setup', return_value={}) as setup:
+                rp.start(ig, 'x')
+            self.assertEqual(setup.call_args[0][1], 'ToyotaGRYarisRally1')
+            ready.assert_called_once()
+
+    def test_a_mods_cars_id_is_kept(self):
+        from acr_daily import replayui
+        asked = []
+
+        def ui(car, last=20000):
+            u = N(replays=N(run={'head': {'car': car}, 'last': last}), _save_says=lambda rec, w: asked.append(rec['car']) or ('S', 'SubaruS14'))
+            with mock.patch.object(replayui.threading, 'Thread', lambda target, daemon: N(start=target)):   # (here and now)
+                for _n in range(3):
+                    replayui.ReplayUI._replay_car(u)
+            return u.replays.run['head']
+        self.assertEqual(ui('Subaru S14')['carId'], 'SubaruS14')
+        self.assertEqual(asked, ['Subaru S14'])                   # (once a run)
+        self.assertNotIn('carId', ui('Lancia Stratos'))           # (the game's own: its name says it)
+        self.assertNotIn('carId', ui('Subaru S14', last=3000))    # (too early)
+
     def test_the_mods_look_file(self):
         from acr_daily import ingamedrive
         import tempfile

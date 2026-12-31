@@ -2165,6 +2165,21 @@ def pack_of(game, stage_id=None, car_id=None):
     return None
 
 
+def mod_cars(game):
+    """The names of the mods' cars in the game, and of their parts, as their files write them (blueprints')."""
+    out = {}
+    for d, _dirs, names in os.walk(mods_dir(game)) if game else ():
+        for n in names:
+            p = os.path.join(d, n)
+            if n.lower().endswith('.utoc') and not _STOCK.match(n) and not acrlauncher.own(n) and blueprints(p):
+                try:
+                    with open(p, 'rb') as f:
+                        out.update((m.decode().lower(), m.decode()) for m in _BLUEPRINT.findall(f.read()))
+                except OSError:
+                    pass
+    return sorted(out.values())
+
+
 _BLUEPRINT = re.compile(rb'BC_([A-Za-z0-9]{3,60})\.uasset')
 _blueprints = {}                 # path -> ((size, time), the names in it): a car is asked for as its row is drawn
 

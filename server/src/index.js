@@ -125,7 +125,7 @@ import { rateApi, ratings } from './ratings.js';
 import { freshMods, modsApi, modsChanged, openStage, testItems } from './mods.js';
 import { adminFiles, keepRunFiles } from './modprints.js';
 import { hostCleanup } from './modhost.js';
-import { newRoad, poolAdmin, poolCleanup, poolRun, poolStageId, roadAsked, syncLibrary } from './poolmods.js';
+import { modCarNames, newRoad, poolAdmin, poolCleanup, poolRun, poolStageId, roadAsked, syncLibrary } from './poolmods.js';
 import { watchLauncher } from './launcherwatch.js';
 import { modsPage } from './modspage.js';
 import { modSendPage } from './modsendpage.js';
@@ -2039,6 +2039,7 @@ async function route(req, env, ctx, L) {
       return json(await getLive(env, qDate, qSlot));
     }
     if (path === '/api/cars') return json(CARS);
+    if (path === '/api/mod-cars') return json(await cached(env, 'mod-cars', 10 * 60e3, () => modCarNames(env)));
     // the app's COMMUNITY page (src/community.js): other tools' stages only to an app that installs them (minApp)
     if (path === '/api/community') {
       const app = appVersionOf(req);

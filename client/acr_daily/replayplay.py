@@ -152,12 +152,16 @@ def start(ig, name):
     h = doc['head']
     stage_id, car_id = h.get('stageId'), h.get('carId')
     if not stage_id or not car_id:
-        stage_id, car_id = lookup_ids(a, h)
+        stage_id, car_id = lookup_ids(a, h, stage_id, car_id)
     if not stage_id or not car_id:
         ig.say(_('REPLAY'), [_("This replay's stage or car isn't known to ACR DAILY: it can't be set up in the game."),
                              _('Its page on the website plays it on the map: SHARE, then OPEN.')])
         return
     from . import ig_watch, ingamedrive, saveslot
+    mod = is_mod(car_id)
+    if mod and not has_car(a, car_id):
+        ig.say(_('REPLAY'), [_("This replay needs %s, a mod that isn't in your game. Look for it in DOWNLOADS.") % (h.get('car') or car_id)])
+        return
     ch = {'id': 'replay:%s' % name, 'track': h.get('track'), 'stageId': stage_id, 'car': h.get('car'), 'carId': car_id,
           'carAliases': [], 'route': None, 'penaltyMs': 0, 'mode': 'weekend', 'weatherGame': h.get('weather') or 'WT_CLEAR',
           'startSeconds': h.get('startSeconds') or 12 * 3600, 'weekend': None}
@@ -183,9 +187,11 @@ def start(ig, name):
         a.watch.start('event', 1, event=held)
         a.watch.replay = driver
         a.watch.target = driver.id               # (played once the viewer is at the start line: ReplayDriver.arm)
-    from .names import same_track
+    from .names import same_car, same_track
     f = getattr(a, 'last_frame', None)
-    if f is not None and getattr(f, 'track', None) and same_track(f.track, {'track': h.get('track')}):
+    # (a mod's car is drawn as the viewer's own, ghostcars.car_class: they have to sit in one)
+    if f is not None and getattr(f, 'track', None) and same_track(f.track, {'track': h.get('track')}) and \
+            (not mod or same_car(getattr(f, 'car', None), {'car': h.get('car')})):
         begin()                                  # (on its stage already, a run just driven: watched from here)
         ig.note(_('Replay on: it plays from its start.'))
         return
@@ -204,20 +210,59 @@ def route_of(a, track, stage_id=None):
         return None
 
 
-def lookup_ids(a, h):
-    """A replay made before its stage / car ids were kept (a practice run): from the server's stages and cars."""
-    stage_id = car_id = None
+def is_mod(car_id):
+    from . import drivermods
+    return str(car_id).lower() not in drivermods._CARS
+
+
+def _game(a):
+    from . import community
+    return getattr(a, '_community_game', None) or community._game()
+
+
+def has_car(a, car_id):
+    """Whether a mod's car is in this PC's game (not known without the game's folder: yes)."""
+    from . import community
+    game = _game(a)
+    return not game or community.pack_of(game, car_id=car_id) is not None
+
+
+def mod_car(a, name):
+    """A mod's car's id by its name in the telemetry: from the site (its pool's, the waiting ones too), else from the mods in
+    this game, whose files say it ('Toyota GR Yaris Rally1 2026' is ToyotaGRYarisRally1). None: neither knows it."""
+    from . import community
+    from .names import norm, same_car
+    try:
+        known = a.api._req('GET', '/api/mod-cars', timeout=8) or []
+    except Exception:                                    # (no connection, or a server without it)
+        known = []
+    for c in known:
+        if c.get('id') and same_car(name, {'car': c.get('telemetry'), 'carId': c['id'], 'carAliases': [c.get('name')]}):
+            return c['id']
+    said = norm(name)
+    ids = [i for i in community.mod_cars(_game(a)) if len(i) >= 6 and is_mod(i) and said.startswith(norm(i))]
+    return max(ids, key=len) if ids else None
+
+
+def lookup_ids(a, h, stage_id=None, car_id=None):
+    """The ids a replay hasn't got (a practice run; one made before they were kept): from the server's stages and cars, a mod's car
+    from mod_car."""
     try:
         from .names import same_car, same_track
-        for r in a.api._req('GET', '/api/routes', timeout=8) or []:
+        for r in (a.api._req('GET', '/api/routes', timeout=8) or []) if not stage_id else ():
             if isinstance(r, dict) and same_track(h.get('track') or '', {'track': r.get('track')}) and r.get('stageId'):
                 stage_id = r['stageId']
                 break
-        for c in a.api._req('GET', '/api/cars', timeout=8) or []:
+        for c in (a.api._req('GET', '/api/cars', timeout=8) or []) if not car_id else ():
             if isinstance(c, dict) and same_car(h.get('car') or '', {'car': c.get('name'), 'carId': c.get('id'),
                                                                      'carAliases': [c.get('telemetry')] + list(c.get('aliases') or [])}):
                 car_id = c.get('id')
                 break
     except Exception:
         pass
+    if not car_id:
+        try:
+            car_id = mod_car(a, h.get('car') or '')
+        except Exception:
+            pass
     return stage_id, car_id

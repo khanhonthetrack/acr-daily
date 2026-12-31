@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { deflateRawSync } from 'node:zlib';
 import { crc32, unzip } from '../src/xlsx.js';
 import worker from '../src/index.js';
-import { LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce, THEIRS } from '../src/poolmods.js';
+import { LAUNCHER, libraryRow, modCarNames, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce, THEIRS } from '../src/poolmods.js';
 import { bytesOfUrl, zipEntries, zipFile } from '../src/zipremote.js';
 import { checkMod, modsChanged } from '../src/mods.js';
 import { clearMods, modCar, modOfStage, MODS_APP } from '../src/modset.js';
@@ -285,6 +285,13 @@ test('a car of it: in the pool once a run has said its name', async () => {
   assert.equal((await items())[0].asks, undefined, 'no app sends it again');
   assert.deepEqual((await call('/api/pool/run', { me: 2, body })).data, { added: false }, 'known now');
   assert.deepEqual((await events(true)).modCars, []);
+  // a replay says the car's name alone: its id is on a list of its own (issue #244), one that only waits too, never a hidden one
+  assert.deepEqual((await call('/api/mod-cars')).data, [{ id: 'TalbotLotus', name: 'Talbot Lotus', telemetry: 'Talbot Lotus Gr.4' }]);
+  assert.ok(!(await call('/api/cars')).data.some((c) => c.id === 'TalbotLotus'), "the game's own cars stay as they are");
+  await call('/api/pool/run', { me: 1, body: { ...body, car: 'Toyota GR Yaris Rally1 2026', carId: 'ToyotaGRYarisRally1', carPak: 'Yaris_P' } });
+  assert.deepEqual((await modCarNames(env)).map((c) => c.id).sort(), ['TalbotLotus', 'ToyotaGRYarisRally1']);
+  await env.DB.prepare("UPDATE pool_mods SET status = 'hidden' WHERE ref = 'talbot-lotus'").run();
+  assert.deepEqual((await modCarNames(env)).map((c) => c.id), ['ToyotaGRYarisRally1']);
   // one that kept the name of the game's own car it was made from: two drivers have to say so
   const b = setup();
   await syncLibrary(b.env, 1000, { get: web(library(CAR)) });

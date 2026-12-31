@@ -80,6 +80,15 @@ export async function poolRows(env) {
   }
 }
 
+/** The mods' cars whose name in the game's telemetry is known, the waiting ones too: [{id, name, telemetry}]. A replay says that name
+ *  alone, and WATCH needs the id (issue #244). Beside /api/cars, never in it: that one is the game's own cars, for every app and page. */
+export async function modCarNames(env) {
+  const out = new Map();
+  for (const r of await poolRows(env)) if (ready(r.car) && r.status !== 'hidden' && !out.has(low(r.car.id)))
+    out.set(low(r.car.id), { id: r.car.id, name: r.car.name || r.title, telemetry: r.car.telemetry });
+  return [...out.values()];
+}
+
 // ------------------------------------------------------------------ as the catalogue and the events have them (src/modset.js)
 
 /** A car events can have: its id and its name in a run are known. */
