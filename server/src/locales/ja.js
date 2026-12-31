@@ -5356,5 +5356,9 @@ export default {
  "From 1 January you can choose a sponsor and buy your first car. Season 1 and its first rally start on Tuesday 5 January.": "1月1日からスポンサーを選び、最初の車を購入できます。シーズン1と最初のラリーは1月5日 (火) に始まります。",
  "More than 800 texts in the app and on the website have been rewritten in clear, neutral language.": "アプリとサイトの800以上の文章を、わかりやすく中立的な表現に書き直しました。",
  "The new texts are available in all ten languages.": "新しい文章は10言語すべてで利用できます。",
- "This version is required from the dailies of 1 January.": "1月1日のデイリーから、このバージョンが必須になります。"
+ "This version is required from the dailies of 1 January.": "1月1日のデイリーから、このバージョンが必須になります。",
+ "Ghost cars and WATCH are back": "ゴーストカーと「観戦」が復活",
+ "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "ゴーストカーと「観戦」がまた使えます。停止していたライブサーバーを新しい場所に移しました。アプリが自動で接続します。",
+ "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER：サーバー経由の音声で、一度にたくさん話しても言葉が途切れなくなりました。",
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "診断に、アプリがライブサーバーに接続できたか、できなかった場合はその理由も表示されるようになりました。"
 };

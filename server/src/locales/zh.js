@@ -5356,5 +5356,9 @@ export default {
  "From 1 January you can choose a sponsor and buy your first car. Season 1 and its first rally start on Tuesday 5 January.": "从 1 月 1 日起，你可以选择赞助商并购买第一辆车。第 1 赛季及其首场拉力赛于 1 月 5 日（周二）开始。",
  "More than 800 texts in the app and on the website have been rewritten in clear, neutral language.": "应用和网站中的 800 多条文字已改写为清晰、中性的语言。",
  "The new texts are available in all ten languages.": "新文字已提供全部十种语言。",
- "This version is required from the dailies of 1 January.": "从 1 月 1 日的每日赛段起，必须使用此版本。"
+ "This version is required from the dailies of 1 January.": "从 1 月 1 日的每日赛段起，必须使用此版本。",
+ "Ghost cars and WATCH are back": "幽灵车和“观看”回来了",
+ "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "幽灵车和“观看”恢复正常：我们的直播服务器之前离线，现已迁到新的地方。应用会自动找到它。",
+ "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER：经由我们服务器的语音，在同时说很多话时不再丢字。",
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "诊断现在还会说明应用是否连上了我们的直播服务器，如果没有，原因是什么。"
 };

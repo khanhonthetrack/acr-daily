@@ -75,6 +75,14 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.3.1', date: '2027-01-01', title: N_("Ghost cars and WATCH are back"), photo: 'greece',
+    changes: [
+      FIX(N_("Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.")),
+      BETTER(N_("CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.")),
+      BETTER(N_("Send diagnostics now also says whether the app reached our live server, and if not, why.")),
+    ],
+  },
+  {
     version: '0.3.0', date: '2026-12-31', title: N_("Career mode starts on 1 January"), photo: 'career-banner',
     changes: [
       NEW(N_("CAREER opens on 1 January at 01:00 UTC. Your place in the daily ranking decides your tier and your start money.")),

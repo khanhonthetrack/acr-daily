@@ -5356,5 +5356,9 @@ export default {
  "From 1 January you can choose a sponsor and buy your first car. Season 1 and its first rally start on Tuesday 5 January.": "Január 1-től szponzort választhatsz, és megveheted az első autódat. Az 1. szezon és első ralija január 5-én, kedden kezdődik.",
  "More than 800 texts in the app and on the website have been rewritten in clear, neutral language.": "Az app és a weboldal több mint 800 szövegét fogalmaztuk át világos, semleges nyelven.",
  "The new texts are available in all ten languages.": "Az új szövegek mind a tíz nyelven elérhetők.",
- "This version is required from the dailies of 1 January.": "Ez a verzió a január 1-jei napi szakaszoktól kötelező."
+ "This version is required from the dailies of 1 January.": "Ez a verzió a január 1-jei napi szakaszoktól kötelező.",
+ "Ghost cars and WATCH are back": "Visszatértek a szellemautók és a NÉZD",
+ "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "A szellemautók és a NÉZD újra működnek: az élő szerverünk nem volt elérhető, és új helyre költözött. Az app magától megtalálja.",
+ "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER: a szerverünkön átmenő hangból már nem vesznek el szavak, ha egyszerre sok minden hangzik el.",
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "A diagnosztika most már azt is megmondja, hogy az app elérte-e az élő szerverünket, és ha nem, miért nem."
 };

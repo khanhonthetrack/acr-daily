@@ -5392,5 +5392,9 @@ export default {
  "From 1 January you can choose a sponsor and buy your first car. Season 1 and its first rally start on Tuesday 5 January.": "A partir de 1º de janeiro você pode escolher um patrocinador e comprar o primeiro carro. A temporada 1 e o primeiro rali começam na terça, 5 de janeiro.",
  "More than 800 texts in the app and on the website have been rewritten in clear, neutral language.": "Mais de 800 textos do app e do site foram reescritos em linguagem clara e neutra.",
  "The new texts are available in all ten languages.": "Os novos textos estão disponíveis nos dez idiomas.",
- "This version is required from the dailies of 1 January.": "Esta versão é obrigatória a partir dos dailies de 1º de janeiro."
+ "This version is required from the dailies of 1 January.": "Esta versão é obrigatória a partir dos dailies de 1º de janeiro.",
+ "Ghost cars and WATCH are back": "Os carros-fantasma e ASSISTIR voltaram",
+ "Ghost cars and WATCH work again: our live server was offline and has moved to a new home. Your app finds it by itself.": "Os carros-fantasma e ASSISTIR funcionam de novo: nosso servidor ao vivo estava fora do ar e mudou de lugar. O app o encontra sozinho.",
+ "CODRIVER: voice that goes through our server no longer loses words when a lot is said at once.": "CODRIVER: a voz que passa pelo nosso servidor não perde mais palavras quando se fala muito de uma vez.",
+ "Send diagnostics now also says whether the app reached our live server, and if not, why.": "O diagnóstico agora também diz se o app alcançou nosso servidor ao vivo e, se não, por quê."
 };
