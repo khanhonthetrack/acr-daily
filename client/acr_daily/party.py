@@ -24,6 +24,7 @@ import threading
 import time
 
 from . import settings
+from .api import paced
 from .i18n import _
 
 PT_SLOT = 94                     # the party rally's stage in the app's tt (ttui.py: never shown, never fetched as a time trial's)
@@ -84,7 +85,7 @@ class Party:
     def refresh(self, force=False):
         a = self.app
         if self._polling or not a.api.configured or not a.s.get('token') or \
-                (not force and time.monotonic() - self._at < POLL_S):
+                (not force and time.monotonic() - self._at < paced(a, '/api/party/mine', POLL_S)):
             return
         self._at, self._polling, gen = time.monotonic(), True, self._gen
 
@@ -155,7 +156,7 @@ class Party:
         self._turn_tick(now)
         self._hand_tick(now)
         shown = bool(getattr(getattr(self.app, 'ingame_app', None), 'shown', False))
-        if self.party is not None and now - self._at >= (POLL_S if shown else IDLE_S):
+        if self.party is not None and now - self._at >= paced(self.app, '/api/party/mine', POLL_S if shown else IDLE_S):
             self.refresh()
             if self.unsent:
                 self._send()

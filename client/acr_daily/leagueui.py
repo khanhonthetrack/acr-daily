@@ -24,7 +24,7 @@ from tkinter import messagebox, simpledialog, ttk
 
 from . import (autodrive, gamelog, gear, ingamedrive, leagues, names, photos, rallyweekend, saveslot, settings, tiles, tmtext,
                waiting)
-from .api import TOO_OLD, ApiError
+from .api import TOO_OLD, ApiError, paced
 from .judge import START_NEAR_M, Judge, fmt_ms
 from .i18n import N_, _, local, n_, said
 from . import i18n, who
@@ -44,6 +44,7 @@ OFFICIAL_SAME_MS = 50          # (app.py)
 # game saved it (car and all)
 STOP_WAIT_S = 6.0
 LEAGUES_EVERY_MIN = 5
+SEND_AGAIN_S = (3, 6, 12)      # a start or a result the server could not take: sent again after this long (_send_later)
 SHOWN = 4                      # events listed as full cards: the one picked, the others under it (1V1)
 LISTED = 7                     # with more than that, the others as slim cards, at most this many (the rest: a drop-down)
 # the game's modes (the game mod says it: app.game_mode) that are never an event's Rally Weekend. Not 'other': a race the
@@ -257,6 +258,21 @@ def class_line(ev, me, k):
         return None
     return _('%s: P%d on SS%d · P%d in the class after it') % (row['cls'], cell['clsPos'], leagues.ss_no(ev, k),
                                                               cell.get('clsCumPos') or cell['clsPos'])
+
+
+def _send_later(app):
+    """(Tk thread) What waits could not be sent (no answer, or the server busy): again after 3, 6 and 12 s, then with the
+    app's own minute (app.periodic). That minute alone was three turns of a ranked queue, 20 s each (1 Jan 2027). One
+    timer, however many senders failed; counted from the first again once something got there or came in."""
+    n = app.__dict__.get('_league_tries', 0)
+    if n >= len(SEND_AGAIN_S) or app.__dict__.get('_league_timer'):
+        return
+
+    def go():
+        app._league_timer = False
+        threading.Thread(target=app.flush_leagues, daemon=True).start()
+    app._league_tries, app._league_timer = n + 1, True
+    app.root.after(SEND_AGAIN_S[n] * 1000, go)
 
 
 class LeaguesUI:
@@ -1842,7 +1858,7 @@ class LeaguesUI:
         if run.get('ignore') or not self.s.get('token') or not self.api.configured:
             return
         now = time.monotonic()
-        if not force and now - run.get('live_at', 0) < self.timing('liveSendS'):
+        if not force and now - run.get('live_at', 0) < paced(self, '/api/events/%d/live' % run['ev']['id'], self.timing('liveSendS')):
             return
         run['live_at'] = now
         j = run['judge']
@@ -2738,6 +2754,7 @@ class LeaguesUI:
             q = leagues.pending()
             q.append(item)
             leagues.save_pending(q)
+        self._league_tries = 0
         threading.Thread(target=self.flush_leagues, daemon=True).start()
 
     def _career_after(self, eid):
@@ -2751,7 +2768,7 @@ class LeaguesUI:
         """Send what waits, oldest first; stop at the first network failure (the order matters)."""
         if not self.s.get('token'):
             return
-        sent_any = False
+        sent_any = later = False
         with self._league_sending:                   # (not _league_lock: held here, the window stood still for as long as the
             while True:                              # server took, and for good once ui() waited for it: #246)
                 with self._league_lock:
@@ -2788,7 +2805,8 @@ class LeaguesUI:
                         _c().ui(self.root, self._lr_started, it['eventId'], r['slot'])
                 except ApiError as e:
                     if e.code is None or e.code >= 500 or e.code == 401:
-                        break                        # offline or signed out: later
+                        later = e.code != 401        # offline or signed out: later
+                        break
                     if e.code == TOO_OLD:
                         _c().ui(self.root, self.check_update)
                     _c().ui(self.root, self.sub_l.configure, {'text': _('League: %s') % e})
@@ -2800,6 +2818,9 @@ class LeaguesUI:
                     elif not q:                      # (it couldn't be read just now: the same one again and again else)
                         break
                 sent_any = True
+                self._league_tries = 0
+        if later:
+            _c().ui(self.root, _send_later, self)
         if sent_any:
             _c().ui(self.root, self.refresh_leagues)
             if hasattr(self, '_replay_poll'):        # (a DNF among them its replay may take back: replayui.py)

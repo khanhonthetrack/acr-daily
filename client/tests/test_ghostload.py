@@ -393,6 +393,116 @@ class GhostFlagLabels(unittest.TestCase):
         self.assertEqual(lines[3], 'flag L1 1 /tmp/ACR Daily/flag-pl.png')
         self.assertEqual(lines[4], 'end 1')
 
+    # ---- the file whatever is in it (1 Jan 2027: one "Jérôme" nearby, and no ghost car at all for anyone near him)
+    def overlay(self):
+        from unittest import mock
+        gu = self._load_ghostui()
+        d = os.path.join(tempfile.mkdtemp(), 'Zoë Łuczak', 'ACR Daily')       # (a Windows user's folder with accents)
+        os.makedirs(d)
+        self.addCleanup(shutil.rmtree, os.path.dirname(os.path.dirname(d)), True)
+        ov = gu.GhostOverlay.__new__(gu.GhostOverlay)
+        ov._ingame_path = lambda name: os.path.join(d, name)
+        ov.root, ov.cfg = None, {'glass': True}
+        # (the real opener's file, on a descriptor as it makes one: only CreateFileW is Windows')
+        self.opened = []
+
+        def kept(p, write=False, binary=False):
+            self.opened.append(p)
+            return gu.as_text(os.open(p, os.O_RDWR | os.O_CREAT if write else os.O_RDONLY), write)
+        for p in (mock.patch.object(gu, 'open_kept', kept), mock.patch.object(gu.waiting, 'note')):
+            m = p.start()
+            self.addCleanup(p.stop)
+        self.noted = m
+        self.addCleanup(lambda: ov._ghosts_fh and ov._ghosts_fh.close())
+        return gu, ov, d
+
+    def lines(self, d):
+        with open(os.path.join(d, 'ingame-ghosts.txt'), 'rb') as fh:
+            return fh.read().decode('utf-8').splitlines()
+
+    CAR = ('Skoda Fabia RS Rally2', None)
+    AT = (1.0, 2.0, 3.0, 0.1, 0.0, 0.0)
+
+    def test_any_name_and_any_folder_goes_to_the_mod(self):
+        gu, ov, d = self.overlay()
+        names = ('Anna', 'Jérôme', 'Łukasz', 'ナナミ', 'a\ud800b')           # (the last: half a character, as some names come)
+        cars = [('L%d' % k, self.AT, None, self.CAR) for k in range(len(names))]
+        flag = os.path.join(d, 'flag-fr.png')
+        for n in range(3):                                                 # (longer, then shorter: cut to its length)
+            ov._write_ingame(cars[:len(names) - n], 100.0 + n, None,
+                             {'L%d' % k: (x, '#FFB547', True, flag) for k, x in enumerate(names)})
+        got = self.lines(d)
+        self.assertEqual([x for x in got if x.startswith('name')],
+                         ['name L0 3 1 FFB547 Anna', 'name L1 3 1 FFB547 Jérôme', 'name L2 3 1 FFB547 Łukasz'])
+        self.assertEqual(got[3], 'flag L0 3 ' + flag)
+        self.assertEqual((got[0].split()[2], got[-1], len(self.opened)), ('3', 'end 3', 1))    # (one file, kept open)
+        ov._write_ingame(cars, 103.0, None, {'L4': (names[4], '#FFB547', True)})
+        self.assertIn('name L4 4 1 FFB547 a?b', self.lines(d))
+        self.noted.assert_not_called()
+
+    def test_one_cars_trouble_is_not_everyones(self):
+        gu, ov, d = self.overlay()
+        bad = (None, 2.0, 3.0, 0.1, 0.0, 0.0)
+        for n in range(3):
+            ov._write_ingame([('L1', self.AT, None, self.CAR), ('L2', bad, None, self.CAR), ('L3', self.AT, None, self.CAR)], 100.0 + n)
+        got = self.lines(d)
+        self.assertEqual([x.split()[0] for x in got], ['ACRDG', 'L1', 'L3', 'end'])
+        self.assertEqual(got[-1], 'end 3')
+        self.assertEqual(self.noted.call_count, 1)                         # (said once, not 60 times a second)
+        self.assertIn('ghost cars: a car left out: TypeError', self.noted.call_args.args[0])
+
+    def test_watchs_trouble_leaves_the_cars(self):
+        gu, ov, d = self.overlay()
+        watch = types.SimpleNamespace(on=True, followed=lambda: None)      # (no ghost_id: its lines fail)
+        ov.app = types.SimpleNamespace(watch=watch)
+        ov._write_ingame([('L1', self.AT, None, self.CAR)], 100.0)
+        self.assertEqual([x.split()[0] for x in self.lines(d)], ['ACRDG', 'L1', 'end'])
+        self.assertIn("WATCH's lines", self.noted.call_args.args[0])
+
+    def test_a_write_that_fails_is_noted_once_and_tried_again(self):
+        gu, ov, d = self.overlay()
+        ov._write_ingame([('L1', self.AT, None, self.CAR)], 100.0)
+        good, ov._ingame_path = ov._ingame_path, lambda name: os.path.join(d, 'gone', name)
+        ov._ghosts_fh.close()                                              # (Windows let go of it)
+        for n in range(4):
+            ov._write_ingame([('L1', self.AT, None, self.CAR)], 101.0 + n)
+        # (twice: the file closed, then its folder not there; not four times)
+        self.assertEqual([c.args[0][:25] for c in self.noted.call_args_list], ['ghost cars: not written: '] * 2)
+        ov._ingame_path = good
+        ov._write_ingame([('L1', self.AT, None, self.CAR)], 105.0)
+        self.assertEqual(self.lines(d)[-1], 'end 6')
+
+    def test_the_apps_other_files_take_any_letter_too(self):
+        from acr_daily import ingameapp, ingamehud
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        feed = ingamehud.Feed(os.path.join(d, 'hud.txt'))
+        feed.write([('gate', {'line': 'Jérôme a\ud800b'})], 1.0)
+        feed.close()
+        w = ingameapp.Writer(os.path.join(d, 'app.txt'))
+        self.assertTrue(w.write('{"s":"ナナミ a\ud800b"}', 1.0))
+        w.close()
+        with open(os.path.join(d, 'hud.txt'), encoding='utf-8') as f:
+            self.assertIn('Jérôme a?b', f.read())
+        with open(os.path.join(d, 'app.txt'), encoding='utf-8') as f:
+            self.assertIn('ナナミ a?b', f.read())
+        from acr_daily import ingamedrive                                  # (a mod's car or stage named with one)
+        for write, rows in ((ingamedrive.pending_tyres, {'Row_é': 2}), (ingamedrive.pending_damage, {'Part_é': 50})):
+            p = os.path.join(d, 'drive.txt')
+            line = write('Škoda', 'Étape', rows, path=p)
+            with open(p, encoding='utf-8') as f:
+                self.assertEqual(f.read(), line)
+
+    def test_a_livery_name_cut_in_the_middle_of_a_letter(self):
+        from unittest import mock
+        from acr_daily import liveries_ui
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        with open(os.path.join(d, liveries_ui.LIVERY_FILE), 'wb') as f:
+            f.write('Jérôme'.encode('utf-8')[:-3] + b'\n')                  # (the mod still writing it)
+        with mock.patch.object(liveries_ui.settings, 'DIR', d), mock.patch.dict(liveries_ui._mine, at=-1e9):
+            self.assertEqual(liveries_ui.mine(None), ('Jér\ufffd', None))
+
 
 if __name__ == '__main__':
     unittest.main()

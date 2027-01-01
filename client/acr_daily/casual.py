@@ -9,6 +9,7 @@ import threading
 import time
 
 from .copilot import CP_SLOT, Copilot
+from .api import paced
 from .i18n import _
 
 OPTIONS_S = 600.0                 # what can be picked: asked again this often
@@ -80,7 +81,7 @@ class Casual(Copilot):
         """The open lobbies, mine, and (now and then) what can be picked."""
         a = self.app
         now = time.monotonic()
-        if self._polling or (not force and now - self._list_at < LIST_S) or not a.api.configured:
+        if self._polling or (not force and now - self._list_at < paced(a, '/api/casual', LIST_S)) or not a.api.configured:
             return
         self._list_at, self._polling = now, True
         want_options = self.options is None or now - self._opt_at > OPTIONS_S
@@ -104,6 +105,8 @@ class Casual(Copilot):
             self.options, self._opt_at = o, time.monotonic()
         if d.get('lobby') is not None or self.lobby is None:
             self._take_lobby(d.get('lobby'))
+
+    LOBBY = '/api/casual/lobbies/0'                    # (its address: copilot.tick's pace)
 
     def _fetch_lobby(self, lobby_id):
         return self.app.api.casual_lobby(lobby_id)

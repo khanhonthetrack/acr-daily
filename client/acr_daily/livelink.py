@@ -18,6 +18,7 @@ import json
 import math
 import os
 import queue
+import random
 import select
 import socket
 import ssl
@@ -37,7 +38,14 @@ DELAY_MS = 30            # (the gap to them: their clock this far in the past, c
 AHEAD_MS = 250           # past their newest sample: carried on at their speed this long at most, then held
 FIN_SLACK_MS = 400       # a dash's clock this far behind their samples': their stage clock has stopped (the finish)
 STALE_S = 5.0            # nothing from a driver for this long: gone
-RETRY_S = (2, 5, 10, 30)
+STAND_KEEP_S = 15.0      # ... a car standing: its pose comes each STAND_S, a far one's only one in ten of them, 5 s apart
+# the connection lost: made again after this long (x JITTER: 200 apps never come back in the same moment after the relay's
+# own restart), the next time sooner only after one that held GOOD_S. The cars stay meanwhile (others()): cleared at once
+# and asked for again after 2 s, every short loss blinked them all
+RETRY_S = (0.5, 2, 5, 10, 30)
+JITTER = (0.7, 1.3)
+GOOD_S = 10.0
+SIGNIN_S = 2.0           # not signed in, and the relay wants a ticket: looked again this often, the relay left alone
 # their playback, behind their newest sample by how late it comes (all but the very latest of the last LATE_KEEP
 # batches: one held up a second once does not keep them a second behind) + MARGIN_MS; further at once when they come
 # later, closer only slowly (EASE_MS a second, within the WARP: no sudden catching up)
@@ -631,7 +639,7 @@ class LiveLink:
         self._ticket = None
         self.on = True
         self.state = 'connecting'     # connecting | live | offline | signin
-        self.drivers = {}             # id -> LiveDriver
+        self.drivers = {}             # id -> LiveDriver (kept through a lost connection, until STALE_S / STAND_KEEP_S)
         self.my_id = None
         self._out = queue.Queue(maxsize=200)
         self._batch, self._last_sample, self._last_send = [], -1, 0.0
@@ -694,6 +702,8 @@ class LiveLink:
         (its own id) when the clock starts again or the stage changes."""
         now = time.monotonic()
         track = f.track if f is not None and f.track else None
+        if (track, self.room) != self._here:             # (others(): the last stage's cars are not kept)
+            self._here, self._here_at = (track, self.room), now
         # where your stage starts, as far as known (the relay tells two stages of the same name apart by it): your
         # car waiting to start (the clock at 0), then where the clock started; unknown when joined mid-run
         if track != self._at_track:
@@ -926,6 +936,14 @@ class LiveLink:
             pass
 
     # ---- the others
+    _here, _here_at = None, -1e9      # where you are (the stage, its room) and since when
+
+    def _keep_s(self, d):
+        """How long a driver is kept with nothing heard: a car standing where you are STAND_KEEP_S (those past the 12
+        nearest dropped out of the list and came back every 5 s, in a ranked rally of 58), else STALE_S."""
+        stands = getattr(d, 'standing', False) and not getattr(d, 'pre', False) and d.seen >= self._here_at
+        return STAND_KEEP_S if stands else STALE_S
+
     def others(self, now=None):
         """The drivers heard from lately (on your stage: the relay only sends those)."""
         if not self.watch:
@@ -935,7 +953,7 @@ class LiveLink:
             # (WATCH plays them back WATCH_DELAY_MS late: kept that much longer after their last word, or the end of
             # their run, the finish, was never shown: gone from the relay as they crossed the line)
             gone = [k for k, d in self.drivers.items()
-                    if now - max(d.seen, getattr(d, 'bye_at', 0.0) or 0.0) > STALE_S + getattr(d, 'floor_ms', 0) / 1000.0
+                    if now - max(d.seen, getattr(d, 'bye_at', 0.0) or 0.0) > self._keep_s(d) + getattr(d, 'floor_ms', 0) / 1000.0
                     or (getattr(d, 'bye_at', None) and now - d.bye_at > getattr(d, 'floor_ms', 0) / 1000.0 + 0.5)]
             for k in gone:
                 del self.drivers[k]
@@ -953,16 +971,25 @@ class LiveLink:
             m['ticket'] = self._ticket['ticket']
         return m
 
+    _needs_ticket = False             # the relay refused us without one (a driver's own relay may take anyone)
+
     def _get_ticket(self):
-        """The server's ticket, kept until half an hour before it runs out. -> False when we are not signed in."""
+        """The server's ticket, kept until half an hour before it runs out, and while the server gives no new one (its
+        database overloaded) for as long as it holds. -> False when we are not signed in; raises when the server could
+        not be asked and the relay wants one."""
         if self.ticket_fn is None:
             return True
-        if self._ticket and self._ticket.get('expires', 0) / 1000.0 - time.time() > 1800:
+        left = self._ticket.get('expires', 0) / 1000.0 - time.time() if self._ticket else 0
+        if left > 1800:
             return True
         try:
             self._ticket = self.ticket_fn()
-        except Exception:
+        except Exception as e:
+            if left > 60:
+                return True
             self._ticket = None
+            if self._needs_ticket and getattr(e, 'code', None) != 401:
+                raise
         if self._ticket:
             self.name = self._ticket.get('name') or self.name
             gc.told_server(self._ticket.get('server'))
@@ -985,13 +1012,16 @@ class LiveLink:
         with self._lock:
             if t == 'error':
                 self._ticket = None                  # (refused: a fresh ticket next time)
-                self._refused = True
+                self._refused = self._needs_ticket = True
             elif t == 'welcome':
                 self.my_id = m.get('id')
             elif t == 's' and self.watch:            # (sending only: an older relay sends them anyway, dropped)
                 did = m.get('id')
-                d = self.drivers.get(did)
+                d = self.drivers.get(did) or self._same_driver(did, m.get('sid'))
                 run = m.get('run')
+                # (their real name: 'name' is in plain letters from a relay of 2 Jan 2027, for the apps up to 0.3.2)
+                name = m.get('fullName') if isinstance(m.get('fullName'), str) and m['fullName'].strip() else \
+                    m.get('name') or _('Driver')
                 if isinstance(run, int) and run < 0:
                     # standing (at the start line, or stopped after the finish / paused): a driver moving on their run
                     # keeps it (played to its end, then held there); one not driving yet gets a car standing there
@@ -1002,7 +1032,7 @@ class LiveLink:
                         d._stands(now, over)         # (over, then standing on another run: at a start line again)
                         return
                     if d is None or d.run != run:
-                        d = self.drivers[did] = LiveDriver(did, m.get('name') or _('Driver'), m.get('car') or '', run)
+                        d = self.drivers[did] = LiveDriver(did, name, m.get('car') or '', run)
                         d.sid = m.get('sid') or ''
                     d._stands(now, over)
                     if moving:
@@ -1027,7 +1057,7 @@ class LiveLink:
                 if d is not None and d.run == run:
                     d.standing = d.over = False      # (moving on in the same run: paused, then driving again)
                 if d is None or d.run != m.get('run'):
-                    d = self.drivers[did] = LiveDriver(did, m.get('name') or _('Driver'), m.get('car') or '', m.get('run'))
+                    d = self.drivers[did] = LiveDriver(did, name, m.get('car') or '', m.get('run'))
                     d.sid = m.get('sid') or ''
                 lv = m.get('livery')
                 d.livery = lv if isinstance(lv, str) and 0 < len(lv) <= 80 else None
@@ -1044,14 +1074,30 @@ class LiveLink:
                 else:
                     self.drivers.pop(m.get('id'), None)
 
+    def _same_driver(self, did, sid):
+        """(under the lock) A driver known under another id: the relay was started again and counts anew, or they were
+        disconnected and are back. Theirs is the same car, never a second one beside it."""
+        if did == -1 or not sid:                     # (-1: the crew's driver, straight: take_direct)
+            return None
+        k = next((k for k, d in self.drivers.items() if k != -1 and getattr(d, 'sid', '') == sid), None)
+        if k is None:
+            return None
+        d = self.drivers[did] = self.drivers.pop(k)
+        d.id, d.bye_at = did, None
+        return d
+
     # ---- the connection
     def _run_loop(self):
         tries = 0
         while self.on:
+            up, signed_out = None, False
             try:
                 self.state = 'connecting'
                 self._refused = False
-                self._get_ticket()                   # (none: the relay says whether it wants one)
+                signed_out = not self._get_ticket() and self._needs_ticket   # (not refused yet: it says if it wants one)
+                if signed_out:
+                    self._refused = True
+                    raise ConnectionError('not signed in')
                 ws = self._ws = WebSocket(gc.live_server(self.url))
                 ws.sock.settimeout(30.0)             # (only a message's rest is waited for: ready() waits for data)
                 self._joined = None                  # (told again on this connection)
@@ -1061,10 +1107,11 @@ class LiveLink:
                 if self.crew_room:                       # (the crew's room, joined again on a new connection)
                     ws.send(json.dumps({'t': 'crew', 'room': self.crew_room}))
                 self._want_sent = None                   # (WATCH's drivers by Steam id: asked again on this one)
-                self.state = 'live'
+                # (its own queue: the last connection's writer may still wait on the old one, and took a word from it)
+                out = self._out = queue.Queue(maxsize=200)
+                self.state, up = 'live', time.monotonic()
                 self._sync_want()
-                tries = 0
-                threading.Thread(target=self._writer, args=(ws,), daemon=True).start()
+                threading.Thread(target=self._writer, args=(ws, out), daemon=True).start()
                 while self.on:
                     if not ws.ready(0.25):
                         continue
@@ -1084,21 +1131,24 @@ class LiveLink:
                 if self._ws is not None:
                     self._ws.close()
                     self._ws = None
-                with self._lock:
-                    self.drivers.clear()
             if not self.on:
                 break
-            time.sleep(RETRY_S[min(tries, len(RETRY_S) - 1)])
+            if signed_out:
+                time.sleep(SIGNIN_S)
+                continue
+            if up is not None and not self._refused and time.monotonic() - up >= GOOD_S:
+                tries = 0
+            time.sleep(RETRY_S[min(tries, len(RETRY_S) - 1)] * random.uniform(*JITTER))
             tries += 1
 
     why = None                            # why the connection last ended or was not made
     writer_beat, writer_err = 0.0, None   # (watch.log: the writer's last turn, and why it last stopped)
 
-    def _writer(self, ws):
+    def _writer(self, ws, out):
         while self.on and self._ws is ws:
             self.writer_beat = time.monotonic()
             try:
-                text = self._out.get(timeout=1.0)
+                text = out.get(timeout=1.0)
             except queue.Empty:
                 continue
             try:

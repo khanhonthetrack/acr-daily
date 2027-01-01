@@ -57,6 +57,34 @@ class Chat(unittest.TestCase):
         rankedchat.send(a, st, key)
         self.assertEqual((st['note'], st['draft']), ('too fast', 'x'))
 
+    def test_could_not_be_reached_only_after_three_looks_in_a_row(self):
+        """1 Jan 2027: one look in ten was refused, and the chat said it couldn't be reached each time."""
+        from acr_daily.api import ApiError
+        a, key = app(), ('rally2', 1000)
+        st = rankedchat.state({}, key)
+        good = a.api.live_chat.return_value
+
+        def look(answer):
+            a.api.live_chat.side_effect = [answer]
+            rankedchat.poll(a, st, key, force=True)
+            return st['note']
+        no = ApiError('busy', 503)
+        said = 'The chat could not be reached.'
+        self.assertEqual([look(x) for x in (no, no, good, no, no, no, no, good)], ['', '', '', '', '', said, said, ''])
+
+    def test_asked_half_as_often_while_the_server_is_busy(self):
+        a, key = app(), ('rally2', 1000)
+        st = rankedchat.state({}, key)
+        a.api._busy = {'/api/liverallies/rally2/#/chat'}
+        with mock.patch('acr_daily.rankedchat.time.monotonic') as now:
+            for now.return_value in (100.0, 105.0, 109.5):
+                rankedchat.poll(a, st, key)
+            self.assertEqual(a.api.live_chat.call_count, 2)           # (at 100 and 109.5: every 8 s, not 4)
+            a.api._busy.clear()
+            now.return_value = 114.0
+            rankedchat.poll(a, st, key)
+            self.assertEqual(a.api.live_chat.call_count, 3)
+
     def test_the_switch(self):
         a = app()
         self.assertTrue(rankedchat.on(a))

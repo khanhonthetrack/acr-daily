@@ -2,6 +2,7 @@
 conditions, DRIVE, and today's times (mine pinned). DRIVE asks in the game (the stake too, on the wager daily), then
 does the window's DRIVE (app.drive_click)."""
 from . import i18n, photos
+from .api import paced
 from .i18n import _
 from .ingamekit import (BG, FG2, GOOD, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, chip, col, conditions,
                         banner, fmt_ms, img, kicker, picture, primary, quiet, row, set_by, size, sp, stack, stage_name,
@@ -167,7 +168,8 @@ def refresh_live(ig, kind):
     a = ig.app
     m = ig.mem('live:' + kind)
     now = time.monotonic()
-    if m.get('busy') or now - m.get('at', -1e9) < LIVE_EVERY_S or not a.api.configured:
+    every = paced(a, '/api/live' if kind == 'daily' else '/api/tt/live', LIVE_EVERY_S)
+    if m.get('busy') or now - m.get('at', -1e9) < every or not a.api.configured:
         return
     m['at'], m['busy'] = now, True
     from .ttui import listed

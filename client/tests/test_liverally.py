@@ -12,6 +12,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from acr_daily import app as app_mod, liverally, rankedgate  # noqa: E402
+from acr_daily.api import ApiError  # noqa: E402
 from acr_daily.judge import Judge  # noqa: E402
 from test_inbox import ME, click, texts  # noqa: E402
 from test_tabs import Harness  # noqa: E402
@@ -254,6 +255,49 @@ class Gate(unittest.TestCase):
             self.assertEqual(liverally.gate(v, ME, H + MIN)['rule'], up + ' ' + red)
         self.assertNotIn('rule', liverally.gate(dict(turns_view(ME), event=v['event']), ME, TURN + 8000))
 
+    def test_no_news_from_the_server_says_wait_the_last_known_turn_counting_on(self):
+        """1 Jan 2027: the server overloaded, READY on the start line with no countdown, minutes of jump start."""
+        said = "No answer from the server. Don't start yet."
+        v = turns_view()                                                        # Ann's turn, then mine at TURN + 20 s
+        g = liverally.gate(v, ME, TURN + 5000, old=True, line_up=0)
+        self.assertEqual((g['mode'], g['head'], g['big'], g['left'], g['line'], g['short']), ('wait', 'WAIT', '0:15', 15000, said, said))
+        self.assertEqual((g['rows'], g['now'], g['stage']), ([], '', 'SS1 · STAGE 0'))     # (nobody is where it says any more)
+        self.assertEqual(liverally.overlay(v, 0, TURN + 5000, old=True, line_up=True), ('wait', 15000, 'WAIT · ' + said, 'bad'))
+        g = liverally.gate(v, ME, TURN + 30000, old=True, line_up=0)            # its latest gone by: no number
+        self.assertEqual((g['mode'], g['big'], g['left'], g['line']), ('wait', '', None, said))
+        g = liverally.gate(turns_view(ME), ME, TURN + 30000, old=True)          # my turn as last known over, not heard since
+        self.assertEqual((g['mode'], g['left'], g['line']), ('wait', None, said))
+        # my turn, its 20 s not over: no older word changes that
+        self.assertEqual(liverally.gate(turns_view(ME), ME, TURN + 8000, old=True, line_up=0)['mode'], 'turn')
+        self.assertEqual(liverally.overlay(turns_view(ME), 0, TURN + 8000, old=True, line_up=True)[0], 'go')
+        # the break: what to do meanwhile stays (main menu, CONTINUE), but on the start line it is a wait
+        v = running(me_next=nxt(no=1, readyAt=H + 14 * MIN, estAt=H + 14 * MIN, at=H + 14 * MIN, ahead=0))
+        self.assertEqual(liverally.gate(v, ME, H + 12 * MIN, old=True)['mode'], 'break')
+        g = liverally.gate(v, ME, H + 12 * MIN, old=True, line_up=1)
+        self.assertEqual((g['mode'], g['big'], g['line']), ('wait', '2:00', said))
+        self.assertEqual(liverally.gate(v, ME, H + 12 * MIN, following=False, old=True)['mode'], 'ready')   # (DRIVE all the same)
+
+    def test_no_turn_known_on_the_start_line_is_a_wait(self):
+        v = running(me_next={})
+        v['queues'] = [[qrow('7', 'Ann', 'turn')], [], []]
+        for old, said in ((False, "Your turn isn't known yet. Don't start yet."), (True, "No answer from the server. Don't start yet.")):
+            g = liverally.gate(v, ME, TURN, old=old, line_up=1)
+            self.assertEqual((g['mode'], g['no'], g['big'], g['left'], g['line'], g['stage']), ('wait', 1, '', None, said, 'SS2 · STAGE 1'))
+            self.assertEqual(liverally.overlay(v, 1, TURN, old=old, line_up=True, me=ME), ('wait', 0, 'WAIT · ' + said, 'bad'))
+            self.assertIsNone(liverally.gate(v, ME, TURN, old=old))             # (not on a start line: nothing)
+            self.assertIsNone(liverally.overlay(v, 1, TURN, old=old, me=ME))
+        # my start there known already, out of it, or the session over: nothing to wait for
+        started = running(me_next={}, queues=[[], [qrow(ME, 'Me', 'driving', started=TURN)], []])
+        on_it = dict(v, event=dict(EVENT, entry={'status': 'running', 'done': 1, 'onStage': 1}))
+        over = dict(v, event=dict(EVENT, entry={'status': 'dnf', 'done': 1}))
+        for x in (started, on_it, over, dict(v, me=dict(v['me'], out={'no': 1, 'moved': 3})), dict(v, phase='over')):
+            self.assertIsNone(liverally.gate(x, ME, TURN, line_up=1))
+            self.assertIsNone(liverally.overlay(x, 1, TURN, line_up=True, me=ME))
+
+    def test_how_old_the_last_word_may_be(self):
+        self.assertEqual([liverally.old_news({'pollS': p}, age) for p, age in ((2, 19), (2, 21), (5, 21), (10, 21), (20, 21), (20, 31))],
+                         [False, True, True, True, False, True])                # (asked every 20 s: 21 s old is no silence)
+
     def test_a_long_queue_keeps_me_in_it(self):
         q = [qrow(str(100 + i), 'D%d' % i, 'waiting', estAt=TURN + i * 20000, ahead=i) for i in range(12)]
         q.append(qrow(ME, 'Me', 'waiting', estAt=TURN + 12 * 20000, ahead=12))
@@ -468,6 +512,58 @@ class Page(Harness):
         a._lr_bar_render()
         self.assertEqual(a.lr_bar.winfo_manager(), '')
         self.assertIn('REGISTER  ›', self.page())
+
+    def registering(self, error, then, withdraw=False):
+        """REGISTER ending in `error`, the session looked at after it being `then` -> the warnings shown."""
+        a = self.a
+        a.nav('live')
+        a.lr_sel = None
+        a.api.live_signup.side_effect = a.api.live_withdraw.side_effect = error
+        a.api.live_session.reset_mock()
+        a.api.live_session.side_effect = [then] * 9
+        with mock.patch('acr_daily.liverallyui.messagebox.showwarning') as warn:
+            a.lr_signup(('rally2', H), withdraw=withdraw)
+        self.assertEqual(a.api.live_session.call_args_list[0], mock.call('rally2', H, again=True))
+        return [c.args[1] for c in warn.call_args_list]
+
+    IN = dict(SIGNUP, me={'signedIn': True, 'signedUp': True, 'car': 'VW Polo GTI R5'})
+
+    def test_an_error_but_registered_after_all_is_no_error(self):
+        """1 Jan 2027: pressed three times, in since the first (the list, which said REGISTER still, refused too)."""
+        self.a.nav('live')
+        self.a.api.live_rallies.side_effect = ApiError('server error', 503)
+        for error in (ApiError('server error', 500), ApiError('timed out', unreachable=True), ApiError('sign-up closed at the start', 409)):
+            self.a.lr_info = INFO
+            self.assertEqual(self.registering(error, self.IN), [], error)
+            words = self.page()
+            self.assertIn('✓  REGISTERED', words)
+            self.assertNotIn('REGISTER  ›', words)
+        self.assertEqual(INFO['sessions'][0]['signedUp'], False)
+
+    def test_not_registered_one_plain_sentence(self):
+        busy = ApiError('server error', 503)
+        self.assertEqual(self.registering(busy, SIGNUP), ["You aren't registered yet: the server is busy. Try again in a moment."])
+        self.assertIn('REGISTER  ›', self.page())
+        self.assertEqual(self.registering(busy, busy), ['The server is busy. Try again in a moment.'])     # (in or not: not known)
+        self.assertEqual(self.registering(ApiError('no', unreachable=True), busy), ['The server could not be reached. Try again in a moment.'])
+        self.assertEqual(self.registering(ApiError('the class is full', 409), SIGNUP), ['the class is full'])   # (its own words)
+        self.assertEqual(self.registering(busy, self.IN, withdraw=True), ['The server is busy. Try again in a moment.'])
+        self.assertEqual(self.registering(busy, SIGNUP, withdraw=True), [])    # (out after all)
+
+    def test_register_is_off_while_it_runs(self):
+        a = self.a
+        a.nav('live')
+        seen = []
+
+        def signup(*_a):
+            seen.append(('PLEASE WAIT…' in self.page(), 'REGISTER  ›' in self.page()))
+            a.lr_signup(('rally2', H))                                         # (pressed again: nothing)
+            return self.IN
+        a.api.live_signup.side_effect = signup
+        click(self.label('REGISTER  ›'))
+        self.assertEqual((seen, a.api.live_signup.call_count), ([(True, False)], 1))
+        self.assertNotIn('PLEASE WAIT…', self.page())
+        self.assertEqual(a._lr_signing, set())
 
     def at(self, ms):
         """The server's clock at ms."""
@@ -684,6 +780,89 @@ class Following(unittest.TestCase):
         self.assertEqual(a._lr_queue_want, {})
         a.league_run['wait'] = {'id': 'x'}                                    # SS1's official time on its way: the next line
         self.assertIn('Next: SS2 · a break, its queue in', a._lr_next_line(a.league_run))
+
+    def on_the_line(self, no=0, **v):
+        """The app on SS(no)'s start line, the session's last answer with v."""
+        a = self.app()
+        a.league_run['no'], a.league_run['judge'].state = no, 'armed'
+        a.settings_changed = lambda _rules: []
+        a.lr_data[('rally2', H)] = dict(running(me_next={}), **v)
+        a.lr_clock.offset_ms = TURN - __import__('time').time() * 1000
+        return a
+
+    def test_ready_never_without_a_turn(self):
+        a = self.on_the_line(1)
+        status, _sub, ov = a._league_overlay_state(None)
+        self.assertEqual((ov[0], ov[4]), ('wait', "WAIT · Your turn isn't known yet. Don't start yet."))
+        key, g = a._lr_gate_state()                                            # (the start board, in the game too)
+        self.assertEqual((key, g['mode'], g['line']), (('rally2', H), 'wait', "Your turn isn't known yet. Don't start yet."))
+        from acr_daily import ingamehud
+        self.assertEqual({k: v for k, v in ingamehud.gate(dict(g, edge='#FF453A')).items() if k in ('head', 'big', 'line', 'left')},
+                         {'head': 'WAIT', 'big': '', 'line': "Your turn isn't known yet. Don't start yet."})
+        a.league_run['judge'].state = 'waiting'                                # (not on the start line: as before)
+        self.assertIsNone(a._lr_gate_state())
+
+    def test_an_old_answer_is_no_turn_to_start_by(self):
+        a = self.on_the_line(0)
+        a.lr_data[('rally2', H)] = turns_view()
+        said = "No answer from the server. Don't start yet."
+        now = __import__('time').monotonic()
+        for age, line in ((5, "WAIT · SS1 · You're next"), (25, 'WAIT · ' + said)):
+            a._lr_good[('rally2', H)] = now - age
+            self.assertEqual(a._league_overlay_state(None)[2][4], line)
+        self.assertEqual((a._lr_gate_state()[1]['line'], a._lr_gate_state()[1]['big']), (said, '0:20'))
+        a._lr_set_session(('rally2', H), turns_view(), '')                     # (it answers again: as before at once)
+        self.assertIn("You're next", a._lr_gate_state()[1]['line'])
+
+    def test_no_answer_at_all_since_the_app_opened(self):
+        a = self.on_the_line(1)
+        del a.lr_data[('rally2', H)]
+        said = "No answer from the server. Don't start yet."
+        self.assertEqual(a._league_overlay_state(None)[2][4], 'WAIT · ' + said)
+        self.assertEqual(a._lr_gate_state()[1]['line'], said)
+        self.assertEqual(liverally.session_every(a, ('rally2', H)), liverally.FIRST_S)     # (asked sooner than another's)
+
+    def test_a_place_in_the_queue_asked_for_from_the_start_line(self):
+        a = self.on_the_line(1)
+        self.sync(a)
+        a.api.live_queue.return_value = {'slot': {'no': 1, 'state': 'break', 'at': TURN + 3 * MIN, 'readyAt': TURN + 3 * MIN}}
+        a._lr_ask_turn()
+        a._lr_queue_try()
+        a.api.live_queue.assert_called_once_with('rally2', H, 1, None)
+        self.assertEqual(a._lr_gate_state()[1]['mode'], 'break')
+        b = self.on_the_line(1)                                                # refused for good: no turn to wait for
+        b._lr_queued(('rally2', H), 1, None, ApiError('this entry is dnf', 410))
+        b._lr_ask_turn()
+        self.assertEqual(b._lr_queue_want, {})
+        self.assertEqual(b._league_overlay_state(None)[2][0], 'ready')
+        first = self.on_the_line(0)                                            # (SS1: the server's own start list)
+        first._lr_ask_turn()
+        self.assertEqual(first._lr_queue_want, {})
+
+    def test_a_busy_server_is_later_not_never(self):
+        """1 Jan 2027: 138 of 410 places in the next stage's queue lost to a 500, and the drivers started blind."""
+        a = self.app()
+        self.sync(a)
+        want = lambda: dict.fromkeys(a._lr_queue_want, 1)                      # noqa: E731
+        for code in (500, 503, 409, 401, None):
+            a.api.live_queue.side_effect = ApiError('no', code)
+            a._lr_finished(a.league_run['ev'], 0)
+            self.assertEqual(want(), {(('rally2', H), 1): 1}, code)
+        for code in (403, 410):
+            a.api.live_queue.side_effect = ApiError('no', code)
+            a._lr_finished(a.league_run['ev'], 0)
+            self.assertEqual(want(), {}, code)
+
+    def test_a_session_asked_half_as_often_while_the_server_is_busy(self):
+        a = self.app()
+        key, other = ('rally2', H), ('classic', H)
+        a.lr_data.update({key: dict(running(), pollS=5), other: dict(running(), pollS=30)})
+        every = lambda k: liverally.session_every(a, k)                        # noqa: E731
+        self.assertEqual((every(key), every(other)), (5, 30))
+        a.api._busy = {'/api/liverallies/rally2/#', '/api/liverallies/classic/#'}
+        self.assertEqual((every(key), every(other)), (10, 60))
+        a.lr_data[key]['pollS'] = 15                                           # (mine never less often than 20 s: a turn)
+        self.assertEqual(every(key), 20)
 
     def test_out_of_the_session(self):
         """Missed my turn too often (the server took me out of the queue): the timer says so, no countdown."""

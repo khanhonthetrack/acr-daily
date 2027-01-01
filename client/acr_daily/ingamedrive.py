@@ -41,7 +41,7 @@ def pending_tyres(car_id, first_stage, tyres, path=None):
         return None
     line = 'ACRTYRES 1 %d %s %s %s' % (int(time.time()), car_id, first_stage,
                                        ' '.join('%s=%d' % (r, n) for r, n in sorted(rows.items())))
-    with open(p + '.tmp', 'w', encoding='ascii') as f:
+    with open(p + '.tmp', 'w', encoding='utf-8', errors='replace') as f:
         f.write(line)
     os.replace(p + '.tmp', p)
     return line
@@ -69,7 +69,7 @@ def pending_damage(car_id, first_stage, parts, path=None, park=False):
         return None
     line = 'ACRDAMAGE 1 %d %s %s %s%s' % (int(time.time()), car_id, first_stage, 'park ' if park else '',
                                           ' '.join('%s=%g' % (k, v) for k, v in sorted(rows.items())))
-    with open(p + '.tmp', 'w', encoding='ascii') as f:
+    with open(p + '.tmp', 'w', encoding='utf-8', errors='replace') as f:
         f.write(line)
     os.replace(p + '.tmp', p)
     return line

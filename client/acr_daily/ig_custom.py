@@ -13,6 +13,7 @@ import time
 import webbrowser
 
 from . import i18n, liverally
+from .api import paced
 from .i18n import _, n_
 from .ingamekit import (BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SLOW, SOFT, WHITE, box, btn, col, edit,
                         empty, kicker, link, primary, quiet, row, size, sp, tab_id, txt)
@@ -54,7 +55,7 @@ def state(a):
 
 def refresh(a, force=False):
     st = state(a)
-    if st['busy'] or not getattr(a.api, 'configured', False) or (not force and time.monotonic() - st['at'] < LIST_EVERY_S):
+    if st['busy'] or not getattr(a.api, 'configured', False) or (not force and time.monotonic() - st['at'] < paced(a, '/api/custom', LIST_EVERY_S)):
         return
     st['busy'], st['at'] = True, time.monotonic()
 
@@ -213,6 +214,8 @@ def card(ig, m, e, now):
         acts.append(_ig_ranked().hairline_chip(_('CO-DRIVER') if role == 'codriver' else _('REGISTERED'), GOOD))
     elif e.get('cancelled'):
         acts.append(_ig_ranked().hairline_chip(_('CALLED OFF'), BAD))
+    elif phase == 'signup' and _ig_ranked().signing(a, key):
+        acts.append(_ig_ranked().hairline_chip(_('PLEASE WAIT…'), MUTED))
     elif phase == 'signup' and n < mx or (phase == 'signup' and e.get('crew')):
         if n < mx:
             acts.append(primary(tab_id(T, 'cu_reg', _key_arg(key) + '|driver'),
@@ -320,7 +323,8 @@ def detail(ig, m, key, now):
     if crew is not None:
         out.append(crew_part(ig, key, v, crew))
     elif not (v.get('me') or {}).get('signedUp') and e and v.get('phase') == 'signup' and not e.get('myRole'):
-        out.append(row(sp(fill=1), primary(tab_id(T, 'cu_reg', _key_arg(key) + '|driver'), _('REGISTER  ›')), pad=[0, 12, 0, 0]))
+        out.append(row(sp(fill=1), R.hairline_chip(_('PLEASE WAIT…'), MUTED) if R.signing(a, key) else
+                       primary(tab_id(T, 'cu_reg', _key_arg(key) + '|driver'), _('REGISTER  ›')), pad=[0, 12, 0, 0]))
     out.append(sp(h=10))
     return col(*out)
 
@@ -388,12 +392,13 @@ def crew_part(ig, key, v, crew):
     out = [R.heading(_('CREWS'), n_('%d CREW', '%d CREWS', len(crew.get('crews') or [])) % len(crew.get('crews') or []))]
     if role is None:
         if open_:
+            roles = (R.hairline_chip(_('PLEASE WAIT…'), MUTED),) if R.signing(a, key) else (
+                primary(tab_id(T, 'cu_reg', _key_arg(key) + '|driver'), _('AS DRIVER  ›'), va='c'), sp(8),
+                quiet(tab_id(T, 'cu_reg', _key_arg(key) + '|codriver'), _('AS CO-DRIVER'), va='c'))
             out.append(row(txt(_('A driver and a co-driver register as a crew. Register in one role, then invite '
                                  'the other driver.'), 17,
                                'medium', SOFT, wrap=True, fill=1, va='c'),
-                           primary(tab_id(T, 'cu_reg', _key_arg(key) + '|driver'), _('AS DRIVER  ›'), va='c'), sp(8),
-                           quiet(tab_id(T, 'cu_reg', _key_arg(key) + '|codriver'), _('AS CO-DRIVER'), va='c'),
-                           pad=[0, 0, 0, 10]))
+                           *roles, pad=[0, 0, 0, 10]))
     elif crew.get('paired'):
         p = crew.get('partner') or {}
         words = (_('You co-drive for %s.') if role == 'codriver' else _('%s reads your notes.')) % (p.get('name') or '?')
@@ -515,19 +520,27 @@ def _act(ig, key, action, body, done=None):
     if not a.s.get('token'):
         ig.say(_('MULTIPLAYER'), [_('Sign in with Steam first (SETTINGS).')])
         return
+    from .liverallyui import signed_after_all, signup_words
+    on_way = a.__dict__.setdefault('_lr_signing', set())
+    if action == 'signup':                       # (on its way: its button is off, as RANKED's: liverallyui.lr_signup)
+        if key in on_way:
+            return
+        on_way.add(key)
 
     def go():
         try:
-            r = a.api.live_custom(key[0], key[1], action, body)
-            err = None
+            r, err = a.api.live_custom(key[0], key[1], action, body), None
         except Exception as e:
-            r, err = None, str(e)
+            r, err = signed_after_all(a.api, key, True, e, body.get('code')) if action == 'signup' else (None, e)
 
         def took():
+            if action == 'signup':
+                on_way.discard(key)
+            if r is not None:
+                a._lr_set_session(key, r, '')
             if err:
-                ig.say(_('MULTIPLAYER'), [err])
+                ig.say(_('MULTIPLAYER'), [signup_words(err, r) if action == 'signup' else str(err)])
                 return
-            a._lr_set_session(key, r, '')
             refresh(a, force=True)
             a.refresh_live_rallies()
             if done:

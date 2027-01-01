@@ -13,6 +13,7 @@ the menu too, same_rally.) Every entrant with a time or out (or the session over
 conclusion, the final standings on the studio), TV stays on them. Leaving WATCH by hand ends it."""
 import time
 
+from . import liverally
 from .i18n import _
 
 EMPTY_S = 40.0              # nobody driving on the watched stage this long: another looked at
@@ -156,7 +157,7 @@ def tick(ig, now=None):
     now = time.monotonic() if now is None else now
     key = t['key']
     at = getattr(a, '_lr_at', {}) or {}
-    if now - at.get(key, -1e9) >= POLL_S and hasattr(a, '_lr_poll'):
+    if hasattr(a, '_lr_poll') and now - at.get(key, -1e9) >= liverally.session_every(a, key, POLL_S):
         a._lr_poll(key)
     v = view(a, key)
     w = getattr(a, 'watch', None)

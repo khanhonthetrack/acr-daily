@@ -86,6 +86,37 @@ class Rallies(unittest.TestCase):
         self.flush()
         self.assertEqual([i['no'] for i in leagues.pending()], [0, 1, 2])
 
+    def test_sent_again_after_3_6_and_12_seconds_then_with_the_apps_minute(self):
+        """1 Jan 2027: a ranked start the busy server refused waited for the app's minute, three turns of 20 s."""
+        self.x.root, self.x.refresh_leagues, self.x._career_after = mock.Mock(), mock.Mock(), mock.Mock()
+        self.x.flush_leagues = lambda: leagueui.LeaguesUI.flush_leagues(self.x)
+        ui = lambda root, fn, *a: fn(*a)                                                     # noqa: E731
+        leagues.save_pending([stage(0)])
+        self.x.api.league_stage.side_effect = ApiError('busy', 503)
+        timers = []
+        self.x.root.after = lambda ms, fn: timers.append((ms, fn))
+        with mock.patch.object(leagueui.threading, 'Thread', side_effect=lambda target, daemon: mock.Mock(start=target)), \
+                mock.patch.object(leagueui, '_c', lambda: types.SimpleNamespace(ui=ui)):
+            self.x.flush_leagues()
+            self.x.flush_leagues()                         # (the app's minute meanwhile, refused too: still one timer)
+            self.assertEqual([ms for ms, _fn in timers], [3000])
+            for n in range(4):
+                if n < len(timers):
+                    timers[n][1]()
+            self.assertEqual([ms for ms, _fn in timers], [3000, 6000, 12000])
+            self.assertEqual([i['no'] for i in leagues.pending()], [0])
+            self.x.api.league_stage.side_effect = self.take
+            self.x.flush_leagues()                         # (the minute's: it gets there)
+            self.assertEqual((self.sent, leagues.pending()), ([0], []))
+            leagues.save_pending([stage(1)])
+            self.x.api.league_stage.side_effect = ApiError('no connection', unreachable=True)
+            self.x.flush_leagues()                         # (the next one: counted from the first again)
+            self.assertEqual([ms for ms, _fn in timers][3:], [3000])
+            timers[3][1]()
+            self.x.api.league_stage.side_effect = ApiError('signed out', 401)
+            timers[4][1]()                                 # (signed out: nothing to hurry for)
+            self.assertEqual(len(timers), 5)
+
     def test_two_senders_send_each_once(self):
         leagues.save_pending([stage(n) for n in range(6)])
         with mock.patch.object(leagueui, '_c', lambda: types.SimpleNamespace(ui=lambda *a: None)):

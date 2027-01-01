@@ -176,11 +176,11 @@ class Writer:
     def write(self, body, now=None):
         """body: the JSON text. Written when it changed, or ALIVE_S after the last write. -> whether it was."""
         now = time.monotonic() if now is None else now
-        rev = hashlib.md5(body.encode('utf-8')).hexdigest()[:12]
+        rev = hashlib.md5(body.encode('utf-8', 'replace')).hexdigest()[:12]
         if rev == self.rev and now - self.last_t < ALIVE_S:
             return False
         self.seq += 1
-        data = ('ACRAPP 1 %d %s\n%s\nend %d\n' % (self.seq, rev, body, self.seq)).encode('utf-8')
+        data = ('ACRAPP 1 %d %s\n%s\nend %d\n' % (self.seq, rev, body, self.seq)).encode('utf-8', 'replace')
         if self.fh is None:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
             self.fh = self.opener(self.path) if self.opener else open(self.path, 'w+b')

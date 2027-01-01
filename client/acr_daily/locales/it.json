@@ -4367,5 +4367,9 @@
  "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "Inclina dolcemente il sedile sui due lati, poi in avanti e indietro, per 4 secondi.",
  "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "La porta UDP %d è usata da %s. Solo questo programma riceve i dati. Se il sedile non si muove, inoltra i dati da questo programma al tuo software di movimento.",
  "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "Nessun programma è in ascolto sulla porta UDP %d. Avvia il tuo software di movimento e impostalo su DiRT Rally 2.0.",
- "Test": "Test"
+ "Test": "Test",
+ "No answer from the server. Don't start yet.": "Nessuna risposta dal server. Non partire ancora.",
+ "Your turn isn't known yet. Don't start yet.": "Non si sa ancora quando tocca a te. Non partire ancora.",
+ "The server is busy. Try again in a moment.": "Il server è sovraccarico. Riprova tra un momento.",
+ "You aren't registered yet: the server is busy. Try again in a moment.": "Non sei ancora iscritto: il server è sovraccarico. Riprova tra un momento."
 }

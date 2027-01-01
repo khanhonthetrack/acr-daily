@@ -135,6 +135,15 @@ class SpecialCard(unittest.TestCase):
         self.assertIn('live.register:skoda|1795867200000', ids(tree))
         self.assertNotIn('live.cars:skoda', ids(tree))      # (one car: nothing to pick)
 
+    def test_register_off_while_it_is_on_its_way(self):
+        a = app([], {})
+        key = (SPECIAL['key'], int(SPECIAL['starts']))
+        self.assertIn('live.register:%s|%d' % key, ids(ig_ranked.page(ig_of(a))))
+        a._lr_signing = {key}
+        tree = ig_ranked.page(ig_of(a))
+        self.assertNotIn('live.register:%s|%d' % key, ids(tree))
+        self.assertIn('PLEASE WAIT…', words(tree))
+
     def test_registered_withdraw(self):
         a = app([dict(SPECIAL, series='skoda', signedUp=True)], {})
         a.lr_info['specials'] = [dict(SPECIAL, signedUp=True)]

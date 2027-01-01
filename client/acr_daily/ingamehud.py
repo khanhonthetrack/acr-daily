@@ -311,7 +311,7 @@ class Feed:
         if key == self.last and now - self.last_t < HEARTBEAT_S:
             return False
         self.seq += 1
-        data = encode(self.seq, now, panels_).encode('utf-8')
+        data = encode(self.seq, now, panels_).encode('utf-8', 'replace')
         if self.fh is None:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
             self.fh = self.opener(self.path) if self.opener else open(self.path, 'w+b')

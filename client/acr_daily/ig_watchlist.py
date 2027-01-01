@@ -6,6 +6,7 @@ WATCH takes the game to that stage and follows that driver (ig_watch.start / sta
 import threading
 import time
 
+from .api import paced
 from .i18n import _
 from .ingamekit import (ACC, COLOUR, FG2, MUTED, PANEL, PANEL2, SOFT, WHITE, box, chip, col, empty, fmt_ms, kicker,
                         primary, row, size, sp, stage_name, tab_id, txt)
@@ -26,7 +27,7 @@ def refresh(ig):
     a = ig.app
     m = ig.mem(TAB)
     now = time.monotonic()
-    if m.get('busy') or now - m.get('at', -1e9) < EVERY_S or not a.api.configured or not a.s.get('token'):
+    if m.get('busy') or now - m.get('at', -1e9) < paced(a, '/api/events/live', EVERY_S) or not a.api.configured or not a.s.get('token'):
         return
     m['at'], m['busy'] = now, True
 

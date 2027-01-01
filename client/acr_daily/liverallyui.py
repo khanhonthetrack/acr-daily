@@ -25,7 +25,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 from . import avatars, eventroom, liverally, names, photos, rankedcard, rankedgate, settings, tiles, tmtext, waiting, widgets
-from .api import ApiError
+from .api import ApiError, is_busy, paced
 from . import i18n
 from .i18n import N_, _, local, n_, said
 
@@ -37,13 +37,36 @@ def _c():
 
 
 INFO_EVERY_S = 60              # the series and their sessions, while the page is open (else: app.periodic, 5 minutes)
-POLL_S = 30                    # a session, unless the server says otherwise (pollS)
 QUEUE_RETRY_S = 10             # the next stage's slot asked again (offline, or the stage's start not in yet)
 QUEUE_TRY_S = 5 * 60
 START_NEAR_M = 400             # a stage clock starting this near a session stage's start (its route's): on that stage
 SHOWN_ROWS = 60                # a queue's rows listed at most (a full session: 40 or so)
 TOLD_KEEP = 40                 # the sessions whose results I was told are out, remembered (settings 'rankedTold')
 REGISTERED_ROWS = 8            # the registered drivers' list shows this many, a scrollbar for the rest
+
+
+def signed_after_all(api, key, want, e, code=None):
+    """(thread) A sign-up (want True) or a withdrawal that ended in an error: the session looked at, as the server may have
+    it all the same (it writes first, then builds its answer: on 1 Jan 2027 six errors in ten came to a driver who was
+    registered). -> (the session or None, None when it is as wanted, else the error)."""
+    try:
+        r = api.live_session(*key, code=code, again=True) if code else api.live_session(*key, again=True)
+    except Exception:                                    # (any: a sign-up's end is always told)
+        return None, e
+    me = (r or {}).get('me') or {}
+    crew = (r or {}).get('crew') or {}                   # (a CUSTOM crew event's co-driver: in it by the crew's list)
+    return r, None if bool(me.get('signedUp') or crew.get('role')) == want else e
+
+
+def signup_words(e, v, withdraw=False):
+    """Why a sign-up (or a withdrawal) did not go through, in one sentence; v: the session as looked at after it, or
+    None (that failed too: whether I'm in isn't known)."""
+    if getattr(e, 'unreachable', False):
+        return _('The server could not be reached. Try again in a moment.')
+    if not is_busy(e):
+        return str(e)                                    # (the server's own words: closed, full, not that car)
+    return _("You aren't registered yet: the server is busy. Try again in a moment.") if v is not None and not withdraw else \
+        _('The server is busy. Try again in a moment.')
 
 
 class LiveRallyUI:
@@ -72,9 +95,12 @@ class LiveRallyUI:
         self.lr_msg = ''
         self._lr_at = {}               # when each was last asked (monotonic): 'info', or a session's key
         self._lr_busy = set()
+        self._lr_good = {}             # a session's key -> when the server last answered on it (monotonic): _lr_old
+        self._lr_signing = set()       # the sessions whose REGISTER / WITHDRAW is on its way (their buttons off)
         self._lr_cd = []               # (label, fn): the countdowns on the page, redrawn every half second
         self._lr_cd_at = 0.0
-        self._lr_queue_want = {}       # (key, no) -> [finished at (server ms), first try (monotonic), last try]
+        self._lr_queue_want = {}       # (key, no) -> [finished at (server ms; None: not known), first try (monotonic), last try]
+        self._lr_queue_no = set()      # (key, no) the server refused for good: not asked again
         self._lr_told = set()          # the sessions whose rally I was told is out (_lr_announce)
         self._lr_outed = {}            # (series, starts) -> [no, reason, first try, last try]: my DNF on its way (_lr_out)
         self._lr_watching = []         # [(key, event, stages counted)]: my sessions under way, their stages watched
@@ -234,6 +260,7 @@ class LiveRallyUI:
             if t0 is not None:
                 self.lr_clock.learn(r.get('now'), t0, t1)
             self.lr_data[key] = r
+            self._lr_good[key] = time.monotonic()
             self.lr_msg = ''
             try:                                     # (a CUSTOM crew event: my crew's voice and link, customcrew.py)
                 from . import customcrew
@@ -329,18 +356,44 @@ class LiveRallyUI:
             messagebox.showinfo('ACR Daily', _('Sign in with Steam first (SETTINGS).') if getattr(self, 'ingame_app', None)
                                 else _('Sign in with Steam first (on the left).'))
             return
+        if key in self._lr_signing:                          # (on its way: its button is off)
+            return
         car = self._lr_car(key[0])
 
         def go():
+            r, e = None, None
             try:
                 r = (self.api.live_withdraw(*key) if withdraw else self.api.live_signup(key[0], key[1], car))
-                _c().ui(self.root, self._lr_set_session, key, r, '')
-                _c().ui(self.root, self.refresh_live_rallies)
-            except ApiError as e:
-                _c().ui(self.root, messagebox.showwarning, 'ACR Daily', str(e))
-                _c().ui(self.root, self._lr_set_session, key, None, str(e))
+            except ApiError as x:
+                r, e = signed_after_all(self.api, key, not withdraw, x)
+            _c().ui(self.root, self._lr_signed, key, r, e, withdraw)
         self._lr_busy.discard(key)
+        self._lr_signing.add(key)
+        self._render_lr()
         threading.Thread(target=go, daemon=True).start()
+
+    def _lr_signed(self, key, r, e, withdraw=False):
+        """REGISTER's or WITHDRAW's end: the session as it is now (r), and why not (e: an ApiError), said once."""
+        self._lr_signing.discard(key)
+        if r is not None:
+            self._lr_mark(key, r)
+            self._lr_set_session(key, r, '')
+        self._render_lr()
+        if e is None:
+            self.refresh_live_rallies()
+        else:
+            messagebox.showwarning('ACR Daily', signup_words(e, r, withdraw))
+
+    def _lr_mark(self, key, v):
+        """A session's own answer says whether I'm registered: the list says the same at once (it is asked for once a
+        minute, and REGISTER stood there again meanwhile for a driver who was in: 1 Jan 2027, pressed three times)."""
+        me = v.get('me') or {}
+        if 'signedUp' not in me or str(key[0]).startswith('cu') or not self.lr_info:   # (CUSTOM: a co-driver is in, and
+            return                                                                     # not 'signedUp')
+        said = lambda s: dict(s, signedUp=bool(me['signedUp']), car=me.get('car') or s.get('car')) \
+            if (s.get('series') or s.get('key'), s.get('starts')) == key else s        # noqa: E731
+        self.lr_info = dict(self.lr_info, **{k: [said(s) for s in self.lr_info[k]] for k in ('sessions', 'specials')
+                                             if self.lr_info.get(k)})
 
     def lr_drive(self, key):
         """DRIVE on a session under way: the leagues' DRIVE on its event, with the car signed up with."""
@@ -379,6 +432,7 @@ class LiveRallyUI:
         key = self._lr_key(ev)
         if not key or no + 1 >= len(ev.get('stages') or ()):
             return
+        self._lr_queue_no.discard((key, no + 1))
         self._lr_queue_want[(key, no + 1)] = [self.lr_clock.now_ms(), time.monotonic(), 0.0]
         self._lr_queue_try()
 
@@ -395,7 +449,7 @@ class LiveRallyUI:
 
             def go(key=key, no=no, fin=w[0]):
                 try:
-                    r = self.api.live_queue(key[0], key[1], no, round(fin))
+                    r = self.api.live_queue(key[0], key[1], no, None if fin is None else round(fin))
                     _c().ui(self.root, self._lr_queued, key, no, r, None)
                 except ApiError as e:
                     _c().ui(self.root, self._lr_queued, key, no, None, e)
@@ -404,8 +458,11 @@ class LiveRallyUI:
     def _lr_queued(self, key, no, r, e):
         self._lr_busy.discard(('q', key, no))
         if e is not None:
-            if e.code is not None and e.code != 409:       # (refused for good: not in it, the session over: 403, 410)
+            # (refused for good: not in it, the session over: 403, 410. A busy server's 5xx is only "later": taken for a
+            # no, 138 of 410 places in the queue were lost on 1 Jan 2027, and their drivers started blind)
+            if e.code is not None and e.code not in (401, 409) and not is_busy(e):
                 self._lr_queue_want.pop((key, no), None)
+                self._lr_queue_no.add((key, no))
                 self.sub_l.configure(text=_('Ranked: %s') % e)
             return                                         # (offline, or SS(no) not in yet: again shortly)
         self._lr_queue_want.pop((key, no), None)
@@ -413,6 +470,7 @@ class LiveRallyUI:
         v = self.lr_data.get(key)
         if v is not None and slot.get('at'):
             v.setdefault('me', {})['next'] = slot           # (the break's countdown at once; the queue with the next look)
+            self._lr_good[key] = time.monotonic()
         if slot.get('readyAt'):
             self.sub_l.configure(text=_('SS%d: a break, then its queue (in %s). Load the stage meanwhile.') % (
                 no + 1, liverally.left(slot['readyAt'] - self.lr_clock.now_ms())))
@@ -551,12 +609,13 @@ class LiveRallyUI:
         key = self._lr_key(run['ev'])
         if not key:
             return None
-        v = self.lr_data.get(key)
-        out = ((v or {}).get('me') or {}).get('out')
+        v = self._lr_view(key)
+        out = (v.get('me') or {}).get('out')
         if out and out.get('no') == run['no']:          # missed this stage's turn too often: out of the session
             line = _('OUT · you missed your turn %d times') % ((out.get('moved') or 0) + 1)
             return line, '', ('dnf', stage, 0, 0, line, c.BAD)
-        o = liverally.overlay(v, run['no'], self.lr_clock.now_ms())
+        o = liverally.overlay(v, run['no'], self.lr_clock.now_ms(), old=self._lr_old(key),
+                              line_up=self._lr_line_up(key) is not None, me=self.s.get('steamId'))
         if not o:
             return None
         status, ms, line, col = o
@@ -587,6 +646,34 @@ class LiveRallyUI:
             return self._lr_key(run['ev'])
         return None
 
+    def _lr_old(self, key):
+        """The server's last word on a session too old to start by (liverally.old_news), or none yet?"""
+        now = time.monotonic()
+        return key not in self.lr_data or liverally.old_news(self.lr_data[key], now - self._lr_good.get(key, now))
+
+    def _lr_view(self, key):
+        """A session's last answer; none yet (the app opened again in the middle of it, the server busy): just its event, as
+        the app follows it."""
+        return self.lr_data.get(key) or {'phase': 'running', 'event': self.league_run['ev'], 'me': {'signedUp': True}}
+
+    def _lr_line_up(self, key):
+        """The stage (0..) of a session I follow whose start line I am on, or driving up to, its start still to come; else
+        None (and None once the server has refused me a place in its queue for good: no turn to wait for)."""
+        run = getattr(self, 'league_run', None)
+        if not run or run.get('wait') or run.get('over') or self._lr_following() != key or (key, run['no']) in self._lr_queue_no:
+            return None
+        j = run['judge']
+        return run['no'] if j.state == 'armed' or getattr(j, 'approaching', False) is True else None
+
+    def _lr_ask_turn(self):
+        """(twice a second) On a later stage's start line with no turn of mine at the server (its queue never joined: the
+        app closed after the finish, or refused too long): asked for a place now."""
+        key = self._lr_following()
+        no = self._lr_line_up(key) if key else None
+        if no and (key, no) not in self._lr_queue_want and not self._lr_old(key) and \
+                liverally.no_turn(self.lr_data.get(key), no, self.s.get('steamId')):
+            self._lr_queue_want[(key, no)] = [None, time.monotonic(), 0.0]
+
     def _lr_gate_state(self):
         """What the turn window says now: (key, liverally.gate's answer), or None (nothing to wait for: not in a session
         under way, out of it, done with it, or driving one of its stages: it gives way)."""
@@ -595,14 +682,16 @@ class LiveRallyUI:
         if follow and run['judge'].state == 'running' and not run.get('wait'):
             return None
         sid, now = self.s.get('steamId'), self.lr_clock.now_ms()
-        for key, v in sorted(self.lr_data.items(), key=lambda kv: kv[0][1]):
+        views = {**self.lr_data, follow: self._lr_view(follow)} if follow else self.lr_data
+        for key, v in sorted(views.items(), key=lambda kv: kv[0][1]):
             ev = v.get('event')
             if not ev or v.get('phase') != 'running' or not (v.get('me') or {}).get('signedUp') or key in self._lr_outed:
                 continue
             e = run['ev'].get('entry') if follow == key else ev.get('entry')
             if (e or {}).get('status') in ('finished', 'dnf', 'dsq'):
                 continue
-            g = liverally.gate(v, sid, now, following=follow == key)
+            g = liverally.gate(v, sid, now, following=follow == key, old=self._lr_old(key),
+                               line_up=self._lr_line_up(key) if follow == key else None)
             if g:
                 return key, g
         return None
@@ -714,6 +803,7 @@ class LiveRallyUI:
                 except tk.TclError:
                     self._lr_cd.remove((l, fn))
             self._lr_room()
+            self._lr_ask_turn()
             if self._lr_queue_want:
                 self._lr_queue_try()
             self._lr_watching = self._lr_watch_list()
@@ -727,13 +817,12 @@ class LiveRallyUI:
             if self.lr_view and self._lr_img_wait and not avatars.loading():
                 self._lr_img_wait = False                # (the flags and avatars it lacked are in: drawn again)
                 self._render_lr()
-            if self.lr_view and now - self._lr_at.get('info', -1e9) >= INFO_EVERY_S:
+            if self.lr_view and now - self._lr_at.get('info', -1e9) >= paced(self, '/api/liverallies', INFO_EVERY_S):
                 self.refresh_live_rallies()
             for key in {self.lr_sel if self.lr_view else None, self.lr_results if self.lr_view else None,
                         self._lr_registered() if self.lr_view else None, self._lr_mine(), *self._lr_results_keys(),
                         self._lr_crew_key()} - {None}:
-                every = (self.lr_data.get(key) or {}).get('pollS') or POLL_S
-                if now - self._lr_at.get(key, -1e9) >= every:
+                if now - self._lr_at.get(key, -1e9) >= liverally.session_every(self, key):
                     self._lr_poll(key)
 
     def _lr_crew_key(self):
@@ -1149,6 +1238,10 @@ class LiveRallyUI:
         elif mine:                                         # (WITHDRAW: on my session above, and on the bar)
             tk.Label(act, text='✓  ' + _('REGISTERED'), bg=bg, fg=c.GOOD, font=(c.FONT_C, 11), padx=12, pady=4,
                      highlightthickness=1, highlightbackground=c.GOOD).pack(anchor='e')
+        elif nxt['phase'] == 'signup' and key in self._lr_signing:
+            b = self._btn(act, _('PLEASE WAIT…'), lambda: None, surface=bg)
+            b.configure(cursor='arrow', fg=c.MUTED)
+            b.pack(anchor='e')
         elif nxt['phase'] == 'signup':
             self._btn(act, _('REGISTER  ›'), lambda k=key: self.lr_signup(k), primary=True, surface=bg).pack(anchor='e')
         elif nxt['phase'] == 'upcoming':

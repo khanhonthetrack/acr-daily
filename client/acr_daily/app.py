@@ -14,7 +14,7 @@ from tkinter import font as tkfont, messagebox, ttk
 
 from . import __version__, i18n, settings
 from .i18n import N_, _, local, n_, said
-from .api import TOO_OLD, Api, ApiError, refused
+from .api import TOO_OLD, Api, ApiError, paced, refused
 from .judge import Judge, fmt_ms
 from . import (assists, autodrive, commentator, community, drivermods, gamelog, gamewatch, ghostui, ingamedrive, ingamehud,
                leagues, liverally, modprint, notify, modinstall, nextcard, opener, photos, setupprogress,
@@ -1082,7 +1082,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         else:
             self.presence_f.pack_forget()
         every = every if isinstance(every, (int, float)) and 30 <= every <= 3600 else PRESENCE_S
-        self.root.after(int(every * 1000), self.poll_presence)
+        self.root.after(int(paced(self, '/api/presence', every) * 1000), self.poll_presence)
 
     # the active daily
     @property
@@ -4162,7 +4162,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                     self._standing(_('FINISH (provisional)'), j.result['totalMs'], None, hold=FINISH_SHOW_S)
                 elif ev in ('start', 'dnf', 'invalid'):
                     self._clear_standing()
-            if j.state == 'running' and now - self.live_at >= self.timing('liveSendS'):
+            if j.state == 'running' and now - self.live_at >= paced(self, '/api/live', self.timing('liveSendS')):
                 self._send_live(slot, j, f, 'live')
         if self.panel_until and now > self.panel_until:
             self._clear_standing()
@@ -5087,7 +5087,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         every = self._live_every_s()
         d = self.dailies.get(self.active)
         if every is None or not d or not self.api.configured or getattr(self, '_live_busy', False) \
-                or time.monotonic() - getattr(self, '_live_polled', -1e9) < every:
+                or time.monotonic() - getattr(self, '_live_polled', -1e9) < paced(self, '/api/live', every):
             return
         self._live_polled = time.monotonic()
         self._live_busy = True

@@ -110,6 +110,45 @@ class Tabs(unittest.TestCase):
         self.assertEqual(ig.mem('live')['cu'], KEY)                              # (its page open)
 
 
+class Busy(unittest.TestCase):
+    """REGISTER with the server busy: its button off while it runs, registered after all is no error, else one sentence."""
+    def register(self, error, then):
+        from acr_daily.api import ApiError
+        a = custom_app(data={('cu4', STARTS): {'phase': 'signup', 'me': {'signedUp': False}, 'entrants': [], 'starts': STARTS}})
+        seen = []
+        ig = ig_of(a)
+        ig.say = mock.Mock()
+        m = ig.mem('live')
+        ig_ranked._mem(ig)
+        m['mode'] = 'custom'
+
+        def custom(*_a):
+            tree = ig_ranked.page(ig)
+            seen.append(('PLEASE WAIT…' in words(tree), [x for x in ids(tree) if 'cu_reg:cu4' in x]))
+            ig_ranked.click(ig, 'cu_reg', 'cu4|%d|driver' % STARTS)           # (pressed again: nothing)
+            raise ApiError(*error)
+        a.api.live_custom.side_effect = custom
+        a.api.live_session.side_effect = [then]
+        with mock.patch.object(ig_custom.threading, 'Thread') as th:
+            th.side_effect = lambda target, **k: types.SimpleNamespace(start=target)
+            ig_ranked.click(ig, 'cu_reg', 'cu4|%d|driver' % STARTS)
+        self.assertEqual(seen, [(True, [])])
+        self.assertEqual(a._lr_signing, set())
+        a.api.live_session.assert_called_once_with('cu4', STARTS, again=True)
+        return [c.args[1] for c in ig.say.call_args_list]
+
+    def test_in_after_all_or_one_sentence(self):
+        from acr_daily.api import ApiError
+        view = lambda role: {'phase': 'signup', 'starts': STARTS, 'entrants': [], 'me': {'signedUp': role == 'driver'},   # noqa: E731
+                             'crew': {'role': role}}
+        self.assertEqual(self.register(('server error', 500), view('driver')), [])
+        self.assertEqual(self.register(('server error', 500), view('codriver')), [])
+        self.assertEqual(self.register(('server error', 500), view(None)),
+                         [["You aren't registered yet: the server is busy. Try again in a moment."]])
+        self.assertEqual(self.register(('server error', 500), ApiError('busy', 503)), [['The server is busy. Try again in a moment.']])
+        self.assertEqual(self.register(('the event is full', 409), view(None)), [['the event is full']])
+
+
 class Details(unittest.TestCase):
     def test_its_page_has_the_car_to_register_with_and_registers_with_the_one_picked(self):
         # (6 Dec 2026: a two-class event registered from its page went in the first car: its REGISTER had no CAR)

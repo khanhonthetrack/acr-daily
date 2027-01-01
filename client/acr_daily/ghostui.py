@@ -17,7 +17,7 @@ import time
 import tkinter as tk
 from ctypes import wintypes
 
-from . import ghostcars as gc, livelink, liveries_ui, widgets
+from . import ghostcars as gc, livelink, liveries_ui, waiting, widgets
 from .ingamehud import camera_groups
 from .telemetry import ReplaySource, SharedMemory, _Block
 from .i18n import _
@@ -46,7 +46,9 @@ SHARE_IDLE_S = 60.0             # ghost cars off: the relay left this long after
 def open_kept(path, write=False, binary=False):
     """A file kept open for good (read, or overwritten in place), the others free to read, write, replace or delete it
     meanwhile. The mod's files are never opened again each time: opening a file just changed costs a few ms (Windows'
-    virus check), in the game too (mod/README.md). binary: bytes (the in-game timer's UTF-8, ingamehud.py)."""
+    virus check), in the game too (mod/README.md). Text is UTF-8, as the mod reads it, and no letter stops a write: as
+    ASCII, one driver named "Jérôme" nearby took every ghost car away (1 Jan 2027). binary: bytes (the in-game timer's
+    UTF-8, ingamehud.py)."""
     import msvcrt
     k = ctypes.WinDLL('kernel32', use_last_error=True)
     k.CreateFileW.restype = wintypes.HANDLE
@@ -59,7 +61,13 @@ def open_kept(path, write=False, binary=False):
     fd = msvcrt.open_osfhandle(h, os.O_RDWR if write else os.O_RDONLY)
     if binary:
         return os.fdopen(fd, 'r+b' if write else 'rb')
-    return os.fdopen(fd, 'r+' if write else 'r', encoding='ascii', newline='')
+    return as_text(fd, write)
+
+
+def as_text(fd, write=False):
+    """open_kept's text file on a descriptor (apart: the tests' files go through the same encoding)."""
+    return os.fdopen(fd, 'r+' if write else 'r', encoding='utf-8', errors='replace', newline='')
+
 
 user32 = ctypes.windll.user32 if os.name == 'nt' else None
 kernel32 = ctypes.windll.kernel32 if os.name == 'nt' else None
@@ -857,27 +865,41 @@ class GhostOverlay:
             talking = set()
         mic = None
         if talking:
-            from . import roamart
-            mic = roamart.path('mic')
+            try:
+                from . import roamart
+                mic = roamart.path('mic')
+            except Exception as e:
+                self._ghosts_trouble('no mic picture', e)
         for cid, pose, rate, (car, root) in cars:
-            at, move = gc.ue_motion(pose, rate or (0.0,) * 6, gc.car_root_of(car) or root or self.root)
-            lines.append('%s %s %.1f %.1f %.1f %.3f %.3f %.3f %.1f %.1f %.1f %.2f %.2f %.2f %d'
-                         % ((cid, gc.car_class(car) or '-') + at + move + (seq,)))
-            n = (names or {}).get(cid)
-            if n and ' '.join(str(n[0] or '').split()):
-                lines.append('name %s %d %d %s %s' % (cid, seq, 1 if n[2] else 0, str(n[1] or '#FFFFFF').lstrip('#') or 'FFFFFF',
-                                                       ' '.join(str(n[0]).split())))
-                flag_path = n[3] if len(n) > 3 else None
-                if flag_path:
-                    lines.append('flag %s %d %s' % (cid, seq, flag_path))
-                if mic and cid in talking:
-                    lines.append('mic %s %d %s' % (cid, seq, mic))
+            try:                                        # (one car's lines go wrong: the others' still go out)
+                at, move = gc.ue_motion(pose, rate or (0.0,) * 6, gc.car_root_of(car) or root or self.root)
+                lines.append('%s %s %.1f %.1f %.1f %.3f %.3f %.3f %.1f %.1f %.1f %.2f %.2f %.2f %d'
+                             % ((cid, gc.car_class(car) or '-') + at + move + (seq,)))
+                n = (names or {}).get(cid)
+                if n and ' '.join(str(n[0] or '').split()):
+                    lines.append('name %s %d %d %s %s' % (cid, seq, 1 if n[2] else 0, str(n[1] or '#FFFFFF').lstrip('#') or 'FFFFFF',
+                                                           ' '.join(str(n[0]).split())))
+                    flag_path = n[3] if len(n) > 3 else None
+                    if flag_path:
+                        lines.append('flag %s %d %s' % (cid, seq, flag_path))
+                    if mic and cid in talking:
+                        lines.append('mic %s %d %s' % (cid, seq, mic))
+            except Exception as e:
+                self._ghosts_trouble('a car left out', e)
         for cls, n in sorted((warm or {}).items()):     # (the drivers' models on the stage: the mod makes them ahead)
             lines.append('warm %s %d %d' % (cls, n, seq))
         # (a ghost near your car in see-through glass, or in its own paint: players lost frames to the glass, 6 Dec
         # 2026; main.lua SEE). Said only when off: no line is glass, as an older app's
         if not self.cfg.get('glass', True):
             lines.append('glass 0 %d' % seq)
+        try:
+            self._watch_lines(lines, cars, now, seq)
+        except Exception as e:                          # (WATCH's own lines: the cars go out without the rest of them)
+            self._ghosts_trouble("WATCH's lines", e)
+        self._send_ghosts(lines, seq)
+
+    def _watch_lines(self, lines, cars, now, seq):
+        """(_write_ingame) What WATCH adds: the car followed and its camera, its path, sound, livery."""
         w = getattr(getattr(self, 'app', None), 'watch', None)   # WATCH: the car the game's camera follows (watch.py)
         link = getattr(self, 'live', None)
         if link is not None and hasattr(link, 'set_follow'):
@@ -940,6 +962,8 @@ class GhostOverlay:
             look = look_now(now) if look_now is not None else None
             if look is not None:                        # (a REPLAY: its car's dents and panels at its clock; main.lua LOOK)
                 lines.append('wlook %d %s' % (seq, look))
+
+    def _send_ghosts(self, lines, seq):
         lines.append('end %d' % seq)                 # (the update's number on each line: a half-read one is told)
         try:
             fh = getattr(self, '_ghosts_fh', None)
@@ -949,21 +973,30 @@ class GhostOverlay:
             fh.write('\n'.join(lines) + '\n')
             fh.truncate()
             fh.flush()
-        except (OSError, ValueError):
+        except (OSError, ValueError) as e:
+            self._ghosts_trouble('not written', e)
             fh = getattr(self, '_ghosts_fh', None)
             if fh is not None:
                 try:
                     fh.close()
-                except OSError:
+                except (OSError, ValueError):
                     pass
             self._ghosts_fh = None                      # (opened again next time)
+
+    def _ghosts_trouble(self, what, e):
+        """The ghost cars' file could not be written, or not all of it: noted once a kind (official.log goes with the
+        diagnostics). Until 0.3.2 nothing said so: the cars blinked and no log knew why."""
+        told = self.__dict__.setdefault('_ghosts_told', set())
+        if (what, type(e).__name__) not in told:
+            told.add((what, type(e).__name__))
+            waiting.note('ghost cars: %s: %r' % (what, e))
 
     def _path_ahead(self, d, now, car_root):
         """The followed driver d's poses from now on, PATH_DT_MS apart, as far as their samples go (at most PATH_N): in
         the game's units, for the mod (main.lua on_path) -> (their clock at the first, ms; 'X Y Z P Yw R ...'), or
         (None, '')."""
         if d is None or not hasattr(d, 'play_clock'):
-            return None, ''
+            return None, None, ''
         now_ms = d.play_clock(now)
         if now_ms is None or not d.trace.ms:
             return None, None, ''

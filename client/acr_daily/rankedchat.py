@@ -3,15 +3,17 @@ who take part in the ranked. Scrollable window, one can turn off or on, and writ
 (src/liverallies.js chat: its drivers only, 200 characters a line, one every 2 s); the app asks for the new ones every
 pollS while RANKED is on screen with the chat on, in a thread. The page draws it: ig_ranked.chat_part.
 
-State, per session key: {'lines': [{id, steamId, name, body, at}], 'last': newest id, 'at', 'poll', 'busy', 'draft',
+State, per session key: {'lines': [{id, steamId, name, body, at}], 'last': newest id, 'at', 'poll', 'fails', 'busy', 'draft',
 'note', 'sending'}."""
 import threading
 import time
 
+from .api import paced
 from .i18n import _
 
 KEEP = 200                            # the lines kept (the newest)
 POLL_S = 4.0
+FAILS = 3                             # "could not be reached" said after this many looks in a row without an answer
 
 
 def on(app):
@@ -47,7 +49,8 @@ def take(st, msgs):
 def poll(app, st, key, force=False):
     """The new lines asked for (at most every pollS; in a thread)."""
     now = time.monotonic()
-    if st['busy'] or (not force and now - st['at'] < st['poll']) or not app.s.get('token'):
+    every = paced(app, '/api/liverallies/%s/%s/chat' % key, st['poll'])
+    if st['busy'] or (not force and now - st['at'] < every) or not app.s.get('token'):
         return
     st['at'], st['busy'] = now, True
 
@@ -60,10 +63,15 @@ def poll(app, st, key, force=False):
             if ids:
                 st['last'] = max(st['last'], max(ids))
             st['poll'] = float(r.get('pollS') or POLL_S)
+            st['fails'] = 0
             if st['note'] == _('The chat could not be reached.'):
                 st['note'] = ''
         except Exception:
-            st['note'] = _('The chat could not be reached.')
+            # (one look refused is nothing to tell: the next comes in seconds. Said at once, it was there one look in ten
+            # on a busy evening, 1 Jan 2027, and looked like the chat was broken)
+            st['fails'] = st.get('fails', 0) + 1
+            if st['fails'] >= FAILS:
+                st['note'] = _('The chat could not be reached.')
         finally:
             st['busy'] = False
     threading.Thread(target=go, daemon=True).start()

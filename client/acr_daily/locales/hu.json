@@ -4309,5 +4309,9 @@
  "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "4 másodpercig finoman megdönti az ülést mindkét oldalra, majd előre és hátra.",
  "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "A(z) %d UDP-portot ez használja: %s. Csak ez a program kapja meg az adatokat. Ha az ülés nem mozog, továbbítsd az adatokat ebből a programból a mozgatószoftverednek.",
  "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "Egyetlen program sem figyeli a(z) %d UDP-portot. Indítsd el a mozgatószoftveredet, és állítsd DiRT Rally 2.0-ra.",
- "Test": "Teszt"
+ "Test": "Teszt",
+ "No answer from the server. Don't start yet.": "A szerver nem válaszol. Még ne rajtolj.",
+ "Your turn isn't known yet. Don't start yet.": "Még nem tudni, mikor jössz. Még ne rajtolj.",
+ "The server is busy. Try again in a moment.": "A szerver most túlterhelt. Próbáld újra egy kicsit később.",
+ "You aren't registered yet: the server is busy. Try again in a moment.": "Még nem vagy benevezve: a szerver most túlterhelt. Próbáld újra egy kicsit később."
 }

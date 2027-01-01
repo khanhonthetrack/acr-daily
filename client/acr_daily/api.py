@@ -5,6 +5,8 @@ import http.client
 import http.server
 import json
 import os
+import random
+import re
 import secrets
 import threading
 import time
@@ -19,8 +21,9 @@ from .i18n import _
 
 
 class ApiError(Exception):
-    def __init__(self, msg, code=None, unreachable=False, why=''):
+    def __init__(self, msg, code=None, unreachable=False, why='', retry_after=None):
         super().__init__(msg)
+        self.retry_after = retry_after   # the seconds it asked us to wait (Retry-After), or None
         self.code = code        # HTTP status, when the server answered
         self.unreachable = unreachable   # no answer at all (no connection, the server down): say so in words
         self.why = why          # ... and the system's own reason ([Errno 111] ...), for the app's notes only
@@ -114,6 +117,37 @@ def refused(e):
     return e.code is not None and e.code < 500 and 'invalid' in str(e).lower()
 
 
+# A server busy for a moment (its database overloaded, 1 Jan 2027: a 500; since then a 503 with Retry-After) is asked again
+# here, for what a driver waits for and what may be asked twice. The refusals come in bursts of under half a second: a try
+# sooner than that mostly fails too.
+AGAIN_S = (0.7, 1.6)           # the second and the third try, after this long (x AGAIN_JITTER: not every app at once)
+AGAIN_JITTER = (0.7, 1.3)
+AGAIN_MAX_S = 5.0              # a Retry-After longer than this isn't waited for here: the caller's own next try
+# the POSTs the server does once however often they come (an event's begin, start, stage and dnf wait in a queue of their
+# own: leagueui.flush_leagues; a run must not be here: /api/runs kept a second row, 134 times on 1 Jan 2027)
+ONCE = re.compile(r'/api/liverallies/[^/]+/\d+/(?:signup|withdraw|queue)$')
+# the GETs asked every few seconds: their next look is the second try, one more is only load on a busy server
+POLLED = re.compile(r'/api/(?:(?:tt/|events/)?live|liverallies/.+|copilot/lobbies/.+|casual(?:/lobbies/.+)?|party/mine|'
+                    r'replays/run/.+)$')
+
+
+def is_busy(e):
+    """An ApiError that says the server couldn't just now (5xx): the same may work in a moment."""
+    return isinstance(getattr(e, 'code', None), int) and e.code >= 500
+
+
+def _kind(path):
+    """An address without its numbers and its question: '/api/events/12/live?x=1' -> '/api/events/#/live'."""
+    return re.sub(r'/\d+(?=/|$)', '/#', path.split('?')[0])
+
+
+def paced(app, path, every):
+    """How long a poll of `path` waits: `every`, twice that while the server's last answer there was a 5xx (until
+    0.3.2 the apps asked a server that refused them as often as ever)."""
+    slow = getattr(getattr(app, 'api', None), '_busy', None)
+    return every * 2 if isinstance(slow, set) and _kind(path) in slow else every
+
+
 OFFICIAL_WORKER, WEBSITE = '://acr-daily.acr-daily-server.workers.dev', '://acrdaily.com'
 
 
@@ -196,7 +230,41 @@ class Api:
     def _seat_id(self):
         return str(self.seat['id']) if isinstance(self.seat, dict) and self.seat.get('id') else None
 
-    def _req(self, method, path, body=None, auth=False, admin=False, timeout=15, raw=None, seat=None):
+    _busy = None           # the kinds of address (_kind) whose last answer was a 5xx: their polls wait longer (paced)
+
+    def _req(self, method, path, body=None, auth=False, admin=False, timeout=15, raw=None, seat=None, again=None):
+        """One request (_ask), asked up to three times when the server is busy (5xx) and it may be: again None: by its
+        address (a GET that isn't polled, a POST in ONCE), True / False: the caller knows. Never on the Tk thread (the
+        window would stand still), nor while that address's last answer was a 5xx already, unless the caller said so."""
+        kind = _kind(path)
+        if self._busy is None:
+            self._busy = set()
+        if again is None:
+            again = bool(ONCE.match(path.split('?')[0])) if method == 'POST' else \
+                method == 'GET' and kind not in self._busy and not POLLED.match(path.split('?')[0])
+        waits = AGAIN_S if again and threading.current_thread() is not threading.main_thread() else ()
+        for n in range(len(waits) + 1):
+            try:
+                r = self._ask(method, path, body, auth=auth, admin=admin, timeout=timeout, raw=raw, seat=seat)
+            except ApiError as e:
+                if not is_busy(e):
+                    if e.code is not None:
+                        self._busy.discard(kind)
+                    raise
+                if n >= len(waits) or (e.retry_after or 0) > AGAIN_MAX_S:
+                    self._busy.add(kind)
+                    raise
+                wait = waits[n] * random.uniform(*AGAIN_JITTER)
+                if e.retry_after:                        # (asked to wait: at least that, and a little more, each its own)
+                    wait = max(wait, e.retry_after + random.uniform(0, 0.5))
+                self._nap(wait)
+            else:
+                self._busy.discard(kind)
+                return r
+
+    _nap = staticmethod(time.sleep)
+
+    def _ask(self, method, path, body=None, auth=False, admin=False, timeout=15, raw=None, seat=None):
         """raw: (bytes, content type) sent as they are instead of a JSON body (a picture). seat: a party seat's id: the
         server takes it as that driver's (the host's app drives for them: docs/party-mode.md)."""
         if not self.base:
@@ -229,7 +297,8 @@ class Api:
             if e.code == 401 and auth:
                 self.s['token'] = ''
                 settings.save(self.s)
-            raise ApiError(msg, e.code) from None
+            wait = (e.headers.get('Retry-After') if e.headers else None) or ''
+            raise ApiError(msg, e.code, retry_after=int(wait) if wait.strip().isdigit() else None) from None
         except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:
             # (HTTPException: an answer cut off half way, IncompleteRead, is none of the others)
             why = str(getattr(e, 'reason', e))
@@ -913,12 +982,12 @@ class Api:
         live (the rules), pollS}."""
         return self._req('GET', '/api/liverallies', auth=True, timeout=10)
 
-    def live_session(self, series, starts, code=None):
+    def live_session(self, series, starts, code=None, again=None):
         """One session: its sign-ups, then its rally (event: as /api/me/events gives one), queues (one a stage, SS1's the
         start list), standings, me ({signedUp, car, next: my next slot}), pollS. code: a private CUSTOM event's (without
-        it, and not in it: {locked: true}, nothing of it)."""
+        it, and not in it: {locked: true}, nothing of it). again: a driver waits for it (_req)."""
         q = '?code=%s' % urllib.parse.quote(code) if code else ''
-        return self._req('GET', '/api/liverallies/%s/%d%s' % (series, int(starts), q), auth=True, timeout=10)
+        return self._req('GET', '/api/liverallies/%s/%d%s' % (series, int(starts), q), auth=True, timeout=10, again=again)
 
     def live_signup(self, series, starts, car):
         return self._req('POST', '/api/liverallies/%s/%d/signup' % (series, int(starts)), {'car': car}, auth=True, timeout=10)

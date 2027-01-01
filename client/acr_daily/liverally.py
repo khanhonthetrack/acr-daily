@@ -21,6 +21,7 @@ import time
 
 from . import __version__
 from . import i18n
+from .api import paced
 from .i18n import _, n_
 from .updater import is_test_build
 
@@ -32,6 +33,13 @@ KIND = 'live'                  # its events' kind (/api/me/events, the session's
 RULES = {'signupMin': 30, 'firstStartMin': 5, 'turnS': 20, 'earlyS': 2, 'breakS': 180, 'maxMoves': 3,
          'stages': 3}             # (the server's, until it has said its own: the session's 'live')
 SOON_S = 15 * 60               # a session I'm in starting within this: the page shows it first, polled more often
+POLL_S = 30                    # a session asked for this often, unless the server says otherwise (pollS)
+FIRST_S = 10                   # ... my own with no answer yet
+BUSY_MAX_S = 20                # my own while the server is busy: never less often than this (its turns are 20 s)
+# The server's last good answer on my session older than this (or than its own pollS and NEWS_SLACK_S): my turn is not
+# known any more, the start board says to wait (no_news). On 1 Jan 2027 the board had nothing to say while the server
+# was overloaded, the timer said READY, and drivers who set off got minutes of jump start.
+NEWS_S, NEWS_SLACK_S = 20, 10
 
 
 class Clock:
@@ -361,13 +369,51 @@ def new_rally(view, no):
     return str(stages[no].get('rally') or '')
 
 
-def overlay(view, no, now):
+def session_every(a, key, every=None):
+    """How often a session is asked for (s): `every`, or as its last answer said (pollS); twice that while the server is
+    busy (api.paced), but mine no less often than BUSY_MAX_S."""
+    of_mine = getattr(a, '_lr_mine', None)
+    mine = of_mine is not None and of_mine() == key
+    every = every or (a.lr_data.get(key) or {}).get('pollS') or (FIRST_S if mine and key not in a.lr_data else POLL_S)
+    slow = paced(a, '/api/liverallies/%s/%s' % key, every)
+    return min(slow, max(every, BUSY_MAX_S)) if mine else slow
+
+
+def old_news(view, age_s):
+    """Is the last good answer on my session, age_s old, too old to start by (NEWS_S)?"""
+    return age_s > max(NEWS_S, ((view or {}).get('pollS') or 0) + NEWS_SLACK_S)
+
+
+def no_news(answered):
+    """What the start line says while my turn isn't known: the server silent, or (answered) it has no turn for me."""
+    return _("Your turn isn't known yet. Don't start yet.") if answered else _("No answer from the server. Don't start yet.")
+
+
+def no_turn(view, no, me):
+    """On stage `no`'s start line with no turn of mine there in the server's last word: one to wait for? Not when my start
+    there is known already, nor when I'm out of the session, nor once it is over."""
+    if not view or view.get('phase') != 'running' or not view.get('event') or _done_in(None, view):
+        return False
+    st = my_start(view, 0)
+    qs = view.get('queues') or []
+    mine = next((x for x in (qs[no] if no < len(qs) else []) if me and x.get('steamId') == me), None)
+    started = (view['event'].get('entry') or {}).get('onStage') == no or (
+        mine is not None and (mine.get('started') is not None or mine.get('state') not in QUEUED))
+    return not (st and st['no'] == no) and not started
+
+
+def overlay(view, no, now, old=False, line_up=False, me=None):
     """The timer window before stage `no` of a session (not driving it yet): (status, ms shown, line, colour key) or
-    None (no turn known). status: 'wait' (red: the time to my turn at the latest), 'go' (my turn: its time left),
+    None (no turn known). old: the server's last word is too old to start by (old_news); line_up: on its start line,
+    where no turn known is a wait too. status: 'wait' (red: the time to my turn at the latest), 'go' (my turn: its time left),
     'break' (between stages: the time to the queue), 'late' (my turn gone by: to the end of the queue)."""
     st = my_start(view, now)
     if not st or st['no'] != no:
+        if line_up and no_turn(view, no, me):
+            return 'wait', 0, _('WAIT') + ' · ' + no_news(not old), 'bad'
         return None
+    if old and st['phase'] != 'turn' and (line_up or st['phase'] != 'break'):
+        return 'wait', max(0, st['left']) if st['phase'] != 'late' else 0, _('WAIT') + ' · ' + no_news(False), 'bad'
     if st['phase'] == 'turn':
         return 'go', max(0, st['left']), _('YOUR TURN · start SS%d now') % (no + 1), 'good'
     if st['phase'] == 'late':
@@ -386,21 +432,29 @@ def overlay(view, no, now):
 GATE_ROWS = 8                  # the turn window lists this many of the queue (the turn, then the next ones; me always)
 
 
-def gate(view, me, now, following=True, stage_name=None):
-    """What the turn window says (rankedgate.py): my place in my next stage's queue, as it goes. -> None (nothing to wait
-    for: not in a session's queue now), or {'mode', 'no', 'kicker', 'stage', 'head', 'big', 'line', 'now', 'rows',
+def gate(view, me, now, following=True, stage_name=None, old=False, line_up=None):
+    """What the turn window says (rankedgate.py): my place in my next stage's queue, as it goes. old: the server's last
+    word is too old to start by (old_news); line_up: the stage whose start line I am on (0..), or None. -> None (nothing
+    to wait for: not in a session's queue now), or {'mode', 'no', 'kicker', 'stage', 'head', 'big', 'line', 'now', 'rows',
     'drive'}. mode: 'ready' (the rally is out, the app not set up for it yet: DRIVE), 'wait' (red lights: the time to
     my turn at the latest), 'turn' (green: mine, 20 s to start), 'break' (amber: between stages), 'late' (my turn gone
     by, the server not asked since). now: whose turn it is ('Ben · 0:12'); rows: [(place, name, what, kind, mine)]."""
     st = my_start(view, now)
-    if not st:
+    blind = following and line_up is not None and no_turn(view, line_up, me)    # (my turn there isn't known)
+    if not st and not blind:
         return None
-    no = st['no']
+    no = line_up if blind else st['no']
     ev = (view or {}).get('event') or {}
     stages = ev.get('stages') or []
     name = stage_name or (stages[no].get('name') if no < len(stages) else '') or ''
     out = {'no': no, 'kicker': _('RANKED · %s') % (ev.get('league') or ev.get('name') or ''), 'drive': not following,
            'stage': ('SS%d · %s' % (no + 1, name.upper())).strip(' ·'), 'now': '', 'rows': []}
+    if blind or (following and old and st['phase'] != 'turn' and (line_up is not None or st['phase'] != 'break')):
+        # (the last known turn still counts down; the queue as it was then is left out: nobody is where it says)
+        ms = None if blind or st['phase'] == 'late' or st['left'] <= 0 else st['left']
+        words = no_news(not old)
+        return dict(out, mode='wait', head=_('WAIT'), big='' if ms is None else left(ms), left=ms, line=words, short=words,
+                    rule=_('Started on red: the seconds you jump are added.'))
     qs = (view or {}).get('queues') or []
     q = qs[no] if no < len(qs) else []
     cur = next((x for x in q if x.get('state') == 'turn'), None)

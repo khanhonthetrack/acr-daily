@@ -30,7 +30,7 @@ def mine(app):
         return _mine['v']
     _mine['at'] = now
     try:
-        with open(os.path.join(settings.DIR, LIVERY_FILE), encoding='utf-8') as f:
+        with open(os.path.join(settings.DIR, LIVERY_FILE), encoding='utf-8', errors='replace') as f:
             name = f.read().strip()[:80] or None
     except OSError:
         name = None

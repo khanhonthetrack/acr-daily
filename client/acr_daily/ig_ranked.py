@@ -8,6 +8,7 @@ import re
 import time
 
 from . import avatars, i18n, liverally, photos, settings, tmtext
+from .api import paced
 from .i18n import _, local, n_
 from .ingamekit import (BAD, BG, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SLOW, SOFT, WHITE, box, btn, chip,
                         col, empty, img, kicker, link, primary, quiet, row, rule, size, sp, tab_id, tabs, txt)
@@ -18,7 +19,6 @@ STRIPE = '101013'                       # (app.py: every other row)
 MEDAL = {'1': 'FFD60A', '2': 'D4D4D8', '3': 'FF9F0A'}
 TONE = {'good': GOOD, 'bad': BAD, 'slow': SLOW, 'live': LIVE, 'muted': MUTED}
 INFO_EVERY_S = 60                       # (liverallyui.py: the series again, while the page is open)
-POLL_S = 30                             # (liverallyui.py: a session, unless the server says otherwise)
 WATCH_POLL_S = 15                       # a session under way that WATCH LIVE lists (who is on which stage)
 RESULTS_ROWS = 200                      # (all of them: the page scrolls, the wheel steps down it)
 SHOWN_ROWS = 200
@@ -77,15 +77,14 @@ def _keep_fresh(ig, a, m):
         return
     now = time.monotonic()
     at = a._lr_at
-    if now - at.get('info', -1e9) >= INFO_EVERY_S:
+    if now - at.get('info', -1e9) >= paced(a, '/api/liverallies', INFO_EVERY_S):
         a.refresh_live_rallies()
     for key in _watched_keys(a, m):
-        every = (a.lr_data.get(key) or {}).get('pollS') or POLL_S
-        if now - at.get(key, -1e9) >= every:
+        if now - at.get(key, -1e9) >= liverally.session_every(a, key):
             a._lr_poll(key)
     if m['tab'] == 'series' and not m['report']:      # (WATCH LIVE: the sessions under way, their stages and queues)
         for key in set(running_keys(a.lr_info)) - {a._lr_registered()}:
-            if now - at.get(key, -1e9) >= WATCH_POLL_S:
+            if now - at.get(key, -1e9) >= liverally.session_every(a, key, WATCH_POLL_S):
                 a._lr_poll(key)
 
 
@@ -325,6 +324,11 @@ def series_page(ig, info):
     return col(*out)
 
 
+def signing(a, key):
+    """A REGISTER on its way to the server: its button is off meanwhile (liverallyui.lr_signup)."""
+    return key in (getattr(a, '_lr_signing', None) or ())
+
+
 NEXT_W, ACT_W = 320, 260               # the series rows' right-hand columns: as wide on every row (the times aligned)
 
 
@@ -360,6 +364,8 @@ def series_row(ig, s, info, now):
         act = None
     elif mine:
         act = hairline_chip(_('REGISTERED'), GOOD)
+    elif nxt['phase'] == 'signup' and signing(a, key):
+        act = hairline_chip(_('PLEASE WAIT…'), MUTED)
     elif nxt['phase'] == 'signup':
         act = primary(tab_id(TAB, 'register', _key_arg(key)), _('REGISTER  ›'))
     elif nxt['phase'] == 'upcoming':
@@ -406,6 +412,8 @@ def special_card(ig, spc, now):
     if phase == 'signup' and spc.get('signedUp'):
         act = row(hairline_chip(_('REGISTERED'), GOOD), sp(12), quiet(tab_id(TAB, 'withdraw', _key_arg(key)), _('WITHDRAW'), va='c'),
                   va='c')
+    elif phase == 'signup' and signing(a, key):
+        act = hairline_chip(_('PLEASE WAIT…'), SP_COLOUR)
     elif phase == 'signup':
         act = btn(tab_id(TAB, 'register', _key_arg(key)), _('REGISTER  ›'), bg=SP_COLOUR, hov=WHITE, fg=SP_INK, hfg=BG, sz=20,
                   f='bold', p=[22, 8, 22, 8], r=2)
@@ -449,6 +457,8 @@ def wrs_card(ig, spc, now):
     if phase == 'signup' and spc.get('signedUp'):
         act = row(hairline_chip(_('REGISTERED'), GOOD), sp(12), quiet(tab_id(TAB, 'withdraw', _key_arg(key)), _('WITHDRAW'), va='c'),
                   va='c')
+    elif phase == 'signup' and signing(a, key):
+        act = hairline_chip(_('PLEASE WAIT…'), WRS_COLOUR)
     elif phase == 'signup':
         act = btn(tab_id(TAB, 'register', _key_arg(key)), _('REGISTER  ›'), bg=WRS_COLOUR, hov=WHITE, fg=WHITE, hfg=BG, sz=20,
                   f='bold', p=[22, 8, 22, 8], r=2)

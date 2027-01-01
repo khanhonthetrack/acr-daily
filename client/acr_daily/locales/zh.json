@@ -4309,5 +4309,9 @@
  "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "座椅会先向两侧、再向前后轻轻倾斜，持续 4 秒。",
  "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "UDP 端口 %d 正由 %s 使用。只有该程序能接收数据。如果座椅不动，请从该程序将数据转发到你的动感软件。",
  "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "没有程序在监听 UDP 端口 %d。请启动你的动感软件，并将其设置为 DiRT Rally 2.0。",
- "Test": "测试"
+ "Test": "测试",
+ "No answer from the server. Don't start yet.": "服务器没有响应。请先不要出发。",
+ "Your turn isn't known yet. Don't start yet.": "还不知道什么时候轮到你。请先不要出发。",
+ "The server is busy. Try again in a moment.": "服务器繁忙。请稍后再试。",
+ "You aren't registered yet: the server is busy. Try again in a moment.": "你还没有报名成功：服务器繁忙。请稍后再试。"
 }

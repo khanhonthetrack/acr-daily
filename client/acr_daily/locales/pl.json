@@ -4419,5 +4419,9 @@
  "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "Przez 4 sekundy łagodnie przechyla fotel na boki, a potem do przodu i do tyłu.",
  "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "Port UDP %d jest używany przez %s. Tylko ten program odbiera dane. Jeśli fotel się nie rusza, przekaż dane z tego programu do programu platformy ruchu.",
  "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "Żaden program nie nasłuchuje na porcie UDP %d. Uruchom program do platformy ruchu i ustaw w nim DiRT Rally 2.0.",
- "Test": "Test"
+ "Test": "Test",
+ "No answer from the server. Don't start yet.": "Serwer nie odpowiada. Jeszcze nie startuj.",
+ "Your turn isn't known yet. Don't start yet.": "Nie wiadomo jeszcze, kiedy twoja kolej. Jeszcze nie startuj.",
+ "The server is busy. Try again in a moment.": "Serwer jest zajęty. Spróbuj za chwilę.",
+ "You aren't registered yet: the server is busy. Try again in a moment.": "Jeszcze cię nie zapisano: serwer jest zajęty. Spróbuj za chwilę."
 }

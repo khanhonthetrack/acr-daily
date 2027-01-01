@@ -21,6 +21,7 @@ import json
 import threading
 import time
 
+from .api import paced
 from .i18n import _
 
 CP_SLOT = 90                     # the crew's stage in the app's tt (ttui.py: never shown, never fetched as a time trial's)
@@ -272,7 +273,8 @@ class Copilot:
         relay's room for it."""
         now = time.monotonic() if now is None else now
         l = self.lobby
-        if l and l.get('state') in ('open', 'started') and now - self._lobby_at >= POLL_S and not self._polling:
+        if l and l.get('state') in ('open', 'started') and not self._polling and \
+                now - self._lobby_at >= paced(self.app, self.LOBBY, POLL_S):
             self._lobby_at, self._polling = now, True
             a = self.app
 
@@ -304,6 +306,8 @@ class Copilot:
             self.mic_test = None
         if self.capturing:
             self._capture_tick(now)
+
+    LOBBY = '/api/copilot/lobbies/0'                   # (its address: tick's pace)
 
     def _fetch_lobby(self, lobby_id):
         return self.app.api.copilot_lobby(lobby_id)

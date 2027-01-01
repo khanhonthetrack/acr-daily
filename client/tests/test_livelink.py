@@ -797,6 +797,180 @@ class CheckedNames(Relay):
                 if x:
                     x.close()
 
+class Lost(unittest.TestCase):
+    """The connection to the relay lost for a moment (1 Jan 2027: every ghost car went at once, and came back 2 s later)."""
+    RUN = [[ms, 0.0, 0.0, ms / 50.0, 0.0, 0.0, 0.0] for ms in range(0, 1001, 20)]
+    POSE = [[0, 5.0, 0.0, 5.0, 0.0, 0.0, 0.0]]
+
+    def link(self, **kw):
+        with mock.patch.object(livelink.threading, 'Thread'):
+            link = livelink.LiveLink('ws://relay.example/live', 'Me', **kw)
+        link.state = 'live'
+        return link
+
+    @staticmethod
+    def says(link, did, sid, run, s, **kw):
+        link._got(dict({'t': 's', 'id': did, 'sid': sid, 'name': 'N' + sid, 'car': 'Skoda', 'run': run, 's': s}, **kw))
+
+    def test_the_others_stay_while_the_link_comes_back(self):
+        loop, r = asyncio.new_event_loop(), relay.Relay()
+        ready, port = threading.Event(), []
+
+        def serve():
+            asyncio.set_event_loop(loop)
+            srv = loop.run_until_complete(asyncio.start_server(r.handle, '127.0.0.1', 0))
+            port.append(srv.sockets[0].getsockname()[1])
+            ready.set()
+            loop.run_forever()
+        threading.Thread(target=serve, daemon=True).start()
+        ready.wait(5)
+        a, b = (livelink.LiveLink('ws://127.0.0.1:%d/live' % port[0], n) for n in ('Ana', 'Bob'))
+        t0 = time.monotonic()
+
+        def drive():
+            a.feed(frame(int((time.monotonic() - t0) * 1000) + 1, 0.0, (time.monotonic() - t0) * 20))
+            b.feed(frame(0, 0, 0))
+            time.sleep(0.02)
+        try:
+            self.assertTrue(wait(lambda: a.state == b.state == 'live'))
+            while time.monotonic() - t0 < 5 and not b.others():
+                drive()
+            d = b.others()[0]
+            self.assertEqual((d.name, b.state), ('Ana', 'live'))
+            for c in [c for c in r.conns if c.name == 'Bob']:
+                loop.call_soon_threadsafe(c.w.close)
+            self.assertTrue(wait(lambda: b.state != 'live'))
+            lost, heard = time.monotonic(), len(d.trace.s)
+            while time.monotonic() - lost < 4 and not (b.state == 'live' and len(d.trace.s) > heard):
+                drive()
+                self.assertEqual([x.id for x in b.others()], [d.id], 'the car never goes, and is never there twice')
+            self.assertLess(time.monotonic() - lost, 2.0)                  # (back after about half a second, not two)
+            self.assertIs(b.others()[0], d)                                # (the same car, its run going on)
+        finally:
+            for x in (a, b):
+                x.close()
+            loop.call_soon_threadsafe(loop.stop)
+
+    def test_a_driving_car_five_seconds_a_standing_one_fifteen(self):
+        link = self.link()
+        self.says(link, 1, '71', 7, self.RUN)
+        self.says(link, 2, '72', -7, self.POSE)                            # (at the start line: a word each 0.5 s, a far
+        now = time.monotonic()                                             # one's only one in ten of them)
+        there = lambda s: [d.id for d in link.others(now + s)]             # noqa: E731
+        self.assertEqual([there(s) for s in (1, 4.9, 5.5, 14.5, 15.5)], [[1, 2], [1, 2], [2], [2], []])
+
+    def test_on_another_stage_the_last_ones_cars_are_not_kept(self):
+        link = self.link()
+        link.feed(frame(0, 0, 0))
+        self.says(link, 2, '72', -7, self.POSE)
+        link.feed(frame(0, 0, 0))
+        self.assertEqual(len(link.others(time.monotonic() + 9)), 1)
+        self.says(link, 2, '72', -7, self.POSE)
+        link.feed(frame(0, 0, 0, track='Wales Afon Bidno'))
+        self.assertEqual(len(link.others(time.monotonic() + 4)), 1)
+        self.assertEqual(link.others(time.monotonic() + 6), [])
+
+    def test_the_relay_started_again_numbers_them_anew_still_one_car_each(self):
+        link = self.link()
+        self.says(link, 1, '71', 7, self.RUN[:25])
+        self.says(link, 2, '72', -7, self.POSE)
+        d = link.others()[0]
+        self.says(link, 901, '71', 7, self.RUN[25:])
+        self.says(link, 902, '72', -7, self.POSE)
+        self.assertEqual(sorted(x.id for x in link.others()), [901, 902])
+        self.assertIs(link.drivers[901], d)
+        self.assertEqual(len(d.trace.s), len(self.RUN))
+        self.says(link, 901, '71', 8, self.RUN[:3])                        # (a new run: a new car, as ever)
+        self.assertEqual(len(link.drivers[901].trace.s), 3)
+        self.says(link, 903, '', 9, self.RUN)                              # (no Steam id, an old relay: never mixed up)
+        self.says(link, 904, '', 9, self.RUN)
+        self.assertEqual(sorted(link.drivers), [901, 902, 903, 904])
+
+    def test_their_real_name_when_the_relay_sends_it_too(self):
+        link = self.link()
+        self.says(link, 1, '71', 7, self.RUN, name='Jerome', fullName='Jérôme')
+        self.says(link, 2, '72', -7, self.POSE, name='Driver 0072', fullName='ナナミ')
+        self.says(link, 3, '73', 7, self.RUN, name='Ana')
+        self.assertEqual([d.name for d in link.others()], ['Jérôme', 'ナナミ', 'Ana'])
+
+    # ---- the connection's own loop, with a relay that isn't there
+    def loop_waits(self, link, turns):
+        """_run_loop with its waits written down, not waited; turns: what each connection does (a function, or an exception)
+        -> [seconds]."""
+        slept, clock = [], [1000.0]
+        self.tried = 0
+
+        def connect(_url, *_a):
+            turn = turns[min(self.tried, len(turns) - 1)]
+            self.tried += 1
+            if isinstance(turn, Exception):
+                raise turn
+            return turn
+
+        def sleep(s):
+            slept.append(round(s, 2))
+            clock[0] += s
+            if len(slept) >= len(turns):
+                link.on = False
+        with mock.patch.object(livelink, 'WebSocket', connect), mock.patch.object(livelink.threading, 'Thread'), \
+                mock.patch.object(livelink, 'time', mock.Mock(sleep=sleep, monotonic=lambda: clock[0], time=time.time)), \
+                mock.patch.object(livelink.random, 'uniform', lambda a, b: 1.0):
+            self.clock = clock
+            link._run_loop()
+        return slept
+
+    def socket(self, holds_s=0.0, says=()):
+        says = list(says)
+
+        def recv():
+            if says:
+                return json.dumps(says.pop(0))
+            self.clock[0] += holds_s
+            raise ConnectionError('closed')
+        return mock.Mock(ready=lambda _t: True, recv=recv)
+
+    def test_tried_again_after_half_a_second_then_less_and_less_often(self):
+        no = ConnectionError('refused')
+        self.assertEqual(self.loop_waits(self.link(), [no] * 7), [0.5, 2, 5, 10, 30, 30, 30])
+        # (one that held: from half a second again; one that fell at once: not)
+        self.assertEqual(self.loop_waits(self.link(), [no, no, self.socket(60), no, self.socket(1), no]), [0.5, 2, 0.5, 2, 5, 10])
+        lo, hi = livelink.JITTER
+        self.assertTrue(lo < 1 < hi)                                        # (not every app in the same moment)
+
+    def test_refused_over_and_over_it_asks_less_and_less(self):
+        """1 Jan 2027: over a thousand connections from one place, one every 2.25 s, each refused for its ticket."""
+        n = [0]
+
+        def ticket():
+            n[0] += 1
+            return {'ticket': 'bad%d' % n[0], 'name': 'Me', 'expires': time.time() * 1000 + 6 * 3600e3}
+        refuse = lambda: self.socket(says=[{'t': 'error', 'e': 'ticket'}])      # noqa: E731
+        self.assertEqual(self.loop_waits(self.link(ticket=ticket), [refuse() for _i in range(5)]), [0.5, 2, 5, 10, 30])
+        self.assertEqual(n[0], 5)                                           # (a fresh ticket each time)
+
+    def test_signed_out_the_relay_is_left_alone(self):
+        link = self.link(ticket=lambda: None)
+        waits = self.loop_waits(link, [self.socket(says=[{'t': 'error', 'e': 'ticket'}])] + [ConnectionError('x')] * 4)
+        self.assertEqual((self.tried, waits[1:], link.state), (1, [livelink.SIGNIN_S] * 4, 'signin'))
+
+    def test_a_ticket_still_good_is_kept_when_the_server_gives_no_new_one(self):
+        from acr_daily.api import ApiError
+
+        def busy():
+            raise ApiError('busy', 503)
+        soon = lambda minutes: {'ticket': 'old', 'name': 'Me', 'expires': (time.time() + minutes * 60) * 1000}   # noqa: E731
+        link = self.link(ticket=busy)
+        link._ticket = soon(29)
+        self.assertTrue(link._get_ticket())
+        self.assertEqual(link._hello()['ticket'], 'old')
+        link._ticket = soon(0.5)                                            # (about to run out: no use any more)
+        self.assertFalse(link._get_ticket())
+        self.assertIsNone(link._ticket)
+        link._needs_ticket = True                                           # (this relay wants one: not asked without)
+        self.loop_waits(link, [self.socket()])
+        self.assertEqual((self.tried, link.state), (0, 'offline'))
+
+
 class FinishTime(unittest.TestCase):
     """The time held at the finish (the user, 26 Nov 2026: "the times are still running even if the car already
     finished"): past the line the samples' clock is made up (the car rolling on), the dash's says where it stopped."""

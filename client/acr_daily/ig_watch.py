@@ -16,7 +16,7 @@ place (appui.lua set_lives), the widgets made once."""
 import os
 import time
 
-from . import watch as watch_mod
+from . import liverally, watch as watch_mod
 from .i18n import _, n_
 from .ingamekit import (MUTED, SOFT, WHITE, box, col, conditions, fmt_ms, img, kicker, row, size, sp, stage_name, stack,
                         txt)
@@ -1676,7 +1676,7 @@ def ranked_board(a, held, no):
     if not key:
         return
     at = getattr(a, '_lr_at', {}) or {}
-    if time.monotonic() - at.get(key, -1e9) >= RANKED_POLL_S and hasattr(a, '_lr_poll'):
+    if hasattr(a, '_lr_poll') and time.monotonic() - at.get(key, -1e9) >= liverally.session_every(a, key, RANKED_POLL_S):
         a._lr_poll(key)
     v = (getattr(a, 'lr_data', None) or {}).get(key) or {}
     qs = v.get('queues') or []

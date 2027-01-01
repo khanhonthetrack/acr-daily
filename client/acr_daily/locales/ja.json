@@ -4309,5 +4309,9 @@
  "Tilts the seat gently to both sides, then forward and back, for 4 seconds.": "4 秒間、シートを左右に、続いて前後にゆっくり傾けます。",
  "UDP port %d is used by %s. Only this program receives the data. If the seat does not move, forward the data from this program to your motion software.": "UDP ポート %d は %s が使用しています。データを受信できるのはこのプログラムだけです。シートが動かない場合は、このプログラムからモーションソフトへデータを転送してください。",
  "No program is listening on UDP port %d. Start your motion software and set it to DiRT Rally 2.0.": "UDP ポート %d で受信しているプログラムはありません。モーションソフトを起動し、DiRT Rally 2.0 に設定してください。",
- "Test": "テスト"
+ "Test": "テスト",
+ "No answer from the server. Don't start yet.": "サーバーから応答がありません。まだスタートしないでください。",
+ "Your turn isn't known yet. Don't start yet.": "あなたの順番はまだ決まっていません。まだスタートしないでください。",
+ "The server is busy. Try again in a moment.": "サーバーが混み合っています。少ししてからもう一度お試しください。",
+ "You aren't registered yet: the server is busy. Try again in a moment.": "まだエントリーされていません。サーバーが混み合っています。少ししてからもう一度お試しください。"
 }

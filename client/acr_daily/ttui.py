@@ -28,7 +28,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 from . import autodrive, nextcard, photos, rallyweekend, saveslot, settings, tiles, waiting, who, widgets
-from .api import TOO_OLD, ApiError, refused
+from .api import TOO_OLD, ApiError, paced, refused
 from .ghosts import GhostSet, load as load_ghost
 from .judge import Judge, fmt_ms
 from .leagueui import _left
@@ -764,7 +764,8 @@ class TimeTrialUI:
                     self.sub_l.configure(text=_('TT%d: %s (%s). Not sent: only finished runs count. %s')
                                          % (slot, _('DNF') if ev == 'dnf' else _('INVALID'),
                                             local((j.result or {}).get('reason') or ''), AGAIN))
-            if j.state == 'running' and time.monotonic() - t.get('live_at', -1e9) >= self.timing('liveSendS'):
+            if j.state == 'running' and time.monotonic() - t.get('live_at', -1e9) >= \
+                    paced(self, '/api/tt/live', self.timing('liveSendS')):
                 self._tt_send_live(slot, j, f, 'live')
 
     def _tt_send_live(self, slot, j, f, state):
@@ -821,7 +822,7 @@ class TimeTrialUI:
                 (j and j.state == 'running' and self.s.get('token') and t.get('counts', True)):
             return True
         every = self.timing('livePollS') if j and j.state != 'waiting' else self.timing('liveIdleS')
-        if time.monotonic() - t.get('live_polled', -1e9) < every:
+        if time.monotonic() - t.get('live_polled', -1e9) < paced(self, '/api/tt/live', every):
             return True
         t['live_polled'], t['live_busy'] = time.monotonic(), True
         week = t['ch'].get('week')
