@@ -75,7 +75,7 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    version: '0.3.2', date: '2027-01-02', title: N_("Fixed classes for championships"), photo: 'wales',
+    version: '0.3.2', date: '2027-01-01', title: N_("Fixed classes for championships"), photo: 'wales',
     changes: [
       NEW(N_("ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.")),
       NEW(N_("Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.")),
