@@ -59,14 +59,14 @@ import { para, sniff } from './reports.js';
 import { noticeStmt } from './social.js';
 import { bytesOf } from './drivers.js';
 import { badWord } from './wordfilter.js';
-import { cached, dropCached } from './cache.js';
+import { cached, dropCached, dropNearby } from './cache.js';
 import { dataUrlBytes, directUrl, hostOf, HOSTS as LIVERY_HOSTS } from './liveries.js';
 import { stageParts } from './conditions.js';
 import { t } from './i18n.js';
 import { checkEarth, thinLine } from './modmap.js';
 import { asNew, ENTRY_APP, needsNewApp, tidy, twinOf, verdict } from './modcheck.js';
 import { badRoad, routeInfo, TRACK_RE } from './validate.js';
-import { itemOfTrack, MOD_CLASS, modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
+import { itemOfTrack, MOD_CLASS, modCar, modOfStage, modsAt, MODS_APP, MODS_KEY, modsRefused, setMods, stageLike } from './modset.js';
 import { cleanFiles, learn } from './modprints.js';
 import { adminClaims, claim, dropUploads, filePath, filesHere, hosted, hostedFile, NOT_YET, startUpload, UPLOAD_RE, uploadRefused, uploadStep } from './modhost.js';
 import { poolItems, poolRows } from './poolmods.js';
@@ -277,7 +277,7 @@ export function itemOf(r, f = fieldsOf(r)) {
 
 // ------------------------------------------------------------------ the set the rest of the server reads (src/modset.js)
 
-const ITEM_CATS = ['tracks', 'cars'], KEY = 'mods2', SHELF_KEY = 'modshelf2', ROADS_KEY = 'modroads', KEEP_MS = 5 * 60000, FRESH_MS = 60000;
+const ITEM_CATS = ['tracks', 'cars'], KEY = MODS_KEY, SHELF_KEY = 'modshelf2', ROADS_KEY = 'modroads', KEEP_MS = 5 * 60000, FRESH_MS = 60000, AGAIN_MS = 10000;
 /** Every mod that was ever published as the catalogue's items, the pool's that the app doesn't install after them (src/poolmods.js:
  *  ACR Launcher's library...), and the tracks of the ones with a route. */
 async function buildMods(env) {
@@ -327,24 +327,33 @@ async function buildShelf(env) {
 }
 /** The set read again now (a mod published, a stage's route in). */
 export async function loadMods(env, now = Date.now()) {
-  setMods(await cached(env, KEY, KEEP_MS, () => buildMods(env)), now);
+  setMods(await cached(env, KEY, KEEP_MS, () => buildMods(env), 60, 3600), now);
 }
 export async function modsChanged(env, now = Date.now()) {
   await dropCached(env, [KEY, SHELF_KEY, ROADS_KEY]);
+  await dropNearby(['routes-rows']);                   // (a stage of theirs opened: on the events' list of stages too, leaguesapi.js routesRows)
   await loadMods(env, now);
 }
-let going = null;
-/** At the start of every request (src/index.js): the set is there, a minute old at most. The first request of a Worker waits
- *  for it; later ones read it again behind the answer (one kept row). A database without the tables yet: no mods. */
+let began = -Infinity;                                 // (when a request last set out to read it again: a time, see below)
+/** At the start of every request (src/index.js): the set is there, a minute old at most. While a Worker has none, each request waits for a read of its
+ *  own; later ones read it again behind the answer, one every AGAIN_MS at most. (Never another request's promise: that one's answer given, the Worker
+ *  lets go of its reads, and whoever still waited got a 500, "can never settle": 1 Jan 2027.)
+ *  A database without the tables yet: no mods. One that refuses questions: the set there is stays, and where there is none the mods are unknown, not
+ *  none (modset.js modsUnknown): the next request asks again. */
 export async function freshMods(env, ctx = null, now = Date.now()) {
   const at = modsAt();
   if (at && now - at < FRESH_MS) return;
-  going = going || loadMods(env, now).catch((e) => {
-    if (!/no such table/i.test(String(e && e.message))) console.error('mods', e);
-    if (!modsAt()) setMods(null, now);
-  }).finally(() => { going = null; });
-  if (at && ctx && ctx.waitUntil) ctx.waitUntil(going);
-  else await going;
+  const read = () => loadMods(env, now).catch((e) => {
+    const why = String(e && e.message);
+    if (!/no such table/i.test(why)) console.error('mods', e);
+    if (modsAt()) return;
+    if (/D1 DB|network connection|transient/i.test(why)) modsRefused();          // (busy, cut off, restarted; a fault of ours stays "no mods")
+    else setMods(null, now);
+  });
+  if (!at || !ctx || !ctx.waitUntil) { await read(); return; }
+  if (now - began < AGAIN_MS) return;
+  began = now;
+  ctx.waitUntil(read());
 }
 
 // ------------------------------------------------------------------ its sender's own runs, before the admin's turn
@@ -580,13 +589,13 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
         WHERE m.status = 'published' AND (?1 IS NULL OR m.kind = ?1) ORDER BY m.published DESC LIMIT 2000`).bind(KINDS.includes(kind) ? kind : null),
       env.DB.prepare('SELECT mod_id, stars, body FROM mod_votes WHERE steam_id = ?').bind(me ? me.steam_id : ''),
     ]);
-    const lines = await cached(env, ROADS_KEY, 600000, () => modRoads(env));
+    const lines = await cached(env, ROADS_KEY, 600000, () => modRoads(env), 60);
     const roadsOf = new Map();
     for (const x of lines) (roadsOf.get(x.mod_id) || roadsOf.set(x.mod_id, []).get(x.mod_id)).push(x);
     const mine = new Map(votes.results.map((v) => [v.mod_id, v])), rated = await ratings(env, me);
     return json({ mods: list.results.map((r) => modOut(r, origin, mine.get(r.id), roadsOf.get(r.id) || [])), signedIn: !!me, build: GAME_BUILD,
       // (their stars aren't kept with the rest of them: src/ratings.js)
-      shelf: (await cached(env, SHELF_KEY, 3600000, () => buildShelf(env))).map((it) => ({ ...it, votes: 0, stars: 0, mine: 0, ...rated[it.id], description: [it.about, it.description && t(it.description)].filter(Boolean).join(' '), ...(it.credit ? { credit: t(it.credit) } : {}) })) });
+      shelf: (await cached(env, SHELF_KEY, 3600000, () => buildShelf(env), 300)).map((it) => ({ ...it, votes: 0, stars: 0, mine: 0, ...rated[it.id], description: [it.about, it.description && t(it.description)].filter(Boolean).join(' '), ...(it.credit ? { credit: t(it.credit) } : {}) })) });
   }
 
   const sm = path.match(/^\/api\/mods\/(\d+)\/shot$/);
@@ -782,6 +791,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
         : env.DB.prepare('DELETE FROM mod_votes WHERE mod_id = ? AND steam_id = ?').bind(id, me.steam_id),
       ...countStmts(env, id),
     ]))[2].results[0];
+    await dropNearby(['stars']);                       // (src/ratings.js)
     return json({ votes: got.votes, stars: avg(got), mine: stars });
   }
   return err('not found', 404);

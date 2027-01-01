@@ -51,6 +51,7 @@
 
 import { jsonText } from './nopicture.js';
 import { anyCar, CARS, carByName } from './cars.js';
+import { nearby } from './cache.js';
 import { modCar, modOfStage, MODS_APP } from './modset.js';
 import { dropEventFiles, eventFiles, keepRunFiles } from './modprints.js';
 import { stageParts, SURFACE, ROADS, WEATHER } from './conditions.js';
@@ -162,17 +163,25 @@ async function readBody(req) {
   try { return await req.json(); } catch { return null; }
 }
 
-export async function routesRows(env) {
-  // (a database without routes.remix yet, migration 0063: the routes as before, none remixed; never the leagues' pages
-  // down for a server deployed before its migration. Only then: the routes without their marks after a refusal put remixed
-  // stages in the draw, and a rally with one is none at all)
-  // (refused: asked once more, as it always was, if by chance. It is in every look at a ranked session)
-  const got = await whenBusy(() => env.DB.prepare('SELECT track, stage_id, length, remix FROM routes WHERE stage_id IS NOT NULL').all(), { tries: 2, waitMs: 500 })
-    .catch((e) => { if (/no such column/i.test(String(e && e.message))) return null; throw e; });
-  if (got) return got.results;
+async function routesOf(env, seconds) {
+  // (the copy never older than a CUSTOM event is made ahead, customrules.js leadMin: its stages are in it by its start)
+  try {
+    // (refused and no copy here: asked once more. It is in every look at a ranked session)
+    return await nearby('routes-rows', seconds, async () => (await whenBusy(() => env.DB.prepare('SELECT track, stage_id, length, remix FROM routes WHERE stage_id IS NOT NULL').all(),
+      { tries: 2, waitMs: 500 })).results, { lastGood: 600 });
+  } catch (e) {
+    // (a database without routes.remix yet, migration 0063: the routes as before, none remixed; never the leagues' pages
+    // down for a server deployed before its migration. For that alone: with the database just busy, 1 Jan 2027, the
+    // remixed stages were in the list as if they weren't. And no copy of it)
+    if (!/no such column/i.test(String(e && e.message))) throw e;
+  }
   const { results } = await env.DB.prepare('SELECT track, stage_id, length FROM routes WHERE stage_id IS NOT NULL').all();
   return results;
 }
+/** Every stage there is, for what shows events: the same for everybody, 5 minutes old at most (src/cache.js nearby). */
+export const routesRows = (env) => routesOf(env, 300);
+/** The same as it is now, where events are made or read from a sheet, and for the form's list of stages; the others' copy from then on. */
+export const routesFresh = (env) => routesOf(env, 0);
 
 /** The game's dynamic weather seed for an event's stage k: the same for every driver (the game makes its whole weather
  *  sequence from it as the stage loads: probed 29 Nov 2026, the same seed gave the same 50 keyframes twice). */
@@ -511,13 +520,13 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
 
   // (roads: the road at a stage's start, for the form once the app people have can set it: roadMinApp)
   if (path === '/api/catalog') {
-    return json({ ...catalog(await routesRows(env)), roads: older(env.LATEST_VERSION || '0', roadMinApp(env)) ? [] : Object.entries(ROADS).map(([id, r]) => ({ id, label: r.label })) });
+    return json({ ...catalog(await routesFresh(env)), roads: older(env.LATEST_VERSION || '0', roadMinApp(env)) ? [] : Object.entries(ROADS).map(([id, r]) => ({ id, label: r.label })) });
   }
   // events in a spreadsheet (src/eventsheet.js): the template, its lists the catalog's own, and an uploaded file checked
   if ((path === '/api/events/template.xlsx' || path === '/api/events/template.csv') && !post) {
     const want = url.searchParams.get('for');
     const mode = MODES.includes(want) ? want : 'league';
-    const cat = catalog(await routesRows(env));
+    const cat = catalog(await routesFresh(env));
     const xlsx = path.endsWith('.xlsx');
     return new Response(xlsx ? templateXlsx(cat, mode, { now }) : templateCsv(cat, mode, { now, sep: url.searchParams.get('sep') === ';' ? ';' : ',' }), {
       headers: { 'Content-Type': xlsx ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/csv; charset=utf-8',
@@ -529,7 +538,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const want = url.searchParams.get('for');
     const mode = MODES.includes(want) ? want : 'league';
     const tz = goodZone(url.searchParams.get('tz')) ? url.searchParams.get('tz') : null;
-    const cat = catalog(await routesRows(env));
+    const cat = catalog(await routesFresh(env));
     const rows = exportEvents(evs, cat, { tz });
     const xlsx = url.pathname.endsWith('.xlsx');
     const slug = text(label, 40).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'events';
@@ -587,7 +596,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       try { const hit = (await findPlaces(name))[0]; places.set(sheetNorm(name), hit ? { name: hit.label, lat: hit.lat, lon: hit.lon } : null); }
       catch { /* (not found: told as such, with the coordinates' form) */ }
     }
-    const r = importEvents(sheet.rows, catalog(await routesRows(env)), { mode, tz, now, seasons, places });
+    const r = importEvents(sheet.rows, catalog(await routesFresh(env)), { mode, tz, now, seasons, places });
     if (room !== null && r.events.length > room) {
       r.errors.push({ row: null, column: null, message: `This league has room for ${Math.max(0, room)} more events (at most ${LIMITS.eventsPerLeague}): the file has ${r.events.length}.` });
     }
@@ -1187,7 +1196,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     if (list.length > SHEET.maxEvents) return err(`at most ${SHEET.maxEvents} events at a time`);
     const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM league_events WHERE league_id = ?').bind(l.id).first();
     if (n.n + list.length > LIMITS.eventsPerLeague) return err(`at most ${LIMITS.eventsPerLeague} events in a league: it has ${n.n}`, 409);
-    const cat = catalog(await routesRows(env));
+    const cat = catalog(await routesFresh(env));
     const checked = [];
     for (const [k, x] of list.entries()) {
       const c = checkEvent(x, cat, now, { shakedown: true, roads: true });
@@ -2323,7 +2332,7 @@ export async function rallyPool(env, rally) {
 
 /** checkEvent on a form, against the catalog as it is now; its real weather looked up when it opens soon. */
 export async function checkForm(env, b, now, opts = {}) {
-  const c = checkEvent(b, catalog(await routesRows(env)), now, opts);
+  const c = checkEvent(b, catalog(await routesFresh(env)), now, opts);
   // (a real-weather event opening within a few hours: its weather looked up now; later ones by the cron, realweather.js)
   if (c.value && c.value.rules.realWeather) await applyRealWeather(c.value, now);
   return c;

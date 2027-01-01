@@ -55,22 +55,25 @@ export async function getTrace(env, row) {
   return text ? JSON.parse(text) : null;
 }
 
+const SETTLED_MS = 10 * 60000;
 /** A finished run's trace for whoever asks (the ghosts: the same few runs, thousands of times an hour, 60 to 90 KB each), or null: from
- *  Cloudflare's own copy near them (an hour), else from the row. table: runs / tt_runs; row: {id, total_ms, resets}, read anew each time: a run
- *  taken off or corrected has another copy, or none. */
+ *  Cloudflare's own copy near them (an hour), else from the row. table: runs / tt_runs; row: {id, total_ms, resets}, a minute old at most: a run
+ *  taken off or corrected has another copy, or none.
+ *  That a run has none is kept too, 5 minutes: on 1 Jan 2027 one such run, fifth on its board, was 40 % of all that was asked here. Not of a run
+ *  that just came in: its row is there some steps before its trace (index.js submitRun). */
 export async function keptTrace(env, table, row) {
   const cache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
   const key = `https://acrdaily.com/_kept/trace/${table}/${row.id}-${row.total_ms}-${row.resets}`;
   const hit = cache && await cache.match(key).catch(() => null);
   if (hit) return hit.json();
-  const own = await env.DB.prepare(`SELECT id, trace FROM ${table === 'tt_runs' ? 'tt_runs' : 'runs'} WHERE id = ?`).bind(row.id).first();
+  const own = await env.DB.prepare(`SELECT id, created, trace FROM ${table === 'tt_runs' ? 'tt_runs' : 'runs'} WHERE id = ?`).bind(row.id).first();
   const text = own && await traceText(env, own);
-  if (!text) return null;
+  if (!text && !(own && Date.now() - own.created > SETTLED_MS)) return null;
   if (cache) {
-    await cache.put(key, new Response(text, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' } }))
+    await cache.put(key, new Response(text || 'null', { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${text ? 3600 : 300}` } }))
       .catch((e) => console.error('trace copy', e));   // (no copy: read from the row next time too)
   }
-  return JSON.parse(text);
+  return text ? JSON.parse(text) : null;
 }
 
 export const TRACE_DAYS = 14, TRACE_TOP = 3;

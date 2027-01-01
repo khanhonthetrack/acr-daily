@@ -253,11 +253,11 @@ export async function rankingPage(env, { country = null, page = 1, size = 100, b
 
 /** The world ranking's places for many drivers at once: -> (rating) => its place, as placeSql counts it (1 + the drivers rated higher, the
  *  banned left out), null for none. From one list of every rating, a copy kept for WORLD_MS: counted in SQL for each driver of a
- *  list, on every look at it, it read a billion rows a day (28 Dec 2026). A race just rated shows in the places a minute later. */
+ *  list, on every look at it, it read a billion rows a day (28 Dec 2026). A race just rated shows in the places a minute or two later. */
 const WORLD_MS = 60000;
 export async function worldPlaces(env) {
   const all = await cached(env, 'world-ratings', WORLD_MS, async () => (await env.DB.prepare(`SELECT r.rating FROM ratings r
-      JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0 ORDER BY r.rating DESC`).all()).results.map((r) => r.rating));
+      JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0 ORDER BY r.rating DESC`).all()).results.map((r) => r.rating), 60);
   return (rating) => {
     if (rating == null) return null;
     let lo = 0, hi = all.length;                       // (highest first: how many are above it)

@@ -10,9 +10,11 @@
 
 /** The first app that installs a driver's mod, asks for one before DRIVE and gives its stages their Rally Weekend. */
 export const MODS_APP = '0.2.33';
+/** The set's copy (mods.js loadMods, src/cache.js). */
+export const MODS_KEY = 'mods2';
 
 const none = { items: [], stages: new Map(), cars: new Map(), tracks: new Map(), at: 0 };
-let SET = none;
+let SET = none, refused = false;
 
 const low = (s) => String(s == null ? '' : s).toLowerCase();
 
@@ -32,9 +34,14 @@ export function setMods(data, at = Date.now()) {
     if (s) tracks.set(track, { item: s.item.id, rally: s.item.mod.place, stageName: s.name, surface: s.item.surface || null, earth: (s.item.mod.earth || {})[low(id)] || null });
   }
   SET = { items, stages, cars, tracks, at };
+  refused = false;
 }
-export const clearMods = () => { SET = none; };
+export const clearMods = () => { SET = none; refused = false; };
 export const modsAt = () => SET.at;
+/** The database refused to say which mods there are, and no set is here from before: what is worked out now may miss them (a mod's stage without its
+ *  name, a board without its car), so it is answered and never kept for others (src/cache.js). Until the next setMods. */
+export const modsRefused = () => { refused = !SET.at; };
+export const modsUnknown = () => refused;
 
 /** A mod by the catalogue's id for it, on offer or not any more, or null. */
 export const modItem = (id) => (id ? SET.items.find((it) => it.id === id) : null) || null;

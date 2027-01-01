@@ -7,8 +7,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import worker from '../src/index.js';
-import { checkMod, fileUrl, itemId, MOD, modsChanged, placeOf, toDrive } from '../src/mods.js';
-import { clearMods, eventModCars, modCar, modOfStage, MODS_APP, stageLike } from '../src/modset.js';
+import { checkMod, fileUrl, freshMods, itemId, MOD, modsChanged, placeOf, toDrive } from '../src/mods.js';
+import { clearMods, eventModCars, modCar, modOfStage, modsAt, MODS_APP, modsUnknown, stageLike } from '../src/modset.js';
 import { modFileJs, TC_OWN, TC_TAKEN } from '../src/modfile.js';
 import { modsPage } from '../src/modspage.js';
 import { modSendPage } from '../src/modsendpage.js';
@@ -20,7 +20,7 @@ import { importEvents, parseCsv, templateXlsx } from '../src/eventsheet.js';
 import { unzip } from '../src/xlsx.js';
 import { adminPage } from '../src/adminpage.js';
 import { catalog, checkEvent, siteCatalog, COMMUNITY_EVENTS_NEWEST, olderApp } from '../src/leagues.js';
-import { eventOut, rallyPool } from '../src/leaguesapi.js';
+import { eventOut, rallyPool, routesRows } from '../src/leaguesapi.js';
 import { anyCar, carByName, CARS } from '../src/cars.js';
 import { COMMUNITY } from '../src/community.js';
 import { menuName } from '../src/stages.js';
@@ -755,6 +755,114 @@ test('without the tables there are just no mods', async () => {
   clearMods();
   assert.equal((await call('/api/community')).status, 200);
   assert.deepEqual(await inApp(call), []);
+});
+
+// ------------------------------------------------------------------ the set every request starts with
+
+const BUSY = 'D1_ERROR: D1 DB is overloaded. Requests queued for too long.';
+/** env's database, its looks at the kept set counted, held until go() and refused while `why` is set. */
+function gated(env) {
+  const g = { looks: 0, why: null, wait: [], hold: false };
+  const wrap = (st) => ({ ...st, bind: (...a) => wrap(st.bind(...a)), ...Object.fromEntries(['first', 'all', 'run'].map((k) => [k, async () => {
+    if (/^SELECT (body, )?expires FROM cache/.test(st.sql)) g.looks += 1;
+    if (g.hold) await new Promise((r) => g.wait.push(r));
+    if (g.why) throw new Error(g.why);
+    return st[k]();
+  }])) });
+  const { prepare } = env.DB;
+  return Object.assign(g, { env: { ...env, DB: { ...env.DB, prepare: (q) => wrap(prepare(q)) } }, go: () => { g.hold = false; g.wait.splice(0).forEach((r) => r()); } });
+}
+
+test('two requests at once on a new Worker: each waits for its own read, never for the other\'s', async () => {
+  const { env, call } = setup();
+  const id = (await call('/api/mods', { me: 1, body: TRACK })).data.id;
+  await driveAll(call, id, TRACK);
+  await up(call, id);
+  clearMods();
+  const g = gated(env), done = [], ctx = { waitUntil: () => assert.fail('nothing behind the answer: there is no set to answer with') };
+  g.hold = true;
+  const all = [1, 2].map((n) => freshMods(g.env, ctx).then(() => { done.push(n); assert.ok(modOfStage(ID)); }));
+  await new Promise((r) => setTimeout(r, 5));
+  assert.deepEqual([g.looks, done], [2, []]);
+  // (the first one's read never ends, as when its request is over before it: the other has its answer all the same)
+  g.hold = false;
+  g.wait[1]();
+  await all[1];
+  assert.deepEqual(done, [2]);
+  g.wait[0]();
+  await all[0];
+});
+
+test('the database refuses: the set there is stays and is asked for again 10 s later, behind the answer; a new Worker asks at its next request, and takes no mods for the truth', async () => {
+  const { env, call } = setup(), now = Date.now();
+  const id = (await call('/api/mods', { me: 1, body: TRACK })).data.id;
+  await driveAll(call, id, TRACK);
+  await up(call, id);
+  const g = gated(env), behind = [], ctx = { waitUntil: (p) => behind.push(p) };
+  const T = modsAt() + 3600000;
+  g.why = BUSY;
+  await freshMods(g.env, ctx, T);
+  assert.equal(behind.length, 1);
+  await behind[0];
+  assert.ok(modOfStage(ID), 'the set from before');
+  assert.equal(modsUnknown(), false);
+  await freshMods(g.env, ctx, T + 9000);
+  assert.equal(behind.length, 1, 'somebody asked a moment ago');
+  g.why = null;
+  await freshMods(g.env, ctx, T + 10000);
+  await behind[1];
+  assert.equal(modsAt(), T + 10000);
+  await freshMods(g.env, ctx, T + 11000);
+  assert.equal(behind.length, 2, 'fresh');
+
+  clearMods();
+  g.why = BUSY;
+  g.looks = 0;
+  await freshMods(g.env, ctx, now);
+  assert.deepEqual([modsAt(), modsUnknown(), modOfStage(ID)], [0, true, null], 'not known, not none');
+  await freshMods(g.env, ctx, now + 1);
+  assert.equal(g.looks, 2);
+  g.why = null;
+  await freshMods(g.env, ctx, now + 2);
+  assert.ok(modOfStage(ID));
+  assert.equal(modsUnknown(), false);
+
+  // (a fault that stays, its table missing or another: no mods, for a minute, as ever)
+  for (const why of ['D1_ERROR: no such table: mods: SQLITE_ERROR', 'x is not a function']) {
+    clearMods();
+    g.why = why;
+    await freshMods(g.env, ctx, now);
+    assert.deepEqual([modsAt(), modsUnknown()], [now, false], why);
+  }
+});
+
+test('the set, the page\'s roads and its shelf from a copy near the askers; a change is in them at once where it was made', async (t) => {
+  const kept = new Map(), had = globalThis.caches;
+  globalThis.caches = { default: { match: async (k) => kept.get(k)?.clone(), put: async (k, r) => { kept.set(k, r); }, delete: async (k) => kept.delete(k) } };
+  t.after(() => { globalThis.caches = had; });
+  const { env, call, db } = setup();
+  await routesRows(env);
+  assert.ok([...kept.keys()].some((k) => /routes-rows/.test(k)));
+  const id = (await call('/api/mods', { me: 1, body: TRACK })).data.id;
+  await driveAll(call, id, TRACK);
+  await up(call, id);
+  assert.deepEqual([...kept].filter(([k]) => /mods2/.test(decodeURIComponent(k))).map(([, r]) => r.headers.get('Cache-Control')), ['public, max-age=3600']);
+  assert.ok((await routesRows(env)).some((r) => r.stage_id === ID), 'its stages, open with it: on the events\' list');
+  const first = (await call('/api/mods')).data;
+  assert.ok(first.mods[0].id === id && first.shelf.length > 5);
+  clearMods();
+  db.exec('DELETE FROM cache');
+  const g = gated(env);
+  await freshMods(g.env, null);
+  assert.ok(modOfStage(ID));
+  assert.equal(g.looks, 0, 'another Worker there: no question to the database');
+  assert.deepEqual((await call('/api/mods')).data, first);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM cache').get().n, 0, 'the roads and the shelf neither');
+  // its stars, and the mod taken down
+  await call(`/api/mods/${id}/vote`, { me: 2, body: { stars: 4 } });
+  assert.deepEqual((await call('/api/community', { me: 2 })).data.ratings[itemId(id)], { votes: 1, stars: 4, mine: 4 });
+  await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'hide', note: 'x' } });
+  assert.equal((await inApp(call)).length, 0);
 });
 
 test('the page builds and its script parses, signed out too', async () => {

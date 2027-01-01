@@ -1,7 +1,10 @@
 // LIVE NOW in the app: how many ACR Daily apps are open right now. Each open app says so every EVERY_S (POST
 // /api/presence {id}: its own random id, kept in its settings, no sign-in needed) and gets the count back: the apps heard
 // from in the last WINDOW_MS. One row per app (app_presence, 0087); a row not heard from for an hour goes (the cron's
-// cleanup, presenceCleanup). The count is kept a little while in the isolate, so a busy minute reads the table once.
+// cleanup, presenceCleanup). The count is kept a little while in the isolate, and near the askers for all isolates there
+// (src/cache.js nearby), so a busy minute reads the table once.
+import { nearby } from './cache.js';
+
 export const EVERY_S = 120;                   // how often an open app says so (it takes the server's word: `every`)
 export const WINDOW_MS = 5 * 60000;           // heard from this recently: open (two missed calls and a bit)
 const COUNT_KEEP_MS = 30000;                  // the count read from the table at most this often (per isolate)
@@ -31,8 +34,11 @@ export async function presenceApi(req, env, now, { json, err }) {
 
 export async function liveCount(env, now) {
   if (now - counted.at < COUNT_KEEP_MS) return counted.n;
-  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM app_presence WHERE seen >= ?').bind(now - WINDOW_MS).first();
-  counted = { at: now, n: Number(r && r.n) || 0 };
+  const n = await nearby('open-apps', COUNT_KEEP_MS / 1000, async () => {
+    const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM app_presence WHERE seen >= ?').bind(now - WINDOW_MS).first();
+    return Number(r && r.n) || 0;
+  });
+  counted = { at: now, n };
   return counted.n;
 }
 

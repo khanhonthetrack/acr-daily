@@ -14,7 +14,7 @@ import { drawStages } from './cups.js';
 import { RALLY_WEATHER } from './conditions.js';
 import { siteCatalog, checkBanner, checkEvent, checkLeague, checkSeason, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, RALLIES,
   text } from './leagues.js';
-import { routesRows, storeBanner } from './leaguesapi.js';
+import { routesFresh, storeBanner } from './leaguesapi.js';
 
 export const OFFICIAL_LEAGUE = { maxWeeks: 52, startWithinDays: 60, admins: 10, maxEveryDays: 28 };
 const DAY = 86400000;
@@ -100,7 +100,7 @@ export async function adminLeague(env, b, now, rand = Math.random) {
   let rounds = [];
   if (has('rounds')) {
     const evs = old ? (await env.DB.prepare('SELECT opens, stages FROM league_events WHERE league_id = ?').bind(old.id).all()).results : [];
-    const p = planRounds(b.rounds, await routesRows(env), { made: new Set(evs.map((e) => e.opens)),
+    const p = planRounds(b.rounds, await routesFresh(env), { made: new Set(evs.map((e) => e.opens)),
       used: new Set(evs.flatMap((e) => JSON.parse(e.stages).map((s) => s.track))), now, rand });
     if (p.error) return { error: p.error };
     if (evs.length + p.value.length > LIMITS.eventsPerLeague) return { error: `at most ${LIMITS.eventsPerLeague} events in a league` };

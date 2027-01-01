@@ -2117,7 +2117,7 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/api/leaderboard') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(qDate) || ![1, 2].includes(qSlot)) return err('bad date or slot');
-      return json(await nearby(boardKey(qDate, qSlot), BOARD_S, () => leaderboard(env, qDate, qSlot)));
+      return json(await nearby(boardKey(qDate, qSlot), BOARD_S, () => leaderboard(env, qDate, qSlot), { lastGood: 600 }));
     }
     if (path === '/api/live/ticket' && req.method === 'POST') {   // the live relay's ticket (src/livetickets.js)
       const me = await playerFrom(req, env);
@@ -2237,7 +2237,8 @@ async function route(req, env, ctx, L) {
     if (rm) return html(inLang(L, () => viewerPage(+rm[1])));
     let m = path.match(/^\/api\/runs\/(\d+)\/trace$/);
     if (m) {
-      const r = await env.DB.prepare("SELECT id, track, car, total_ms, resets FROM runs WHERE id = ? AND status = 'finished'").bind(+m[1]).first();
+      const r = await nearby(`run:${+m[1]}`, 60, () =>
+        env.DB.prepare("SELECT id, track, car, total_ms, resets FROM runs WHERE id = ? AND status = 'finished'").bind(+m[1]).first(), { lastGood: 600 });
       const trace = r && await keptTrace(env, 'runs', r);
       return trace ? json({ id: r.id, track: r.track, car: r.car, totalMs: r.total_ms, trace }) : err('not found', 404);
     }

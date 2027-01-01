@@ -865,7 +865,7 @@ export async function adminReplays(env, now) {
  *  Kept for NAMES_KEPT_MS: it reads every replay's head, and the relay asks at each start and every 5 minutes after a failure; on 1 Jan
  *  2027 each such look overloaded the database for everybody, failed for that, and was asked again. */
 const NAMES_KEPT_MS = 12 * 3600000;
-export const stageNames = (env) => cached(env, 'stagenames', NAMES_KEPT_MS, () => readStageNames(env));
+export const stageNames = (env) => cached(env, 'stagenames', NAMES_KEPT_MS, () => readStageNames(env), 300);
 async function readStageNames(env) {
   const seen = new Map();                     // game name -> Set of stage names
   const add = (game, stage) => {

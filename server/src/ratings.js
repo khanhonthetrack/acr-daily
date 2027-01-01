@@ -9,6 +9,7 @@
 // One vote a driver an item; another changes it. item_stars keeps each item's sum, so a list reads a row an item, not a vote.
 
 import { COMMUNITY } from './community.js';
+import { dropNearby, nearby } from './cache.js';
 import { liveMods } from './modset.js';
 
 /** What the app shows among the tracks and no catalogue has: SAPPORO TEINE RALLY SCHOOL. */
@@ -24,15 +25,16 @@ const missing = (e) => /no such table/i.test(String(e && e.message));
 export const rateable = (id) => ELSE.includes(id) || COMMUNITY.some((c) => c.items.some((it) => it.id === id && !it.off))
   || liveMods().some((it) => it.id === id && it.install === 'launcher');
 
-/** Every item's stars, and me's own: {id: {votes, stars, mine?}}. */
+/** Every item's stars, and me's own: {id: {votes, stars, mine?}}. The sums are the same for everybody: a minute's copy (src/cache.js nearby), which
+ *  whoever just rated lets go of. me's own are asked each time, and never kept. */
 export async function ratings(env, me = null) {
   const out = {};
   try {
-    const [all, mine] = await env.DB.batch([
-      env.DB.prepare("SELECT item, votes, stars_sum FROM item_stars WHERE votes > 0 UNION ALL SELECT 'mod-' || id, votes, stars_sum FROM mods WHERE votes > 0 AND status = 'published'"),
-      env.DB.prepare("SELECT item, stars FROM item_votes WHERE steam_id = ?1 UNION ALL SELECT 'mod-' || mod_id, stars FROM mod_votes WHERE steam_id = ?1").bind(me ? me.steam_id : ''),
+    const [all, mine] = await Promise.all([
+      nearby('stars', 60, async () => (await env.DB.prepare("SELECT item, votes, stars_sum FROM item_stars WHERE votes > 0 UNION ALL SELECT 'mod-' || id, votes, stars_sum FROM mods WHERE votes > 0 AND status = 'published'").all()).results, { lastGood: 600 }),
+      me ? env.DB.prepare("SELECT item, stars FROM item_votes WHERE steam_id = ?1 UNION ALL SELECT 'mod-' || mod_id, stars FROM mod_votes WHERE steam_id = ?1").bind(me.steam_id).all() : { results: [] },
     ]);
-    for (const r of all.results) out[r.item] = { votes: r.votes, stars: average(r.votes, r.stars_sum) };
+    for (const r of all) out[r.item] = { votes: r.votes, stars: average(r.votes, r.stars_sum) };
     for (const r of mine.results) (out[r.item] = out[r.item] || { votes: 0, stars: 0 }).mine = r.stars;
   } catch (e) {
     if (!missing(e)) throw e;                    // (a database without the tables yet: no stars)
@@ -56,5 +58,6 @@ export async function rateApi(req, env, me, sameOrigin, now, { json, err }) {
         ON CONFLICT (item) DO UPDATE SET votes = excluded.votes, stars_sum = excluded.stars_sum`).bind(item),
     env.DB.prepare('SELECT votes, stars_sum FROM item_stars WHERE item = ?').bind(item),
   ]))[2].results[0];
+  await dropNearby(['stars']);
   return json({ item, votes: got.votes, stars: average(got.votes, got.stars_sum), mine: stars });
 }
