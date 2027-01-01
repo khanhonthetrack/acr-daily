@@ -81,12 +81,14 @@ LATEST_VERSION = "0.3.2"
 # 0.3.0 from the same 2027-01-01 dailies (the user, 31 Dec 2026: "release 0.3.0 and make it mandatory from tomorrow"), in place of 0.2.40's rule.
 # 0.3.1 from the same 2027-01-01 dailies (the user, 31 Dec 2026: "make 0.3.1 mandatory from tomorrow and deploy"), in place of 0.3.0's rule: older
 # apps look for the live server at its old address, so they have no ghost cars and no WATCH (#248).
-MIN_APP_VERSION = "0.3.1"
-MIN_APP_FROM = "2027-01-01"
+# 0.3.2 from the 2027-01-02 dailies (the user, 1 Jan 2027: "From tomorrow"): the tyres of career rallies, which Season 1 needs on 5 January, and PLAY
+# no longer closes the app (#850).
+MIN_APP_VERSION = "0.3.2"
+MIN_APP_FROM = "2027-01-02"
 # The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
 # lift today's. Raising the minimum: the two above move down here.
-MIN_APP_BEFORE = "0.2.39"
-MIN_APP_BEFORE_FROM = "2026-12-31"
+MIN_APP_BEFORE = "0.3.1"
+MIN_APP_BEFORE_FROM = "2027-01-01"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
