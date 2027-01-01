@@ -10,7 +10,7 @@
 // the career's own (never ACR Daily's credits).
 
 import { shell } from './leaguepages.js';
-import { t, tq, tqp } from './i18n.js';
+import { t, tn, tq, tqp } from './i18n.js';
 import { rulesOut } from './career.js';
 import { CAREER, PRESEASON, PRESEASON_STAGES, ROTATIONS, TWISTS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt, sideCalendar, SIDES, targetOf } from './careerdata.js';
 import { WEATHER } from './conditions.js';
@@ -31,7 +31,7 @@ const art = (name, alt, cls = 'logo') => `<img class="${cls}" src="/career/art/$
 const CSS = `<style>
 .cw{max-width:1200px}
 .chero{position:relative;overflow:hidden;border:1px solid #2b2b31;background:#000;min-height:350px;display:grid;grid-template-columns:1fr 400px;gap:24px;padding:30px 30px 26px;border-bottom:4px solid #FF4655}
-@media(max-width:900px){.chero{grid-template-columns:1fr}}
+@media(max-width:900px){.chero{grid-template-columns:minmax(0,1fr)}}
 .chero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
 .chero .bg:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.88) 40%,rgba(0,0,0,.4) 75%,rgba(0,0,0,.8) 100%)}
 .chero .txt,.chero .mine{position:relative}
@@ -175,7 +175,7 @@ table.mt th{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;t
 .leg ol{margin:8px 0 0;padding-left:22px;font-size:14px}
 .note{color:#85858e;font-size:13px}
 .cal{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
-.grps{display:flex;gap:6px;margin:8px 0}.grps button{background:#000;border:1px solid #2b2b31;color:#a1a1aa;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;padding:7px 12px;cursor:pointer}.grps button.on{border-color:#f4f4f5;color:#f4f4f5}
+.grps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.grps select{background:#111114;color:#f4f4f5;border:1px solid #3f3f46;padding:9px 10px;font:600 15px Barlow,sans-serif;border-radius:0;min-width:200px}.grps button{background:#000;border:1px solid #2b2b31;color:#a1a1aa;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;padding:7px 12px;cursor:pointer}.grps button.on{border-color:#f4f4f5;color:#f4f4f5}
 td.r.drop{color:#52525b;text-decoration:line-through}
 .shop{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
 .flt{background:#000;border:1px solid #2b2b31;padding:2px 14px 12px;position:sticky;top:52px;max-height:calc(100vh - 64px);overflow:auto}
@@ -242,7 +242,55 @@ table.cmp{table-layout:fixed;min-width:560px}table.cmp tr>th:first-child{width:1
 .ctoast .steam{flex:none}.cw [hidden],.ctoast[hidden]{display:none!important}
 .sold{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}.sold .box+.box{margin-top:0}
 .sold table.mt{font-size:13px}.sold table.mt th,.sold table.mt td{padding:7px 6px;white-space:nowrap}.sold table.mt td:first-child{white-space:normal}@media(max-width:900px){.sold{grid-template-columns:minmax(0,1fr)}}
-.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}.qt{background:#000;border:1px solid #2b2b31;padding:14px 16px}.qt p{margin:0 0 8px;font-size:15px;line-height:1.5;color:#d4d4d8}.qt .s{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#85858e;text-transform:uppercase}.qt .s b{color:#FF4655}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:8px}.qt{background:#000;border:1px solid #2b2b31;padding:14px 16px}.qt p{margin:0 0 8px;font-size:15px;line-height:1.5;color:#d4d4d8}.qt .s{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#85858e;text-transform:uppercase}.qt .s b{color:#FF4655}
+/* A PHONE (the user, 1 Jan 2027: "It looks too tight and ugly"): your career first and short, the other tabs straight at their
+   content, nothing wider than the screen, tables as lines one can read */
+@media(max-width:700px){
+  .chero{min-height:0;padding:18px 16px;gap:14px;border-bottom-width:3px}
+  .kick{font-size:12px;line-height:1.35;letter-spacing:.14em}
+  .chero h1{margin-top:6px;font-size:clamp(40px,14vw,60px)}
+  .chero p{font-size:15px;line-height:1.5;margin-top:10px}
+  .steps{display:grid;grid-template-columns:1fr 1fr;width:auto;margin-top:14px}
+  .steps div,.steps div:last-child{border:0;padding:8px 10px;font-size:12px;letter-spacing:.06em}
+  .cal{gap:8px}.cal .btn{flex:1 1 40%;justify-content:center;text-align:center;background:#000;border:1px solid #3f3f46;color:#f4f4f5;white-space:normal}
+  .cw.in .chero .txt>*:not(.kick):not(h1){display:none}
+  .cw.tabbed:not(.first) .chero{display:none}
+  .mine{padding:14px 16px}.mine .logo{width:210px;margin:6px 0 0 -6px}.mine .sub{font-size:13px;letter-spacing:.06em}
+  .mine .nums{grid-template-columns:auto auto auto;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px}.mine .nums b{font-size:26px;margin-top:4px}
+  .mine p{margin-top:8px}
+  .ctabs{margin:14px -16px 0;padding:0 8px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+  .cw.tabbed:not(.first) .ctabs{margin-top:0}
+  .ctab{padding:16px 12px 13px;letter-spacing:.08em}
+  .sec{margin-top:28px}.sec>h2{font-size:28px;margin-bottom:8px}.sec>.lead{font-size:15px;margin-bottom:12px}.tp>.sec:first-child h2{margin-top:20px}
+  .ry.fin{grid-column:1/-1}.ry.fin .pic{aspect-ratio:21/9}.ry .nm{font-size:25px;left:10px}.ry .tag{left:8px;top:8px;font-size:11px;letter-spacing:.1em}.ry .d{padding:9px 10px;letter-spacing:.05em}
+  .sides{gap:10px}.sd{padding:14px}.sd p{font-size:14px}.sd .scars{border-top:1px solid #2b2b31;margin-top:12px;padding-top:10px}
+  .ladder{grid-template-columns:minmax(0,1fr)}
+  .tier{display:grid;grid-template-columns:34px minmax(0,1fr) 136px;gap:0 10px;border-top-width:1px;border-top-color:#2b2b31;border-left:4px solid var(--t);padding:12px 14px}
+  .tier .n{font-size:40px;grid-row:1/3}.tier h3{font-size:21px;letter-spacing:.02em;margin:0}.tier .lic{grid-column:2;margin:3px 0 0;letter-spacing:.08em}
+  .tier .fmt{grid-column:2;border:0;margin:6px 0 0;padding:0}.tier .ch{margin:0;grid-column:3;grid-row:1/5;align-self:center}.tier .ch+.ch{grid-column:2;grid-row:4;margin-top:4px;font-size:14px}
+  .route{padding:12px 10px;overflow:hidden}.route .g{grid-template-columns:76px repeat(var(--n),minmax(0,1fr));gap:4px 2px;min-width:0}
+  .route .h{font-size:9px;letter-spacing:0;padding:5px 0}.route .h.s{box-shadow:inset 2px 0 #FF4655}.route .day{font-size:10px;letter-spacing:.06em}
+  .route .tn{font-size:11px;letter-spacing:.01em;border-left-width:3px;padding-left:5px}
+  .pts{grid-template-columns:repeat(5,minmax(0,1fr))}.pts div{padding:8px 0}.box{padding:14px}.box p+p{margin-top:10px}
+  .cards.of{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.br{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp{padding:10px 10px 12px}.sp b{font-size:17px;letter-spacing:.02em}.sp .o{font-size:13px}.sp .logo{margin-left:-4px}.sp .q{letter-spacing:.08em}
+  .packs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pkw{padding:6px 2px 12px}.pkimg{width:92%}.pkn{font-size:24px}.pkc{font-size:12px;letter-spacing:.08em}.pkf{flex-direction:column;align-items:center;gap:8px}.pkf b{font-size:20px}
+  .cards3{gap:10px;flex-wrap:nowrap;margin-top:16px}.cdw{flex:1 1 0;min-width:0}.cd{width:100%}.cdn{font-size:14px;letter-spacing:.08em}
+  .cr,.ar .cr{white-space:normal;overflow-wrap:anywhere;font-size:10px}.pc>.cr{padding:0 8px}
+  .ar{padding:10px}.ar .cnd{margin-top:5px}.tl{white-space:nowrap}
+  .sortbar{padding:8px 10px}.sortbar label{flex:1 1 100%;order:9}.sortbar select{flex:1;min-width:0;font-size:16px;padding:8px}
+  .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:0 0 156px}
+  .grps select{width:100%;font-size:16px}
+  table.cst th,table.cst td{padding:9px 6px}table.cst th{letter-spacing:.06em}
+  /* (the money: a tier a card; the cars sold: a line each) */
+  .tiermoney,.tiermoney tbody{display:block;border:0;background:none}.tiermoney tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;background:#000;border:1px solid #2b2b31;border-left:4px solid var(--t);padding:12px 14px;margin-bottom:8px}
+  .tiermoney tr:first-child{display:none}table.tiermoney td{display:block;border:0;padding:0;text-align:left;font-weight:600}.tiermoney td:before{content:attr(data-l);display:block;font:600 11px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#85858e}
+  table.tiermoney td:first-child,.tiermoney td.w{grid-column:1/-1}.tiermoney td.w{order:9}.tiermoney td:first-child{font:700 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--t)}.tiermoney td:first-child:before{display:none}
+  .sold .last table,.sold .last tbody{display:block}.sold .last tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-bottom:1px solid #1c1c21}.sold .last tr:first-child{display:none}
+  .sold .last table.mt td{display:block;border:0;padding:0}.sold .last td:first-child{grid-row:1/4}.sold .last td:nth-child(2){font:700 20px/1.1 'Barlow Condensed',sans-serif}.sold .last td:nth-child(n+3){font-size:12px;color:#a1a1aa}
+  .note+.box,.note+.cards{margin-top:14px}.sec>.note{margin:10px 0}
+  .lv h3{font-size:34px}.buy strong{font-size:38px}.bid input,.stewform input{font-size:20px}
+}
 </style>`;
 
 /** The page. now: the time (the season and its rallies drawn); on: CAREER open on the server (else: "opens soon"). */
@@ -280,8 +328,8 @@ export function careerPage(env, now = Date.now(), on = true) {
     const side = () => `<div class="ch">${art(`champ-${c.key}`, c.name)}<i>${cars(c.cars)}</i></div>`
       + `<div class="ch"><b>${esc(t('Start money: {0}', eur(START_MONEY[x.id])))}</b></div>`;
     return `<div class="tier" style="--t:${TIER_C[x.id]}"><div class="n">${i + 1}</div><h3>${esc(t(x.name))}</h3>
-      <div class="lic">${esc(t('{0} stages · {1}', x.stages, x.days > 1 ? t('{0} days', x.days) : t('1 day')))}</div>
-      <div class="fmt">${esc(x.groups ? t(x.groups === 1 ? '{0} group of 30' : '{0} groups of 30', x.groups) : t('Everyone else, in groups of 30'))}</div>
+      <div class="lic">${esc(t('{0} stages · {1}', x.stages, tn('{0} day', '{0} days', x.days)))}</div>
+      <div class="fmt">${esc(x.groups ? tn('{0} group of 30', '{0} groups of 30', x.groups) : t('Everyone else, in groups of 30'))}</div>
       ${side()}</div>`;
   }).join('');
 
@@ -316,8 +364,10 @@ export function careerPage(env, now = Date.now(), on = true) {
   const tierRows = R.tiers.map((x) => `<div class="tn" style="--t:${TIER_C[x.id]}">${esc(t(x.name))}</div>${slots.map((_, i) =>
     `<div class="c${i < x.stages ? '' : ' off'}" style="--t:${TIER_C[x.id]}"></div>`).join('')}`).join('');
 
-  const moneyRows = R.tiers.map((x) => `<tr><td>${esc(t(x.name))}</td><td>${eur(x.purse)}</td><td>${eur(x.finish)}</td>
-    <td>${R.offers.map((o) => eur(x.offers[o.key].target)).join(' / ')}</td><td>${eur(x.offers.fair.rival)}</td><td>${eur(x.service)}</td><td>${eur(x.recovery)}</td></tr>`).join('');
+  // (a phone shows each tier as a card, its heads beside the numbers: data-l)
+  const moneyHeads = [t('Tier'), t('Prize money'), t('Each finish'), t('Target'), t('Rival'), t('Service / min'), t('Truck')];
+  const moneyRows = R.tiers.map((x) => `<tr style="--t:${TIER_C[x.id]}">${[esc(t(x.name)), eur(x.purse), eur(x.finish), R.offers.map((o) => eur(x.offers[o.key].target)).join(' / '),
+    eur(x.offers.fair.rival), eur(x.service), eur(x.recovery)].map((v, i) => `<td data-l="${esc(moneyHeads[i])}"${i === 3 ? ' class="w"' : ''}>${v}</td>`).join('')}</tr>`).join('');
 
   // the sponsor: the three offers with what each would ask of a driver expected 14th of 30, and the brands
   const OC = { safe: '#30D158', fair: '#5BA8FF', bold: '#FF4655' };
@@ -495,8 +545,8 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec"><h2>${esc(t('Sponsor, target and rival'))}</h2>
     <p class="lead">${esc(t('You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don\'t drive a rally and you finish it, you beat them.'))}</p>
     <p class="note">${esc(t('Example for a driver expected to finish P14 of 30:'))}</p>
-    <div class="cards">${offers}</div>
-    <div class="cards" style="margin-top:8px">${brands}</div></section>
+    <div class="cards of">${offers}</div>
+    <div class="cards br" style="margin-top:8px">${brands}</div></section>
 
   <section class="sec"><h2>${esc(t('Interviews'))}</h2>
     <p class="lead">${esc(t('After each rally you can answer three questions. Your answers are public. If you call out a rival, they are told. Answers change your sponsor money at your next rally: a bold one by 20 % up or down, depending on your target, and a careful one by 5 % up.'))}</p>
@@ -535,8 +585,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <div class="tp" id="t-money">
   <section class="sec"><h2>${esc(t('Money'))}</h2>
     <p class="lead">${esc(t('You pay for repairs at the Service Park (by the minute), for repairs in your garage between rallies, and for the recovery truck if you retire. Damage you don\'t repair stays on the car. Repairs cost half in Rookie and a little more in each tier above.'))}</p>
-    <div class="mtw"><table class="mt"><tr><th>${esc(t('Tier'))}</th><th>${esc(t('Prize money'))}</th><th>${esc(t('Each finish'))}</th>
-      <th>${esc(t('Target'))}</th><th>${esc(t('Rival'))}</th><th>${esc(t('Service / min'))}</th><th>${esc(t('Truck'))}</th></tr>${moneyRows}</table></div>
+    <div class="mtw"><table class="mt tiermoney"><tr>${moneyHeads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${moneyRows}</table></div>
     <p class="note">${esc(t('Target: safe / fair / bold sponsor. The Finale\'s prize money is {0}×.', R.econ.finalePurse))}</p>
     <div class="box"><h4>${esc(t('If you run out of money'))}</h4><p>${esc(t('Your money can\'t go below zero. If you can\'t afford to repair a part under {0} %, the mechanics repair it to {0} % for free. If you have no car and can\'t buy one, your sponsor lends you one.', R.econ.patch))}</p></div></section></div>
 
@@ -552,7 +601,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   // the tabs (the user, 21 Dec 2026: "split into tabs, clear"): one shown, its address #<tab>; without this script every
   // tab's content shows one under the other, as before
   (function(){var cw=document.querySelector('.cw'),T=[].slice.call(document.querySelectorAll('.ctab'));if(!cw||!T.length)return;
-    cw.classList.add('tabbed');function show(k){T.forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);
+    cw.classList.add('tabbed');function show(k){cw.classList.toggle('first',k===T[0].getAttribute('data-k'));T.forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);
         if(on){var n=b.parentNode;n.scrollLeft+=b.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-b.offsetWidth)/2}});   // (a phone: the open tab in sight)
       [].forEach.call(document.querySelectorAll('.tp'),function(p){p.classList.toggle('on',p.id==='t-'+k)})}
     T.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var k=b.getAttribute('data-k');history.replaceState(null,'','#'+k);show(k);if(window.SUBR)window.SUBR(k,'');
@@ -574,6 +623,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   function mine(o){PRE=o&&o.preseason||null;CASH=o&&o.started&&o.me?o.me.spendable:null;var pb=preBtn();if(pb&&$('pre-res')){$('pre-res').innerHTML='';$('pre-res').appendChild(pb)}var b=$('mine');b.innerHTML='';add(b,el('div','k',${tq('Your career')}));
     if(!ME){add(b,el('p',null,${tq('Sign in to see your championship, your money and your place.')}),steamBtn());return}
     if(!o||!o.started){add(b,el('h3',null,ME.name||''),el('p',null,${tq('Open CAREER in the game\'s menu to see it.')}));return}
+    document.querySelector('.cw').classList.add('in');   // (a phone: my career in place of the words about it)
     var m=o.me,row=(o.standings||[]).filter(function(r){return r.me&&r.rounds})[0];   // (no place before a first rally)
     add(b,logo('champ-'+m.champ,m.champName),el('div','sub',(TN[m.tier]||m.tierName)+' · '+o.season.name+(o.round?' · '+o.round.name:'')));
     var n=el('div','nums');
@@ -586,7 +636,10 @@ export function careerPage(env, now = Date.now(), on = true) {
     if(o.calendarLinks){var cl=el('div','cal');var g=el('a','btn small',${tq('My calendar: Google')});g.href=o.calendarLinks.google;g.target='_blank';var ol=el('a','btn small',${tq('Outlook')});ol.href=o.calendarLinks.outlook;ol.target='_blank';add(cl,g,ol);b.appendChild(cl)}}
   function chips(){var c=$('chips');c.innerHTML='';CH.forEach(function(x){var b=el('button',x.key===SEL?'on':'');b.title=x.name+' · '+TN[x.tier];b.appendChild(logo('champ-'+x.key,x.name));
     b.onclick=function(){SEL=x.key;GRP=1;chips();table()};c.appendChild(b)})}
-  function grps(j){var g=$('grps');g.innerHTML='';if(!j.groups||j.groups.length<2)return;j.groups.forEach(function(x){var b=el('button',x.grp===j.grp?'on':'',F(${tq('Group {0} · {1}')},x.name,x.n));b.onclick=function(){GRP=x.grp;table()};g.appendChild(b)})}
+  function grps(j){var g=$('grps');g.innerHTML='';if(!j.groups||j.groups.length<2)return;
+    if(j.groups.length>8){var s=el('select');s.setAttribute('aria-label',${tq('Standings')});j.groups.forEach(function(x){var o=el('option',null,F(${tq('Group {0} · {1}')},x.name,x.n));o.value=x.grp;o.selected=x.grp===j.grp;s.appendChild(o)});
+      s.onchange=function(){GRP=+s.value;table()};g.appendChild(s);return}                 // (Rookie has 72: as buttons the page was 5,000 pixels wide)
+    j.groups.forEach(function(x){var b=el('button',x.grp===j.grp?'on':'',F(${tq('Group {0} · {1}')},x.name,x.n));b.onclick=function(){GRP=x.grp;table()};g.appendChild(b)})}
   function quotes(){var box=$('quotes');api('/api/career/quotes').then(function(j){box.innerHTML='';var Q=(j.quotes||[]).slice(0,9);
     if(!Q.length){add(box,el('div','note',${tq('No interviews yet.')}));return}
     Q.forEach(function(q){var c=el('div','qt');add(c,el('p',null,'\u201c'+q.t+'\u201d'));var s=el('div','s');var n=el('span');driverName(n,q);add(s,n,' · '+q.title);if(q.rival)add(s,' · ',el('b',null,${tq('Rivalry')}));c.appendChild(s);box.appendChild(c)})},function(){box.innerHTML=''})}
@@ -740,7 +793,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       if(!B.length)add(bh,el('div','note',${tq('No bids yet.')}));
       else bh.appendChild(htable([${tq('Bidder')},${tq('Bid')},${tq('When')}],B.map(function(r){return [r.me?${tq('You')}:r.who||'',eur(r.amount),FDATETIME(r.at)]})));
       soldInto(sd,x.car,d.sold)},function(e){bh.innerHTML='';add(bh,el('div','note',e.message));soldInto(sd,x.car,[])})}
-  function asold(){var box=$('asold');box.innerHTML='';var R=AJ.recent||[],S=AJ.soldBy||{},b1=el('div','box'),b2=el('div','box');
+  function asold(){var box=$('asold');box.innerHTML='';var R=AJ.recent||[],S=AJ.soldBy||{},b1=el('div','box last'),b2=el('div','box');
     add(b1,el('h4',null,${tq('Recently sold')}));
     if(!R.length)add(b1,el('div','note',${tq('Nothing sold yet.')}));
     else b1.appendChild(htable([${tq('Car')},${tq('Price')},${tq('Estimate')},${tq('Sold')}],R.map(function(r){return [add(el('span'),r.name||carNm(r.car),r.chassis?add(el('div','note'),r.chassis):null),eur(r.price),eur(r.lo)+' – '+eur(r.hi),FDATE(r.at)]})));

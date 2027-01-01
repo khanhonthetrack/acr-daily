@@ -5374,5 +5374,8 @@ export default {
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Mozgó ülések: a TESZT a BEÁLLÍTÁSOKBAN 4 másodpercig dönti az ülést, és megmutatja, melyik program kapja az adatokat.",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "A vírusirtó által letiltott frissítés már nem áll meg 100 %-nál. Az alkalmazás megadja, melyik fájlt kell engedélyezni.",
  "The app no longer asks about a crash after you have installed a newer version.": "Az alkalmazás már nem kérdez összeomlásról, miután újabb verziót telepítettél.",
- "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "LETÖLTÉSEK: az ELREJTÉS mostantól sárga gomb, könnyű megtalálni. Leveszi a listádról azt a pályát vagy autót, amelyet nem akarsz látni."
+ "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "LETÖLTÉSEK: az ELREJTÉS mostantól sárga gomb, könnyű megtalálni. Leveszi a listádról azt a pályát vagy autót, amelyet nem akarsz látni.",
+ "{0} groups of 30": [
+  "{0} csoport, 30 fős"
+ ]
 };

@@ -5410,5 +5410,9 @@ export default {
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Sièges dynamiques : TESTER dans les PARAMÈTRES incline le siège pendant 4 secondes et indique quel programme reçoit les données.",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Une mise à jour bloquée par un antivirus ne reste plus à 100 %. L'application indique le fichier à autoriser.",
  "The app no longer asks about a crash after you have installed a newer version.": "L'application ne signale plus de plantage après l'installation d'une version plus récente.",
- "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "TÉLÉCHARGEMENTS : MASQUER est maintenant un bouton jaune, facile à trouver. Il retire de ta liste une spéciale ou une voiture que tu ne veux pas voir."
+ "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "TÉLÉCHARGEMENTS : MASQUER est maintenant un bouton jaune, facile à trouver. Il retire de ta liste une spéciale ou une voiture que tu ne veux pas voir.",
+ "{0} groups of 30": [
+  "{0} groupe de 30",
+  "{0} groupes de 30"
+ ]
 };

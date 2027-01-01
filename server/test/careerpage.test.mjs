@@ -178,3 +178,13 @@ test('/career before the first rally: no list in the order of the alphabet, no p
   assert.ok(html.includes(`Date.now()<${CAREER.epoch}?`), 'until the first rally opens, not the career');
   for (const w of ['Nobody has points yet: the first rally opens on {0}.', 'Warm-Up results', "'/e/'+PRE.eventId", 'j.standings.some(function(x){return x.rounds})', 'return r.me&&r.rounds']) assert.ok(html.includes(w), w);
 });
+
+test('a phone: nothing of it wider than the screen by design, my career first, 72 groups in a list and not in a row', () => {
+  const html = careerPage({}, NOW, true), css = html.slice(html.indexOf('<style>.cw') >= 0 ? html.indexOf('<style>.cw') : 0, html.lastIndexOf('</style>'));
+  assert.match(css, /@media\(max-width:900px\)\{\.chero\{grid-template-columns:minmax\(0,1fr\)\}\}/, 'the top never wider than its page (1fr alone was)');
+  assert.match(css, /\.grps\{display:flex;flex-wrap:wrap/);
+  assert.match(html, /j\.groups\.length>8\)\{var s=el\('select'\)/);
+  // the money, a tier a card there: every number with its head's word
+  const row = html.slice(html.indexOf('class="mt tiermoney"')), first = row.slice(row.indexOf('<tr style'), row.indexOf('</tr>', row.indexOf('<tr style')));
+  assert.deepEqual([...first.matchAll(/data-l="([^"]+)"/g)].map((m) => m[1]), ['Tier', 'Prize money', 'Each finish', 'Target', 'Rival', 'Service / min', 'Truck']);
+});
