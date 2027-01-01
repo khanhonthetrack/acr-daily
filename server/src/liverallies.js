@@ -496,6 +496,7 @@ async function beforeStart(env, s, starts, stmts) {
 }
 
 const CLAIM_MS = 30000;        // a claim on a session's publishing is taken over after this long
+const READY_MS = 2 * MIN;      // published late (the database refusing): the first turn this long after it at least, to load the game
 /** Publish a session at (or after) its hour, once: its rally drawn, its event made for the drivers signed up, SS1's start
  *  list. The first request after the hour does it (a claim on live_sessions: another one meanwhile sees it under way;
  *  one stalled for CLAIM_MS is taken over). -> its event id (0: nobody signed up, or no itinerary), or null: under way, or
@@ -567,7 +568,7 @@ async function publishClaimed(env, s, starts, now, rand, drawn, routes) {
         spec.cars ? JSON.stringify(spec.cars) : null, spec.one_table ? 1 : 0),
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created)
       SELECT ${evId}, 0, j.value, ?3, ?4 FROM json_each(?5) j ORDER BY j.key`)     // (in the start list's order: the turns')
-      .bind(s.holder, starts, starts + LIVE.firstStartMs, now, JSON.stringify(only)),
+      .bind(s.holder, starts, Math.max(starts + LIVE.firstStartMs, now + READY_MS), now, JSON.stringify(only)),
     env.DB.prepare(`UPDATE live_sessions SET event_id = ${evId} WHERE series = ?3 AND starts = ?2 AND event_id IS NULL`)
       .bind(s.holder, starts, s.key),
     // (a mystery car: everyone's sign-up gets it, the car their DRIVE and the lists show from now on)
@@ -753,6 +754,7 @@ function startTime(b, ev, now) {
   return Number.isFinite(at) && at >= ev.opens && at <= now + 5000 ? Math.min(at, now) : now;
 }
 
+const TOLD_MS = 30000;         // a place in a queue younger than this: its driver may not know of it yet (and nobody is at the next start so soon)
 /** A ranked session's stage started (src/leaguesapi.js, after the leagues' own checks: SS1's start, a later stage's
  *  begin): its time kept on its queue row (the turns judge it: settle, turnsOf; a start on red gets the seconds jumped
  *  once the turn it jumped is known). A later stage with no queue row (an app that didn't queue): one made, started, in its
@@ -764,17 +766,20 @@ function startTime(b, ev, now) {
 export function liveStart(env, ev, steamId, no, b, now) {
   const at = startTime(b, ev, now);
   return { slot: { startedAt: at }, stmts: [
-    env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created, turn_at) VALUES (?, ?, ?, ?, ?, ?)`)
-      .bind(ev.id, no, steamId, at, now, no ? at : null),
+    env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
+      .bind(ev.id, no, steamId, at, now),
     // (made before the queue moved it on, still on its way to the server, or up to LIVE.lateMs after: in the turn it
     // missed, back in the queue if that took it out. Whatever turn it has been given since; and older than the last of several
-    // turns missed: in its own, which of them isn't kept. 37 such starts a minute late were jump starts of 56 s, 1 Jan 2027)
+    // turns missed: in its own, which of them isn't kept. 37 such starts a minute late were jump starts of 56 s, 1 Jan 2027.
+    // A later stage's made before its place in the queue was, or hardly after: that place came with the result of the stage
+    // before, minutes late, and nobody had told its driver of a break; 3 minutes of penalty else)
     env.DB.prepare(`UPDATE live_slots SET started = ?1,
-        turn_at = CASE WHEN moved_at IS NULL OR ?1 >= moved_at + ?6 OR ?1 >= turn_at - ?7 THEN turn_at
+        turn_at = CASE WHEN stage_no > 0 AND ?1 < created + ?8 THEN ?1
+          WHEN moved_at IS NULL OR ?1 >= moved_at + ?6 OR ?1 >= turn_at - ?7 THEN turn_at
           WHEN moved >= 2 AND ?1 < moved_at - ?2 - ?7 THEN ?1 ELSE moved_at - ?2 END,
         out = CASE WHEN out IN ('dns', 'dnf') AND moved_at IS NOT NULL AND ?1 < moved_at + ?6 THEN NULL ELSE out END
       WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL`)
-      .bind(at, timingOf(ev).turnMs, ev.id, no, steamId, LIVE.lateMs, LIVE.earlyMs),
+      .bind(at, timingOf(ev).turnMs, ev.id, no, steamId, LIVE.lateMs, LIVE.earlyMs, TOLD_MS),
   ] };
 }
 
@@ -1254,7 +1259,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
         ...(s.crew ? { codriver: codriverOf(u) } : {}) })),
       me: { signedIn: !!me, signedUp: !!mine, car: mine ? mine.car : null },
       pollS: phase === 'signup' || now >= starts ? LIVE.pollS.signup : LIVE.pollS.idle });
-    if (out.publishing) out.pollS = 5;
+    if (out.publishing) out.pollS = now < starts + 5 * MIN ? 5 : LIVE.pollS.signup;   // (minutes of it: nothing to draw from, a mod taken down)
     return withTeams(env, out);
   }
   if (row.event_id === 0) {                            // nobody signed up

@@ -66,6 +66,7 @@ import { menuName } from './stages.js';
 import { impossiblyFast } from './validate.js';
 import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
 import { balanceOf, creditsOn } from './credits.js';
+import { whenBusy } from './dbmeter.js';
 import { withTeams } from './drivers.js';
 import { activeHide, hideOf, maskEvent, maskRows, placesUpTo, upTo, viewerOf, viewHide } from './hidden.js';
 import { COMMENT_MODES, commentMode, eventComments } from './comments.js';
@@ -165,7 +166,8 @@ export async function routesRows(env) {
   // (a database without routes.remix yet, migration 0063: the routes as before, none remixed; never the leagues' pages
   // down for a server deployed before its migration. Only then: the routes without their marks after a refusal put remixed
   // stages in the draw, and a rally with one is none at all)
-  const got = await env.DB.prepare('SELECT track, stage_id, length, remix FROM routes WHERE stage_id IS NOT NULL').all()
+  // (refused: asked once more, as it always was, if by chance. It is in every look at a ranked session)
+  const got = await whenBusy(() => env.DB.prepare('SELECT track, stage_id, length, remix FROM routes WHERE stage_id IS NOT NULL').all(), { tries: 2, waitMs: 500 })
     .catch((e) => { if (/no such column/i.test(String(e && e.message))) return null; throw e; });
   if (got) return got.results;
   const { results } = await env.DB.prepare('SELECT track, stage_id, length FROM routes WHERE stage_id IS NOT NULL').all();

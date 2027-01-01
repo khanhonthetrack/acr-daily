@@ -102,7 +102,8 @@ for (const [kind, make] of Object.entries(KINDS)) {
       f = world();
       x = await make(f);
       from(f, (n) => n === k);
-      await assert.rejects(publish(f.env, x.s, x.starts, x.starts + 1000, () => 0.3), /overloaded/, `call ${k}`);
+      const got = await publish(f.env, x.s, x.starts, x.starts + 1000, () => 0.3).catch((e) => { assert.match(String(e), /overloaded/); return null; });
+      assert.ok(got == null || /FROM routes/.test(f.calls.sql[k - 1]), `call ${k}: ${got}`);      // (the routes: asked twice)
       assert.notEqual((sessionOf(f) || {}).event_id, 0, `call ${k}: ${f.calls.sql[k - 1].slice(0, 80)}`);
       from(f);                                                   // (5 s on, not the 30 s of a claim nobody gave back)
       const id = await publish(f.env, x.s, x.starts, x.starts + 6000, () => 0.3);
@@ -122,8 +123,19 @@ test('drivers, and nothing to draw from: not "nobody came", drawn once there is'
   assert.deepEqual([v.phase, v.publishing, v.pollS, v.eventId], ['running', true, 5, undefined]);
   assert.equal(sessionOf(f).event_id, null);
   assert.match(said.mock.calls.map((c) => c.arguments.join(' ')).join('\n'), /nothing drawn for rally2/);
+  assert.equal((await live(f, S, ANN, H + 6 * MIN)).body.pollS, LIVE.pollS.signup);       // (not every 5 s until it closes)
   f.db.exec('UPDATE routes SET remix = NULL');
-  assert.ok((await live(f, S, ANN, H + 32000)).body.eventId > 0);
+  assert.ok((await live(f, S, ANN, H + 7 * MIN)).body.eventId > 0);
+});
+
+test('published late: two minutes from then to the first turn, the order of the start list as ever', async () => {
+  for (const [late, first] of [[30000, T0], [MIN, T0], [5 * MIN, H + 7 * MIN]]) {
+    const f = world();
+    signUp(f, 'rally2', H, [CAT, BEN]);
+    const v = (await live(f, S, CAT, H + late)).body;
+    assert.deepEqual(v.queues[0].map((q) => [q.steamId, q.state, q.estAt]), [[CAT, 'break', first], [BEN, 'break', first + LIVE.turnMs]]);
+    assert.equal((await live(f, S, CAT, first + 1000)).body.me.next.state, 'turn');
+  }
 });
 
 test('the routes: without their remix marks only on a database that has none, never after a refusal', async () => {
@@ -133,6 +145,13 @@ test('the routes: without their remix marks only on a database that has none, ne
   from(f);
   f.db.exec('DROP INDEX routes_list; ALTER TABLE routes DROP COLUMN remix');
   assert.equal((await routesRows(f.env)).length, ROUTES.length);
+});
+
+test('the routes refused once: asked again, their marks with them', async () => {
+  const f = world();
+  from(f, (n) => n === 1);
+  assert.ok((await routesRows(f.env)).every((r) => 'remix' in r));
+  assert.equal(f.calls.n, 2);
 });
 
 test('at the hour: being published by someone else, nobody else tries; refused, the page still answers and the next look tries again', async (t) => {
@@ -296,6 +315,28 @@ test('a later stage started with no place in its queue: in its own turn, not a j
   await begin(f, id, BEN, 1, go + 16000, go + 15000);
   await live(f, S, BEN, go + MIN);
   assert.deepEqual(penalties(f), []);
+});
+
+test('a stage\'s result held up, and the next stage started meanwhile: its place in the queue came after the start, no jump start', async () => {
+  // (POST /queue refused, so the app gave it up; the result refused for four minutes: the driver had no break to wait for.
+  // The start made before the result was in, as it came in, and 20 s after, before the app's next good look)
+  for (const after of [-30000, 0, 20000]) {
+    const f = world(), id = await published(f, [CAT, BEN]);
+    await start(f, id, CAT, T0 + 1000, T0);
+    const came = T0 + 10 * MIN, go = came + after;
+    await finish(f, id, CAT, 0, came);
+    assert.equal((await begin(f, id, CAT, 1, Math.max(came, go) + 500, go)).body.status, 'running');
+    const v = (await live(f, S, CAT, came + 5 * MIN)).body;
+    assert.deepEqual([v.queues[1][0].state, v.queues[1][0].turnAt], ['driving', go]);
+    assert.deepEqual(penalties(f), [], `${after} ms`);
+  }
+  // told of it, and started in the break all the same
+  const f = world(), id = await published(f, [CAT]);
+  await start(f, id, CAT, T0 + 1000, T0);
+  await finish(f, id, CAT, 0, T0 + 6 * MIN);
+  await begin(f, id, CAT, 1, T0 + 7 * MIN + 500, T0 + 7 * MIN);
+  await live(f, S, CAT, T0 + 10 * MIN);
+  assert.deepEqual(penalties(f), [[CAT, 1, 2 * MIN]]);
 });
 
 test('a real jump start that arrives at once still gets its seconds', async () => {
