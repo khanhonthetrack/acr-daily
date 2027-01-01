@@ -1733,6 +1733,7 @@ export default {
  "no such event": "nessun evento con questo nome",
  "only the league's owner can do that": "solo il proprietario della lega può farlo",
  "this league is private: join with its invite link": "questa lega è privata: entra con il suo link d'invito",
+ "a career championship can't be left: you drive in it as long as your career runs": "non si può lasciare un campionato della carriera: ci corri finché dura la tua carriera",
  "the owner can't leave their league (delete it instead)": "il proprietario non può lasciare la sua lega (può eliminarla)",
  "the owner can't be removed": "il proprietario non può essere rimosso",
  "only the owner can remove an admin": "solo il proprietario può rimuovere un admin",
