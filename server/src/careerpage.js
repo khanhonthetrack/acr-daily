@@ -20,6 +20,7 @@ import { calendarLinks } from './careercal.js';
 import { CARS } from './cars.js';
 import { carTier, CHAMPS, HISTORIC, carFitsChamp, MAKES, PRICES, carRating, opensAt, runOf, START_MONEY } from './careerdata.js';
 import { CAR_PHOTOS } from './carphotos.js';
+import { MINE_CSS, mineJs } from './careermine.js';
 
 const SHOT = { Wales: 'wales', Greece: 'greece', Alsace: 'alsace', Sweden: 'sweden', 'Monte Carlo': 'monte-carlo' };
 const TIER_C = { rookie: '#30D158', club: '#5BA8FF', national: '#BF5AF2', continental: '#FF9F0A', world: '#FFD60A' };
@@ -216,7 +217,7 @@ td.r.drop{color:#52525b;text-decoration:line-through}
 .pc .c{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:var(--t);text-transform:uppercase}
 .rt{font-size:12px;color:#a1a1aa}.pp{font:700 26px/1 'Barlow Condensed',sans-serif;margin-top:4px}.pp small{font:500 13px Barlow,sans-serif;color:#30D158;margin-left:6px}
 .stk{font-size:13px;color:#FF9F0A;font-weight:600}.stk.out{color:#FF453A}.stk.ok{color:#a1a1aa;font-weight:400}
-.pa{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.pa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
 .cmpk{font-size:12px;color:#a1a1aa;display:flex;gap:5px;align-items:center;cursor:pointer}.cmpk input{accent-color:#E30613;margin:0}
 @media(max-width:520px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pn{font-size:16px}.pp{font-size:21px}.pc .pb{padding:8px}.pa{flex-direction:column;align-items:stretch}.pc .plate span{font-size:18px}}
 .back{display:inline-block;margin:0 0 12px;font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a1a1aa;text-decoration:none}.back:hover{color:#fff}
@@ -231,7 +232,7 @@ td.r.drop{color:#52525b;text-decoration:line-through}
 .buy .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d4d4d8;padding:5px 0;border-top:1px solid #1c1c21}
 .bid{margin:12px 0 10px;padding:12px;background:#1c1c21}.bid p{margin:0 0 8px;font-size:14px;color:#d4d4d8}.bid .bf{display:flex;gap:8px;flex-wrap:wrap}
 .bid input{flex:1 1 120px;min-width:0;background:#000;border:1px solid #3f3f46;color:#fff;font:700 22px/1 'Barlow Condensed',sans-serif;padding:9px 11px}
-/* the garage: my cars and the cards in hand */
+${MINE_CSS}/* the garage: my cars and the cards in hand */
 #gar>.sec:first-child{margin-top:22px}.ghd{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ghd h2{margin:0}.ghd .xb{text-decoration:none}.ghd h2{margin-right:auto}.ghd span{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a1a1aa}.ghd b{color:#fff;font-size:20px;letter-spacing:0}
 .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}.gc{background:#000;border:1px solid #2b2b31;border-top:4px solid var(--t);min-width:0}.gc.race{border-color:#f4f4f5;border-top-color:var(--t)}
 .gc>.cr{padding:0 14px}.gc .gb{padding:10px 14px 14px}.gc .nm{font:700 24px/1.05 'Barlow Condensed',sans-serif;color:#fff}.gc .c{font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#85858e;text-transform:uppercase;margin-top:3px}
@@ -353,7 +354,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     const state = now >= epoch && w.closes <= now ? ' past' : live === no ? ' now' : '';
     const tag = no === CAREER.rallies ? t('Season Finale') : t('Rally {0}', no);
     return `<div class="ry${cls}${state}"><div class="pic" style="background-image:url(/career/shot/${SHOT[r]}.webp)"><span class="tag">${esc(tag)}</span><span class="nm">${esc(t(r))}</span></div>
-      <div class="d"><span data-t="${w.opens}"></span> – <span data-t="${w.closes}"></span>${live === no ? ' · ' + esc(t('Open now')) : ''}</div></div>`;
+      <div class="d"><span data-t="${w.opens}"></span> – <span data-t="${w.closes}"></span>${live === no ? ' · ' + esc(t('Live')) : ''}</div></div>`;
   }).join('');
 
   // the off weeks' side events (src/careersides.js): no points, money (a Sponsor Day's sponsor is each tier's own)
@@ -362,7 +363,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   const sides = sideCalendar(s).map((x) => {
     const on = now >= x.opens && now < x.closes;
     const when = `<span data-t="${x.opens}"></span> – <span data-t="${x.closes - 1}"></span>`;
-    return `<div class="sd${on ? ' now' : ''}"><span class="tag">${esc(t(SIDES[x.kind].name))}${on ? ' · ' + esc(t('Open now')) : ''}</span>
+    return `<div class="sd${on ? ' now' : ''}"><span class="tag">${esc(t(SIDES[x.kind].name))}${on ? ' · ' + esc(t('Live')) : ''}</span>
       <b>${(x.places || [x.rally]).map((c) => esc(t(c))).join(' · ')}</b><div class="d">${esc(t('Week {0}', x.week))} · ${when}</div>
       ${x.twist ? `<div class="tw">${esc(t('Twist: {0}', t(TWISTS[x.twist].name)))}<i>${esc(t(TWISTS[x.twist].about))}</i></div>` : ''}
       <p>${esc(t(sideOf[x.kind].about))}</p><div class="pay">${esc(t('Rookie: {0}', sideOf[x.kind].pay.rookie))}</div>
@@ -406,7 +407,8 @@ export function careerPage(env, now = Date.now(), on = true) {
   const packs = R.store.packs.map((p, i) => `<div class="pkw" style="--c:${PC[p.key]};--d:${i * 0.4}s">
     <img class="pkimg" src="${esc(PA)}/pack-${esc(p.key)}.png" alt="${esc(t(p.name))}" loading="lazy">
     <div class="pkn">${esc(t(p.name))}</div><div class="pkc">${esc(t('{0} cards', p.cards))}</div>
-    <div class="pkf"><span><i>${esc(t('Price'))}</i><b>${eur(p.price)}</b></span><span><i>${esc(t('Contains a car'))}</i><b>${p.car >= 1 ? esc(t('always')) : pct(p.car)}</b></span></div></div>`).join('');
+    <div class="pkf"><span><i>${esc(t('Price'))}</i><b>${eur(p.price)}</b></span><span><i>${esc(t('Contains a car'))}</i><b>${p.car >= 1 ? esc(t('always')) : pct(p.car)}</b></span></div>
+    <div class="pko" data-pack="${esc(p.key)}"><div class="odds">${['common', 'rare', 'epic'].map((g) => `${esc(t({ common: 'Common', rare: 'Rare', epic: 'Epic' }[g]))} ${p.odds[g]} %`).join(' · ')}</div></div></div>`).join('');
   // the cards in them: each grade's frame with one of its pictures
   const CARD_ICON = { common: 'cash', rare: 'garage', epic: 'contract' };
   const GN = { common: t('Common'), rare: t('Rare'), epic: t('Epic') };
@@ -459,7 +461,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   const dealerCards = DC.map((c) => `<div class="pc" data-car="${esc(c.car)}" style="--t:${TIER_C[c.tier]}">${picHtml(c.car, c.name, c.tier, `#dealer/${c.car}`)}
     <div class="pb"><a class="pn" href="#dealer/${esc(c.car)}">${esc(c.name)}</a><div class="c">${esc(c.cls)} · ${esc(tierName[c.tier])}</div>
     <div class="rt">${esc(t('Rating {0}', c.rating))} · ${esc(c.make)}</div><div class="pp">${eur(c.price)}</div><div class="stk" data-stk="${esc(c.car)}"></div>
-    <div class="pa"><button type="button" class="xb wbtn" data-w="${esc(c.car)}">☆ ${esc(t('Watch'))}</button><label class="cmpk"><input type="checkbox" data-cmp="${esc(c.car)}">${esc(t('Compare'))}</label></div></div></div>`).join('');
+    <div class="pa"><button type="button" class="xb bb" data-buyc="${esc(c.car)}" hidden></button><button type="button" class="xb wbtn" data-w="${esc(c.car)}">☆ ${esc(t('Watch'))}</button><label class="cmpk"><input type="checkbox" data-cmp="${esc(c.car)}">${esc(t('Compare'))}</label></div></div></div>`).join('');
   const sortBar = (id, n, opts, fl) => `<div class="sortbar"><span class="n" id="${id}n">${esc(n)}</span><button type="button" class="xb fltbtn" data-f="${fl}">${esc(t('Filters'))}</button>
     <label>${esc(t('Sort'))} <select id="${id}">${opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label></div>`;
 
@@ -483,7 +485,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   // explained more clearly. how much is finish. and then how much is bonus")
   const ladderText = (x) => [1, 2, 3].map((p) => `P${p} ${eur(x.first - (p - 1) * x.step)}`).join(' · ') + ` … P${x.places} ${eur(lastOf(x))}`;
   const preseason = pre ? `<section class="sec"><h2>${esc(t('Preseason'))}</h2><div class="pre">
-    <div class="phd">${art('champ-preseason', PRESEASON.name)}<div class="when">${preOpen ? esc(t('Open now')) + ' · ' : ''}<span data-t="${PRESEASON.opens}"></span> – <span data-t="${PRESEASON.closes - 1}"></span></div></div>
+    <div class="phd">${art('champ-preseason', PRESEASON.name)}<div class="when">${preOpen ? esc(t('Live')) + ' · ' : ''}<span data-t="${PRESEASON.opens}"></span> – <span data-t="${PRESEASON.closes - 1}"></span></div></div>
     <p class="lead">${esc(t('One rally before Season 1, {0} stages over {1} days, open to every career driver. Hardcore Mode, no respawn, one superrally.', PRESEASON_STAGES, PRESEASON.days.length))}</p>
     <p id="pre-res"></p>
     <div class="days">${preDays}</div>
@@ -517,7 +519,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   // (the banner stays the season's: the Warm-Up has its own section under it)
   const shot = `/career/shot/${SHOT[rot[shown - 1]]}.webp`;
   const A = R.auction;
-  const kick = live ? t('{0} · open now', rallyName(live, rot[live - 1])) : next ? t('Next: {0}', rallyName(next, rot[next - 1])) : t('The season is over');
+  const kick = live ? `${rallyName(live, rot[live - 1])} · ${t('Live')}` : next ? t('Next: {0}', rallyName(next, rot[next - 1])) : t('The season is over');
 
   return shell(t('Career') + ' · ACR Daily', `${CSS}
   <div class="cw">
@@ -527,12 +529,12 @@ export function careerPage(env, now = Date.now(), on = true) {
       <p>${esc(t('Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. Everyone has a career. You get your tier and start money on 1 January 2027, and the first season starts on Tuesday 5 January. You don\'t need a licence.'))}</p>
       <div class="steps"><div><b>5</b>${esc(t('Events a season'))}</div><div><b>${R.best}</b>${esc(t('Results that count'))}</div><div><b>5</b>${esc(t('Tiers'))}</div><div><b>5</b>${esc(t('Championships'))}</div></div>
       <div class="cal"><a class="btn small" href="${esc(CAL.google)}" target="_blank" rel="noopener">${esc(t('Add to Google Calendar'))}</a><a class="btn small" href="${esc(CAL.outlook)}" target="_blank" rel="noopener">${esc(t('Add to Outlook'))}</a><a class="btn ghost small" href="${esc(CAL.webcal)}">${esc(t('Apple Calendar'))}</a><a class="btn ghost small" href="${esc(CAL.download)}">${esc(t('Download .ics'))}</a></div>
-      <p style="font-size:14px;color:#a1a1aa">${esc(t('Play it in the app: CAREER in the game\'s menu.'))}${on ? '' : ' ' + esc(t('CAREER opens soon.'))}</p></div>
+      <p style="font-size:14px;color:#a1a1aa">${esc(t('Drive your rallies in the app. Everything else works here too.'))}${on ? '' : ' ' + esc(t('CAREER opens soon.'))}</p></div>
     <div class="mine" id="mine"><div class="k">${esc(t('Your career'))}</div><p>${esc(t('Loading…'))}</p></div></div>
   <nav class="ctabs">${TABS.map(([k, label]) => `<a class="ctab${k === 'pre' ? ' tpre' : ''}" href="#${k}" data-k="${k}">${esc(label)}</a>`).join('')}</nav>
   <div class="tp" id="t-garage"><div id="gar"><div class="note">${esc(t('Loading…'))}</div></div></div>
   ${pre ? `<div class="tp" id="t-pre">${preseason}</div>` : ''}
-  <div class="tp" id="t-season">
+  <div class="tp" id="t-season"><div id="myseason"></div>
   <section class="sec"><h2>${esc(t('This season'))} · ${esc(s.name)}</h2>
     <p class="lead">${esc(t('Rallies run in weeks 1-2, 4-5, 7-8 and 10-11, with the same stages for every championship. The Season Finale runs in week 12 and pays double prize money and 1.5x points. Week 13 is the off-season, when new cars and sponsor offers come out. You see a stage for the first time when you drive it.'))}</p>
     <div class="rallies">${rallies}</div>
@@ -561,7 +563,7 @@ export function careerPage(env, now = Date.now(), on = true) {
         <p>${esc(t('Season prizes: {0} (times the tier). Promotion {1}, a licence {2}, a gold licence {3}.', R.econ.seasonPrizes.map((p, i) => `P${i + 1} ${eur(p)}`).join(' · '), eur(R.econ.promotion), eur(R.econ.licence), eur(R.econ.goldLicence)))}</p>
         <p>${esc(t('Every licence medal pays once, including those you already have: bronze {0}, silver {1}, gold {2} in Rookie, up to {3} times that in World.', eur(R.econ.licenceMedals.bronze), eur(R.econ.licenceMedals.silver), eur(R.econ.licenceMedals.gold), R.econ.licenceM.world))}</p></div></div></section></div>
 
-  <div class="tp" id="t-sponsor">
+  <div class="tp" id="t-sponsor"><div id="mysponsor"></div>
   <section class="sec"><h2>${esc(t('Sponsor, target and rival'))}</h2>
     <p class="lead">${esc(t('You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don\'t drive a rally and you finish it, you beat them.'))}</p>
     <p class="note">${esc(t('Example for a driver expected to finish P14 of 30:'))}</p>
@@ -570,7 +572,8 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   <section class="sec"><h2>${esc(t('Interviews'))}</h2>
     <p class="lead">${esc(t('After each rally you can answer three questions. Your answers are public. If you call out a rival, they are told. Answers change your sponsor money at your next rally: a bold one by 20 % up or down, depending on your target, and a careful one by 5 % up.'))}</p>
-    <div class="quotes" id="quotes"><div class="note">${esc(t('Loading…'))}</div></div></section></div>
+    <div id="myint"></div>
+    <div class="quotes" id="quotes" style="margin-top:14px"><div class="note">${esc(t('Loading…'))}</div></div></section></div>
 
   <div class="tp" id="t-dealer">
   <section class="sec"><h2>${esc(t('The dealer'))}</h2>
@@ -580,12 +583,12 @@ export function careerPage(env, now = Date.now(), on = true) {
         <div class="pgrid" id="dgrid">${dealerCards}</div></div></div>
     <div id="dview" hidden></div>
     <div class="cmpbar" id="cmpbar" hidden></div>
-    <p class="note">${esc(t('Buy in the app: CAREER › DEALER.'))}</p></section></div>
+    </section></div>
 
   <div class="tp" id="t-packs">
   <section class="sec"><h2>${esc(t('Packs'))}</h2>
     <p class="lead">${esc(t('A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Packs are the same in every tier.'))}</p>
-    <div class="packs">${packs}</div>
+    <div class="packs">${packs}</div><div id="mypack"></div>
     <div class="cards3">${inPacks}</div></section></div>
 
   <div class="tp" id="t-auction">
@@ -603,7 +606,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       <li>${esc(t('You can sell with a reserve, for {0} hours. The auction house keeps {1}.', A.hours.join(' / '), pct(A.commission)))}</li>
       <li>${esc(t('The auction house buys any car right away for {0} of its value.', pct(A.houseShare)))}</li></ul></div></section></div>
 
-  <div class="tp" id="t-money">
+  <div class="tp" id="t-money"><div id="mymoney"></div>
   <section class="sec"><h2>${esc(t('Money'))}</h2>
     <p class="lead">${esc(t('You pay for repairs at the Service Park (by the minute), for repairs in your garage between rallies, and for the recovery truck if you retire. Damage you don\'t repair stays on the car. Repairs cost half in Rookie and a little more in each tier above.'))}</p>
     <div class="mtw"><table class="mt tiermoney"><tr>${moneyHeads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${moneyRows}</table></div>
@@ -653,7 +656,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       add(el('div'),el('div','k',${tq('Place')}),el('b',row&&row.zone==='up'?'up':row&&row.zone==='down'?'bad':null,row?'P'+row.pos:'–')));b.appendChild(n);
     var rv=o.sponsor&&o.sponsor.goal&&o.sponsor.goal.rival;if(rv)add(b,el('p',null,F(${tq('Rival: {0} ({1}–{2} this season)')},rv.name,rv.score.me,rv.score.them)));
     var car=(o.cars||[]).filter(function(c){return c.active})[0];
-    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):${tq('No car yet')}));var ga=el('a','btn small',${tq('Garage')});ga.href='#garage';add(b,add(el('p'),ga));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;
+    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):${tq('No car yet')}));var ga=el('a','btn small',${tq('Garage')});ga.href='#garage';add(b,add(el('p'),ga),todoList(o));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;
     if(o.calendarLinks){var cl=el('div','cal');var g=el('a','btn small',${tq('My calendar: Google')});g.href=o.calendarLinks.google;g.target='_blank';var ol=el('a','btn small',${tq('Outlook')});ol.href=o.calendarLinks.outlook;ol.target='_blank';add(cl,g,ol);b.appendChild(cl)}}
   function chips(){var c=$('chips');c.innerHTML='';CH.forEach(function(x){var b=el('button',x.key===SEL?'on':'');b.title=x.name+' · '+TN[x.tier];b.appendChild(logo('champ-'+x.key,x.name));
     b.onclick=function(){SEL=x.key;GRP=1;chips();table()};c.appendChild(b)})}
@@ -680,7 +683,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   // dealer like a big online shop): filters on the left with counts, a sort bar, a car's own view (#auction/<lot>,
   // #dealer/<car>), compare, and Watch (signed in: POST /api/career/watch; the app sends the messages). Bidding is
   // here too (the user, 28 Dec 2026: "One should be able to bid in auction house on the website"), and so is selling my own cars
-  // (1 Jan 2027: "i cant sell cars for career on the website?"); buying new ones stays in the app.
+  // (1 Jan 2027: "i cant sell cars for career on the website?"), and then all the rest: src/careermine.js.
   var DC=${JSON.stringify(DC).replace(/</g, '\\u003c')},PB=${JSON.stringify(PB)},PBL=${JSON.stringify(PBL).replace(/</g, '\\u003c')},TORD=${JSON.stringify(TIER_ORDER)};
   var PA=${JSON.stringify(PA)},DCM={},CHN={},WATCHED={},STOCK=null,LOTS=null,AJ={},CMP=[],AF=null,DF=null,ASORT='end',DSORT='tier',TT=null;
   DC.forEach(function(c){DCM[c.car]=c});CH.forEach(function(c){CHN[c.key]=c.name});
@@ -795,7 +798,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       b.disabled=i.disabled=true;api('/api/career/auction/bid',{id:x.id,amount:n}).then(function(o){mine(o);shopMe(o);toast(F(${tq('Your bid of {0} leads.')},eur(n)))},
         function(e){if(e.status===401)toast(${tq('Sign in with Steam to bid.')},true);else toast(e.message)}).then(function(){return relots(true)}).then(function(){b.disabled=i.disabled=false})};
     return d}
-  // THE GARAGE (the user, 1 Jan 2027: "There should be a garage page so u can see what cars u have and what cards u have ... then when i see
+${mineJs()}  // THE GARAGE (the user, 1 Jan 2027: "There should be a garage page so u can see what cars u have and what cards u have ... then when i see
   // my cars there is a button to sell them as well"): my cars, each to race, repair and sell, and the cards in hand; the app's own calls and rules
   function sold2(pr,b,text){b.disabled=true;return pr.then(function(o){mine(o);shopMe(o);toast(text)},
       function(e){if(e.status===401)toast(${tq('Sign in with Steam to sell your cars.')},true);else toast(e.message)}).then(function(){return relots(true)}).then(function(){b.disabled=false})}
@@ -846,11 +849,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       if(c.source==='rent')ac.appendChild(gbtn(c.repair.pay?F(${tq('Return: repairs {0}')},eur(c.repair.pay)):${tq('Return')},false,function(b){act('return',{id:c.id},b,F(${tq('You returned the {0}.')},c.name))}))}
     if(ac.childNodes.length)g.appendChild(ac);if(open==='fix'&&worn)g.appendChild(fixForm(c,m.spendable));if(open==='sell'&&own)g.appendChild(sellForm(c));
     d.appendChild(g);return d}
-  function hcard(p){var big=p.kind==='garage'||p.kind==='dealer'?'-'+p.pct+' %':p.kind==='contract'?'+'+p.pct+' %':eur(p.save);
-    var what=p.kind==='garage'?F(${tq('Off garage repairs. Saves up to {0}.')},eur(p.left)):p.kind==='dealer'?F(${tq('Off new cars at the dealer. Saves up to {0}.')},eur(p.left)):
-      p.kind==='service'?${tq('Off your Service Park time.')}:p.kind==='truck'?F(${tq('Off recovery trucks, up to {0} each.')},eur(p.each)):p.kind==='borrow'?F(${tq('Off borrowed historic cars, up to {0} each.')},eur(p.each)):
-      F(${tq('More sponsor money, up to {0} a rally.')},eur(p.each));
-    if(/truck|borrow|contract/.test(p.kind))what+=' '+F(${tq('Uses left: {0}.')},p.left);
+  function hcard(p){var w0=cardWords(p),big=w0[0],what=w0[1];
     var d=el('div','hc'),cd=el('div','cd'),i=el('img'),w=el('div');cd.style.backgroundImage='url('+PA+'/card-'+p.grade+'.png)';i.src=PA+'/icon-'+p.kind+'.png';i.alt='';i.loading='lazy';cd.appendChild(i);
     add(w,el('div','nm',HN[p.kind]||p.kind),el('strong',p.grade,big),el('p',null,what));add(d,cd,w);return d}
   function gdraw(){var box=$('gar');$('asell').hidden=!ME_O||!!LOTID;
@@ -862,12 +861,12 @@ export function careerPage(env, now = Date.now(), on = true) {
     box.innerHTML='';var s1=el('section','sec'),h1=el('div','ghd');add(h1,el('h2',null,${tq('Your cars')}));if(K.length){var jc=el('a','xb',P(${tqp('{0} card', '{0} cards')},K.length)+' ↓');jc.href='#garage';jc.onclick=function(e){e.preventDefault();$('hand').scrollIntoView({behavior:'smooth'})};h1.appendChild(jc)}add(h1,add(el('span',null,${tq('Money')}+' '),el('b',null,eur(m.spendable))));s1.appendChild(h1);
     if(!C.some(function(c){return c.active})){var nc=el('div','box');nc.style.marginBottom='14px';
       if(m.loan){add(nc,el('p',null,F(${tq('You have no car to race. Your sponsor can lend you the {0} until you buy one or the season ends.')},carNm(m.loan))));var lb=el('button','btn small gbtn',${tq('Take the loan car')});lb.type='button';lb.onclick=function(){act('loan',{},lb,F(${tq('You race the {0} now.')},carNm(m.loan)))};nc.appendChild(lb)}
-      else{add(nc,el('p',null,C.some(function(c){return c.fits&&!c.listed})?${tq('Pick the car you want to race.')}:${tq('You have no car to race. Buy one at the auction house, or a new one from the dealer in the app.')}));var ab=el('a','btn small gbtn',${tq('Auction house')});ab.href='#auction';nc.appendChild(ab)}
+      else{add(nc,el('p',null,C.some(function(c){return c.fits&&!c.listed})?${tq('Pick the car you want to race.')}:${tq('You have no car to race. Buy one at the dealer or the auction house.')}));[['#dealer',${tq('Dealer')}],['#auction',${tq('Auction house')}]].forEach(function(x){var ab=el('a','btn small gbtn',x[1]);ab.href=x[0];add(nc,ab,' ')})}
       s1.appendChild(nc)}
     if(C.length){var gr=el('div','gg');C.forEach(function(c){gr.appendChild(gcar(c,m))});s1.appendChild(gr)}box.appendChild(s1);
     var s2=el('section','sec');s2.id='hand';var h2=el('div','ghd'),pk=el('a','btn small',${tq('Packs')});pk.href='#packs';add(h2,el('h2',null,${tq('Your cards')}));s2.appendChild(h2);
     if(K.length){var hd=el('div','hand');K.forEach(function(p){hd.appendChild(hcard(p))});add(s2,hd,el('p','note',${tq('Cards are used automatically.')}))}
-    else{var e=el('div','box');pk.classList.add('gbtn');add(e,el('p',null,${tq('You have no cards. You get them from packs, which you open in the app.')}),pk);s2.appendChild(e)}
+    else{var e=el('div','box');pk.classList.add('gbtn');add(e,el('p',null,${tq('You have no cards. You get them from packs.')}),pk);s2.appendChild(e)}
     box.appendChild(s2)}
   function closeLot(){LOTID=null;$('alot').hidden=true;$('alot').innerHTML='';$('ashop').hidden=false;$('asold').hidden=false;$('asell').hidden=!ME_O}
   function openLot(id,stay){LOTID=id;var x=(LOTS||[]).filter(function(l){return l.id===id})[0],v=$('alot');$('ashop').hidden=true;$('asold').hidden=true;$('asell').hidden=true;v.hidden=false;v.innerHTML='';
@@ -924,13 +923,13 @@ export function careerPage(env, now = Date.now(), on = true) {
     add(R,el('h3',null,c.name),el('div','c',c.make+' · '+c.cls+' · '+TN[c.tier]));
     var b=el('div','buy'),sk=el('div','stk'),cm=el('button','xb',CMP.indexOf(c.car)<0?${tq('Add to compare')}:${tq('Remove from compare')});sk.setAttribute('data-stk',c.car);
     var pp=el('div','pp');b.setAttribute('data-car',c.car);pp.style.fontSize='46px';
-    add(b,el('div','k',${tq('New, from the dealer')}),pp,sk,el('div','app',${tq('Buy in the app: CAREER › DEALER')}));
+    add(b,el('div','k',${tq('New, from the dealer')}),pp,sk);var by=el('div','buyb');by.setAttribute('data-buy',c.car);b.appendChild(by);
     cm.type='button';cm.style.marginLeft='8px';cm.onclick=function(){cmpSet(c.car,CMP.indexOf(c.car)<0);cm.textContent=CMP.indexOf(c.car)<0?${tq('Add to compare')}:${tq('Remove from compare')}};
     add(b,wbtn(c.car),cm);R.appendChild(b);
     var same=DC.filter(function(x){return x.car!==c.car&&x.cls===c.cls});if(!same.length)same=DC.filter(function(x){return x.car!==c.car&&x.tier===c.tier});
     var rel=el('div','rel');same.forEach(function(x){rel.appendChild(miniCard(x))});
     add(v,backA('#dealer',${tq('All cars')}),add(el('div','lv'),P,R,L));if(same.length)add(v,el('h4',null,same[0].cls===c.cls?${tq('Others in this class')}:${tq('Others in this tier')}),rel);
-    dstock();toTop()}
+    dstock();buys();toTop()}
   function cmpSet(car,on){var i=CMP.indexOf(car);if(on&&i<0){if(CMP.length>=3){toast(${tq('Compare up to 3 cars.')});return}CMP.push(car)}if(!on&&i>=0)CMP.splice(i,1);
     [].forEach.call(document.querySelectorAll('[data-cmp]'),function(x){x.checked=CMP.indexOf(x.getAttribute('data-cmp'))>=0});cmpbar()}
   function cmpbar(){var b=$('cmpbar');b.innerHTML='';b.hidden=!CMP.length||!$('dview').hidden;if(b.hidden)return;
@@ -952,15 +951,16 @@ export function careerPage(env, now = Date.now(), on = true) {
   $('dsort').onchange=function(){DSORT=this.value;ddraw()};ddraw();dstock();wsync();
   // the views by address: #auction/<lot>, #dealer/<car>, #dealer/compare
   window.SUBR=function(k,r){if(k==='auction'&&LOTS){if(+r)openLot(+r);else closeLot()}
+    if(k==='sponsor'&&r==='interview'&&ME_O)$('myint').scrollIntoView();
     if(k==='dealer'){if(r==='compare')openCmp();else if(DCM[r])openCar(r);else closeCar()}};
   // signed in: the watched models, this season's stock and the driver's own prices (/api/career)
-  function shopMe(o){if(o&&o.started){ME_O=o;if(GO&&!(o.cars||[]).some(function(c){return c.id===GO.id&&!c.listed&&(GO.k!=='fix'||(c.repair.lines||[]).length)}))GO=null}gdraw();if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);if(o&&o.dealer&&o.dealer.new){STOCK={};o.dealer.new.forEach(function(x){STOCK[x.car]=x});dstock()}}
+  function shopMe(o){if(o&&o.started){ME_O=o;if(GO&&!(o.cars||[]).some(function(c){return c.id===GO.id&&!c.listed&&(GO.k!=='fix'||(c.repair.lines||[]).length)}))GO=null}gdraw();mdraw();if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);if(o&&o.dealer&&o.dealer.new){STOCK={};o.dealer.new.forEach(function(x){STOCK[x.car]=x});dstock();buys()}}
   function route(){var h=location.hash.slice(1),k=h.split('/')[0];window.SUBR(k,decodeURIComponent(h.slice(k.length+1)))}
   route();
   function legends(L){var box=$('legends');if(!L||!L.length)return;box.innerHTML='';var by={};
     L.forEach(function(r){var k=r.season;(by[k]=by[k]||[]).push(r)});
     Object.keys(by).forEach(function(k){var c=el('div','leg'),ol=el('ol');add(c,el('div','s',k));by[k].forEach(function(r){var li=el('li');driverName(li,r);ol.appendChild(li)});c.appendChild(ol);box.appendChild(c)})}
-  account().then(function(){return ON?api('/api/career'):null}).then(function(o){READY=true;mine(o);if(o)legends(o.legends);shopMe(o)},function(){READY=true;mine(null);gdraw()})
+  account().then(function(){return ON?api('/api/career'):null}).then(function(o){READY=true;mine(o);if(o)legends(o.legends);shopMe(o)},function(){READY=true;mine(null);gdraw();mdraw()})
     .then(function(){SEL=SEL||'rookie-m';chips();table();lots();if(ON)quotes()});
   `, env);
 }
