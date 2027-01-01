@@ -34,14 +34,14 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(body, /60<\/b>/);
   assert.match(html, /€25,000/);
   // ROAD TO PRO: best 4 of 5, the Finale's points, groups, the sponsor market, the press, the calendar buttons
-  assert.match(body, /Your best 4 of 5 results count/);
-  assert.match(body, /The Season Finale pays 1\.5x points\./);
+  assert.match(body, /Your best 4 of 5 rallies count/);
+  assert.match(body, /The Finale pays 1\.5x points\./);
   assert.match(body, /Then 400 for P11, one less a place, to 1 for P410/, 'Rookie, one big group: its own points');
-  assert.match(body, /groups of 30, made by the daily ranking.*All Rookies are in one group/);
+  assert.match(body, /groups of 30, sorted by the daily ranking.*All Rookies are in one group/);
   assert.match(body, /P19 or better.*P14 or better.*P9 or better/s, 'the three offers');
-  assert.match(body, /Your money can't go below zero/);
+  assert.match(body, /You can't go below zero/);
   assert.match(body, /the top 5 of each group go up and the bottom 10 go down/);
-  assert.match(body, /You don't need a licence/);
+  assert.match(body, /no licence needed/);
   assert.doesNotMatch(body, /overdraft|insured|reputation|backer|pitch/i, 'the management that was cut');
   assert.match(body, /Interviews/);
   assert.doesNotMatch(body, /[Ss]anction/);
@@ -50,7 +50,7 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(body, /The auction house/);
   for (const h of ['The dealer', 'Packs', 'The auction house']) assert.match(body, new RegExp(`<h[23]>${h}</h[23]>`));
   for (const x of ['Bronze', 'Silver', 'Gold', '€25,000', '75 %']) assert.ok(body.includes(x), x);
-  assert.match(body, /including those you already have/);
+  assert.match(body, /old ones too/);
   // (a car's price, its run, a pack's odds and cards: the dealer's and the store's to tell, in the app; the user, 21 Dec
   // 2026: "do you really need to state how much money is worth a car?")
   assert.match(body, /Peugeot 208 Rally4<br>|Peugeot 208 Rally4<\/i>/, 'the ladder names its cars');

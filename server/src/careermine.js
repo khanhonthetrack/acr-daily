@@ -58,10 +58,10 @@ export const mineJs = () => `
   function moreBtn(text,fn){var b=el('button','xb mmore',text);b.type='button';b.onclick=fn;return b}
   // what waits for me, in the box YOUR CAREER
   function todoList(o){var L=[],live=o.round;if(live&&live.me&&live.me.status&&live.me.status!=='running')live=null;
-    if(live)L.push(['/e/'+live.eventId,F(${tq('{0} is live. Drive it in the app.')},live.name)]);
+    if(live)L.push(['/e/'+live.eventId,F(${tq('{0} is live')},live.name)]);
     if(o.sponsor&&(o.sponsor.offers||[]).length)L.push(['#sponsor',${tq('Pick your sponsor')}]);
-    if(!(o.cars||[]).some(function(c){return c.active}))L.push(['#garage',${tq('Get a car to race')}]);
-    if(o.press&&(o.press.open||[]).length)L.push(['#sponsor/interview',${tq('Answer your interview')}]);
+    if(!(o.cars||[]).some(function(c){return c.active}))L.push(['#garage',${tq('Get a car')}]);
+    if(o.press&&(o.press.open||[]).length)L.push(['#sponsor/interview',${tq('Do your interview')}]);
     if(!L.length)return null;var u=el('ul','todo');L.forEach(function(x){var li=el('li'),a=el('a',null,x[1]);a.href=x[0];li.appendChild(a);u.appendChild(li)});return u}
 
   // SEASON: my rallies and side events by date
@@ -75,10 +75,10 @@ export const mineJs = () => `
       if(q.c&&me.status==='running')sm=F(${tq('{0} of {1} stages')},me.done||0,c.stages);else{var bits=[];if(me.points&&me.points.pts!=null)bits.push(F(${tq('{0} points')},me.points.pts));if(me.earned)bits.push(eur(me.earned));sm=bits.join(' · ')}
       rs.textContent=txt;if(cls)rs.classList.add(cls);if(sm)rs.appendChild(el('small',null,sm));
       if(q.x&&c.car&&c.closes>now&&!me.status){var h=c.car.have;add(d,el('div','wh',F(${tq('Car: {0}')},c.car.name)+(h?' · '+${tq('in your garage')}:'')));
-        if(!h){var bb=el('button','xb',F(${tq('Borrow it: {0} an event')},eur(c.car.rent)));bb.type='button';bb.onclick=function(){career('car/borrow',{car:c.car.id},bb,F(${tq('The {0} is in your garage.')},c.car.name))};d.appendChild(bb)}}
+        if(!h){var bb=el('button','xb',F(${tq('Borrow: {0} per event')},eur(c.car.rent)));bb.type='button';bb.onclick=function(){career('car/borrow',{car:c.car.id},bb,F(${tq('The {0} is in your garage.')},c.car.name))};d.appendChild(bb)}}
       add(r,el('div','no',q.c?(c.finale?'F':String(c.no)):'·'),d,rs);b.appendChild(r)});
     if(!L.length)add(b,el('p',null,${tq('No rallies yet.')}));s.appendChild(b);
-    s.appendChild(add(el('p','note'),${tq('You drive in the app. Everything else works here too.')}));box.appendChild(s);
+    box.appendChild(s);
     // the news
     var N=o.news||[],s2=el('section','sec'),n=el('div','mb');s2.appendChild(head2(${tq('News')}));if(!N.length)add(n,el('p',null,${tq('Nothing yet.')}));
     N.slice(0,MOREN?99:6).forEach(function(x){var r=el('div','nw'),t=el('time',null,FDATE(x.at));add(r,t,el('div',null,x.text));if(x.amount)add(r,el('b',x.amount>0?'good':'badc',signed(x.amount)));n.appendChild(r)});
@@ -91,39 +91,39 @@ export const mineJs = () => `
   function pays(p){var d=el('dl');[[${tq('Target met')},p.target],[${tq('Rival beaten')},p.rival],[${tq('Each finish')},p.finish]].forEach(function(x){d.appendChild(add(el('div'),el('dt',null,x[0]),el('dd',null,signed(x[1]))))});return d}
   function secs(ms){var s=Math.abs(ms)/1000;return s>=60?Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60).toFixed(1):s.toFixed(1)+' s'}
   function mySponsor(o){var box=$('mysponsor'),S=o.sponsor||{},G=S.goal||{},L=S.last;box.innerHTML='';var s=el('section','sec');
-    if((S.offers||[]).length){add(s,head2(${tq('Pick your sponsor')}),el('p','lead',F(${tq('For the whole season ({0}). Harder targets pay more, and missing one costs nothing. If you pick none, the Fair one signs you when you start your first rally.')},S.season)));
+    if((S.offers||[]).length){add(s,head2(${tq('Pick your sponsor')}),el('p','lead',${tq('One sponsor for the season. Harder targets pay more. If you don\'t pick, you get the Fair one at your first rally.')}));
       var g=el('div','ofs');S.offers.forEach(function(x){var d=el('div','of1'),b=el('button','btn small',${tq('Sign')});d.style.setProperty('--c',OFC[x.offer]);b.type='button';
         add(d,kk(OFN[x.offer]||x.offerName),logo('sponsor-'+x.key,x.name),el('div','c',x.name),el('div','big',F(${tq('P{0} or better')},x.target)),el('p','note',${tq('Your target now')}),pays(x.pay),b);
-        b.onclick=function(){if(sure(b,F(${tq('Sign {0} for the whole season? You can\'t change it later.')},x.name)))career('sign',{key:x.key},b,F(${tq('{0} is your sponsor now.')},x.name))};g.appendChild(d)});
+        b.onclick=function(){if(sure(b,F(${tq('Sign with {0}? You can\'t switch until next season.')},x.name)))career('sign',{key:x.key},b,F(${tq('Signed with {0}.')},x.name))};g.appendChild(d)});
       s.appendChild(g);box.appendChild(s);return}
     if(!S.signed)return;var Q=S.signed,rv=G.rival,gr=el('div','mgrid'),a=el('div','mb'),t=el('div','mb'),r=el('div','mb');
     add(a,kk(${tq('Your sponsor')}),logo('sponsor-'+Q.key,Q.name),el('h3',null,Q.name),el('p',null,(OFN[Q.offer]||Q.offerName)+' · '+S.season));a.querySelector('.logo').style.cssText='display:block;width:150px;height:auto;margin:8px 0 4px';var ps=pays(Q.pay);ps.className='';add(a,add(el('div','of1'),ps));a.lastChild.style.cssText='border:0;padding:0';
-    add(t,kk(${tq('Your target')}),el('div','mbig',G.target?F(${tq('P{0} or better')},G.target):${tq('Set when the rally opens')}),
-      el('p',null,G.target?F(${tq('Expected from your pace: P{0} of {1}.')},G.expected,G.field):L&&L.target?F(${tq('Last rally: P{0} or better.')},L.target)+' '+(L.targetMet?${tq('You made it.')}:${tq('You missed it.')}):${tq('Your target is based on your pace.')}),el('p','good',F(${tq('{0} if you make it')},signed(Q.pay.target))));
+    add(t,kk(${tq('Your target')}),el('div','mbig',G.target?F(${tq('P{0} or better')},G.target):${tq('You get it when the rally starts')}),
+      el('p',null,G.target?F(${tq('Your pace is good for P{0} of {1}.')},G.expected,G.field):L&&L.target?F(${tq('Last rally: P{0} or better.')},L.target)+' '+(L.targetMet?${tq('You made it.')}:${tq('You missed it.')}):${tq('It depends on your pace.')}),el('p','good',F(${tq('{0} if you make it')},signed(Q.pay.target))));
     add(r,kk(${tq('Your rival')}));
     if(rv){var nm=el('div','mbig'+((rv.name||'').length>14?' sm':'')),line,c='';driverName(nm,rv);r.appendChild(nm);
-      if(L)line=L.rivalBeaten==null?${tq('Last rally: a draw.')}:L.rivalAway?${tq("Last rally your rival didn't drive: you finished, so you beat them.")}:L.rivalBeaten?${tq('Last rally you finished ahead.')}:${tq('Last rally your rival finished ahead.')};
+      if(L)line=L.rivalBeaten==null?${tq('Last rally: a draw.')}:L.rivalAway?${tq("They didn't drive the last rally, so you won that one.")}:L.rivalBeaten?${tq('You beat them last rally.')}:${tq('They beat you last rally.')};
       else if(G.gap){line=F(G.gap.ms<0?${tq('You lead by {0} after SS{1}.')}:${tq('You are {0} behind after SS{1}.')},secs(G.gap.ms),G.gap.stages);c=G.gap.ms<0?'good':'bad'}
-      else line=rv.started?${tq('Your rival has set times.')}:${tq("Not started yet. If they don't drive this rally, finish it and you beat them.")};
+      else line=rv.started?${tq('They\'re already driving.')}:${tq("Hasn't started yet. If they don't drive, you just have to finish.")};
       add(r,el('p',null,F(${tq('This season: {0} – {1}')},rv.score.me,rv.score.them)),el('p',c,line),el('p','good',F(${tq('{0} if you finish ahead')},signed(Q.pay.rival))))}
-    else add(r,el('div','mbig',${tq('Nobody yet')}),el('p',null,${tq('The driver closest to your pace. The same rival all season.')}));
+    else add(r,el('div','mbig',${tq('Nobody yet')}),el('p',null,${tq('You\'ll get someone about as fast as you, for the whole season.')}));
     add(gr,a,t,r);add(s,head2(${tq('Your sponsor and your rival')}),gr);
     var nx=(o.press||{}).next||{},w=[];if(nx.target)w.push(F(${tq('{0} if you reach your target')},'±'+nx.target+' %'));if(nx.sure)w.push('+'+nx.sure+' %');(nx.beat||[]).forEach(function(x){w.push(F(${tq('{0} if you beat {1}')},'±'+x.pct+' %',x.name))});
-    if(w.length)add(s,el('p','note',${tq('From your interviews, for your next rally:')}+' '+w.join(' · ')));box.appendChild(s)}
+    if(w.length)add(s,el('p','note',${tq('From your interviews, next rally:')}+' '+w.join(' · ')));box.appendChild(s)}
 
   // an interview: its questions, each with what the answer does to the sponsor's money
   function myInterview(o){var box=$('myint'),O=((o.press||{}).open||[]);box.innerHTML='';O.forEach(function(p){var f=el('form','mb'),A=ANS[p.id]=ANS[p.id]||{},b=el('button','btn small',${tq('Send my answers')});b.type='submit';b.style.marginTop='16px';
-      add(f,kk(p.title),el('p',null,${tq('Your answers are public. They change your sponsor money at your next rally.')}+' '+F(${tq('You can answer until {0}.')},FDATETIME(p.closes))));
+      add(f,kk(p.title),el('p',null,${tq('Everyone can read your answers, and they change what your sponsor pays next rally.')}+' '+F(${tq('You can answer until {0}.')},FDATETIME(p.closes))));
       p.questions.forEach(function(q,i){var fs=el('fieldset','iq');fs.appendChild(el('legend',null,q.q));q.answers.map(function(a,k){return [k,a]}).concat([[-1,null]]).forEach(function(z){var l=el('label','ia'),r=el('input'),a=z[1],e=a&&a.effect||null,w='';r.type='radio';r.name='q'+p.id+'-'+i;r.checked=A[i]===z[0];r.onchange=function(){A[i]=z[0]};
           if(e)w=e.on==='sure'?F(${tq('{0} for sure')},'+'+e.pct+' %'):F(e.on==='beat'?${tq('{0} if you beat {1}, {2} if not')}:${tq('{0} if you reach your target, {2} if not')},'+'+e.pct+' %',e.name||'','-'+e.pct+' %');
-          if(a&&a.rival)w=(w?w+' · ':'')+${tq('They are told')};add(l,r,el('span',null,a?'\\u201c'+a.t+'\\u201d':${tq('No comment.')}));if(w)l.appendChild(el('small',null,w));fs.appendChild(l)});f.appendChild(fs)});
+          if(a&&a.rival)w=(w?w+' · ':'')+${tq('They get a message')};add(l,r,el('span',null,a?'\\u201c'+a.t+'\\u201d':${tq('No comment.')}));if(w)l.appendChild(el('small',null,w));fs.appendChild(l)});f.appendChild(fs)});
       f.appendChild(b);f.onsubmit=function(e){e.preventDefault();var miss=-1;p.questions.forEach(function(q,i){if(A[i]==null&&miss<0)miss=i});
-        if(miss>=0){toast(${tq('Answer every question first. You can also pick “No comment.”')});f.querySelectorAll('.iq')[miss].scrollIntoView({behavior:'smooth',block:'center'});return}
-        career('press',{id:p.id,answers:p.questions.map(function(q,i){return A[i]})},b,${tq('Your answers are sent.')},quotes)};box.appendChild(f)})}
+        if(miss>=0){toast(${tq('You missed a question. “No comment” works too.')});f.querySelectorAll('.iq')[miss].scrollIntoView({behavior:'smooth',block:'center'});return}
+        career('press',{id:p.id,answers:p.questions.map(function(q,i){return A[i]})},b,${tq('Answers sent.')},quotes)};box.appendChild(f)})}
 
   // MONEY
   function myMoney(o){var box=$('mymoney'),m=o.me,M=o.money||{},S=(M.season||[]).filter(function(r){return r.kind!=='start'&&r.kind!=='adjust'&&r.amount}),net=S.reduce(function(a,r){return a+r.amount},0),top=Math.max.apply(null,[1].concat(S.map(function(r){return Math.abs(r.amount)})));box.innerHTML='';
-    var s=el('section','sec'),c=el('div','mcells');function cell(k,v,cl){add(c,add(el('div','mb'),kk(k),el('b',cl,v)))}cell(${tq('Money')},eur(m.money));cell(${tq('Held by your bids')},eur(m.held));cell(${tq('This season')},signed(net),net<0?'badc':net>0?'good':null);add(s,head2(${tq('Your money')}),c);
+    var s=el('section','sec'),c=el('div','mcells');function cell(k,v,cl){add(c,add(el('div','mb'),kk(k),el('b',cl,v)))}cell(${tq('Money')},eur(m.money));cell(${tq('In your bids')},eur(m.held));cell(${tq('This season')},signed(net),net<0?'badc':net>0?'good':null);add(s,head2(${tq('Your money')}),c);
     if(S.length){var g=el('div','mgrid');[[${tq('Money in')},1,'#30D158'],[${tq('Money out')},-1,'#FF453A']].forEach(function(z){var b=el('div','mb'),L=S.filter(function(r){return r.amount*z[1]>0}).sort(function(a,b){return Math.abs(b.amount)-Math.abs(a.amount)});b.appendChild(kk(z[0]));
         L.forEach(function(r){var d=el('div','fl'),i=el('i'),x=el('s');x.style.width=Math.max(2,Math.abs(r.amount)/top*100)+'%';x.style.setProperty('--b',z[2]);i.appendChild(x);add(d,el('span',null,LN[r.kind]||r.kind),el('b',null,eur(Math.abs(r.amount))),i);b.appendChild(d)});if(!L.length)add(b,el('p',null,${tq('Nothing yet.')}));g.appendChild(b)});s.appendChild(g)}
     var L=(M.ledger||[]).filter(function(r){return r.amount}),b=el('div','mb');b.appendChild(kk(${tq('Last payments')}));L.slice(0,MOREP?99:10).forEach(function(r){var d=el('div','nw pay'),w=el('div',null,LN[r.kind]||(r.kind==='adjust'?${tq('Correction')}:r.kind));if(r.note)add(w,' ',el('small',null,r.note));add(d,el('time',null,FDATE(r.at)),w,el('b',r.amount>0?'good':'badc',signed(r.amount)));b.appendChild(d)});
@@ -131,7 +131,7 @@ export const mineJs = () => `
 
   // DEALER: a new car bought
   function buyState(c){var s=STOCK&&STOCK[c.car];if(!ME_O||!s)return null;var pay=s.pay!=null?s.pay:c.price,sp=ME_O.me.spendable;return {s:s,pay:pay,short:pay-sp,out:s.left<=0}}
-  function buyGo(c,b){var z=buyState(c);if(!z)return;if(!sure(b,F(${tq('Buy the {0} for {1}? It is number {2} of {3}.')},c.name,eur(z.pay),z.s.run-z.s.left+1,z.s.run)))return;career('car/buy',{car:c.car},b,F(${tq('The {0} is yours. You find it in your garage.')},c.name))}
+  function buyGo(c,b){var z=buyState(c);if(!z)return;if(!sure(b,F(${tq('Buy the {0} for {1}? You get number {2} of {3}.')},c.name,eur(z.pay),z.s.run-z.s.left+1,z.s.run)))return;career('car/buy',{car:c.car},b,F(${tq('The {0} is yours. It\'s in your garage.')},c.name))}
   function buys(){[].forEach.call(document.querySelectorAll('[data-buyc]'),function(b){var c=DCM[b.getAttribute('data-buyc')],z=buyState(c);b.hidden=!z;if(!z)return;b.disabled=z.out||z.short>0;b.textContent=z.out?${tq('Sold out')}:z.short>0?F(${tq('{0} short')},eur(z.short)):${tq('Buy')};b.onclick=function(){buyGo(c,b)}});
     [].forEach.call(document.querySelectorAll('[data-buy]'),function(d){var c=DCM[d.getAttribute('data-buy')],z=buyState(c);d.innerHTML='';
       if(!z){if(!READY)return;if(!ME)add(d,el('p',null,${tq('Sign in with Steam to buy this car.')}),steamBtn());else add(d,el('p',null,${tq('Open CAREER in the game\'s menu to see it.')}));return}
@@ -143,9 +143,9 @@ export const mineJs = () => `
   // PACKS
   function myPacks(o){var S=o&&o.store;[].forEach.call(document.querySelectorAll('[data-pack]'),function(d){var k=d.getAttribute('data-pack'),p=S&&S.packs.filter(function(x){return x.key===k})[0],b=d.querySelector('button');if(b)b.remove();if(!p)return;
       var short=p.price-o.me.spendable;b=el('button','btn small',short>0?F(${tq('{0} short')},eur(short)):F(${tq('Open for {0}')},eur(p.price)));b.type='button';b.disabled=short>0;if(short>0)b.className='xb';
-      b.onclick=function(){if(sure(b,F(${tq('Open this pack for {0} of your career money?')},eur(p.price))))career('pack',{pack:k},b,'',function(r){if(r.store&&r.store.last)openPack(r.store.last)})};d.insertBefore(b,d.firstChild)});
+      b.onclick=function(){if(sure(b,F(${tq('Open this pack for {0}?')},eur(p.price))))career('pack',{pack:k},b,'',function(r){if(r.store&&r.store.last)openPack(r.store.last)})};d.insertBefore(b,d.firstChild)});
     var m=$('mypack');m.innerHTML='';if(!S){if(READY&&ON&&!ME)add(m,el('p','note',${tq('Sign in with Steam to open packs.')}),steamBtn());return}
-    add(m,el('p','note',F(${tq('You have {0}.')},eur(o.me.spendable))));if(S.last)m.appendChild(moreBtn(${tq('See your last pack again')},function(){openPack(S.last,true)}))}
+    add(m,el('p','note',F(${tq('You have {0}.')},eur(o.me.spendable))));if(S.last)m.appendChild(moreBtn(${tq('Show my last pack')},function(){openPack(S.last,true)}))}
   function cardWords(p){if(p.kind==='cash')return [eur(p.amount),${tq('Added to your money.')}];
     var big=p.kind==='garage'||p.kind==='dealer'?'-'+p.pct+' %':p.kind==='contract'?'+'+p.pct+' %':eur(p.save);
     var what=p.kind==='garage'?F(${tq('Off garage repairs. Saves up to {0}.')},eur(p.left)):p.kind==='dealer'?F(${tq('Off new cars at the dealer. Saves up to {0}.')},eur(p.left)):
@@ -159,15 +159,15 @@ export const mineJs = () => `
     pic.style.backgroundImage='url('+(car?(ph?ph.src:''):PA+'/icon-'+c.kind+'.png')+')';
     if(car)add(f,el('div','f1',String(c.rating)),el('div','f2',(CST[c.state]||'')+' · '+(c.cls||'')),pic,el('div','f4',c.name),el('div','f5',F(${tq('Worth {0}')},eur(c.guide))+(c.bill?' · '+F(${tq('repairs {0}')},eur(c.bill)):'')));
     else add(f,el('div','f1',W[0]),pic,el('div','f4',c.kind==='cash'?${tq('Cash')}:HN[c.kind]||c.kind),el('div','f5'+(W[1].length>58?' lg':''),W[1]));return f}
-  function openPack(L,again){var old=document.activeElement,v=el('div','pov'),st=el('div','pstage'),gl=el('img','pglow'),h=el('h2',null,({bronze:${tq('Bronze')},silver:${tq('Silver')},gold:${tq('Gold')}})[L.pack]||L.pack),hint=el('p','hint',${tq('Tap the pack to open it.')}),end=el('div','pend'),bag=el('button','pbag'),C=L.cards||[],left=C.length,cards=[];
+  function openPack(L,again){var old=document.activeElement,v=el('div','pov'),st=el('div','pstage'),gl=el('img','pglow'),h=el('h2',null,({bronze:${tq('Bronze')},silver:${tq('Silver')},gold:${tq('Gold')}})[L.pack]||L.pack),hint=el('p','hint',${tq('Tap to open')}),end=el('div','pend'),bag=el('button','pbag'),C=L.cards||[],left=C.length,cards=[];
     v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',${tq('Your pack')});hint.setAttribute('aria-live','polite');gl.src=PA+'/burst-'+(L.pack==='silver'?'rare':'gold')+'.png';gl.alt='';bag.type='button';bag.setAttribute('aria-label',${tq('Open the pack')});
     ['packbody-'+L.pack,'packtop-'+L.pack].forEach(function(n,i){var im=el('img',i?'tp1':null);im.src=PA+'/'+n+'.png';im.alt='';bag.appendChild(im)});['back-'+L.pack].concat(C.map(function(c){return 'card-'+skin(c)})).forEach(function(n){new Image().src=PA+'/'+n+'.png'});
     function close(){document.removeEventListener('keydown',key,true);document.documentElement.style.overflow='';v.remove();if(old&&old.focus&&document.contains(old))old.focus()}
     function key(e){if(e.key==='Escape'&&!left){e.preventDefault();close()}else if(e.key==='Tab'){var F_=[].slice.call(v.querySelectorAll('button:not(:disabled),a[href]')),i=F_.indexOf(document.activeElement);if(!F_.length)return;e.preventDefault();F_[(i+(e.shiftKey?-1:1)+F_.length)%F_.length].focus()}}
-    function foot(){end.innerHTML='';if(left){var all=el('button','xb',${tq('Turn all over')});all.type='button';all.onclick=function(){cards.forEach(function(x,i){setTimeout(function(){x.turn()},i*220)});all.disabled=true};end.appendChild(all);return}
-      hint.textContent=C.some(function(c){return c.kind==='car'})?${tq('The car is in your garage.')}:${tq('The cards are in your garage.')};var g=el('a','btn small',${tq('Garage')}),d=el('button','xb',${tq('Close')});g.href='#garage';g.onclick=close;d.type='button';d.onclick=close;add(end,g,d);
+    function foot(){end.innerHTML='';if(left){var all=el('button','xb',${tq('Flip them all')});all.type='button';all.onclick=function(){cards.forEach(function(x,i){setTimeout(function(){x.turn()},i*220)});all.disabled=true};end.appendChild(all);return}
+      hint.textContent=${tq('It\'s all in your garage.')};var g=el('a','btn small',${tq('Garage')}),d=el('button','xb',${tq('Close')});g.href='#garage';g.onclick=close;d.type='button';d.onclick=close;add(end,g,d);
       C.forEach(function(c){if(c.kind==='car'&&PH[c.car])end.appendChild(credit(PH[c.car]))});g.focus({preventScroll:true})}
-    function table(){var t=el('div','pcs');bag.remove();hint.textContent=${tq('Tap the cards to turn them over.')};C.forEach(function(c,i){var b=el('button','pcd'),n=el('div','in'),bk=el('div','pf1');b.type='button';b.style.animationDelay=i*.09+'s';bk.style.backgroundImage='url('+PA+'/back-'+L.pack+'.png)';b.setAttribute('aria-label',F(${tq('Card {0}')},i+1));
+    function table(){var t=el('div','pcs');bag.remove();hint.textContent=${tq('Tap a card to flip it')};C.forEach(function(c,i){var b=el('button','pcd'),n=el('div','in'),bk=el('div','pf1');b.type='button';b.style.animationDelay=i*.09+'s';bk.style.backgroundImage='url('+PA+'/back-'+L.pack+'.png)';b.setAttribute('aria-label',F(${tq('Card {0}')},i+1));
         if(c.grade==='epic'||c.kind==='car'){b.classList.add('hot');b.style.setProperty('--g','url('+PA+'/burst-'+(c.kind==='car'?'gold':'epic')+'.png)')}add(n,bk,face(c));b.appendChild(n);
         b.turn=function(){if(b.classList.contains('on'))return;b.classList.add('on');b.setAttribute('aria-label',[].map.call(b.querySelectorAll('.fc div'),function(x){return x.textContent}).filter(Boolean).join(', '));left--;if(!left)setTimeout(foot,650)};b.onclick=b.turn;cards.push(b);t.appendChild(b)});
       st.appendChild(t);if(again)cards.forEach(function(x){x.turn()});else{foot();cards[0]&&cards[0].focus({preventScroll:true})}}
