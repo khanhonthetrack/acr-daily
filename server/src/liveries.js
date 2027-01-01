@@ -33,6 +33,7 @@ import { para, sniff } from './reports.js';
 import { noticeStmt } from './social.js';
 import { bytesOf } from './drivers.js';
 import { downloadOf, syncModscloud } from './liveryimport.js';
+import { nearby } from './cache.js';
 
 export const LIVERY = {
   perDay: 5,                 // liveries a driver can send in 24 hours
@@ -161,12 +162,16 @@ export async function liveriesApi(req, env, path, url, me, sameOrigin, now, { js
 
   if (path === '/api/liveries' && !post) {
     const car = url.searchParams.get('car');
-    const [list, counts, votes] = await env.DB.batch([
-      env.DB.prepare(`SELECT ${COLS} FROM liveries l LEFT JOIN players p ON p.steam_id = l.steam_id
-        WHERE l.status = 'published' AND (?1 IS NULL OR l.car = ?1) ORDER BY l.published DESC LIMIT 2000`).bind(carOf(car) ? car : null),
-      env.DB.prepare(`SELECT car, COUNT(*) AS n FROM liveries WHERE status = 'published' GROUP BY car`),
-      env.DB.prepare(`SELECT v.livery_id, v.stars FROM livery_votes v JOIN liveries l ON l.id = v.livery_id
-        WHERE v.steam_id = ? AND l.status = 'published'`).bind(me ? me.steam_id : ''),
+    const one = carOf(car) ? car : null;
+    // (the list, 700 KB of it, is everybody's: a copy for a minute. My own stars are read each time)
+    const [[list, counts], votes] = await Promise.all([
+      nearby(`liveries:${one || 'all'}`, 60, async () => (await env.DB.batch([
+        env.DB.prepare(`SELECT ${COLS} FROM liveries l LEFT JOIN players p ON p.steam_id = l.steam_id
+          WHERE l.status = 'published' AND (?1 IS NULL OR l.car = ?1) ORDER BY l.published DESC LIMIT 2000`).bind(one),
+        env.DB.prepare(`SELECT car, COUNT(*) AS n FROM liveries WHERE status = 'published' GROUP BY car`),
+      ])).map((r) => ({ results: r.results }))),
+      me ? env.DB.prepare(`SELECT v.livery_id, v.stars FROM livery_votes v JOIN liveries l ON l.id = v.livery_id
+        WHERE v.steam_id = ? AND l.status = 'published'`).bind(me.steam_id).all() : { results: [] },
     ]);
     const mine = new Map(votes.results.map((v) => [v.livery_id, v.stars]));
     const n = new Map(counts.results.map((c) => [c.car, c.n]));

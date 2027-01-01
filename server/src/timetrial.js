@@ -457,12 +457,12 @@ export const boardKey = (week, slot) => `ttboard:${week}/${slot}`;
 export async function buildBoard(env, week, slot) {
   const [best, ents, done] = await env.DB.batch([
     env.DB.prepare(`SELECT b.id AS runId, b.steam_id AS steamId, p.name, p.avatar, p.country, b.total_ms AS totalMs,
-        b.clock_ms AS clockMs, b.resets, b.created, b.splits, b.runs, b.reason, b.assists, ${LOOK_COLS}
-      FROM (SELECT id, steam_id, total_ms, clock_ms, resets, created, splits, reason, assists,
+        b.clock_ms AS clockMs, b.resets, b.created, b.splits, b.runs, b.reason, a.assists, ${LOOK_COLS}
+      FROM (SELECT id, steam_id, total_ms, clock_ms, resets, created, splits, reason,
                    ROW_NUMBER() OVER (PARTITION BY steam_id ORDER BY total_ms, created, id) AS n,
                    COUNT(*) OVER (PARTITION BY steam_id) AS runs
               FROM tt_runs WHERE week = ? AND slot = ? AND status = 'finished') b
-      JOIN players p ON p.steam_id = b.steam_id ${lookJoin('b.steam_id')}
+      JOIN players p ON p.steam_id = b.steam_id JOIN tt_runs a ON a.id = b.id ${lookJoin('b.steam_id')}
       WHERE b.n = 1 AND p.banned = 0 ORDER BY b.total_ms, b.created, b.id`).bind(week, slot),
     env.DB.prepare('SELECT steam_id, fee, paid FROM tt_entries WHERE week = ? AND slot = ? ORDER BY created').bind(week, slot),
     env.DB.prepare('SELECT settled FROM tt_weeks WHERE week = ? AND slot = ?').bind(week, slot),

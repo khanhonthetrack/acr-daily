@@ -56,6 +56,24 @@ export async function cached(env, key, ttlMs, build) {
   return value;
 }
 
+const near = () => (typeof caches !== 'undefined' && caches.default ? caches.default : null);
+const nearUrl = (key) => `https://acrdaily.com/_kept/${encodeURIComponent(key)}`;
+/** What everybody gets the same, for so many seconds from Cloudflare's own copy where the asker is, without a question to the database; else build()
+ *  it. Up to that much older than it could be: not for a driver's own turn, start or time. (The daily's board: a third of all the database gave out
+ *  on 1 Jan 2027, 170 KB a look, 300 looks a minute, and another board after every run.) */
+export async function nearby(key, seconds, build) {
+  const cache = near(), hit = cache && await cache.match(nearUrl(key)).catch(() => null);
+  if (hit) return hit.json();
+  const value = await build();
+  if (cache) {
+    await cache.put(nearUrl(key), new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${seconds}` } }))
+      .catch((e) => console.error('near copy', key, e));
+  }
+  return value;
+}
+/** Forget nearby's copies where this request is: whoever changed something sees it at once, the rest of the world when its seconds are up. */
+export const dropNearby = (keys) => Promise.all(keys.map((k) => near() && near().delete(nearUrl(k)).catch(() => false)));
+
 /** Forget these copies (keys), or every copy (no keys; what is kept under state: is no copy and stays). */
 export async function dropCached(env, keys = null) {
   if (!keys) return env.DB.prepare("DELETE FROM cache WHERE key NOT LIKE 'state:%'").run();

@@ -166,6 +166,8 @@ CREATE TABLE IF NOT EXISTS runs (
 CREATE INDEX IF NOT EXISTS runs_board ON runs (date, status, total_ms);
 CREATE INDEX IF NOT EXISTS runs_board2 ON runs (date, slot, status, total_ms);
 CREATE INDEX IF NOT EXISTS runs_recent ON runs (date, steam_id, created);   -- (who drove lately, without the traces: 0131)
+CREATE INDEX IF NOT EXISTS runs_day ON runs (date, slot, created, id, steam_id, status, started_at, total_ms);   -- (nothing read behind the trace: 0132)
+CREATE INDEX IF NOT EXISTS runs_driver_day ON runs (steam_id, date, slot, created, status, started_at, total_ms);   -- (nothing read behind the trace: 0132)
 CREATE INDEX IF NOT EXISTS runs_player ON runs (steam_id, date);
 CREATE INDEX IF NOT EXISTS runs_stage ON runs (steam_id, track, car, status);
 

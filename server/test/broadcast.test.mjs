@@ -29,7 +29,7 @@ test('the special event\'s page, its pictures; no page for a key that is no spec
   assert.match(html, /Skoda Saturday Challenge/);
   assert.match(html, /\/series\/skoda-banner\.webp/);
   for (const s of scripts(html)) assert.doesNotThrow(() => new Function(s));   // eslint-disable-line no-new-func
-  for (const p of ['/series/skoda.webp', '/series/skoda-logo.webp', '/series/skoda-banner.webp']) {
+  for (const p of ['/series/skoda.webp', '/series/skoda-logo.webp', '/series/skoda-banner.webp', '/series/wrs003a-logo.webp', '/series/wrs112f.webp']) {
     const x = await get(p);
     assert.equal(x.status, 200, p);
     assert.equal(x.headers.get('Content-Type'), 'image/webp');

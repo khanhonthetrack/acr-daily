@@ -72,7 +72,7 @@ import { describe, pickConditions, stageParts, TIMES, WEATHER } from './conditio
 import { MENU_NAMES, menuName } from './stages.js';
 import { catalog, COMMUNITY_STAGE_IDS, itemOfStage } from './community.js';
 import { remixersOut } from './remixers.js';
-import { cached, dropCached, dropExpired } from './cache.js';
+import { cached, dropCached, dropExpired, dropNearby, nearby } from './cache.js';
 import { packAssists, unpackAssists } from './assists.js';
 import { metered, whenBusy } from './dbmeter.js';
 import { getTrace, keptTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
@@ -524,11 +524,18 @@ const leaderboard = (env, date, slot = 1) =>
 const statsCached = (env, date, slot) =>
   keep(env, date, statsKey(date, slot), keepFor(date, 10 * 60000), () => stageStats(env, date, slot));
 /** A driver's name, picture or team changed: the last week's kept boards are built again (older ones in their time). */
-const dropRecentBoards = (env) => dropCached(env, Array.from({ length: 7 * DAILIES }, (_, i) =>
+const dropRecentBoards = (env) => dropBoards(env, Array.from({ length: 7 * DAILIES }, (_, i) =>
   boardKey(dayOf(Date.now() - Math.floor(i / DAILIES) * 86400000), (i % DAILIES) + 1)));
 /** A daily's runs changed: its board is built again on the next request (its stats in their time; withStats: now). */
 const dropDaily = (env, date, slot, withStats = false) =>
-  dropCached(env, [boardKey(date, slot), ...(withStats ? [statsKey(date, slot)] : [])]);
+  dropBoards(env, [boardKey(date, slot)], withStats ? [statsKey(date, slot)] : []);
+/** Boards (keys) and other copies forgotten: in the database, then where this driver is (/api/leaderboard's, BOARD_S). */
+const BOARD_S = 15;
+async function dropBoards(env, keys, more = []) {
+  const r = await dropCached(env, [...keys, ...more]);
+  await dropNearby(keys);
+  return r;
+}
 
 /** D1 takes 100 bound variables a query at most (a daily with 100+ drivers made its board a 500, 23 Nov 2026):
  *  a list for an IN (...) goes in parts. */
@@ -1991,8 +1998,10 @@ async function route(req, env, ctx, L) {
     if (spm && SPECIALS.some((s) => s.key === spm[1])) return html(inLang(L, () => specialPage(env, spm[1])));
     // (any series or special event with its images in src/seriesimages.js: santa12, santa20 too)
     const sim = req.method === 'GET' && path.match(/^\/series\/([a-z0-9]+)(-logo|-banner)?\.webp$/);
-    if (sim && SERIES_IMAGES[sim[1] + (sim[2] || '')]) {   // the ranked series' tiles and logos (src/seriesimages.js)
-      return new Response(Uint8Array.from(atob(SERIES_IMAGES[sim[1] + (sim[2] || '')]), (c) => c.charCodeAt(0)),
+    // (a World Rally Series round's session, wrs003a...: the series' own)
+    const simk = sim && sim[1].replace(/^wrs\d{3}[a-f]$/, 'wrs') + (sim[2] || '');
+    if (simk && SERIES_IMAGES[simk]) {                 // the ranked series' tiles and logos (src/seriesimages.js)
+      return new Response(Uint8Array.from(atob(SERIES_IMAGES[simk]), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
     if (path === '/' && req.method === 'GET') return html(inLang(L, () => sitePage(env)));
@@ -2015,7 +2024,7 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/api/leaderboard') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(qDate) || ![1, 2].includes(qSlot)) return err('bad date or slot');
-      return json(await leaderboard(env, qDate, qSlot));
+      return json(await nearby(boardKey(qDate, qSlot), BOARD_S, () => leaderboard(env, qDate, qSlot)));
     }
     if (path === '/api/live/ticket' && req.method === 'POST') {   // the live relay's ticket (src/livetickets.js)
       const me = await playerFrom(req, env);

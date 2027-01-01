@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { cached, dropCached } from '../src/cache.js';
+import { cached, dropCached, dropNearby, nearby } from '../src/cache.js';
 import { keptTrace, packTrace } from '../src/traces.js';
 
 /** A database of these statements, as D1 answers, with every question it was asked in `asked`. */
@@ -77,4 +77,31 @@ test('an event\'s entries: every column of the table but the car\'s (a new one: 
   const listed = readFileSync(new URL('../src/leaguesapi.js', import.meta.url), 'utf8').match(/const ENTRY = \[([\s\S]*?)\];/)[1].match(/\w+/g);
   const cols = raw.prepare('PRAGMA table_info(league_entries)').all().map((x) => x.name);
   assert.deepEqual([...listed, 'car_state', 'damage'].sort(), cols.sort());
+});
+
+test('a near copy: built once while it lasts, each asker an object of their own, gone at once for whoever dropped it', async () => {
+  const kept = new Map(), had = globalThis.caches;
+  let built = 0;
+  const get = () => nearby('board:2027-01-01/1', 15, async () => ({ n: ++built, rows: [] }));
+  assert.equal((await get()).n, 1);
+  assert.equal((await get()).n, 2, 'no copies here: built each time');
+  globalThis.caches = { default: { match: async (k) => (kept.has(k) ? kept.get(k).clone() : undefined), put: async (k, r) => { kept.set(k, r); }, delete: async (k) => kept.delete(k) } };
+  try {
+    const a = await get();
+    a.rows.push('mine');
+    assert.deepEqual(await get(), { n: 3, rows: [] });
+    assert.equal([...kept.values()][0].headers.get('Cache-Control'), 'public, max-age=15');
+    await dropNearby(['board:2027-01-01/1']);
+    assert.equal((await get()).n, 4);
+  } finally { globalThis.caches = had; }
+  await dropNearby(['x']);
+});
+
+test('the board\'s and a driver\'s day\'s runs: from an index alone, as the live table has slot and started_at behind the traces (0132)', () => {
+  const raw = new DatabaseSync(':memory:');
+  raw.exec(readFileSync(new URL('../schema.sql', import.meta.url), 'utf8'));
+  const plan = (q) => raw.prepare('EXPLAIN QUERY PLAN ' + q).all().map((r) => r.detail).join(' | ');
+  assert.match(plan('SELECT id, steam_id, status, started_at, created FROM runs WHERE date = ? AND slot = ? ORDER BY created ASC, id ASC'), /COVERING INDEX runs_day/);
+  assert.match(plan('SELECT 1 AS x FROM runs WHERE steam_id = ? AND date = ? AND slot = ? AND COALESCE(started_at, created) < ? LIMIT 1'), /COVERING INDEX runs_driver_day/);
+  assert.match(plan('SELECT id, status, reason, clock_ms, flags FROM runs WHERE steam_id = ? AND date = ? AND slot = ? AND created >= ? ORDER BY created LIMIT 10'), /runs_driver_day \(steam_id=\? AND date=\? AND slot=\?/);
 });
