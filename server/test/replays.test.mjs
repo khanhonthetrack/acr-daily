@@ -254,6 +254,30 @@ test('an online rally: the stewards ask for a replay, the DNF on that stage is t
   assert.equal((await lcall(`/api/events/${id}/steward`, ANN, { steamId: BEN, op: 'replay', stage: 1, reason: 'again' })).body.sent, true);
 });
 
+test('"did not start" on a stage the entry has as started: its replay gives the stage back once the session is over', async () => {
+  // (1 Jan 2027, #258: the database refused the start's second half, and the queue made drivers on their stage a DNF)
+  const { env, db } = world();
+  db.prepare("INSERT INTO leagues (id, name, owner, public, code, created, kind) VALUES ('live0001', 'WRS', ?, 0, 'CODE0001', 0, 'live')").run(ANN);
+  const stages = [{ track: 'Test Road', day: 1, service: true, weather: 'Clear', time: '09:00' }], closes = NOW + 3600000;
+  const id = Number(db.prepare(`INSERT INTO league_events (league_id, name, rally, car, rules, stages, opens, closes, created, hide)
+    VALUES ('live0001', 'Round 1', 'Wales', 'Skoda Fabia RS Rally2', '{}', ?, ?, ?, 0, NULL)`).run(JSON.stringify(stages), NOW - 3600000, closes).lastInsertRowid);
+  const put = (onStage) => db.prepare(`INSERT OR REPLACE INTO league_entries (event_id, steam_id, car, status, reason, done, on_stage, total_ms, started, updated)
+    VALUES (?, ?, 'Skoda Fabia RS Rally2', 'dnf', 'did not start SS1', 0, ?, 0, ?, ?)`).run(id, BEN, onStage, NOW, NOW);
+  const key = await keyPair(), rows = drive(), fin = rows[rows.length - 1][0];
+  const head = { driver: { steamId: BEN }, track: 'Test Road', car: 'Skoda Fabia RS Rally2', kind: 'event', ref: `event:${id}:0`, status: 'finished', finMs: fin, resets: 0, penaltyMs: 10000 };
+  put(0);
+  const { live } = await followed(env, BEN, key, head, rows);
+  assert.deepEqual(await wanted(env, BEN, NOW + fin + 1000), []);                            // (still on: the driver may come back for its last stage)
+  put(null);
+  assert.deepEqual(await wanted(env, BEN, closes + 1000), []);                               // (really never started)
+  put(0);
+  assert.deepEqual((await wanted(env, BEN, closes + 1000)).map((x) => x.why), ['dnf']);
+  const up = await call(env, '/api/replays/upload', BEN, null, closes + 60000, deps(env), gzipSync(JSON.stringify(await makeDoc(key, head, rows, live))));
+  assert.equal(up.body.verdict, 'clean', JSON.stringify(up.body.report));
+  const e = db.prepare('SELECT status, done, total_ms, reason FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, BEN);
+  assert.deepEqual([e.status, e.done, e.total_ms, e.reason], ['finished', 1, fin + 10000, null]);
+});
+
 test('not clean, not taken back: a cut goes to the stewards to look at', async () => {
   const { env, db } = world();
   db.prepare("INSERT INTO leagues (id, name, owner, public, code, created, kind) VALUES ('club0001', 'Club', ?, 1, 'CODE0001', 0, 'league')").run(ANN);

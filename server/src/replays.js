@@ -585,6 +585,11 @@ async function situation(env, run, sid, now) {
     if (en.status === 'dnf' && takesBack(en.reason) && (run.fin_ms != null || FROZE.test(en.reason || ''))) {
       return { why: 'dnf', lost: en.reason, target: e };
     }
+    // ("did not start" on a stage the entry has as started: the queue never got the start, the database refused it; 1 Jan 2027, #258. Once the
+    // session is over: until then the driver may come back for its rejoin stage, which a running entry can't)
+    if (en.status === 'dnf' && en.on_stage === e.no && /^did not start SS/.test(en.reason || '') && run.fin_ms != null && now > en.closes) {
+      return { why: 'dnf', lost: en.reason, target: e };
+    }
     if (en.status === 'running' && (en.on_stage === e.no || en.on_stage == null) && run.fin_ms != null && late) {
       return { why: 'missing', lost: '', target: e };
     }
