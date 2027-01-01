@@ -92,7 +92,9 @@ export const LIVE = {
   stageGapMin: 20,             // SS2 and SS3 start this much later in the day than the stage before (time stands still)
   aheadMs: 10 * HOUR,          // GET /api/liverallies lists the sessions starting within this
   recentMs: 7 * 24 * HOUR,     // ...and the ones over within this, with their results (recent: the app's RESULTS)
-  pollS: { turn: 2, wait: 5, running: 10, signup: 30, idle: 60 },   // how often the app asks again (2: my turn near)
+  // how often the app asks again (2: my turn near; far: 7 or more before me, or my break 2 min and more: 5 and 10 s for everybody were a tenth of
+  // all the database was asked on 1 Jan 2027, the evening it refused one question in ten, #257)
+  pollS: { turn: 2, wait: 5, far: 10, running: 20, signup: 30, idle: 60 },
   // the session's chat (chatApi): a line this long at most, one a driver every gapMs, maxLines a session (then full),
   // `page` lines an answer; the app asks for new ones every pollS (and every idle s once the session is over)
   chat: { maxLen: 200, gapMs: 2000, maxLines: 500, page: 100, pollS: 4,
@@ -1254,7 +1256,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
       ...(rejoinOf(ev, mineEntry, now) != null ? { rejoin: rejoinOf(ev, mineEntry, now) + 1,
         ...(missedStart(mineEntry, rejoinOf(ev, mineEntry, now)) ? { missed: true } : {}) } : {}) },
     pollS: phase !== 'running' || !only.includes(sid) ? LIVE.pollS.signup : near ? LIVE.pollS.turn
-      : next ? LIVE.pollS.wait : LIVE.pollS.running });
+      : next ? (next.ahead > 6 || next.slot_at - now > 2 * MIN ? LIVE.pollS.far : LIVE.pollS.wait) : LIVE.pollS.running });
   if (phase === 'over' || resultsOut) out.pollS = LIVE.pollS.idle;
   if (isCustom(s) && s.crew) {                         // (each crew's co-driver beside its driver)
     for (const r of standings) r.codriver = codriverOf(bySid.get(r.steamId));

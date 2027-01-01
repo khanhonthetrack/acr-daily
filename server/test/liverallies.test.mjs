@@ -353,7 +353,8 @@ test('the later stages: ready 3 minutes after the finish, whoever is ready first
   let v = (await live(f, S(), CAT, fin + MIN)).body;
   assert.deepEqual(v.queues[1].map((q) => [q.name, q.state, q.ahead, q.estAt - fin]),
     [['Ben', 'break', 0, LIVE.breakMs], ['Cat', 'break', 1, LIVE.breakMs + LIVE.turnMs]]);
-  assert.deepEqual([v.me.next.no, v.me.next.state, v.pollS], [1, 'break', LIVE.pollS.wait]);
+  assert.deepEqual([v.me.next.no, v.me.next.state, v.pollS], [1, 'break', LIVE.pollS.far]);      // (2 min and more to her turn)
+  assert.equal((await live(f, S(), CAT, fin + LIVE.breakMs - 90000)).body.pollS, LIVE.pollS.wait);
   const T = fin + LIVE.breakMs;
   v = (await live(f, S(), CAT, T + 3000)).body;
   assert.deepEqual(v.queues[1].map((q) => [q.name, q.state]), [['Ben', 'turn'], ['Cat', 'waiting']]);
