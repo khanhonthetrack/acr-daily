@@ -975,10 +975,19 @@ class InGameApp:
     def run(self, fn, agreed=None):
         """Do a click (fn); a question the app asks meanwhile is put in the game and can do it again (questions())."""
         self._running, self._agreed = fn, dict(agreed or {})
+        self._run_prep = getattr(self, 'prep', None)
         try:
             fn()
         finally:
             self._running, self._agreed = None, {}
+
+    def _again(self, fn, agreed, prep):
+        """The click done again with its question answered: DRIVE's set-up screen open as it was then. START closes it before it
+        asks, so YES pressed START on a screen no longer there and nothing came of it: back on the list, no credits taken and no
+        stage (a time trial's entry: report #849, 1 Jan 2027)."""
+        if prep is not None:
+            self.prep = prep
+        self.run(fn, agreed)
 
     def questions(self):
         """messagebox / simpledialog, while the pages are on screen in the game: said and asked there. Once, for good:
@@ -1012,9 +1021,9 @@ class InGameApp:
                 if run is None:                  # (asked later, not by a click: no way to do it again)
                     page.ask(title or 'ACR Daily', [message or ''], _('OK'), lambda: None)
                     return no
-                agreed = dict(page._agreed)
+                agreed, prep = dict(page._agreed), page._run_prep
                 agreed[key] = yes
-                page.ask(title or 'ACR Daily', [message or ''], _('YES'), lambda: page.run(run, agreed), _('NO'))
+                page.ask(title or 'ACR Daily', [message or ''], _('YES'), lambda: page._again(run, agreed, prep), _('NO'))
                 return no
             setattr(tk_messagebox, name, asked)
 
@@ -1039,12 +1048,12 @@ class InGameApp:
             if run is None:
                 return None
             page._dialog_words = kw.get('initialvalue') or ''
-            before = dict(page._agreed)              # (the answers so far: kept for when it's done again)
+            before, prep = dict(page._agreed), page._run_prep      # (the answers so far: kept for when it's done again)
 
             def go():
                 agreed = dict(before)
                 agreed[key] = page._dialog_words
-                page.run(run, agreed)
+                page._again(run, agreed, prep)
             page.dialog = {'title': title or 'ACR Daily', 'lines': [prompt or ''], 'go': (_('OK'), go),
                            'cancel': _('CANCEL'), 'field': page._dialog_words}
             return None

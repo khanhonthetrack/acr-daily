@@ -5556,6 +5556,7 @@ export default {
  "Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.": "冬季拉力赛：AUTO 现在会根据天气选择轮胎，应用也会提示哪些赛段适合哪种轮胎。显示的轮胎数量也已修正。",
  "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "锦标赛：赛季现在可以固定每位车手的组别。车手首个参赛轮次的组别将适用于整个赛季。",
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "动感座椅：设置中的“测试”会让座椅倾斜 4 秒，并显示接收数据的程序。",
+ "Time trials in the game: YES to the entry fee now enters you and starts the stage. Before, you were back on the list and nothing happened.": "游戏内计时赛：参赛费选“是”后会报名并开始赛段。之前只会回到列表，什么都不发生。",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "被杀毒软件拦截的更新不再停在 100 %。应用会说明需要允许哪个文件。",
  "The app no longer asks about a crash after you have installed a newer version.": "安装新版本后，应用不再询问崩溃情况。",
  "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "下载：“隐藏”现在是醒目的黄色按钮，可把你不想看到的赛道或车辆从列表中移除。",
