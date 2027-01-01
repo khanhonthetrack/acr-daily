@@ -347,7 +347,7 @@ export async function freshMods(env, ctx = null, now = Date.now()) {
     const why = String(e && e.message);
     if (!/no such table/i.test(why)) console.error('mods', e);
     if (modsAt()) return;
-    if (/D1 DB|network connection|transient/i.test(why)) modsRefused();          // (busy, cut off, restarted; a fault of ours stays "no mods")
+    if (/D1 DB|internal error|network connection|transient/i.test(why)) modsRefused();   // (busy, cut off, restarted; a fault of ours stays "no mods")
     else setMods(null, now);
   });
   if (!at || !ctx || !ctx.waitUntil) { await read(); return; }

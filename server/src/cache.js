@@ -65,7 +65,8 @@ export async function cached(env, key, ttlMs, build, nearS = 0, lastGood = 600) 
 
 const near = () => (typeof caches !== 'undefined' && caches.default ? caches.default : null);
 const nearKey = (key) => 'c:' + key;                     // (cached's near copies)
-const nearUrl = (key) => `https://acrdaily.com/_kept/${encodeURIComponent(key)}`;
+// (not /_kept/, as it was: the Worker from before, put back in place of this one, would take a last good copy of ten minutes ago for a new one)
+const nearUrl = (key) => `https://acrdaily.com/_near/${encodeURIComponent(key)}`;
 /** What everybody gets the same, for so many seconds from Cloudflare's own copy where the asker is, without a question to the database; else build()
  *  it. Up to that much older than it could be: not for a driver's own turn, start or time. (The daily's board: a third of all the database gave out
  *  on 1 Jan 2027, 170 KB a look, 300 looks a minute, and another board after every run.)
@@ -76,10 +77,11 @@ export async function nearby(key, seconds, build, { lastGood = 0 } = {}) {
   const at = hit ? Number(hit.headers.get('X-At')) : 0;
   if (hit && (!at || Date.now() - at < seconds * 1000)) return hit.json();
   const keep = cache && !doubtful(key);
+  const last = hit ? await hit.text().catch(() => null) : null;   // (now: left open it is one of the six connections a request has, and the first Cloudflare closes)
   let value;
   try { value = await build(); } catch (e) {
-    if (!hit || !/overloaded/.test(String(e))) throw e;
-    return hit.json();
+    if (last == null || !/overloaded/.test(String(e))) throw e;
+    return JSON.parse(last);
   }
   if (keep && value !== undefined) {
     await cache.put(nearUrl(key), new Response(JSON.stringify(value), { headers: { 'Content-Type': 'application/json',

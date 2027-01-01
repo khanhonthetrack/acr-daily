@@ -827,6 +827,14 @@ test('the database refuses: the set there is stays and is asked for again 10 s l
   assert.ok(modOfStage(ID));
   assert.equal(modsUnknown(), false);
 
+  // (D1's other words for it)
+  for (const why of ['D1_ERROR: internal error; reference = x', 'D1_ERROR: Network connection lost.', 'D1_ERROR: D1 DB storage operation exceeded timeout which caused object to be reset.']) {
+    clearMods();
+    g.why = why;
+    await freshMods(g.env, ctx, now);
+    assert.deepEqual([modsAt(), modsUnknown()], [0, true], why);
+  }
+
   // (a fault that stays, its table missing or another: no mods, for a minute, as ever)
   for (const why of ['D1_ERROR: no such table: mods: SQLITE_ERROR', 'x is not a function']) {
     clearMods();
