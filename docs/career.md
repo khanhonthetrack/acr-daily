@@ -176,7 +176,7 @@ are driven in historic cars drawn at random (Side events, below).
 | Continental | 2 (60) | Group A Masters · A8 (Delta Integrale, Impreza S3) |
 | National | 4 (120) | National Rally2 · Rally2 (Polo, i20, Fabia) |
 | Club | 8 (240) | Kit Car Cup · K11 (Peugeot 306 Maxi) |
-| Rookie | as many as it takes | Junior Rally Cup · Rally4 (Peugeot 208) |
+| Rookie | 1, everyone in it | Junior Rally Cup · Rally4 (Peugeot 208) |
 
 **The pyramid** (`PYRAMID`; the user: "regroup groups to 1,2,4,8, and rookies. But last 10 people get downgrades";
 for a userbase of about 300): groups of 30, each tier twice the groups of the one above. At a season's end **every
@@ -199,9 +199,19 @@ Continental, 120 in National, 240 in Club, the rest (and anyone with no rating) 
 | Continental | €238,000 |
 | World | €556,000 |
 
-After the opening, **everyone starts in Rookie** (€25,000), licence or not, into Rookie's smallest group.
+After the opening, **everyone starts in Rookie** (€25,000), licence or not.
 
-**Groups**: each tier's drivers are dealt into its groups at each season's start by driver rating (`ratings`), the
+**Rookie is one big group** (the user, 1 Jan 2027: "all rookies are in one group lets go. Adjust points so its nice etc."), of hundreds of
+finishers, so it has numbers of its own:
+- points (`ROOKIE_POINTS`): 500-480-460-445-435-428-422-416-410-405 for P1 to P10, 400 for P11, one less a place to 1 for P410, and 1 for
+  every finisher after it; the Power Stage 50-45-40-35-30-25-20-15-10-5; the Finale x1.5. They are the season row's (`league_seasons.points`);
+- prize money (`prizePlace`): the place out of 30 a place stands for, so the best half is paid whatever the field, as in a group; the
+  rally's first three get `ECON.podium` on top. The season's prizes go the same way;
+- the sponsor's target (`expectedIn`): among the drivers who came to a rally this season or the last, not every ranked driver;
+- standings: who drove no rally is left out (but me); long ones show the top (app 50, website 200) and five on either side of me (`aroundMe`);
+- its top 80 go up, and the free seats above are filled from it, as before.
+
+**Groups** (Club and up): each tier's drivers are dealt into its groups at each season's start by driver rating (`ratings`), the
 strongest to each group in turn and back (`dealGroups`), so a tier's groups are as strong as each other; a tier smaller
 than its groups has as many groups of 30 as it fills (`groupsFor`). Every group drives the same rallies on the same roads
 (one event a championship); its results are placed among the group (`groupView`), so points, prize money (a group's
@@ -318,7 +328,7 @@ Park, or else at the Power Stage** (`CAREER_RULES.superrally`: 30; `leagues.js` 
 
 The user, 14 Dec 2026: "What happens if someone joins career midway?"
 
-- A career begins as CAREER is first opened, on any day: in Rookie, into its **smallest group** (above). Only the opening seeds by rating.
+- A career begins as CAREER is first opened, on any day: in Rookie. Only the opening seeds by rating.
 - The rally open now can still be driven, until it closes. Rallies already closed count as none: the best 4 of 5 makes
   one missed free.
 - They are in the standings like everyone: promoted if their points put them in the tier's top 80 (Rookie), never

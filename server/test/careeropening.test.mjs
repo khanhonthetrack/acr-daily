@@ -95,7 +95,8 @@ test('1 January 2027 by the cron alone, with every ranked driver; then the seaso
   assert.equal(champ.size, N);
   assert.equal(one('SELECT COUNT(*) AS n FROM league_members').n, N, 'each in one championship');
   assert.equal(one('SELECT COUNT(*) AS n FROM career_drivers WHERE grp IS NULL').n, 0);
-  assert.ok(one('SELECT MAX(n) AS n FROM (SELECT COUNT(*) AS n FROM career_drivers GROUP BY champ, grp)').n <= 30);
+  assert.ok(one('SELECT MAX(n) AS n FROM (SELECT COUNT(*) AS n FROM career_drivers WHERE champ <> \'rookie-m\' GROUP BY champ, grp)').n <= 30);
+  assert.equal(one('SELECT COUNT(DISTINCT grp) AS n FROM career_drivers WHERE champ = \'rookie-m\'').n, 1, 'all Rookies in one group');
   const money = (s) => one('SELECT SUM(amount) AS m FROM career_ledger WHERE steam_id = ?', s).m;
   assert.deepEqual([money(order[0]), money(order[89]), money(order[449]), money(order[450]), money(sid(5000))],
     [START_MONEY.world, START_MONEY.continental, START_MONEY.club, START_MONEY.rookie, START_MONEY.rookie]);

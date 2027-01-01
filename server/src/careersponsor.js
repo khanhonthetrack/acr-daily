@@ -8,7 +8,7 @@
 // season's: the neighbour by rating in the group, each the other's (dealSeasonGroups; a driver joining later gets the
 // closest). A rival who skips a rally is stood in for at its close by the starter closest in rating (settleRound).
 
-import { expectedPlace, OFFERS, offerOf, offerPay, sponsorOf, sponsorOffers, targetOf, tierOf } from './careerdata.js';
+import { expectedPlace, GROUPS, OFFERS, offerOf, offerPay, sponsorOf, sponsorOffers, targetOf, tierOf } from './careerdata.js';
 import { eur, newsStmt, tierOfChamp } from './careerhooks.js';
 
 const parse = (s, d = null) => { try { return s ? JSON.parse(s) : d; } catch { return d; } };
@@ -17,14 +17,16 @@ const parse = (s, d = null) => { try { return s ? JSON.parse(s) : d; } catch { r
  *  results this season as shares of the field], starters (of the season's last settled rally, or null)}. */
 export async function groupForm(env, champ, grp, season) {
   const [{ results: drv }, { results: res }] = await env.DB.batch([
-    env.DB.prepare(`SELECT d.steam_id, d.rival, d.rival_season, COALESCE(r.rating, 1500) AS rating, p.name FROM career_drivers d
-      LEFT JOIN ratings r ON r.steam_id = d.steam_id LEFT JOIN players p ON p.steam_id = d.steam_id
-      WHERE d.champ = ? AND COALESCE(d.grp, 1) = ? ORDER BY rating DESC, d.steam_id`).bind(champ, grp),
+    env.DB.prepare(`SELECT d.steam_id, d.rival, d.rival_season, COALESCE(r.rating, 1500) AS rating, p.name,
+        EXISTS (SELECT 1 FROM career_results c JOIN career_rounds x ON x.event_id = c.event_id WHERE c.steam_id = d.steam_id
+          AND x.kind IN ('round', 'preseason') AND x.season >= ?3 - 1) AS came
+      FROM career_drivers d LEFT JOIN ratings r ON r.steam_id = d.steam_id LEFT JOIN players p ON p.steam_id = d.steam_id
+      WHERE d.champ = ?1 AND COALESCE(d.grp, 1) = ?2 ORDER BY rating DESC, d.steam_id`).bind(champ, grp, season),
     env.DB.prepare(`SELECT r.steam_id, x.no, r.pos, r.finished, r.facts FROM career_results r JOIN career_rounds x ON x.event_id = r.event_id
       JOIN career_drivers d ON d.steam_id = r.steam_id WHERE x.kind = 'round' AND x.season = ?1 AND x.champ = ?2 AND r.settled IS NOT NULL
       AND d.champ = ?2 AND COALESCE(d.grp, 1) = ?3`).bind(season, champ, grp),
   ]);
-  const members = new Map(drv.map((d) => [d.steam_id, { rating: d.rating, name: d.name || 'Driver', rival: d.rival, rivalSeason: d.rival_season }]));
+  const members = new Map(drv.map((d) => [d.steam_id, { rating: d.rating, name: d.name || 'Driver', rival: d.rival, rivalSeason: d.rival_season, came: !!d.came }]));
   const shares = new Map();
   for (const r of res) {
     const f = parse(r.facts) || {};
@@ -35,11 +37,14 @@ export async function groupForm(env, champ, grp, season) {
   const last = Math.max(0, ...res.map((r) => r.no));
   return { members, shares, starters: last ? res.filter((r) => r.no === last).length : null };
 }
-/** {expected, field}: the place a driver's pace says, in the field the last rally had (the season's first: the group). */
+/** {expected, field}: the place a driver's pace says, in the field the last rally had (the season's first: the group). Of Rookie's
+ *  thousands only those count who came to a rally this season or the last (the preseason's with them): every ranked driver is in it, most
+ *  never drive, and a target among them all would be met by finishing. More come than that: the target is eased (goalOf, settleRound). */
 export function expectedIn(form, sid) {
-  const field = Math.max(1, form.starters || form.members.size);
+  const all = [...form.members.values()], came = all.length > 2 * GROUPS.max ? all.filter((m) => m.came) : [], those = came.length >= GROUPS.max ? came : all;
+  const field = Math.max(1, form.starters || those.length);
   const me = form.members.get(sid);
-  return { field, expected: expectedPlace([...form.members.values()].map((m) => m.rating), me ? me.rating : 1500, form.shares.get(sid) || [], field) };
+  return { field, expected: expectedPlace(those.map((m) => m.rating), me ? me.rating : 1500, form.shares.get(sid) || [], field) };
 }
 /** The driver closest in rating among `sids` (not sid), or null. */
 export function closest(form, sid, sids) {

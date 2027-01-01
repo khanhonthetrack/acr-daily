@@ -343,7 +343,7 @@ def about(ig, d):
                                    logo('champ', c.get('key'), w - 36) or txt(c.get('name', '').upper(), 20, 'bold', WHITE),
                                    txt(', '.join(x['name'] for x in c.get('cars') or []) or ', '.join(c.get('classes') or []),
                                        14, 'medium', MUTED, wrap=True, pad=[0, 2, 0, 6]),
-                                   kicker(_n(t['groups'], _('%d group of 30'), _('%d groups of 30')) if t.get('groups') else _('everyone else, groups of 30'), fg=colour),
+                                   kicker(_n(t['groups'], _('%d group of 30'), _('%d groups of 30')) if t.get('groups') else _('everyone else, one group'), fg=colour),
                                    txt(_('Start money: %s') % eur(t['startMoney']), 14, 'semi', SOFT, pad=[0, 6, 0, 0]) if t.get('startMoney') else None),
                                bg=PANEL, ol=colour if mine else LINE2, p=[16, 14, 16, 16]),
                            w=w, pad=[0 if i == 0 else gap, 0, 0, 0]))
@@ -357,6 +357,7 @@ def about(ig, d):
         (_('a rally'), _('Each rally has 20 stages. Rookie drives the first 8, Club 12, National 16, Continental 18 and World all 20.') + ' '
          + _('Start it any time while it is open, and stop and go on when you like. It is Hardcore Mode with no respawn. If you retire you can rejoin once, at the next Service Park: each stage missed counts 30 minutes.')),
         (_('points and promotion'), _('A win is 60 points, P10 is 22 and P30 is 1. The ten fastest on the Power Stage get 10 to 1 points. You race in a group of 30. At the end of the season the top 5 go up a tier and the bottom 10 go down. If you drive no rally, you go down.')),
+        ('Rookie', _('All Rookies race in one big group. A win is 500 points, P11 is 400, and every place after that is one point less. The best half of the finishers win prize money. At the end of the season the top 80 go up to Club. Nobody goes down.')),
         (_('your sponsor and your rival'), _('Pick a sponsor for the season. At each rally it gives you a target and a rival, and pays you for each finish, for reaching the target and for beating the rival. Missing one costs nothing.')),
         (_('your car and its damage'), _('You race your own car. Damage stays on it until you pay for the repairs, in the garage or at the Service Park. If you retire you also pay the recovery truck.')),
         (_('money'), _('You earn it with prize money, your sponsor, side events and licence medals. It can\'t go below zero. If you have no car and can\'t buy one, your sponsor lends you one.')),
@@ -918,7 +919,8 @@ def standings(ig, d, cr, m):
                      len((rules.get('points') or {}).get('table') or []),
                      '-'.join(str(x) for x in rules.get('power') or []),
                      rules.get('best') or 4, rules.get('rallies') or 5), 15, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]),
-                 txt(_('Groups of %d, made by the daily ranking each season.') % ((rules.get('groups') or {}).get('max') or 30),
+                 txt(_('Groups of %d, made by the daily ranking each season.') % ((rules.get('groups') or {}).get('max') or 30) if t.get('groups') else
+                     _('All Rookies are in one group.'),
                      15, 'medium', MUTED, wrap=True, pad=[0, 8, 0, 0]),
                  txt(_('Your group now: %d up, %d down, of %d.') % (z.get('up', 0), z.get('down', 0), z.get('classified', 0)),
                      15, 'bold', FG2, pad=[0, 10, 0, 0]) if pick == mine else None,

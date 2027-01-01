@@ -77,6 +77,7 @@ export const CHANGELOG = [
   {
     version: '0.3.2', date: '2027-01-02', title: N_("Fixed classes for championships"), photo: 'wales',
     changes: [
+      NEW(N_("ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.")),
       NEW(N_("Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.")),
       NEW(N_("Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.")),
       BETTER(N_("DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.")),

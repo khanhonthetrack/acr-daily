@@ -329,7 +329,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       + `<div class="ch"><b>${esc(t('Start money: {0}', eur(START_MONEY[x.id])))}</b></div>`;
     return `<div class="tier" style="--t:${TIER_C[x.id]}"><div class="n">${i + 1}</div><h3>${esc(t(x.name))}</h3>
       <div class="lic">${esc(t('{0} stages · {1}', x.stages, tn('{0} day', '{0} days', x.days)))}</div>
-      <div class="fmt">${esc(x.groups ? tn('{0} group of 30', '{0} groups of 30', x.groups) : t('Everyone else, in groups of 30'))}</div>
+      <div class="fmt">${esc(x.groups ? tn('{0} group of 30', '{0} groups of 30', x.groups) : t('Everyone else, all in one group'))}</div>
       ${side()}</div>`;
   }).join('');
 
@@ -368,6 +368,11 @@ export function careerPage(env, now = Date.now(), on = true) {
   const moneyHeads = [t('Tier'), t('Prize money'), t('Each finish'), t('Target'), t('Rival'), t('Service / min'), t('Truck')];
   const moneyRows = R.tiers.map((x) => `<tr style="--t:${TIER_C[x.id]}">${[esc(t(x.name)), eur(x.purse), eur(x.finish), R.offers.map((o) => eur(x.offers[o.key].target)).join(' / '),
     eur(x.offers.fair.rival), eur(x.service), eur(x.recovery)].map((v, i) => `<td data-l="${esc(moneyHeads[i])}"${i === 3 ? ' class="w"' : ''}>${v}</td>`).join('')}</tr>`).join('');
+
+  // the points of a rally: Rookie's, and the other tiers'
+  const ptsBox = (who, { points: { table }, power }) => `<div class="box"><h4>${esc(who)} · ${esc(t('Each rally'))}</h4><div class="pts">${table.slice(0, 10).map((p, i) => `<div${i < 3 ? ' class="pod"' : ''}><i>P${i + 1}</i><b>${p}</b></div>`).join('')}</div>
+      <p class="note">${esc(t('Then {0} for P11, one less a place, to {1} for P{2}.', table[10], table[table.length - 1], table.length))}</p>
+      <h4 style="margin-top:14px">${esc(t('Power Stage'))}</h4><div class="pts power">${power.map((p, i) => `<div><i>P${i + 1}</i><b>${p}</b></div>`).join('')}</div></div>`;
 
   // the sponsor: the three offers with what each would ask of a driver expected 14th of 30, and the brands
   const OC = { safe: '#30D158', fair: '#5BA8FF', bold: '#FF4655' };
@@ -488,6 +493,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     [t('A season'), t('A season is 13 weeks: four rallies of two weeks each, then the Season Finale in week 12. The Finale pays double prize money and 1.5x points. Your best 4 results of 5 count.')],
     [t('A rally'), t('Each rally has 20 stages. Rookie drives the first 8, Club 12, National 16, Continental 18 and World all 20. Start it any time while it is open, and stop and go on when you like. It is Hardcore Mode with no respawn.')],
     [t('Points and promotion'), t('A win is 60 points, P10 is 22 and P30 is 1. The ten fastest on the Power Stage get 10 to 1 points. You race in a group of 30. At the end of the season the top 5 go up a tier and the bottom 10 go down. If you drive no rally, you go down.')],
+    [t('Rookie'), t('All Rookies race in one big group. A win is 500 points, P11 is 400, and every place after that is one point less. The best half of the finishers win prize money. At the end of the season the top 80 go up to Club. Nobody goes down.')],
     [t('Your sponsor and your rival'), t('Pick a sponsor for the season. At each rally it gives you a target and a rival, and pays you for each finish, for reaching the target and for beating the rival. Missing one costs nothing.')],
     [t('Your car and its damage'), t('You race your own car. Damage stays on it until you pay for the repairs, in the garage or at the Service Park. If you retire you also pay the recovery truck.')],
     [t('Money'), t('You earn it with prize money, your sponsor, side events and licence medals. It can\'t go below zero. If you have no car and can\'t buy one, your sponsor lends you one.')],
@@ -533,11 +539,10 @@ export function careerPage(env, now = Date.now(), on = true) {
       <div class="note">${esc(t('Red edge: Service Park before the stage.'))}</div></div></section>
 
   <section class="sec"><h2>${esc(t('Points'))}</h2>
-    <div class="two"><div class="box"><h4>${esc(t('Each rally'))}</h4><div class="pts">${R.points.table.slice(0, 10).map((p, i) => `<div${i < 3 ? ' class="pod"' : ''}><i>P${i + 1}</i><b>${p}</b></div>`).join('')}</div>
-      <p class="note">${esc(t('Then {0} for P11, one less a place, to {1} for P{2}.', R.points.table[10], R.points.table[R.points.table.length - 1], R.points.table.length))}</p>
-      <h4 style="margin-top:14px">${esc(t('Power Stage'))}</h4><div class="pts power">${R.power.map((p, i) => `<div><i>P${i + 1}</i><b>${p}</b></div>`).join('')}</div></div>
-      <div class="box"><h4>${esc(t('The season'))}</h4><p>${esc(t('Your best {0} of {1} results count. Retiring scores nothing unless you rejoin. The Season Finale pays 1.5x points: {2} for the win, {3} for the fastest on the Power Stage. The Power Stage is the last stage of your rally.', R.best, R.rallies, R.finale.points.table[0], R.finale.power[0]))}</p>
-        <p>${esc(t('Groups of {0}, made by the daily ranking at the start of each season.', R.groups.max))}</p>
+    <div class="two">${ptsBox(t('Rookie'), R.rookie)}${ptsBox('Club – World', R)}</div>
+    <div class="two" style="margin-top:16px">
+      <div class="box"><h4>${esc(t('The season'))}</h4><p>${esc(t('Your best {0} of {1} results count. Retiring scores nothing unless you rejoin. The Season Finale pays 1.5x points. The Power Stage is the last stage of your rally.', R.best, R.rallies))}</p>
+        <p>${esc(t('From Club up: groups of {0}, made by the daily ranking at the start of each season. All Rookies are in one group.', R.groups.max))}</p>
         <p>${esc(t('Season prizes: {0} (times the tier). Promotion {1}, a licence {2}, a gold licence {3}.', R.econ.seasonPrizes.map((p, i) => `P${i + 1} ${eur(p)}`).join(' · '), eur(R.econ.promotion), eur(R.econ.licence), eur(R.econ.goldLicence)))}</p>
         <p>${esc(t('Every licence medal pays once, including those you already have: bronze {0}, silver {1}, gold {2} in Rookie, up to {3} times that in World.', eur(R.econ.licenceMedals.bronze), eur(R.econ.licenceMedals.silver), eur(R.econ.licenceMedals.gold), R.econ.licenceM.world))}</p></div></div></section></div>
 
@@ -649,7 +654,8 @@ export function careerPage(env, now = Date.now(), on = true) {
         var pb=preBtn();if(pb){var pp=el('p');pp.appendChild(pb);box.appendChild(pp)}return}
       var tb=el('table','cst'),h=el('tr');add(h,el('th',null,'#'),el('th',null,${tq('Driver')}));
       j.rounds.forEach(function(r){var th=el('th','r',r.no===${CAREER.rallies}?'F':String(r.no));th.title=r.name||'';h.appendChild(th)});add(h,el('th','r',${tq('Wins')}),el('th','r',${tq('Points')}));tb.appendChild(h);
-      j.standings.forEach(function(x){var tr=el('tr',(x.zone||'')+(ME&&ME.steamId===x.steamId?' me':'')),d=el('td');driverName(d,x);
+      var at=0;j.standings.forEach(function(x){if(x.pos>at+1){var gp=el('tr'),gd=el('td','note','…');gd.colSpan=j.rounds.length+4;gp.appendChild(gd);tb.appendChild(gp)}at=x.pos;   // (Rookie's hundreds: the first 200, and those around me)
+        var tr=el('tr',(x.zone||'')+(ME&&ME.steamId===x.steamId?' me':'')),d=el('td');driverName(d,x);
         add(tr,el('td',null,String(x.pos)),d);j.rounds.forEach(function(r){var c=(x.cells||{})[r.eventId];add(tr,el('td','r'+(c&&c.dropped?' drop':''),c?(c.dnf?'DNF':String(c.pts)):''))});
         add(tr,el('td','r',String(x.wins||0)),el('td','r',String(x.points)));tb.appendChild(tr)});
       var w=el('div');w.style.overflowX='auto';w.appendChild(tb);box.appendChild(w)},
