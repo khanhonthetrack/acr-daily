@@ -554,6 +554,26 @@ class Relay(unittest.TestCase):
             c.send_text = send_text
         return cs, got
 
+    def test_names_go_out_in_plain_letters(self):
+        """Apps up to 0.3.2 write the others' names into the game's file as ASCII: one accent and all ghosts were gone
+        (1 Jan 2027). The real name goes beside it, only when it differs."""
+        for name, want in (('Jérôme', 'Jerome'), ('Łukasz', 'Lukasz'), ('Søren Ærø', 'Soren Aero'), ('Þór Straße', 'Thor Strasse'),
+                           ('Zoë\u3000 ★  Ｂ', 'Zoe B'), ('ナナミ', 'Driver 1234'), ('ナナ-ミ!', 'Driver 1234'), ('^_^', '^_^')):
+            self.assertEqual(relay.plain(name, '00001234'), want)
+        self.assertEqual(relay.plain('ナナミ', ''), 'Driver')
+        self.assertEqual(len(relay.plain('ß' * 32, '1')), 32)
+        r = relay.Relay()
+        (a, b, me), got = self._wired(r, 3)
+
+        async def run():
+            for c, name in ((a, 'Jérôme'), (b, 'Ana'), (me, 'Me')):
+                await r.message(c, {'t': 'hello', 'name': name})
+                await r.message(c, {'t': 'track', 'track': TRACK, 'at': [0, 0]})
+            for c in (a, b):
+                await r.message(c, {'t': 's', 'track': TRACK, 'at': [0, 0], 'run': 5, 's': [[100, 1, 2, 3, 0, 0, 0]]})
+        asyncio.run(run())
+        self.assertEqual([(m['name'], m.get('fullName')) for m in got[me.id] if m['t'] == 's'], [('Jerome', 'Jérôme'), ('Ana', None)])
+
     def test_watch_wants_the_event_s_drivers_from_any_room(self):
         """WATCH asks by Steam id ('want', 30 Nov 2026): a daily driver whose app put them in 'free' (or no room tag)
         reaches the TV in the daily's room, every message, and their bye; nobody else in the daily's room gets them."""

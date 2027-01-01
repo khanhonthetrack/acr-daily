@@ -30,6 +30,8 @@ takes the names it is told (for tests on one PC only).
                  {"t": "error", "e": "ticket"}       (no good ticket: then closed)
                  {"t": "s", "id": <driver id>, "sid": "<Steam id>", "name": "...", "car": "...", "run": ...,
                   "root": [forward, up], "s": [...]}
+                                                   ("name" in plain letters, plain(); "fullName": the real one, when
+                                                    it differs)
                  {"t": "bye", "id": <driver id>}      (they left the stage or closed the app)
 
 Multi-region mesh (--node-id, --peer-port, --peer):
@@ -87,6 +89,19 @@ FAR_EVERY = 10
 def clean(s, n):
     s = re.sub(r'[\x00-\x1f\x7f]', '', str(s or ''))
     return s[:n]
+
+
+LETTERS = {'ł': 'l', 'Ł': 'L', 'ø': 'o', 'Ø': 'O', 'đ': 'd', 'Đ': 'D', 'ß': 'ss', 'ẞ': 'SS', 'æ': 'ae', 'Æ': 'Ae',
+           'œ': 'oe', 'Œ': 'Oe', 'ı': 'i', 'ð': 'd', 'Ð': 'D', 'þ': 'th', 'Þ': 'Th'}
+
+
+def plain(name, sid):
+    """A name in plain letters (ASCII). Apps up to 0.3.2 write the others' names into the game's file as ASCII: with one
+    é among the nearest the write failed and ALL their ghosts were gone (1 Jan 2027). No letter or digit left (ナナミ):
+    "Driver" and the Steam id's last four."""
+    p = ''.join(ch if ' ' <= ch <= '~' else LETTERS.get(ch, '') for ch in unicodedata.normalize('NFKD', name))
+    p = re.sub(' +', ' ', p).strip()[:32].strip()
+    return p if re.search('[A-Za-z0-9]', p) or p == name else ('Driver ' + sid[-4:]).strip()
 
 
 def name_key(s):
@@ -278,6 +293,7 @@ class Conn:
         else:
             self.id = int(cid)
         self.name, self.car, self.room, self.sid = 'Driver', '', None, ''
+        self.plain = 'Driver'                    # their name as the others' apps get it: plain()
         self.raw_track, self.raw_at, self.raw_room_tag = '', None, ''
         self.hello = False
         self.is_peer = False
@@ -1169,6 +1185,7 @@ class Relay:
                 self._push_peers({'t': 'peer_sid', 'id': c.id, 'sid': c.sid}, critical=True)
             else:
                 c.name = clean(m.get('name'), 24).strip() or 'Driver'
+            c.plain = plain(c.name, c.sid)
             c.car = clean(m.get('car'), 48)
             # (their car's livery: those watching them see it; its catalogue id, to fetch one they don't have)
             c.livery = clean(m.get('livery'), 80) if isinstance(m.get('livery'), str) else ''
@@ -1212,7 +1229,9 @@ class Relay:
             if samples:
                 c.pos = [samples[-1][1], samples[-1][3]]
                 self.nearest(room)
-                out = {'t': 's', 'id': c.id, 'sid': c.sid, 'name': c.name, 'car': c.car, 'run': run, 's': samples}
+                out = {'t': 's', 'id': c.id, 'sid': c.sid, 'name': c.plain, 'car': c.car, 'run': run, 's': samples}
+                if c.plain != c.name:
+                    out['fullName'] = c.name     # (for apps that can write it)
                 if root:
                     out['root'] = root
                 if good_dash(m.get('d')):            # (their dash: speed, gear, revs, pedals, for WATCH's broadcast)

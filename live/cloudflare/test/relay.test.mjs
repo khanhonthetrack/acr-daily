@@ -2,7 +2,7 @@
 // live/relay.py; its LiveLink tests run against this Worker too (README.md).   node --test live/cloudflare/test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FAR_EVERY, FLOOD, MAX_RATE, NEAR_MAX, Relay, nameKey } from '../src/relay.js';
+import { FAR_EVERY, FLOOD, MAX_RATE, NEAR_MAX, Relay, nameKey, plain } from '../src/relay.js';
 import { LIVE_TICKET_MS, liveKey, liveTicket, readTicketWith } from '../../../server/src/livetickets.js';
 
 const T = 'Monte Carlo St. Geniez - Mézien';
@@ -90,6 +90,44 @@ test('a driver far away comes one message in ten, one of the nearest every time,
   for (let i = 0; i < 30; i++) app(r).say(drive(20 + i, 0));
   clock += 2000; near.say(drive(10, 0));
   assert.equal(me.c.near.size, NEAR_MAX + 1);
+});
+
+test('a car standing far away comes every 3 s, so no app forgets it (5 s); one driving there still one message in ten', () => {
+  const r = relay(), me = app(r), far = app(r);
+  me.say({ t: 'track', track: T, at: [0, 0] });
+  far.say(drive(5000, 0)); clock += 2000; far.say(drive(5000, 0));
+  /** n messages, one every `ms`: the times between those that reach me */
+  const gaps = (n, ms, o) => {
+    const at = [];
+    for (let i = 0; i < n; i++) { const had = me.got.length; clock += ms - 100; far.say(drive(5000, 0, o)); if (me.got.length > had) at.push(clock); }
+    return at.slice(1).map((t, i) => t - at[i]);
+  };
+  assert.deepEqual(gaps(24, 500, { run: -7, s: [[0, 5000, 1, 0, 0, 0, 0]] }), [3000, 3000, 3000]);
+  assert.deepEqual(gaps(40, 100), [1000, 1000, 1000]);
+});
+
+test('a name in plain letters, which every app can write into the game\'s file', () => {
+  for (const [name, want] of [['Jérôme', 'Jerome'], ['Łukasz', 'Lukasz'], ['Søren Ærø', 'Soren Aero'], ['Þór Straße', 'Thor Strasse'], ['Işık đ œ ð', 'Isik d oe d'],
+    ['Zoë\u3000 ★  Ｂ', 'Zoe B'], ['Zoe\u0308', 'Zoe'], ['ナナミ 7', '7'], ['ナナミ', 'Driver 1234'], ['ナナ-ミ!', 'Driver 1234'], ['Ana [GER] ^_^', 'Ana [GER] ^_^'], ['^_^', '^_^']]) {
+    assert.equal(plain(name, '00001234'), want);
+  }
+  assert.equal(plain('ナナミ', ''), 'Driver');
+  assert.equal(plain('ß'.repeat(32), '1').length, 32);
+});
+
+test('the others get a driver\'s name in plain letters, and the real one beside it only when it differs', async () => {
+  const r = relay({ check: (t) => t }), me = app(r, null);
+  await me.say({ t: 'hello', ticket: { s: '1', n: 'Me' } });
+  me.say({ t: 'track', track: T, at: [0, 0] });
+  const got = [];
+  for (const [s, n] of [['2', 'Jérôme'], ['3', 'Łukasz'], ['00001234', 'ナナミ'], ['5', 'Ana']]) {
+    const a = app(r, null);
+    await a.say({ t: 'hello', ticket: { s, n } });
+    a.say(drive());
+    const m = me.of('s').at(-1);
+    got.push([m.sid, m.name, m.fullName, 'fullName' in m]);
+  }
+  assert.deepEqual(got, [['2', 'Jerome', 'Jérôme', true], ['3', 'Lukasz', 'Łukasz', true], ['00001234', 'Driver 1234', 'ナナミ', true], ['5', 'Ana', undefined, false]]);
 });
 
 test('WATCH gets the drivers it asks for from any room, each message once', async () => {

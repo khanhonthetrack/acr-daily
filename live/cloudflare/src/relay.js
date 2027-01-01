@@ -10,6 +10,8 @@ export const FLOOD = 1000;               // messages in one second: no app of ou
 export const MAX_CONNS = 3000;
 const MAX_WANT = 128, MAX_CREW_B = 4000, MAX_SAMPLES = 30, MAX_PENDING = 32;
 export const NEAR_M = 600, NEAR_MAX = 12, FAR_EVERY = 10;
+const STAND_EVERY = 6;                   // ... and of a standing car's: it sends every 0.5 s, so one in ten came just after the apps had
+                                         // forgotten it (5 s, livelink.py STALE_S), again and again in a full room (relay.py: one in ten)
 const SAME_START_M = 60, ANCHOR_M = 1500;
 const CREW_ROOM = /^cp:[0-9]{1,12}$/;
 const X_ROOMS = ['cp:', 'school:roam'];
@@ -18,6 +20,15 @@ const ROOM_TAGS_PUBLIC = ['school:roam'];
 const cut = (s, n) => (s.length <= n ? s : [...s].slice(0, n).join(''));            // (whole characters, as Python counts them)
 // eslint-disable-next-line no-control-regex
 export const clean = (s, n) => cut(String(s || '').replace(/[\x00-\x1f\x7f]/g, ''), n);
+
+const LETTERS = { ł: 'l', Ł: 'L', ø: 'o', Ø: 'O', đ: 'd', Đ: 'D', ß: 'ss', ẞ: 'SS', æ: 'ae', Æ: 'Ae', œ: 'oe', Œ: 'Oe', ı: 'i', ð: 'd', Ð: 'D', þ: 'th', Þ: 'Th' };
+/** A name in plain letters (ASCII). Apps up to 0.3.2 write the others' names into the game's file as ASCII: with one é among the nearest
+ *  the write failed and ALL their ghosts were gone (1 Jan 2027). No letter or digit left (ナナミ): "Driver" and the Steam id's last four. */
+export function plain(name, sid) {
+  const p = cut(name.normalize('NFKD').replace(/[^\x20-\x7e]/gu, (ch) => LETTERS[ch] || '').replace(/ +/g, ' ').trim(), 32).trim();
+  return /[a-z0-9]/i.test(p) || p === name ? p : `Driver ${sid.slice(-4)}`.trim();
+}
+
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
@@ -36,12 +47,12 @@ const goodG = (x) => Array.isArray(x) && x.length === 3 && x.every((v) => num(v)
 class Conn {
   constructor(id, socket, now) {
     this.id = id; this.socket = socket; this.at = now;
-    this.name = 'Driver'; this.car = ''; this.sid = ''; this.livery = ''; this.liveryId = null;
+    this.name = this.plain = 'Driver'; this.car = ''; this.sid = ''; this.livery = ''; this.liveryId = null;
     this.hello = false; this.open = true;
     this.watch = true;                   // false: sends only (ghost cars off)
     this.room = null; this.track = ''; this.tag = '';
     this.pos = null;                     // where they are [x, z]
-    this.sent = 0;                       // their sample messages so far (one in FAR_EVERY goes to the far ones)
+    this.sent = 0;                       // their sample messages so far (one in FAR_EVERY or STAND_EVERY goes to the far ones)
     this.near = null;                    // the ids of the drivers they get in full (null: not known, all)
     this.follow = null; this.crew = null; this.want = new Set();
     this.n = 0; this.xn = 0; this.second = 0;
@@ -142,6 +153,7 @@ export class Relay {
       c.sid = tk.s;
       c.name = clean(tk.n, 32).trim() || 'Driver';
     } else c.name = clean(m.name, 24).trim() || 'Driver';
+    c.plain = plain(c.name, c.sid);
     c.car = clean(m.car, 48);
     c.livery = typeof m.livery === 'string' ? clean(m.livery, 80) : '';
     c.liveryId = Number.isInteger(m.liveryId) && m.liveryId > 0 && m.liveryId < 1e9 ? m.liveryId : null;
@@ -225,13 +237,14 @@ export class Relay {
     const last = samples[samples.length - 1];
     c.pos = [last[1], last[3]];
     this.nearest(room);
-    const o = { t: 's', id: c.id, sid: c.sid, name: c.name, car: c.car, run: Number.isInteger(m.run) ? m.run : 0, s: samples };
+    const o = { t: 's', id: c.id, sid: c.sid, name: c.plain, car: c.car, run: Number.isInteger(m.run) ? m.run : 0, s: samples };
+    if (c.plain !== c.name) o.fullName = c.name;                         // (for apps that can write it)
     if (goodAt(m.root) && m.root.every((v) => Math.abs(v) < 3)) o.root = m.root;
     if (goodDash(m.d)) o.d = m.d;
     // (their g-forces, one per sample: only when every sample was kept, so the two lists still line up)
     if (samples.length === raw.length && Array.isArray(m.g) && m.g.length === raw.length && m.g.every(goodG)) o.g = m.g;
     if (c.livery) { o.livery = c.livery; if (c.liveryId) o.liveryId = c.liveryId; }
-    const text = JSON.stringify(o), every = c.sent % FAR_EVERY === 0;
+    const text = JSON.stringify(o), every = c.sent % (o.run < 0 ? STAND_EVERY : FAR_EVERY) === 0;
     this.broadcast(room, text, c, every);
     this.toWanters(c, room, text, every);
     c.sent++;
