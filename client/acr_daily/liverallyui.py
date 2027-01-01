@@ -404,10 +404,10 @@ class LiveRallyUI:
     def _lr_queued(self, key, no, r, e):
         self._lr_busy.discard(('q', key, no))
         if e is not None:
-            if e.code is not None and e.code != 409:       # (refused for good: not in it, the session over: 403, 410)
+            if e.code is not None and e.code < 500 and e.code not in (408, 409, 429):   # (refused for good: not in it, the session over: 403, 410)
                 self._lr_queue_want.pop((key, no), None)
                 self.sub_l.configure(text=_('Ranked: %s') % e)
-            return                                         # (offline, or SS(no) not in yet: again shortly)
+            return                                         # (offline, the server busy (500 and above, #258), or SS(no) not in yet: again shortly)
         self._lr_queue_want.pop((key, no), None)
         slot = (r or {}).get('slot') or {}
         v = self.lr_data.get(key)

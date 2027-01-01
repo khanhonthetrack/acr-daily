@@ -318,6 +318,30 @@ class Built(unittest.TestCase):
             with open(os.path.join(d, stem + '.' + x), 'wb') as f:
                 f.write(stem.encode())
 
+    def test_the_diagnostics_name_the_tables_and_who_wins(self):
+        """Issue #251: tracks installed and not in the game; the diagnostics named no file of ~mods."""
+        self.put(self.mods, sl.NAME, index(*sl.LISTING))
+        sub = os.path.join(self.mods, 'Tracks')
+        os.makedirs(sub)
+        self.put(sub, 'zz_acrb_registry_9999_P', index(TRACKS))
+        os.remove(os.path.join(self.mods, 'zz_acrxs_lousa_registry_P.ucas'))
+        rec = {'fafe': {'files': ['Fafe_P.pak', 'zz_acrxs_registry_P.utoc']}, 'london': {'files': ['zz_acrxs_registry_P.utoc']}}
+        with mock.patch('acr_daily.community.installed', return_value=rec):
+            lines = sl.describe(self.game)
+        text = '\n'.join(lines)
+        self.assertLess(text.index('pakchunk99-SandoRegistry_2_P'), text.index(sl.NAME))
+        self.assertLess(text.index(sl.NAME), text.index('~mods/Tracks/zz_acrb_registry_9999_P'))
+        self.assertIn('the game takes from zz_acrb_registry_9999_P: DT_Tracks', lines)
+        won = next(x for x in lines if x.startswith('the game takes from %s: ' % sl.NAME))
+        self.assertIn('DT_Levels', won)
+        self.assertNotIn('DT_Tracks,', won)
+        self.assertEqual([x for x in lines if 'NO .ucas' in x], [x for x in lines if 'zz_acrxs_lousa_registry_P (' in x])
+        self.assertIn('installed by DOWNLOADS, but not there: fafe: Fafe_P.pak', lines)
+        self.assertNotIn('london', text)
+        self.assertNotIn(self.tmp, text)                                       # (no path of the player's)
+        with mock.patch.object(sl, '_carrying', side_effect=OSError):
+            self.assertEqual(sl.describe(self.game), ['not read: OSError'])
+
     def ours(self):
         out = {}
         for x in sl.EXTS:

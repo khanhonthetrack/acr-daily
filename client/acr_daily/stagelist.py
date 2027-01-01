@@ -40,6 +40,7 @@ import queue
 import re
 import shutil
 import subprocess
+import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 
@@ -399,6 +400,44 @@ def carriers(game):
     ours: [(path without extension, [its tables])], in the order the game loads them (the last wins). ACR Launcher's
     merged tables are none of them (launcher_paks)."""
     return [c for c in _carrying(game) if not LAUNCHER.match(os.path.basename(c[0]))]
+
+
+def describe(game):
+    """The diagnostics' lines about the stage tables in the game (issue #251: tracks said to be installed and not in the game, and nothing sent
+    named the files that decide it): every container with one, in the order the game loads them, whose copy of each table it takes, and the files
+    of an installed track that aren't there. For us, so in English. Never raises."""
+    out = []
+    try:
+        root = _paks(game)
+        found = _carrying(game)
+        for d in _folders(game):
+            for n in (NAME, *OLD_NAMES):
+                if os.path.isfile(os.path.join(d, n + '.utoc')):
+                    found.append((os.path.join(d, n), _tables_in(os.path.join(d, n + '.utoc'))))
+        found.sort(key=lambda c: (pak_order(c[0]), c[0].lower()))
+        for stem, tables in found:
+            st = os.stat(stem + '.utoc')
+            gone = [x for x in ('ucas', 'pak') if not os.path.isfile(stem + '.' + x)]
+            out.append('%5d  %s (%s UTC): %s%s' % (pak_order(stem), os.path.relpath(stem, root).replace(os.sep, '/'),
+                                                   time.strftime('%Y-%m-%d %H:%M', time.gmtime(st.st_mtime)),
+                                                   ', '.join(t.rsplit('/', 1)[-1] for t in tables) or 'no stage table',
+                                                   ''.join('; NO .%s' % x for x in gone)))
+        takes = {}
+        for t in LISTING:
+            have = [s for s, tables in found if t in tables]
+            if have:                                     # (level with one another: the first by name, over_ours)
+                top = max(pak_order(s) for s in have)
+                takes.setdefault(min((os.path.basename(s) for s in have if pak_order(s) == top), key=str.lower), []).append(t.rsplit('/', 1)[-1])
+        out += ['the game takes from %s: %s' % (s, ', '.join(t)) for s, t in takes.items()]
+        from . import community
+        there = {n.lower() for d in _folders(game) for n in os.listdir(d)}
+        for k, r in community.installed(game).items():
+            gone = [str(n) for n in r.get('files') or () if os.path.basename(str(n)).lower() not in there]
+            if gone:
+                out.append('installed by DOWNLOADS, but not there: %s: %s' % (k, ', '.join(gone[:6]) + (' and %d more' % (len(gone) - 6) if len(gone) > 6 else '')))
+    except Exception as e:                               # (a folder that can't be read must not cost the diagnostics)
+        out.append('not read: %s' % e.__class__.__name__)
+    return out
 
 
 def launcher_paks(game):
