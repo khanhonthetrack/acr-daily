@@ -502,6 +502,7 @@ at half the estimate's low end.
 - `GET /api/career/auctions` (anyone: the lots, and a signed-in driver's bids and lots), `POST
   /api/career/auction/list`, `/auction/bid`, `/auction/withdraw`; `POST /api/career/car/sell` (to the house).
 - Bidding works in the app and on the website (`/career#auction/<lot>`, `careerpage.js` `bidBox`: the same `/auction/bid`; an open lot is read again every 30 s).
+  Selling too: SELL YOUR CARS on the same tab (`selldraw`, `sellForm`: the calls above; the house's price asks for a second press).
   Listing, withdrawing and the dealer are the app's.
 
 ### The sponsor: a target and a rival each rally

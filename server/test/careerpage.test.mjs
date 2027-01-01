@@ -168,6 +168,11 @@ test('the shops (22 Dec 2026): the dealer a grid of every model with filters, pa
   assert.match(html, /\/api\/career\/watch/);
   assert.match(html, /\/api\/career\/lot\?id=/);
   assert.ok(html.includes("api('/api/career/auction/bid',{id:x.id,amount:n})"), 'bidding on the page itself');
+  // selling my own cars (1 Jan 2027): put up, taken back, or sold at once, which can't be undone: only on a second press
+  assert.match(auction, /id="asell" hidden/, 'hidden until signed in with a career');
+  assert.ok(html.includes("api('/api/career/auction/list',{id:c.id,hours:+h.value,reserve:n})") && html.includes("api('/api/career/auction/withdraw',{id:id})"));
+  assert.match(html, /now\.onclick=function\(\)\{if\(!sure\(now,.{0,160}\)\)return;\s*go\.disabled=true;sold2\(api\('\/api\/career\/car\/sell'/s);
+  assert.doesNotMatch(auction, /in the app\./, 'no longer sent to the app to sell');
   assert.doesNotMatch(html, /eBay|Amazon/);
   const body = html.slice(html.indexOf('<main'), html.indexOf('<script', html.indexOf('<main')));
   assert.doesNotMatch(body, /undefined|NaN|\[object /);

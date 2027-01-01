@@ -231,6 +231,12 @@ td.r.drop{color:#52525b;text-decoration:line-through}
 .buy .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d4d4d8;padding:5px 0;border-top:1px solid #1c1c21}
 .bid{margin:12px 0 10px;padding:12px;background:#1c1c21}.bid p{margin:0 0 8px;font-size:14px;color:#d4d4d8}.bid .bf{display:flex;gap:8px;flex-wrap:wrap}
 .bid input{flex:1 1 120px;min-width:0;background:#000;border:1px solid #3f3f46;color:#fff;font:700 22px/1 'Barlow Condensed',sans-serif;padding:9px 11px}
+/* the auction house: my cars, to sell */
+.sellb{margin-bottom:18px}.sr{border-top:1px solid #2b2b31;padding:12px 0}.sr:last-child{padding-bottom:0}.sr .srt{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sr .inf{min-width:0;flex:1 1 240px}.sr .nm{font:700 20px/1.1 'Barlow Condensed',sans-serif;color:#fff}.sr .tg{margin:0 0 0 8px;vertical-align:middle}.sr .ln2{font-size:14px;color:#a1a1aa;margin-top:4px}
+.sf{margin-top:12px;padding:12px;background:#1c1c21}.sf .fld{display:flex;gap:12px;flex-wrap:wrap}.sf label{display:block;flex:1 1 180px;min-width:0;font-size:13px;color:#a1a1aa}
+.sf select,.sf input{display:block;box-sizing:border-box;width:100%;margin-top:5px;background:#000;border:1px solid #3f3f46;color:#fff;font:600 16px/1.2 inherit;font-size:16px;padding:10px}
+.sf .act{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.sf p{margin:10px 0 0;font-size:13px}
 .buy .app{margin:12px 0 10px;padding:10px 12px;background:#1c1c21;font:700 15px/1.25 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
 table.kv{width:100%;border-collapse:collapse;font-size:14px}table.kv th{text-align:left;color:#85858e;font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px 7px 0;border-bottom:1px solid #1c1c21;width:38%;vertical-align:top}
 table.kv td{padding:7px 0;border-bottom:1px solid #1c1c21;color:#d4d4d8}
@@ -575,7 +581,8 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   <div class="tp" id="t-auction">
   <section class="sec"><h2>${esc(t('The auction house'))}</h2>
-    <p class="lead">${esc(t('Used cars from other drivers and from the auction house. Bid here or in the app. You can sell your own cars in the app.'))} ${esc(t('Watch a car to get a message when one is listed, gets new bids or ends soon.'))}</p>
+    <p class="lead">${esc(t('Used cars from other drivers and from the auction house. You can bid here and sell your own cars.'))} ${esc(t('Watch a car to get a message when one is listed, gets new bids or ends soon.'))}</p>
+    <div class="box sellb" id="asell" hidden></div>
     <div class="shop" id="ashop"><aside class="flt" id="afl"><h5>${esc(t('Filters'))}</h5></aside>
       <div class="res">${sortBar('asort', t('Loading…'), [['end', t('Ending soonest')], ['new', t('Newly listed')], ['plo', t('Price: low to high')], ['phi', t('Price: high to low')], ['bids', t('Most bids')]], 'afl')}
         <div class="alist" id="lots"><div class="note">${esc(t('Loading…'))}</div></div></div></div>
@@ -618,7 +625,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fromHash)})();   // (the tabs' widths change once the fonts are in)
   var CH=${JSON.stringify(R.champs.map((c) => ({ key: c.key, name: c.name, tier: c.tier }))).replace(/</g, '\\u003c')},TN=${JSON.stringify(tierName).replace(/</g, '\\u003c')};
   var PH=${JSON.stringify(lotPhotos).replace(/</g, '\\u003c')};
-  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,PRE=null,CASH=null,LOTID=null;
+  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,PRE=null,CASH=null,LOTID=null,MYCARS=null,SELLID=null;
   function eur(n){n=Math.round(n||0);return (n<0?'-':'')+'€'+Math.abs(n).toLocaleString('en-US')}
   [].forEach.call(document.querySelectorAll('[data-t]'),function(d){d.textContent=FDATE(+d.getAttribute('data-t'))});
   function logo(name,alt){var i=el('img','logo');i.src='/career/art/'+name+'.webp';i.alt=alt||'';return i}
@@ -663,7 +670,8 @@ export function careerPage(env, now = Date.now(), on = true) {
   // THE SHOPS (the user, 22 Dec 2026: a watchlist of car models; the auction house laid out like a big auction site, the
   // dealer like a big online shop): filters on the left with counts, a sort bar, a car's own view (#auction/<lot>,
   // #dealer/<car>), compare, and Watch (signed in: POST /api/career/watch; the app sends the messages). Bidding is
-  // here too (the user, 28 Dec 2026: "One should be able to bid in auction house on the website"); buying stays in the app.
+  // here too (the user, 28 Dec 2026: "One should be able to bid in auction house on the website"), and so is selling my own cars
+  // (1 Jan 2027: "i cant sell cars for career on the website?"); buying new ones stays in the app.
   var DC=${JSON.stringify(DC).replace(/</g, '\\u003c')},PB=${JSON.stringify(PB)},PBL=${JSON.stringify(PBL).replace(/</g, '\\u003c')},TORD=${JSON.stringify(TIER_ORDER)};
   var DCM={},CHN={},WATCHED={},STOCK=null,LOTS=null,AJ={},CMP=[],AF=null,DF=null,ASORT='end',DSORT='tier',TT=null;
   DC.forEach(function(c){DCM[c.car]=c});CH.forEach(function(c){CHN[c.key]=c.name});
@@ -738,7 +746,7 @@ export function careerPage(env, now = Date.now(), on = true) {
         {k:'cond',h:${tq('Condition')},opts:[['0',${tq('90 % and up')}],['1','70 – 90 %'],['2','50 – 70 %'],['3',${tq('Under 50 %')}]]},
         {k:'works',h:${tq('Origin')},opts:[['y',${tq('Ex-works only')}]]},
         {k:'watch',h:${tq('Watchlist')},opts:[['y',${tq('Watched only')}]]}],LOTS,aof,adraw);
-      wsync();asold();route()},
+      wsync();asold();selldraw();route()},
       function(e){box.innerHTML='';add(box,el('div','note',e.message));$('asortn').textContent=''})}
   function adraw(){if(!LOTS||!AF)return;var box=$('lots'),s=ASORT,L=LOTS.filter(AF.ok);box.innerHTML='';
     L.sort(function(a,b){return s==='new'?b.id-a.id:s==='plo'?lprice(a)-lprice(b):s==='phi'?lprice(b)-lprice(a):s==='bids'?(b.bids-a.bids)||(a.closes-b.closes):a.closes-b.closes});
@@ -760,12 +768,12 @@ export function careerPage(env, now = Date.now(), on = true) {
     box.appendChild(htable([${tq('Sold')},${tq('Distance')},${tq('Price')}],list.map(function(r){return [FDATE(r.at),F(${tq('{0} km')},Math.round(r.km)),eur(r.price)]})))}
   // the lots read again: the filters as they are, the open lot drawn again only if it moved (always: after a bid of mine)
   function relots(always){return api('/api/career/auctions').then(function(j){var was=JSON.stringify((LOTS||[]).filter(function(l){return l.id===LOTID})[0]||null);
-      AJ=j||{};if(!LOTS)LOTS=[];LOTS.length=0;(AJ.lots||[]).forEach(function(l){LOTS.push(l)});if(AF)AF.redraw();adraw();asold();
-      if(LOTID){$('ashop').hidden=true;$('asold').hidden=true;if(always||JSON.stringify(LOTS.filter(function(l){return l.id===LOTID})[0]||null)!==was)openLot(LOTID,true)}},function(){})}
+      AJ=j||{};if(!LOTS)LOTS=[];LOTS.length=0;(AJ.lots||[]).forEach(function(l){LOTS.push(l)});if(AF)AF.redraw();adraw();asold();selldraw();
+      if(LOTID){$('ashop').hidden=true;$('asold').hidden=true;$('asell').hidden=true;if(always||JSON.stringify(LOTS.filter(function(l){return l.id===LOTID})[0]||null)!==was)openLot(LOTID,true)}},function(){})}
   setInterval(function(){var i=$('bidn');if(document.hidden||!LOTID||$('alot').hidden||(i&&(document.activeElement===i||i.value!==i.defaultValue||i.disabled)))return;relots()},30000);
   function bidBox(x){var d=el('div','bid');
     if(!ME){add(d,el('p',null,${tq('Sign in with Steam to bid.')}),steamBtn());return d}
-    if(x.mine){add(d,el('p',null,${tq("This is your car, so you can't bid on it.")}));return d}
+    if(x.mine){add(d,el('p',null,${tq("This is your car, so you can't bid on it.")}));if(!x.bids)d.appendChild(takeBack(x.id,x.name));return d}
     // (a raise of my own bid frees the one it takes the place of)
     var can=CASH==null?null:CASH+(x.leading?x.top:0);
     if(can!=null&&can<x.next){add(d,el('p',null,F(${tq('You need {0} to bid, and you have {1}.')},eur(x.next),eur(can))));return d}
@@ -778,8 +786,41 @@ export function careerPage(env, now = Date.now(), on = true) {
       b.disabled=i.disabled=true;api('/api/career/auction/bid',{id:x.id,amount:n}).then(function(o){mine(o);shopMe(o);toast(F(${tq('Your bid of {0} leads.')},eur(n)))},
         function(e){if(e.status===401)toast(${tq('Sign in with Steam to bid.')},true);else toast(e.message)}).then(function(){return relots(true)}).then(function(){b.disabled=i.disabled=false})};
     return d}
-  function closeLot(){LOTID=null;$('alot').hidden=true;$('alot').innerHTML='';$('ashop').hidden=false;$('asold').hidden=false}
-  function openLot(id,stay){LOTID=id;var x=(LOTS||[]).filter(function(l){return l.id===id})[0],v=$('alot');$('ashop').hidden=true;$('asold').hidden=true;v.hidden=false;v.innerHTML='';
+  // MY CARS, to sell (the user, 1 Jan 2027: "i cant sell cars for career on the website?"): put up for auction, sold to the house at once,
+  // or taken back while nobody has bid; the app's own calls and rules (src/careerauction.js)
+  function sold2(pr,b,text){b.disabled=true;return pr.then(function(o){mine(o);shopMe(o);toast(text)},
+      function(e){if(e.status===401)toast(${tq('Sign in with Steam to sell your cars.')},true);else toast(e.message)}).then(function(){return relots(true)}).then(function(){b.disabled=false})}
+  function takeBack(id,name){var b=el('button','xb',${tq('Take it back')});b.type='button';
+    b.onclick=function(){sold2(api('/api/career/auction/withdraw',{id:id}),b,F(${tq('The {0} is back in your garage.')},name))};return b}
+  function opt(sel,v,t){var o=el('option',null,t);o.value=v;sel.appendChild(o)}
+  function sellForm(c){var f=el('form','sf'),h=el('select'),q=el('select'),i=el('input'),l3=el('label',null,${tq('Your reserve')}),R=AJ.rules||{},E=c.estimate||{},max=(R.reserveMax||2)*E.hi;
+    (R.hours||[24,48,72]).forEach(function(n){opt(h,n,F(${tq('{0} hours')},n))});h.value='48';
+    opt(q,'0',${tq('No reserve')});opt(q,String(E.lo),F(${tq('Low estimate: {0}')},eur(E.lo)));opt(q,String(E.hi),F(${tq('High estimate: {0}')},eur(E.hi)));opt(q,'x',${tq('Another amount')});q.value=String(E.lo);
+    i.type='text';i.inputMode='numeric';i.maxLength=12;l3.appendChild(i);l3.hidden=true;q.onchange=function(){l3.hidden=q.value!=='x';if(!l3.hidden)i.focus()};
+    var go=el('button','btn small',${tq('Start auction')}),now=el('button','xb',F(${tq('Sell now: {0}')},eur(c.house))),act=el('div','act');go.type='submit';now.type='button';add(act,go,now);
+    add(f,add(el('div','fld'),add(el('label',null,${tq('Duration')}),h),add(el('label',null,${tq('Reserve')}),q),l3),act,
+      el('p',null,F(${tq("You can't use the car until the auction ends. Up to {0} auctions at once. You can take it back as long as nobody has bid.")},R.listings||3)));
+    f.onsubmit=function(e){e.preventDefault();var n=q.value!=='x'?+q.value:/^[\\s€.,\\d]+$/.test(i.value)&&/\\d/.test(i.value)?Math.round(+i.value.replace(/[^\\d]/g,'')):NaN;
+      if(!(n>=0&&n<=max)){toast(F(${tq('Enter an amount up to {0}.')},eur(max)));i.focus();return}
+      now.disabled=true;sold2(api('/api/career/auction/list',{id:c.id,hours:+h.value,reserve:n}),go,F(${tq('The {0} is up for auction.')},c.name)).then(function(){now.disabled=false})};
+    now.onclick=function(){if(!sure(now,F(${tq("Sell the {0} to the auction house for {1}? You can't undo this.")},c.name,eur(c.house))))return;
+      go.disabled=true;sold2(api('/api/career/car/sell',{id:c.id}),now,F(${tq('Sold: the {0} for {1}.')},c.name,eur(c.house))).then(function(){go.disabled=false})};
+    return f}
+  function selldraw(){var box=$('asell');if(!ME||!ON||!MYCARS||LOTID){box.hidden=true;return}
+    if(box.contains(document.activeElement)&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName)&&SELLID)return;   // (a reserve being typed: not drawn over by the lots' refresh)
+    box.hidden=false;box.innerHTML='';add(box,el('h4',null,${tq('Sell your cars')}));
+    var L=MYCARS.filter(function(c){return c.estimate});
+    if(!L.length){add(box,el('p',null,${tq("You have no car to sell. Borrowed and loan cars can't be sold.")}));return}
+    L.forEach(function(c){var r=el('div','sr'),top=el('div','srt'),inf=el('div','inf'),nm=el('div','nm',c.name),lot=c.listed&&(AJ.mine||[]).filter(function(x){return x.carId===c.id})[0];
+      if(c.active)nm.appendChild(el('span','tg',${tq('Your race car')}));if(c.listed)nm.appendChild(el('span','tg me',${tq('Up for auction')}));add(inf,nm,condLine(c.condition));
+      if(lot){var ln=el('div','ln2'),a=el('a',null,eur(lprice(lot))+' · '+P(${tqp('{0} bid', '{0} bids')},lot.bids));a.href='#auction/'+lot.id;add(ln,a,' · ',tlEl(lot.closes));inf.appendChild(ln)}
+      else if(!c.listed)add(inf,el('div','ln2',${tq('Estimate')}+': '+eur(c.estimate.lo)+' – '+eur(c.estimate.hi)));
+      add(top,inf);
+      if(c.listed){if(!lot||!lot.bids)top.appendChild(takeBack(c.listed,c.name))}
+      else{var b=el('button','xb',SELLID===c.id?${tq('Close')}:${tq('Sell')});b.type='button';b.setAttribute('aria-expanded',SELLID===c.id);b.onclick=function(){SELLID=SELLID===c.id?null:c.id;selldraw()};top.appendChild(b)}
+      r.appendChild(top);if(SELLID===c.id&&!c.listed)r.appendChild(sellForm(c));box.appendChild(r)})}
+  function closeLot(){LOTID=null;$('alot').hidden=true;$('alot').innerHTML='';$('ashop').hidden=false;$('asold').hidden=false;selldraw()}
+  function openLot(id,stay){LOTID=id;var x=(LOTS||[]).filter(function(l){return l.id===id})[0],v=$('alot');$('ashop').hidden=true;$('asold').hidden=true;$('asell').hidden=true;v.hidden=false;v.innerHTML='';
     if(!x){add(v,backA('#auction',${tq('All cars')}),el('div','note',${tq('This auction has ended.')}));if(!stay)toTop();return}
     v.style.setProperty('--t',TC[x.tier]||'#a1a1aa');var P=el('div','lvp'),L=el('div','lvd'),R=el('div','lvr'),st=x.story||{},kv=el('table','kv');
     P.appendChild(carPic(x.car,x.name,x.tier));add(L,el('h4',null,${tq('Condition, part by part')}),bars(x.condition,true));
@@ -863,7 +904,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   window.SUBR=function(k,r){if(k==='auction'&&LOTS){if(+r)openLot(+r);else closeLot()}
     if(k==='dealer'){if(r==='compare')openCmp();else if(DCM[r])openCar(r);else closeCar()}};
   // signed in: the watched models, this season's stock and the driver's own prices (/api/career)
-  function shopMe(o){if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);if(o&&o.dealer&&o.dealer.new){STOCK={};o.dealer.new.forEach(function(x){STOCK[x.car]=x});dstock()}}
+  function shopMe(o){if(o&&o.cars){MYCARS=o.cars;if(!SELLID||!MYCARS.some(function(c){return c.id===SELLID&&!c.listed}))SELLID=null;selldraw()}if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);if(o&&o.dealer&&o.dealer.new){STOCK={};o.dealer.new.forEach(function(x){STOCK[x.car]=x});dstock()}}
   function route(){var h=location.hash.slice(1),k=h.split('/')[0];window.SUBR(k,decodeURIComponent(h.slice(k.length+1)))}
   route();
   function legends(L){var box=$('legends');if(!L||!L.length)return;box.innerHTML='';var by={};
