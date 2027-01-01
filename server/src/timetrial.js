@@ -51,7 +51,7 @@ import { WEEKEND_RULES } from './weekend.js';
 import { routeInfo, validateRun } from './validate.js';
 import { timesAt } from './realism.js';
 import { cached, dropCached } from './cache.js';
-import { getTrace, packTrace } from './traces.js';
+import { keptTrace, packTrace } from './traces.js';
 import { LOOK_COLS, lookJoin, lookOfRow, unlooked } from './shop.js';
 import { balanceOf, clash, CREDITS, creditsOn, giveManyWhenStmts, payOnce, takeWhenStmts } from './credits.js';
 import { noticesStmt } from './social.js';
@@ -835,9 +835,9 @@ export async function ttApi(req, env, path, url, me, sameOrigin, now, deps) {
   }
   const tm = path.match(/^\/api\/tt\/runs\/(\d+)\/trace$/);
   if (tm && !post) {
-    const r = await env.DB.prepare("SELECT id, track, car, total_ms, trace FROM tt_runs WHERE id = ? AND status = 'finished'").bind(+tm[1]).first();
+    const r = await env.DB.prepare("SELECT id, track, car, total_ms, resets, trace IS NOT NULL AS own FROM tt_runs WHERE id = ? AND status = 'finished'").bind(+tm[1]).first();
     // (only the row's own copy: an R2 object of the same number is a daily's run, src/traces.js)
-    const trace = r && r.trace ? await getTrace(env, r) : null;
+    const trace = r && r.own ? await keptTrace(env, 'tt_runs', r) : null;
     return trace ? json({ id: r.id, track: r.track, car: r.car, totalMs: r.total_ms, trace }) : err('not found', 404);
   }
   if (!post) return err('not found', 404);

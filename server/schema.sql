@@ -165,6 +165,7 @@ CREATE TABLE IF NOT EXISTS runs (
 );
 CREATE INDEX IF NOT EXISTS runs_board ON runs (date, status, total_ms);
 CREATE INDEX IF NOT EXISTS runs_board2 ON runs (date, slot, status, total_ms);
+CREATE INDEX IF NOT EXISTS runs_recent ON runs (date, steam_id, created);   -- (who drove lately, without the traces: 0131)
 CREATE INDEX IF NOT EXISTS runs_player ON runs (steam_id, date);
 CREATE INDEX IF NOT EXISTS runs_stage ON runs (steam_id, track, car, status);
 
@@ -183,6 +184,7 @@ CREATE TABLE IF NOT EXISTS cache (
   body    TEXT NOT NULL,            -- JSON
   expires INTEGER NOT NULL
 );
+CREATE INDEX IF NOT EXISTS cache_expires ON cache (key, expires);   -- (a copy's time without its body: 0131)
 
 -- the Discord bot's messages (src/discord.js): the live board it edits, and the days it has wrapped up
 CREATE TABLE IF NOT EXISTS discord (
@@ -365,6 +367,7 @@ CREATE TABLE IF NOT EXISTS league_entries (
   superrally  INTEGER,                  -- (0083) the stage (0-based) a DNF rejoined at under the event's rules.superrally (once)
   PRIMARY KEY (event_id, steam_id)
 );
+CREATE INDEX IF NOT EXISTS league_entries_updated ON league_entries (updated, steam_id);   -- (0131)
 
 -- The stewards' decisions on entries (0046): a DNF taken back, an entry retired, a stage's time set
 CREATE TABLE IF NOT EXISTS league_decisions (
@@ -425,6 +428,7 @@ CREATE TABLE IF NOT EXISTS credit_ledger (
   note     TEXT,
   created  INTEGER NOT NULL
 );
+CREATE INDEX IF NOT EXISTS credit_ledger_created ON credit_ledger (created, steam_id);   -- (0131)
 CREATE INDEX IF NOT EXISTS credit_ledger_player ON credit_ledger (steam_id, id);
 -- the free daily's finish bonus: once per driver and daily (paid as the run comes in)
 CREATE UNIQUE INDEX IF NOT EXISTS credit_ledger_finish ON credit_ledger (steam_id, ref) WHERE kind = 'finish';

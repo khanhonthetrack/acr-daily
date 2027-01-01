@@ -239,7 +239,13 @@ async function roleIn(env, l, me) {
 }
 const isStaff = (role) => role === 'owner' || role === 'admin';
 
-/** The entries, stage times and penalties of one event, or of every event of a league: Map eventId -> {entries,
+// An entry without its car (damage, car_state: 2.5 KB each, only the driver's own next stage needs them): with them, a look at RANKED's results
+// was a 1 MB answer, thousands of times an hour, and D1 refuses questions for that (1 Jan 2027).
+const ENTRY = ['event_id', 'steam_id', 'car', 'status', 'reason', 'done', 'on_stage', 'total_ms', 'started', 'updated', 'app_version', 'dsq', 'dsq_by', 'dsq_at',
+  'stage_at', 'team_id', 'superrally'];
+const ENTRY_COLS = ENTRY.map((c) => `e.${c}`).join(', ');
+
+/** The entries (ENTRY: without their cars), stage times and penalties of one event, or of every event of a league: Map eventId -> {entries,
  *  times, penalties}. Three queries, whatever the number of events. */
 async function resultsOf(env, { leagueId = null, eventId = null, eventIds = null }) {
   const one = eventId != null, some = Array.isArray(eventIds);
@@ -247,7 +253,7 @@ async function resultsOf(env, { leagueId = null, eventId = null, eventIds = null
     : `${col} IN (SELECT id FROM league_events WHERE league_id = ?)`);
   const key = one ? eventId : some ? JSON.stringify(eventIds) : leagueId;
   const [en, ti, pe] = await env.DB.batch([
-    env.DB.prepare(`SELECT e.*, p.name, p.country, p.avatar, s.name AS dsq_by_name, m.division FROM league_entries e
+    env.DB.prepare(`SELECT ${ENTRY_COLS}, p.name, p.country, p.avatar, s.name AS dsq_by_name, m.division FROM league_entries e
       LEFT JOIN players p ON p.steam_id = e.steam_id LEFT JOIN players s ON s.steam_id = e.dsq_by
       LEFT JOIN league_events v ON v.id = e.event_id LEFT JOIN league_members m ON m.league_id = v.league_id AND m.steam_id = e.steam_id
       WHERE ${where('e.event_id')}`).bind(key),
@@ -771,7 +777,9 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
             AND NOT EXISTS (SELECT 1 FROM league_bans b WHERE b.league_id = l.id AND b.steam_id = ?1)))
       ORDER BY e.closes`).bind(me.steam_id, now - 86400000, now + 14 * 86400000, knowsLocks(req) ? 1 : 0).all();
     const routes = await routesRows(env);
-    const { results: mine } = await env.DB.prepare(`SELECT * FROM league_entries WHERE steam_id = ? AND event_id IN
+    // (the whole car only of the entries that can still need it: carState below)
+    const { results: mine } = await env.DB.prepare(`SELECT ${ENTRY_COLS}, e.damage, CASE WHEN e.status IN ('running', 'dnf') THEN e.car_state END AS car_state
+      FROM league_entries e WHERE e.steam_id = ? AND e.event_id IN
       (SELECT value FROM json_each(?))`).bind(me.steam_id, JSON.stringify(evs.map((ev) => ev.id))).all();
     // a match's other driver, by their name now (the app says "VS <name>")
     // (a live rally's session names all its drivers: no "VS" for it)

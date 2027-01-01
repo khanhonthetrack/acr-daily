@@ -273,7 +273,7 @@ export async function achievementsTick(env, now, limit = 25) {
   // (D1 takes at most 5 terms in a compound SELECT, each nested one counted on its own: a 1V1's two drivers come from
   // one term, the last four sources from a compound of their own)
   const { results } = await env.DB.prepare(`SELECT sid FROM (
-      SELECT r.steam_id AS sid, MAX(r.created) AS at FROM runs r WHERE r.date >= ?1 GROUP BY r.steam_id
+      SELECT r.steam_id AS sid, r.created AS at FROM runs r WHERE r.date >= ?1
       UNION ALL SELECT d.steam_id, dd.created FROM daily_results d JOIN daily_done dd ON dd.date = d.date AND dd.slot = d.slot WHERE d.date >= ?1
       UNION ALL SELECT j.value, h.settled FROM h2h h, json_each(json_array(h.challenger, h.opponent)) j WHERE h.settled > ?2
       UNION ALL SELECT e.steam_id, c.settled FROM cup_entries e JOIN cups c ON c.id = e.cup_id WHERE c.settled > ?2

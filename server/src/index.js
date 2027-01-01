@@ -74,7 +74,7 @@ import { catalog, COMMUNITY_STAGE_IDS, itemOfStage } from './community.js';
 import { remixersOut } from './remixers.js';
 import { cached, dropCached, dropExpired } from './cache.js';
 import { packAssists, unpackAssists } from './assists.js';
-import { getTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
+import { getTrace, keptTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
 import { boardMessage, dayMessage, webhook } from './discord.js';
 import { eventsApi, removeEvents, syncEvents } from './discordevents.js';
 import { botChannel, faqApi, syncFaq } from './discordfaq.js';
@@ -1417,10 +1417,12 @@ async function contributeRoute(req, env) {
   let stored = fromFiles || all.find((r) => r.track === track);
   if (!stored && !own) {
     // (about as long as this one, as sameStage asks)
-    const { results: alike } = await env.DB.prepare(`SELECT track, points, length, stage_id, contributed_by FROM routes
+    // (each road's two ends, all sameStage looks at: whole roads were an answer of a megabyte, 1 Jan 2027)
+    const { results: alike } = await env.DB.prepare(`SELECT track, json_array_length(points) AS n, json_extract(points, '$[0]') AS a,
+        json_extract(points, '$[#-1]') AS z, length, stage_id, contributed_by FROM routes
       WHERE ABS(length - ?1) <= 0.15 * length ORDER BY rowid`).bind(info.length).all();
-    stored = sameStage(b, alike);
-    if (stored) track = stored.track;
+    stored = sameStage(b, alike.map(({ n, a, z, ...r }) => ({ ...r, points: n >= 2 ? `[${a},${z}]` : '[]' })));
+    if (stored) { track = stored.track; delete stored.points; }   // (the whole road: read below, if asked for)
   }
   if (stored) {
     if (stored.contributed_by !== 'game-files') return json({ ok: true, added: false, reason: 'this stage already has a route' });
@@ -2132,8 +2134,8 @@ async function route(req, env, ctx, L) {
     if (rm) return html(inLang(L, () => viewerPage(+rm[1])));
     let m = path.match(/^\/api\/runs\/(\d+)\/trace$/);
     if (m) {
-      const r = await env.DB.prepare("SELECT id, track, car, total_ms, trace FROM runs WHERE id = ? AND status = 'finished'").bind(+m[1]).first();
-      const trace = r && await getTrace(env, r);
+      const r = await env.DB.prepare("SELECT id, track, car, total_ms, resets FROM runs WHERE id = ? AND status = 'finished'").bind(+m[1]).first();
+      const trace = r && await keptTrace(env, 'runs', r);
       return trace ? json({ id: r.id, track: r.track, car: r.car, totalMs: r.total_ms, trace }) : err('not found', 404);
     }
     const cv = path.match(/^\/api\/changelog\/(\d+\.\d+\.\d+(?:\.\d+)?)$/);   // (0.1.5.1: a test build's)

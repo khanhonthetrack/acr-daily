@@ -4,11 +4,46 @@
 
 const MAX_BODY = 1_500_000;   // D1 rows hold 2 MB at most; anything bigger is just built every time
 
+// The bodies this Worker instance has read, by key, each with its copy's `expires`. A copy is asked for by its `expires` alone (an index of its
+// own, migration 0131) and its body only when that is another one: a board is up to 160 KB, and 33,000 reads an hour of them were a good part
+// of what D1 refused questions for ("Too many resources consumed within a 10 second window", 1 Jan 2027). Never older than the table's copy:
+// one dropped or built again elsewhere has no `expires`, or another.
+const HELD_MAX = 12_000_000;                  // characters held, all keys together (an instance has 128 MB)
+const heldOf = new WeakMap();                 // the database -> {size, map: key -> {expires, body}}, the longest unused first
+function held(env) {
+  if (!heldOf.has(env.DB)) heldOf.set(env.DB, { size: 0, map: new Map() });
+  return heldOf.get(env.DB);
+}
+function hold(env, key, expires, body) {
+  const h = held(env), old = h.map.get(key);
+  if (old) { h.size -= old.body.length; h.map.delete(key); }
+  if (body == null) return;
+  h.map.set(key, { expires, body });
+  h.size += body.length;
+  for (const [k, x] of h.map) {
+    if (h.size <= HELD_MAX) break;
+    h.map.delete(k);
+    h.size -= x.body.length;
+  }
+}
+
 /** The value under key if it is still good, else build() it and keep it for ttlMs. */
 export async function cached(env, key, ttlMs, build) {
   const now = Date.now();
-  const hit = await env.DB.prepare('SELECT body FROM cache WHERE key = ? AND expires > ?').bind(key, now).first();
-  if (hit) return JSON.parse(hit.body);
+  const have = held(env).map.get(key);
+  if (have) {
+    const at = await env.DB.prepare('SELECT expires FROM cache WHERE key = ? AND expires > ?').bind(key, now).first();
+    if (at && at.expires === have.expires) {
+      hold(env, key, have.expires, have.body);         // (used last: let go of last)
+      return JSON.parse(have.body);                    // (an object of its own for each: some add to it)
+    }
+  }
+  const hit = await env.DB.prepare('SELECT body, expires FROM cache WHERE key = ? AND expires > ?').bind(key, now).first();
+  if (hit) {
+    hold(env, key, hit.expires, hit.body);
+    return JSON.parse(hit.body);
+  }
+  hold(env, key, 0, null);
   const value = await build();
   const body = JSON.stringify(value);
   if (body.length <= MAX_BODY) {
