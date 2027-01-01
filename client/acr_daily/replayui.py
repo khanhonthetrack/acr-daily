@@ -46,15 +46,15 @@ class ReplayUI:
                 traceback.print_exc()
 
     def _replay_car(self):
-        """A run in a mod's car: the car's id, as the game's mod says it, into its replay. (Its name in the telemetry may say nothing
-        of it, 'Impreza', and nobody could set the replay up.)"""
+        """The car's id, as the game's mod says it, into its replay. (A mod's name in the telemetry may say nothing of it, 'Impreza', and
+        nobody could set the replay up; both of the game's S4s are 'Lancia Delta S4' there.)"""
         r = self.replays.run
         if r is None or r['head'].get('carId'):
             return
         car = self._pulse().car()
-        from . import replayplay
-        if car and replayplay.is_mod(car):               # (the game's own: found by its name)
-            r['head']['carId'] = car
+        from . import gear
+        if car:
+            r['head']['carId'] = gear.game_car(car) or car
 
     # ---- what the judges say
     def _replay_tag(self, kind, ref, title, counted, **extra):

@@ -5578,6 +5578,7 @@ export default {
  "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "锦标赛：赛季现在可以固定每位车手的组别。车手首个参赛轮次的组别将适用于整个赛季。",
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "动感座椅：设置中的“测试”会让座椅倾斜 4 秒，并显示接收数据的程序。",
  "Time trials in the game: YES to the entry fee now enters you and starts the stage. Before, you were back on the list and nothing happened.": "游戏内计时赛：参赛费选“是”后会报名并开始赛段。之前只会回到列表，什么都不发生。",
+ "Practice replays in seven of the game's cars, such as the Lancia Delta S4 and the Peugeot 206, can be watched in the game again.": "使用游戏中七款赛车（例如 Lancia Delta S4 和 Peugeot 206）练习的回放，现在又可以在游戏中观看了。",
  "Replays show the livery you drove with. Replays from before this version keep the game's own paint.": "回放会显示你驾驶时使用的涂装。此版本之前的回放仍显示游戏默认涂装。",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "被杀毒软件拦截的更新不再停在 100 %。应用会说明需要允许哪个文件。",
  "The app no longer asks about a crash after you have installed a newer version.": "安装新版本后，应用不再询问崩溃情况。",

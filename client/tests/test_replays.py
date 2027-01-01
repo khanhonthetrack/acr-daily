@@ -130,6 +130,24 @@ class Recording(Base):
             d = replayplay.ReplayDriver({'head': head, 'rows': doc['rows']})
             self.assertEqual((d.livery, d.livery_id), (None, None))
 
+    def test_the_games_own_cars_by_their_files_names(self):
+        """Seven of the game's cars have files of another name than the car: no mods (1 Jan 2027, in the game: "a mod that isn't in your game")."""
+        import re
+        from acr_daily import gear, replayplay, replayui
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'mod', 'ACRDailyGhosts', 'Scripts', 'wheels.lua'), encoding='utf-8') as f:
+            classes = re.findall(r'BC_(\w+?)_C\b', f.read())
+        self.assertEqual({gear.game_car(c) for c in classes}, gear.GAME_CARS)      # (each car once, by the game's own class)
+        for c in classes:
+            self.assertFalse(replayplay.is_mod(c), c)
+        self.assertTrue(replayplay.is_mod('FordFocusWRC06'))
+        self.assertIsNone(gear.game_car(None))
+        ui = mock.Mock(replays=mock.Mock(run={'head': {}}))
+        for says, kept in (('LanciaDeltaS4Evo2GroupS', 'LanciaDeltaS4Evo2'), ('Fiat131Abarth', 'Fiat131Abarth'), ('FordFocusWRC06', 'FordFocusWRC06')):
+            ui.replays.run['head'] = {}
+            ui._pulse.return_value.car.return_value = says
+            replayui.ReplayUI._replay_car(ui)
+            self.assertEqual(ui.replays.run['head'], {'carId': kept})
+
     def test_a_restart_is_a_new_run_and_a_joined_run_is_not_kept(self):
         rec = replays.Recorder({})
         drive(rec, 0.0, 10000)
@@ -349,7 +367,7 @@ class Playback(Base):
             replayui.ReplayUI._replay_car(u)
             return u.replays.run['head'].get('carId')
         self.assertEqual(head('FordFocusWRC06'), 'FordFocusWRC06')
-        self.assertIsNone(head('Fiat124Abarth'))                  # (the game's own: its name says it)
+        self.assertEqual(head('Fiat124Abarth'), 'Fiat124Abarth')  # (the game's own too, since 0.3.2: both S4s have one name)
         self.assertIsNone(head(None))
         self.assertEqual(head('FordFocusWRC06', carId='Peugeot206'), 'Peugeot206')     # (a judged run's stays)
 

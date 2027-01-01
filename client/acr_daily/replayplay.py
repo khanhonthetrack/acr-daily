@@ -162,7 +162,8 @@ def start(ig, name):
         ig.say(_('REPLAY'), [_("This replay's stage or car isn't known to ACR DAILY: it can't be set up in the game."),
                              _('Its page on the website plays it on the map: SHARE, then OPEN.')])
         return
-    from . import ig_watch, ingamedrive, saveslot
+    from . import gear, ig_watch, ingamedrive, saveslot
+    car_id = gear.game_car(car_id) or car_id         # (kept by its files' name until 0.3.2: LanciaDeltaS4Evo2GroupS)
     mod = is_mod(car_id)
     if mod and not has_car(a, car_id):
         ig.say(_('REPLAY'), [_("This replay needs %s, a mod that isn't in your game. Look for it in DOWNLOADS.") % (h.get('car') or car_id)])
@@ -217,8 +218,8 @@ def route_of(a, track, stage_id=None):
 
 
 def is_mod(car_id):
-    from . import drivermods
-    return str(car_id).lower() not in drivermods._CARS
+    from . import gear
+    return gear.game_car(car_id) is None
 
 
 def _game(a):

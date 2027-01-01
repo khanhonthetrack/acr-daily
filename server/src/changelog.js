@@ -84,6 +84,7 @@ export const CHANGELOG = [
       BETTER(N_("DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.")),
       FIX(N_("Time trials in the game: YES to the entry fee now enters you and starts the stage. Before, you were back on the list and nothing happened.")),
       FIX(N_("Replays show the livery you drove with. Replays from before this version keep the game's own paint.")),
+      FIX(N_("Practice replays in seven of the game's cars, such as the Lancia Delta S4 and the Peugeot 206, can be watched in the game again.")),
       FIX(N_("An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.")),
       FIX(N_("The app no longer asks about a crash after you have installed a newer version.")),
       FIX(N_("The app no longer closes by itself when you press PLAY or open a folder or a web page.")),

@@ -77,7 +77,18 @@ GAME_CARS = {'AlfaRomeoGTA1300', 'HyundaiI20NRally2', 'MiniCooperS1275', 'Citroe
              'LanciaDeltaIntegraleEvo', 'Fiat124Abarth', 'AlpineA110', 'Peugeot208Rally4', 'LanciaStratosHF',
              'LanciaRally037Evo2', 'LanciaFulviaHF', 'SkodaFabiaRSRally2', 'Peugeot306IIMaxiKitCar', 'SubaruImprezaS3',
              'AudiQuattroGr4', 'Peugeot206', 'VWPoloGTIR5', 'LanciaDeltaS4', 'LanciaDeltaS4Evo2'}
+# The cars whose files are called something else (the game's class BC_<this>_C, as the mod says the car sat in: ingamehud Pulse.car) than the car
+# in its tables. Taken for a mod's, a replay of a practice run in one of these seven wasn't played: "a mod that isn't in your game" (1 Jan 2027).
+GAME_CLASSES = {'AlfaRomeoGiuliaGTAJunior1300': 'AlfaRomeoGTA1300', 'LanciaDeltaHFIntegraleEvo': 'LanciaDeltaIntegraleEvo',
+                'LanciaDeltaS4Evo2GroupS': 'LanciaDeltaS4Evo2', 'LanciaDeltaS4GroupB': 'LanciaDeltaS4', 'LanciaFulviaCoupeHF': 'LanciaFulviaHF',
+                'Peugeot206WRC': 'Peugeot206', 'Peugeot306IIMaxi': 'Peugeot306IIMaxiKitCar'}
+_BY_NAME = {**{c.lower(): c for c in GAME_CARS}, **{k.lower(): v for k, v in GAME_CLASSES.items()}}
 USER = 'usergen_'
+
+
+def game_car(name):
+    """One of the game's own cars by its id or its files' name -> its id in the game's tables, or None (a mod's)."""
+    return _BY_NAME.get(str(name or '').lower())
 
 
 # ---------------------------------------------------------------------- tyres
