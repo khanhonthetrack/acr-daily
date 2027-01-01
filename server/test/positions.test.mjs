@@ -111,15 +111,18 @@ test('an event\'s stage: whatever is unusual is answered as before', async () =>
   }
 });
 
-test('a position the database refuses: one question, not the long way\'s on top', async () => {
-  const f = await world(), { prepare } = f.env.DB;
-  let asked = 0;
-  const no = async () => { asked++; throw new Error('D1_ERROR: D1 DB is overloaded. Requests queued for too long.'); };
-  f.env.DB.prepare = (q) => { const st = prepare(q), x = { bind: () => x, run: no, all: no, first: no }; return st && x; };
-  const error = console.error;
-  console.error = () => {};
-  try { assert.ok((await post(f, EV, BEN, AT)).status >= 500); } finally { console.error = error; }
-  assert.equal(asked, 1);
+test('a position the database refuses: an error the app can read, and one question, not the long way\'s on top', async () => {
+  for (const at of [() => [EV, AT], () => [TTL, ttAt(1)], () => ['/api/live', dayAt(1)]]) {
+    const f = await world(), { prepare } = f.env.DB, [path, body] = at();
+    let asked = 0;
+    const no = async () => { asked++; throw new Error('D1_ERROR: D1 DB is overloaded. Requests queued for too long.'); };
+    f.env.DB.prepare = (q) => { const st = prepare(q), x = { bind: () => x, run: no, all: no, first: no }; return st && x; };
+    const error = console.error;
+    console.error = () => {};
+    // (a daily's went past route's catch until 1 Jan 2027: a promise handed back without its await)
+    try { const r = await post(f, path, BEN, body); assert.ok(r.status >= 500 && r.body.error, path); } finally { console.error = error; }
+    assert.equal(asked, 1, path);
+  }
 });
 
 // ---- the time trial

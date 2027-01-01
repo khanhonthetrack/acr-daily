@@ -2134,7 +2134,7 @@ async function route(req, env, ctx, L) {
         'Cache-Control': 'public, max-age=30', 'Access-Control-Allow-Origin': '*' } });
     }
     if (path === '/api/live') {
-      if (req.method === 'POST') return postLive(req, env);
+      if (req.method === 'POST') return await postLive(req, env);   // (await: its errors are for the catch below)
       if (url.searchParams.get('slot') === 'all') return json(await liveNow(env, qDate, null));
       if (![1, 2].includes(qSlot)) return err('bad slot');
       return json(await liveNow(env, qDate, qSlot));
