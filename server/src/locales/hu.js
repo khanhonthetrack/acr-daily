@@ -1717,6 +1717,7 @@ export default {
  "no such event": "nincs ilyen esemény",
  "only the league's owner can do that": "ezt csak a liga tulajdonosa teheti meg",
  "this league is private: join with its invite link": "ez a liga privát: a meghívólinkjével csatlakozhatsz",
+ "a career championship can't be left: you drive in it as long as your career runs": "karrierbajnokságból nem lehet kilépni: addig versenyzel benne, amíg a karriered tart",
  "the owner can't leave their league (delete it instead)": "a tulajdonos nem léphet ki a ligájából (inkább törölje)",
  "the owner can't be removed": "a tulajdonos nem távolítható el",
  "only the owner can remove an admin": "admint csak a tulajdonos távolíthat el",

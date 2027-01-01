@@ -1717,6 +1717,7 @@ export default {
  "no such event": "該当するイベントはありません",
  "only the league's owner can do that": "それができるのはリーグのオーナーだけです",
  "this league is private: join with its invite link": "このリーグは非公開です: 招待リンクで参加してください",
+ "a career championship can't be left: you drive in it as long as your career runs": "キャリアの選手権からは抜けられません：キャリアが続く間はこの選手権で走ります",
  "the owner can't leave their league (delete it instead)": "オーナーは自分のリーグを抜けられません (代わりに削除してください)",
  "the owner can't be removed": "オーナーは外せません",
  "only the owner can remove an admin": "管理者を外せるのはオーナーだけです",

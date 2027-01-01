@@ -76,7 +76,7 @@ class AfterARestart(Base):
         with open(os.path.join(HERE, '..', 'acr_daily', 'leagueui.py'), encoding='utf-8') as f:
             src = f.read()
         at = src.index("waiting.add({'id': w['id'], 'kind': 'league'")
-        self.assertIn("('live', 'track', 'ingameChanged')", src[at:at + 900])
+        self.assertIn("('live', 'track', 'ingameChanged', 'asSetUp')", src[at:at + 900])
         self.assertLess(src.index("w['live'] = {'penaltyMs'"), at)
 
     def test_nothing_known_of_the_line_is_a_dnf_as_before(self):

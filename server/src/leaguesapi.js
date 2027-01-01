@@ -1035,7 +1035,7 @@ async function leagueOut(env, l, role, me, url, now) {
   for (const e of events) { delete e._st; delete e._ev; delete e._blind; }
   const ownerName = (mem.results.find((x) => x.steam_id === l.owner) || {}).name || null;
   return json(await withTeams(env, {
-    id: l.id, name: l.name, about: l.about, public: !!l.public, official: !!l.official, created: l.created, banner: bannerUrl(l.id, l.banner),
+    id: l.id, name: l.name, about: l.about, public: !!l.public, official: !!l.official, career: !!l.career, created: l.created, banner: bannerUrl(l.id, l.banner),
     // hidden (0058): on no list; its staff get its invite (the code, the link /join/<code>), the only way in
     hidden: !!l.unlisted, code: staff && l.unlisted ? showCode(l.code) : undefined,
     // its view key (#107): what its embeds carry, so its invite isn't on the organizer's site
@@ -1085,6 +1085,9 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
   }
   if (action === 'leave') {
     if (owner) return err('the owner can\'t leave their league (delete it instead)', 409);
+    // (ROAD TO PRO's: a career's membership comes and goes with the career, src/career.js. Left here, its rallies were on no list of the
+    // driver's and, private and unlisted, it let nobody back in: three drivers by the seeding on 1 Jan 2027, put back by 0130)
+    if (l.career) return err('a career championship can\'t be left: you drive in it as long as your career runs', 409);
     await env.DB.prepare('DELETE FROM league_members WHERE league_id = ? AND steam_id = ?').bind(l.id, me.steam_id).run();
     return json({ left: true });
   }

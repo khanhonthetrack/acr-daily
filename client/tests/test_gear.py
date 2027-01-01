@@ -53,14 +53,22 @@ def monte(days):
 
 
 class TyresTotal(unittest.TestCase):
-    """The game's own total for a rally's calendar (probed 29 Nov 2026: 16 a day, 24 for two, 36 for three; the app
-    counted 16 for all, and a 3-day rally had 36 in the game: reports 29 Nov 2026)."""
+    """The game's own total for a rally's calendar: by its stages, service parks and rain (gear.game_total; the app counted 16 for all
+    till 29 Nov 2026, then by days)."""
     def setUp(self):
         p = mock.patch('acr_daily.gear.settings.save')
         p.start()
         self.addCleanup(p.stop)
 
-    def test_the_total_by_days_and_the_picker_counts_to_it(self):
+    def test_every_total_read_in_the_game(self):
+        """200 calendars made in the game's menu on 1 Jan 2027, its own allocation read: [stages, parks, rain, tyres]."""
+        import json
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'tyre-totals.json'), encoding='utf-8') as f:
+            rows = json.load(f)
+        self.assertEqual(len(rows), 200)
+        self.assertEqual([r for r in rows if gear.game_total(*r[:3]) != r[3]], [])
+
+    def test_the_total_and_the_picker_counts_to_it(self):
         self.assertEqual([gear.tyres_total(monte(d)) for d in (1, 2, 3)], [16, 24, 36])
         ev, s = monte(3), {}
         self.assertEqual(sum(gear.start_counts(ev, 'winter').values()), 36)
@@ -96,7 +104,7 @@ def winter(loops, leg=None, shakedown=True):
     st = [{'day': 1, 'service': True, 'shakedown': True, 'road': {'wet': 0, 'snow': 0}}] if shakedown else []
     for i, (day, roads) in enumerate(loops, 1):
         for j, r in enumerate(roads):
-            st.append({'day': day, 'service': j == 0, 'road': dict(zip(('wet', 'snow'), ROADS[r])),
+            st.append({'day': day, 'service': j == 0, 'weatherGame': {'wet': 'WT_LIGHT_RAIN', 'soaked': 'WT_HEAVY_RAIN', 'some': 'WT_LIGHT_SNOW', 'snow': 'WT_BLIZZARD'}.get(r, 'WT_CLEAR'), 'road': dict(zip(('wet', 'snow'), ROADS[r])),
                        **({'leg': True} if j == 0 and (i == leg or (i == 1 and shakedown)) else {})})
     return {'id': 50, 'rally': 'Monte Carlo', 'kind': 'league',
             'stages': [dict(x, track='Monte Carlo Sisteron - Mézien', stageId='MonteCarloS2SisteronCut1Forward') for x in st]}
@@ -107,6 +115,7 @@ class WinterTyres(unittest.TestCase):
     ROOKIE = winter([(1, ['dry', 'dry', 'damp']), (1, ['wet', 'wet', 'soaked']), (2, ['damp'])])
     WORLD = winter([(1, ['dry', 'dry', 'damp']), (1, ['wet', 'wet', 'soaked']), (1, ['some', 'some']), (2, ['damp', 'dry', 'some']),
                     (2, ['soaked', 'wet']), (2, ['snow', 'snow', 'snow']), (3, ['some', 'damp']), (3, ['damp'])], leg=4)
+    WORLD['stages'][13]['weatherGame'] = 'WT_HEAVY_FOG'        # (SS13: fog on a wet road, no rain)
 
     def setUp(self):
         p = mock.patch('acr_daily.gear.settings.save')
@@ -114,8 +123,34 @@ class WinterTyres(unittest.TestCase):
         self.addCleanup(p.stop)
 
     def test_the_rallys_own_total_not_the_shakedowns(self):
-        self.assertEqual(gear.tyres_total(self.ROOKIE), 24)
-        self.assertEqual([gear.tyres_total(self.ROOKIE, leg) for leg in (0, 1)], [16, 24])
+        self.assertEqual(gear.tyres_total(self.ROOKIE), 40)
+        self.assertEqual([gear.tyres_total(self.ROOKIE, leg) for leg in (0, 1)], [16, 40])
+        # (World's Monte Carlo, as the game had it on 1 Jan 2027: its two parts, then set up again from SS3, SS6, SS11, SS13, SS19)
+        self.assertEqual([gear.tyres_total(self.WORLD, leg) for leg in (0, 1, 2)], [16, 44, 60])
+        self.assertEqual([gear._from_total(self.WORLD, k) for k in (1, 3, 6, 9, 11, 13, 19)], [44, 36, 24, 60, 52, 36, 16])
+
+    def test_weather_that_turns_to_rain_and_weather_not_known(self):
+        ev = winter([(1, ['dry'] * 8)], shakedown=False)
+        dry = gear.tyres_total(ev)
+        ev['stages'][4]['turnsToGame'] = 'WT_STORM'
+        self.assertEqual((dry, gear.tyres_total(ev)), (gear.game_total(8, 1), gear.game_total(8, 1, True)))
+        for s in ev['stages']:
+            s['weatherGame'] = s['turnsToGame'] = None             # (hidden until DRIVE)
+        self.assertEqual(gear.tyres_total(ev), dry)
+
+    def test_set_up_again_from_a_later_stage(self):
+        """A set for every loop left (issue #101's other half: the last stage alone had the whole part's mix, 2 Soft of 16)."""
+        self.assertEqual(gear.for_setup({}, self.WORLD, 'NoSuchCar', 2, 19)['tyres'], {'TarmacSoft': 16})
+        for k in range(1, 20):
+            leg = 1 if k < 9 else 2
+            got = gear.for_setup({}, self.WORLD, 'NoSuchCar', leg, k)['tyres']
+            self.assertEqual(sum(got.values()), gear._from_total(self.WORLD, k), k)
+            left = gear.loops(self.WORLD, 'winter#%d' % leg, k)
+            self.assertEqual(left[0][0], k)
+            for row in {r for _a, _b, r in left}:
+                self.assertGreaterEqual(got[row], 4 * sum(r == row for _a, _b, r in left), (k, row))
+        for k, leg in ((1, 1), (9, 2)):                            # (from the part's first stage: as the whole part)
+            self.assertEqual(gear.for_setup({}, self.WORLD, 'NoSuchCar', leg, k), gear.for_setup({}, self.WORLD, 'NoSuchCar', leg))
 
     def test_a_tyre_for_each_loop(self):
         self.assertEqual(gear.loops(self.ROOKIE), [(1, 3, 'TarmacSoft'), (4, 6, 'TarmacWet'), (7, 7, 'TarmacSoft')])
@@ -139,7 +174,7 @@ class WinterTyres(unittest.TestCase):
         gear.step_tyres(s, self.WORLD, 'TarmacSnow', 1, surface='winter#2')
         self.assertEqual(list(s['eventTyres']['50']), ['@winter#2'])
         two = gear.for_setup(s, self.WORLD, 'NoSuchCar', 2)['tyres']
-        self.assertEqual((sum(two.values()), two['TarmacSnow']), (24, gear.suggested(self.WORLD, 'winter#2')['TarmacSnow'] + 1))
+        self.assertEqual((sum(two.values()), two['TarmacSnow']), (60, gear.suggested(self.WORLD, 'winter#2')['TarmacSnow'] + 1))
         self.assertEqual(gear.for_setup(s, self.WORLD, 'NoSuchCar', 1)['tyres'], gear.suggested(self.WORLD, 'winter#1'))
 
     def test_elsewhere_and_ranked_the_games_own(self):
@@ -155,7 +190,7 @@ class WinterTyres(unittest.TestCase):
         ig = mock.Mock(app=a, prep={'kind': 'event', 'key': 50})
         nodes = ig_prep.tyres(ig, self.WORLD)
         said = json.dumps(nodes, ensure_ascii=False)
-        for w in ('WINTER · SS1, SS2', 'WINTER · SS9', '16 tyres in all', 'SS1-3 Soft', 'SS7-8 Winter'):
+        for w in ('WINTER · SS1, SS2', 'WINTER · SS9', '44 tyres in all', 'SS1-3 Soft', 'SS7-8 Winter'):
             self.assertIn(w, said)
         ig_prep.click(ig, 'tyretab', 'winter#2')
         self.assertIn('SS14-16 Tarmac snow', json.dumps(ig_prep.tyres(ig, self.WORLD), ensure_ascii=False))

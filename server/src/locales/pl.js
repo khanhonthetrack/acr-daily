@@ -1749,6 +1749,7 @@ export default {
  "no such event": "nie ma takiego wydarzenia",
  "only the league's owner can do that": "może to zrobić tylko właściciel ligi",
  "this league is private: join with its invite link": "ta liga jest prywatna: dołącz przez jej link zaproszenia",
+ "a career championship can't be left: you drive in it as long as your career runs": "mistrzostw kariery nie można opuścić: startujesz w nich, dopóki trwa Twoja kariera",
  "the owner can't leave their league (delete it instead)": "właściciel nie może opuścić swojej ligi (zamiast tego może ją usunąć)",
  "the owner can't be removed": "właściciela nie można usunąć",
  "only the owner can remove an admin": "tylko właściciel może usunąć admina",

@@ -337,6 +337,7 @@ export const API_MESSAGES = [
   "only the league's owner can do that",
   "this championship is private: ask to join it on its page",
   "the owner can't leave their league (delete it instead)",
+  "a career championship can't be left: you drive in it as long as your career runs",
   "the owner can't be removed",
   "you cannot remove yourself. Please leave the league instead",
   "only the owner can remove an admin",

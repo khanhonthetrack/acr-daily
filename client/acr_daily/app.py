@@ -2949,7 +2949,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return None
         # a run set up by ACR DAILY in the running game: how far its time is on its way in (_save_steps; the user, 24 Nov
         # 2026: the window at the finish, not once the results are left)
-        fin = [a['live']['at'] for a in items if (a.get('live') or {}).get('at') and a.get('ingameChanged') == []
+        fin = [a['live']['at'] for a in items if (a.get('live') or {}).get('at') and App.as_set_up(a)
                and not a.get('other')]
         if fin:
             # (a mod that tells the results screen, stopsave.lua v2: the time is saved there, so the bar starts
@@ -3431,15 +3431,20 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         except Exception:
             return None
 
+    @staticmethod
+    def as_set_up(a):
+        """Was the finished run `a` driven on the stage as ACR DAILY set it up, checked at its finish on the stage as the game ran it: set
+        up in the running game (ingameChanged: nothing changed), or through its save (asSetUp: leagueui._league_as_set_up)?"""
+        return a.get('ingameChanged') == [] or a.get('asSetUp') is True
+
     def _live_result(self, a):
         """The time the game gave a run at its finish line, from what the mod read there (the stage clock, stopped
         there, plus the game's penalties: _await_official), for a run whose result the game never saved: the game
         hangs on the loading after the results screen, often on Turini, and many drivers got a DNF (the user, 22 Nov
-        2026). Only a run set up in the running game by ACR DAILY, its stage checked then as the game ran it
-        (ingameChanged: nothing changed). -> the result as the save would give it ({time, penalty, splits}), 'dq'
-        (the game disqualified it), or None."""
+        2026). Only a run set up by ACR DAILY, its stage checked then as the game ran it (as_set_up). -> the result as the
+        save would give it ({time, penalty, splits}), 'dq' (the game disqualified it), or None."""
         live = a.get('live')
-        if not live or a.get('ingameChanged') != [] or a.get('practice'):
+        if not live or not App.as_set_up(a) or a.get('practice'):
             return None
         if live.get('dq'):
             return 'dq'

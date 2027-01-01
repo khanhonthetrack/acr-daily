@@ -1717,6 +1717,7 @@ export default {
  "no such event": "没有这个赛事",
  "only the league's owner can do that": "只有联赛所有者可以这样做",
  "this league is private: join with its invite link": "这是私密联赛：请通过邀请链接加入",
+ "a career championship can't be left: you drive in it as long as your career runs": "生涯锦标赛无法退出：只要你的生涯还在继续，你就在其中参赛",
  "the owner can't leave their league (delete it instead)": "所有者不能退出自己的联赛（可以删除联赛）",
  "the owner can't be removed": "不能移除所有者",
  "only the owner can remove an admin": "只有所有者可以移除管理员",

@@ -994,6 +994,7 @@ CREATE TABLE IF NOT EXISTS mod_runs (
 
 -- (a mod's stages looked up by their id: src/mods.js loadMods)
 CREATE INDEX IF NOT EXISTS routes_stage ON routes (stage_id);
+CREATE INDEX IF NOT EXISTS routes_list ON routes (stage_id, track, length, remix, contributed_by);   -- (the list without the roads: 0129)
 
 -- Stages and cars that are in the pool though ACR Daily doesn't install them (src/poolmods.js; migration 0113): ACR Launcher's
 -- library, and the ones found in drivers' own games. Never a file, never a link to one
@@ -1445,6 +1446,7 @@ CREATE TABLE IF NOT EXISTS replay_runs (
 );
 CREATE INDEX IF NOT EXISTS replay_runs_driver ON replay_runs (steam_id, begin_ms);
 CREATE INDEX IF NOT EXISTS replay_runs_ref ON replay_runs (ref, steam_id, begin_ms);
+CREATE INDEX IF NOT EXISTS replay_runs_names ON replay_runs (kind, ref, track);   -- (the stages' names: 0129)
 CREATE TABLE IF NOT EXISTS replay_files (
   code      TEXT PRIMARY KEY,                    -- its address: /r/<code>
   rid       TEXT,

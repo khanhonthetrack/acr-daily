@@ -1383,7 +1383,8 @@ async function contributeRoute(req, env) {
   const info = routeInfo(b.points);
   // a stage whose telemetry name was only guessed (route from the game's files) is reported under another name:
   // the run still goes to that stage, under the name the dailies already use
-  const { results: all } = await env.DB.prepare('SELECT track, points, length, stage_id, contributed_by FROM routes').all();
+  // (without their roads, 4.5 MB in all: most contributions are for a stage that has its route. A road is read below where it is compared)
+  const { results: all } = await env.DB.prepare('SELECT track, length, stage_id, contributed_by FROM routes ORDER BY rowid').all();
   // the stage's id as the game spells it: its own or a community track's. (A driver's mod's stage that its
   // sender didn't drive before it went up has it from whoever drives it first: src/mods.js openStage.)
   // Those of ACR Launcher's library and the pool's others nobody here installs have it from whoever drives them first: src/poolmods.js.)
@@ -1404,14 +1405,18 @@ async function contributeRoute(req, env) {
   const said = track;
   let stored = fromFiles || all.find((r) => r.track === track);
   if (!stored && !own) {
-    stored = sameStage(b, all);
+    // (about as long as this one, as sameStage asks)
+    const { results: alike } = await env.DB.prepare(`SELECT track, points, length, stage_id, contributed_by FROM routes
+      WHERE ABS(length - ?1) <= 0.15 * length ORDER BY rowid`).bind(info.length).all();
+    stored = sameStage(b, alike);
     if (stored) track = stored.track;
   }
   if (stored) {
     if (stored.contributed_by !== 'game-files') return json({ ok: true, added: false, reason: 'this stage already has a route' });
     // a route taken from the game's files (start line to stop control) gives way to the first driven one, which ends
     // exactly where the stage clock stops, if it keeps to the same road
-    const off = followsRoute(b.points, JSON.parse(stored.points));
+    const road = stored.points || (await env.DB.prepare('SELECT points FROM routes WHERE track = ?').bind(stored.track).first()).points;
+    const off = followsRoute(b.points, JSON.parse(road));
     if (off) return err(`route refused: not the road of ${track} (${off})`, 422);
     // (an outside mod's name was read from its files: what the game calls it in a run is its name from now on)
     if (own || (outside && String(stored.stage_id || '').toLowerCase() === outside.toLowerCase())) track = said;

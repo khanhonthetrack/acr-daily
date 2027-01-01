@@ -606,7 +606,7 @@ export function leaguePage(id, env, meta = {}) {
     else if(!l.me.member&&l.public){var j=el('button','btn',${tq('Join this championship')});j.onclick=function(){j.disabled=true;
       api('/api/leagues/'+id+'/join',{}).then(load,function(e){j.disabled=false;msg('am',e.message)})};a.appendChild(j)}
     else if(!l.me.member)askBox(a,l);
-    else if(!l.me.owner){var lv=el('button','btn ghost small',${tq('Leave')});lv.onclick=function(){
+    else if(!l.me.owner&&!l.career){var lv=el('button','btn ghost small',${tq('Leave')});lv.onclick=function(){
       api('/api/leagues/'+id+'/leave',{}).then(function(){location.href='/rallies'},function(e){msg('am',e.message)})};a.appendChild(lv)}
     if(l.me.staff){var ne=el('a','btn',${tq('New event')});ne.href='/l/'+id+'/new';a.appendChild(ne)}
     // a hidden one (0058): its staff hand out its invite, the only way in

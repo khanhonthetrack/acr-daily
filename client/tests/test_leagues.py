@@ -1476,6 +1476,48 @@ class LastStageReloaded(TempDirs):
             a._league_check_official()
         self.assert_finished(run_, 250705, 2000)
 
+    def frozen_ss4(self, **said):
+        """SS4 of a rally DRIVE set up with the game closed (its save), finished; the game frozen on it, then closed, nothing saved.
+        said: what the stage as the game ran it has otherwise than the event's."""
+        import types
+        from acr_daily import ingamedrive
+        a = self.a
+        st = ingamedrive.setup_of(leagues.calendar(self.ev, 0), CAR['id'], self.ev.get('rules'))['stages'][3]
+        live = {'track': st['track'], 'weather': st['weather'], 'start': int(st['start']), 'speed': 0, 'wet': st['wet'],
+                'grip': 4, 'random': False, 'dynamic': False, 'index': 3}
+        live.update(said)
+        pulse = mock.Mock()
+        pulse.alive.return_value, pulse.mode.return_value, pulse.penalty.return_value = True, 'weekend', (2000, False)
+        pulse.in_menus.return_value = False
+        a._pulse = lambda: pulse
+        a.shm = mock.Mock()
+        a.shm.read.return_value = types.SimpleNamespace(track='Wales B', clock_ms=250705)
+        with mock.patch('acr_daily.ingamedrive.live_setup', return_value=live if live['track'] else None):
+            a, run_ = self.drive_ss4()
+        self.assertNotIn('ingameChanged', run_['wait'])
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True), mock.patch('acr_daily.settings.append_result'):
+            a._league_check_official()
+            self.assertEqual([x['kind'] for x in self.sent()], ['begin'])        # (the game may still save it)
+            pulse.alive.return_value = False                                      # (frozen: the mod silent)
+            a._league_check_official()
+            if run_.get('wait') and run_['wait'].get('leftAt'):
+                run_['wait']['leftAt'] -= 30
+                a._league_check_official()
+        return a, run_
+
+    def test_set_up_with_the_game_closed_then_frozen_at_the_finish(self):
+        """Tried in the game 1 Jan 2027: the same freeze gave the time for a rally set up in the running game, a DNF for this one."""
+        _a, run_ = self.frozen_ss4()
+        self.assert_finished(run_, 250705, 2000)
+
+    def test_set_up_with_the_game_closed_but_not_as_the_event_has_it_waits_for_the_save(self):
+        for said in ({'weather': 6}, {'wet': 0.9}, {'index': 4}, {'track': ''}):       # ('': the mod says nothing of the stage)
+            with self.subTest(said):
+                self.setUp()
+                _a, run_ = self.frozen_ss4(**said)
+                self.assertNotIn('asSetUp', run_['wait'])
+                self.assertEqual([x['kind'] for x in self.sent()], ['begin'])
+
     def test_the_stage_left_as_the_save_settles_waits_for_its_penalties(self):
         # (as a daily's: test_app.py test_left_before_the_save_is_read_waits_for_its_penalties)
         a, run_ = self.drive_ss4()
