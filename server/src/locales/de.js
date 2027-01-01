@@ -5409,5 +5409,6 @@ export default {
  "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "Meisterschaften: Eine Saison kann jetzt die Klasse jedes Fahrers festlegen. Die Klasse der ersten Runde gilt dann die ganze Saison.",
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Motion-Sitze: TEST in den EINSTELLUNGEN neigt den Sitz 4 Sekunden lang und zeigt, welches Programm die Daten empfängt.",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Ein vom Virenschutz blockiertes Update bleibt nicht mehr bei 100 % stehen. Die App nennt die Datei, die erlaubt werden muss.",
- "The app no longer asks about a crash after you have installed a newer version.": "Die App fragt nicht mehr nach einem Absturz, nachdem du eine neuere Version installiert hast."
+ "The app no longer asks about a crash after you have installed a newer version.": "Die App fragt nicht mehr nach einem Absturz, nachdem du eine neuere Version installiert hast.",
+ "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "DOWNLOADS: AUSBLENDEN ist jetzt ein gelber Knopf und leicht zu finden. Er nimmt eine Strecke oder ein Auto, das du nicht sehen willst, von deiner Liste."
 };

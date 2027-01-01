@@ -79,6 +79,7 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.")),
       NEW(N_("Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.")),
+      BETTER(N_("DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.")),
       FIX(N_("An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.")),
       FIX(N_("The app no longer asks about a crash after you have installed a newer version.")),
     ],

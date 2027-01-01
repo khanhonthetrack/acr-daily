@@ -150,6 +150,56 @@ class Page(unittest.TestCase):
             self.assertEqual([k[1] for k in p.keys()[0]][:3], ['lousa', 'gow', 'tossa'])
 
 
+def row_page(root, items, s=None, button=None):
+    """A page just real enough to make its rows in `root`."""
+    import tkinter as tk
+    p = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
+    by = {x['id']: x for x in items}
+    p.tab, p.filter, p.wide, p.k, p.font, p.cond, p._shown = 'tracks', tf.state(), set(), 1, 'DejaVu Sans', 'DejaVu Sans', None
+    p.area = NS(inner=tk.Frame(root, bg=downloads.BG))
+    p.area.inner.pack(fill='both', expand=True)
+    p.L = NS(_button=button or (lambda where, text, fn, primary=False, **_k: tk.Label(where, text=text)))
+    p.app = NS(s={} if s is None else s, mod_page=lambda _it: None)
+    p.d = NS(item=by.get, name=lambda key: by[key[1]]['name'], stop=None, remove=None)
+
+    def stars(_key, room):
+        w = tk.Frame(room, bg=downloads.PANEL)
+        w.said = tk.Label(w)
+        return w
+    p._stars, p.draw = stars, lambda: None
+    return p
+
+
+class HideButton(unittest.TestCase):
+    """HIDE stands in a yellow box of its own: as grey as the links beside it, nobody saw it (the user, 1 Jan 2027)."""
+
+    def setUp(self):
+        import tkinter as tk
+        try:
+            self.root = tk.Tk()
+        except tk.TclError as e:
+            self.skipTest('no display: %s' % e)
+        self.addCleanup(self.root.destroy)
+
+    def test_a_yellow_box_that_hides_and_shows_again(self):
+        p = row_page(self.root, ITEMS)
+        r = p._row(('item', 'lousa'))
+        w = r['hide']
+        self.assertEqual((w['text'], str(w['fg']), str(w['highlightbackground']), int(w['highlightthickness'])),
+                         ('HIDE', downloads.WAIT, downloads.WAIT, 1))
+        self.root.update()
+        with mock.patch.object(downloads.settings, 'save') as save:
+            w.event_generate('<Button-1>')
+            self.root.update()
+        self.assertEqual(tf.hidden(p.app.s), {'lousa'})
+        save.assert_called_once()
+        self.assertEqual(p._row(('item', 'lousa'))['hide']['text'], 'SHOW AGAIN')
+
+    def test_not_on_your_own_mod_before_it_is_up(self):
+        own = dict(ITEMS[0], id='mine', mod={'test': True})
+        self.assertNotIn('hide', row_page(self.root, [own])._row(('item', 'mine')))
+
+
 class Bar(unittest.TestCase):
     def bar(self, st, s):
         b = tf.TrackBar.__new__(tf.TrackBar)

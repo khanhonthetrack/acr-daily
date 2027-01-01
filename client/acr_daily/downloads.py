@@ -1439,11 +1439,20 @@ class DownloadsPage:
                 w.bind('<Enter>', lambda _e: w.configure(fg=WHITE))
                 w.bind('<Leave>', lambda _e: w.configure(fg=SOFT))
                 return w
+
+            def boxed(text, fn):                             # (HIDE, as grey as the links beside it, was never seen: the user, 1 Jan 2027)
+                w = tk.Label(low, text=text.upper(), bg=PANEL, fg=WAIT, font=(self.font, 9, 'bold'), cursor='hand2', padx=10, pady=2,
+                             highlightthickness=1, highlightbackground=WAIT)
+                w.pack(side='left', padx=(0, 16))
+                w.bind('<Button-1>', lambda _e: fn())
+                w.bind('<Enter>', lambda _e: w.configure(bg=WAIT, fg=PANEL))
+                w.bind('<Leave>', lambda _e: w.configure(bg=PANEL, fg=WAIT))
+                return w
             for text, fn in links:
                 link(text + '  ›', fn)
             if can:
                 gone = key[1] in self._off()
-                link(_('Show again') if gone else _('Hide'), lambda: self._hide(key, not gone))
+                r['hide'] = boxed(_('Show again') if gone else _('Hide'), lambda: self._hide(key, not gone))
             if by:                                           # (whole, a click away: five lines of them on every row made the list two
                 full = tk.Label(mid, text=by, bg=PANEL, fg=MUTED, font=(self.font, 8), anchor='w', justify='left')      # screens longer)
                 wide.append(full)
