@@ -231,12 +231,20 @@ td.r.drop{color:#52525b;text-decoration:line-through}
 .buy .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d4d4d8;padding:5px 0;border-top:1px solid #1c1c21}
 .bid{margin:12px 0 10px;padding:12px;background:#1c1c21}.bid p{margin:0 0 8px;font-size:14px;color:#d4d4d8}.bid .bf{display:flex;gap:8px;flex-wrap:wrap}
 .bid input{flex:1 1 120px;min-width:0;background:#000;border:1px solid #3f3f46;color:#fff;font:700 22px/1 'Barlow Condensed',sans-serif;padding:9px 11px}
-/* the auction house: my cars, to sell */
-.sellb{margin-bottom:18px}.sr{border-top:1px solid #2b2b31;padding:12px 0}.sr:last-child{padding-bottom:0}.sr .srt{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.sr .inf{min-width:0;flex:1 1 240px}.sr .nm{font:700 20px/1.1 'Barlow Condensed',sans-serif;color:#fff}.sr .tg{margin:0 0 0 8px;vertical-align:middle}.sr .ln2{font-size:14px;color:#a1a1aa;margin-top:4px}
-.sf{margin-top:12px;padding:12px;background:#1c1c21}.sf .fld{display:flex;gap:12px;flex-wrap:wrap}.sf label{display:block;flex:1 1 180px;min-width:0;font-size:13px;color:#a1a1aa}
-.sf select,.sf input{display:block;box-sizing:border-box;width:100%;margin-top:5px;background:#000;border:1px solid #3f3f46;color:#fff;font:600 16px/1.2 inherit;font-size:16px;padding:10px}
-.sf .act{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.sf p{margin:10px 0 0;font-size:13px}
+/* the garage: my cars and the cards in hand */
+#gar>.sec:first-child{margin-top:22px}.ghd{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ghd h2{margin:0}.ghd .xb{text-decoration:none}.ghd h2{margin-right:auto}.ghd span{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a1a1aa}.ghd b{color:#fff;font-size:20px;letter-spacing:0}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}.gc{background:#000;border:1px solid #2b2b31;border-top:4px solid var(--t);min-width:0}.gc.race{border-color:#f4f4f5;border-top-color:var(--t)}
+.gc>.cr{padding:0 14px}.gc .gb{padding:10px 14px 14px}.gc .nm{font:700 24px/1.05 'Barlow Condensed',sans-serif;color:#fff}.gc .c{font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#85858e;text-transform:uppercase;margin-top:3px}
+.gc .tgs:empty{display:none}.gst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;border-top:1px solid #1c1c21;padding-top:10px}.gst i{display:block;font:600 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#85858e}.gst b{display:block;margin-top:5px;font:700 19px/1.05 'Barlow Condensed',sans-serif;color:#fff}
+.gac{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.gac .xb{padding:11px 13px}.gac .xb.on{background:#f4f4f5;color:#000}.ln2{font-size:14px;color:#a1a1aa;margin-top:10px}
+.sf{margin-top:12px;padding:12px;background:#1c1c21}.sf .fld{display:flex;gap:12px;flex-wrap:wrap}.sf label{display:block;flex:1 1 170px;min-width:0;font-size:13px;color:#a1a1aa}
+.sf select,.sf input{display:block;box-sizing:border-box;width:100%;margin-top:5px;background:#000;border:1px solid #3f3f46;color:#fff;font:inherit;font-weight:600;font-size:16px;padding:10px}
+.sf .act{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.sf p{margin:10px 0 0;font-size:13px;color:#a1a1aa}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) 46px auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #2b2b31;font-size:14px}.pt:first-child{border-top:0}.pt b{text-align:right}.pt .xb{min-width:74px}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.hc{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center;background:#000;border:1px solid #2b2b31;padding:10px 12px}
+.hc .cd{width:86px;filter:none}.hc .nm{font:700 17px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}.hc strong{display:block;font:700 28px/1 'Barlow Condensed',sans-serif;margin-top:4px}.hc p{margin:5px 0 0;font-size:13px;color:#a1a1aa;line-height:1.35}
+.hc .common{color:#c5cdd9}.hc .rare{color:#7cc4ff}.hc .epic{color:#d68bff}.gbtn{margin-top:10px}
+@media(max-width:760px){.gc .ph,.gc .plate{aspect-ratio:21/9}.gg{grid-template-columns:minmax(0,1fr)}.gac .xb{flex:1 1 auto}}
 .buy .app{margin:12px 0 10px;padding:10px 12px;background:#1c1c21;font:700 15px/1.25 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
 table.kv{width:100%;border-collapse:collapse;font-size:14px}table.kv th{text-align:left;color:#85858e;font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px 7px 0;border-bottom:1px solid #1c1c21;width:38%;vertical-align:top}
 table.kv td{padding:7px 0;border-bottom:1px solid #1c1c21;color:#d4d4d8}
@@ -490,7 +498,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   </div></section>` : '';
 
   // the tabs, in order: the preseason first while it runs, else the season
-  const TABS = [...(pre ? [['pre', t('Preseason')]] : []), ['season', t('Season')], ['ladder', t('Ladder')], ['rules', t('Rules')],
+  const TABS = [['garage', t('Garage')], ...(pre ? [['pre', t('Preseason')]] : []), ['season', t('Season')], ['ladder', t('Ladder')], ['rules', t('Rules')],
     ['sponsor', t('Sponsor')], ['money', t('Money')], ['dealer', t('Dealer')], ['packs', t('Packs')], ['auction', t('Auction house')], ['standings', t('Standings')], ['about', t('About')]];
   // ABOUT, the last tab: all of it in short (the user, 22 Dec 2026: "this page would explain everything"), as the app's
   const about = [
@@ -522,6 +530,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       <p style="font-size:14px;color:#a1a1aa">${esc(t('Play it in the app: CAREER in the game\'s menu.'))}${on ? '' : ' ' + esc(t('CAREER opens soon.'))}</p></div>
     <div class="mine" id="mine"><div class="k">${esc(t('Your career'))}</div><p>${esc(t('Loading…'))}</p></div></div>
   <nav class="ctabs">${TABS.map(([k, label]) => `<a class="ctab${k === 'pre' ? ' tpre' : ''}" href="#${k}" data-k="${k}">${esc(label)}</a>`).join('')}</nav>
+  <div class="tp" id="t-garage"><div id="gar"><div class="note">${esc(t('Loading…'))}</div></div></div>
   ${pre ? `<div class="tp" id="t-pre">${preseason}</div>` : ''}
   <div class="tp" id="t-season">
   <section class="sec"><h2>${esc(t('This season'))} · ${esc(s.name)}</h2>
@@ -582,7 +591,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <div class="tp" id="t-auction">
   <section class="sec"><h2>${esc(t('The auction house'))}</h2>
     <p class="lead">${esc(t('Used cars from other drivers and from the auction house. You can bid here and sell your own cars.'))} ${esc(t('Watch a car to get a message when one is listed, gets new bids or ends soon.'))}</p>
-    <div class="box sellb" id="asell" hidden></div>
+    <p id="asell" hidden><a class="btn small" href="#garage">${esc(t('Sell a car from your garage'))}</a></p>
     <div class="shop" id="ashop"><aside class="flt" id="afl"><h5>${esc(t('Filters'))}</h5></aside>
       <div class="res">${sortBar('asort', t('Loading…'), [['end', t('Ending soonest')], ['new', t('Newly listed')], ['plo', t('Price: low to high')], ['phi', t('Price: high to low')], ['bids', t('Most bids')]], 'afl')}
         <div class="alist" id="lots"><div class="note">${esc(t('Loading…'))}</div></div></div></div>
@@ -613,19 +622,19 @@ export function careerPage(env, now = Date.now(), on = true) {
   // the tabs (the user, 21 Dec 2026: "split into tabs, clear"): one shown, its address #<tab>; without this script every
   // tab's content shows one under the other, as before
   (function(){var cw=document.querySelector('.cw'),T=[].slice.call(document.querySelectorAll('.ctab'));if(!cw||!T.length)return;
-    cw.classList.add('tabbed');function show(k){cw.classList.toggle('first',k===T[0].getAttribute('data-k'));T.forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);
+    cw.classList.add('tabbed');var DEF=T[1].getAttribute('data-k');function show(k){cw.classList.toggle('first',k===DEF);T.forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);
         if(on){var n=b.parentNode;n.scrollLeft+=b.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-b.offsetWidth)/2}});   // (a phone: the open tab in sight)
       [].forEach.call(document.querySelectorAll('.tp'),function(p){p.classList.toggle('on',p.id==='t-'+k)})}
     T.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var k=b.getAttribute('data-k');history.replaceState(null,'','#'+k);show(k);if(window.SUBR)window.SUBR(k,'');
       var n=document.querySelector('.ctabs');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView()})});
     // (#auction/<lot>, #dealer/<car>, #dealer/compare: a tab and a view in it, opened by SUBR below)
     function fromHash(){var h=location.hash.slice(1),k=h.split('/')[0],ok=T.some(function(b){return b.getAttribute('data-k')===k});
-      show(ok?k:T[0].getAttribute('data-k'));if(ok&&window.SUBR)window.SUBR(k,decodeURIComponent(h.slice(k.length+1)))}
+      show(ok?k:DEF);if(ok&&window.SUBR)window.SUBR(k,decodeURIComponent(h.slice(k.length+1)))}
     window.addEventListener('hashchange',fromHash);fromHash();
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fromHash)})();   // (the tabs' widths change once the fonts are in)
   var CH=${JSON.stringify(R.champs.map((c) => ({ key: c.key, name: c.name, tier: c.tier }))).replace(/</g, '\\u003c')},TN=${JSON.stringify(tierName).replace(/</g, '\\u003c')};
   var PH=${JSON.stringify(lotPhotos).replace(/</g, '\\u003c')};
-  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,PRE=null,CASH=null,LOTID=null,MYCARS=null,SELLID=null;
+  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,PRE=null,CASH=null,LOTID=null,ME_O=null,GO=null,READY=false;
   function eur(n){n=Math.round(n||0);return (n<0?'-':'')+'€'+Math.abs(n).toLocaleString('en-US')}
   [].forEach.call(document.querySelectorAll('[data-t]'),function(d){d.textContent=FDATE(+d.getAttribute('data-t'))});
   function logo(name,alt){var i=el('img','logo');i.src='/career/art/'+name+'.webp';i.alt=alt||'';return i}
@@ -644,7 +653,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       add(el('div'),el('div','k',${tq('Place')}),el('b',row&&row.zone==='up'?'up':row&&row.zone==='down'?'bad':null,row?'P'+row.pos:'–')));b.appendChild(n);
     var rv=o.sponsor&&o.sponsor.goal&&o.sponsor.goal.rival;if(rv)add(b,el('p',null,F(${tq('Rival: {0} ({1}–{2} this season)')},rv.name,rv.score.me,rv.score.them)));
     var car=(o.cars||[]).filter(function(c){return c.active})[0];
-    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):${tq('No car yet')}));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;
+    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):${tq('No car yet')}));var ga=el('a','btn small',${tq('Garage')}+' · '+P(${tqp('{0} car', '{0} cars')},(o.cars||[]).length));ga.href='#garage';add(b,add(el('p'),ga));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;
     if(o.calendarLinks){var cl=el('div','cal');var g=el('a','btn small',${tq('My calendar: Google')});g.href=o.calendarLinks.google;g.target='_blank';var ol=el('a','btn small',${tq('Outlook')});ol.href=o.calendarLinks.outlook;ol.target='_blank';add(cl,g,ol);b.appendChild(cl)}}
   function chips(){var c=$('chips');c.innerHTML='';CH.forEach(function(x){var b=el('button',x.key===SEL?'on':'');b.title=x.name+' · '+TN[x.tier];b.appendChild(logo('champ-'+x.key,x.name));
     b.onclick=function(){SEL=x.key;GRP=1;chips();table()};c.appendChild(b)})}
@@ -673,7 +682,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   // here too (the user, 28 Dec 2026: "One should be able to bid in auction house on the website"), and so is selling my own cars
   // (1 Jan 2027: "i cant sell cars for career on the website?"); buying new ones stays in the app.
   var DC=${JSON.stringify(DC).replace(/</g, '\\u003c')},PB=${JSON.stringify(PB)},PBL=${JSON.stringify(PBL).replace(/</g, '\\u003c')},TORD=${JSON.stringify(TIER_ORDER)};
-  var DCM={},CHN={},WATCHED={},STOCK=null,LOTS=null,AJ={},CMP=[],AF=null,DF=null,ASORT='end',DSORT='tier',TT=null;
+  var PA=${JSON.stringify(PA)},DCM={},CHN={},WATCHED={},STOCK=null,LOTS=null,AJ={},CMP=[],AF=null,DF=null,ASORT='end',DSORT='tier',TT=null;
   DC.forEach(function(c){DCM[c.car]=c});CH.forEach(function(c){CHN[c.key]=c.name});
   var CB=[[90,101],[70,90],[50,70],[0,50]];
   var TALE={'barn find':${tq('Barn find')},'write-off':${tq('Write-off')},'ex-works':${tq('Ex-works')},'private car':${tq('Private car')}};
@@ -746,7 +755,7 @@ export function careerPage(env, now = Date.now(), on = true) {
         {k:'cond',h:${tq('Condition')},opts:[['0',${tq('90 % and up')}],['1','70 – 90 %'],['2','50 – 70 %'],['3',${tq('Under 50 %')}]]},
         {k:'works',h:${tq('Origin')},opts:[['y',${tq('Ex-works only')}]]},
         {k:'watch',h:${tq('Watchlist')},opts:[['y',${tq('Watched only')}]]}],LOTS,aof,adraw);
-      wsync();asold();selldraw();route()},
+      wsync();asold();gdraw();route()},
       function(e){box.innerHTML='';add(box,el('div','note',e.message));$('asortn').textContent=''})}
   function adraw(){if(!LOTS||!AF)return;var box=$('lots'),s=ASORT,L=LOTS.filter(AF.ok);box.innerHTML='';
     L.sort(function(a,b){return s==='new'?b.id-a.id:s==='plo'?lprice(a)-lprice(b):s==='phi'?lprice(b)-lprice(a):s==='bids'?(b.bids-a.bids)||(a.closes-b.closes):a.closes-b.closes});
@@ -768,7 +777,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     box.appendChild(htable([${tq('Sold')},${tq('Distance')},${tq('Price')}],list.map(function(r){return [FDATE(r.at),F(${tq('{0} km')},Math.round(r.km)),eur(r.price)]})))}
   // the lots read again: the filters as they are, the open lot drawn again only if it moved (always: after a bid of mine)
   function relots(always){return api('/api/career/auctions').then(function(j){var was=JSON.stringify((LOTS||[]).filter(function(l){return l.id===LOTID})[0]||null);
-      AJ=j||{};if(!LOTS)LOTS=[];LOTS.length=0;(AJ.lots||[]).forEach(function(l){LOTS.push(l)});if(AF)AF.redraw();adraw();asold();selldraw();
+      AJ=j||{};if(!LOTS)LOTS=[];LOTS.length=0;(AJ.lots||[]).forEach(function(l){LOTS.push(l)});if(AF)AF.redraw();adraw();asold();gdraw();
       if(LOTID){$('ashop').hidden=true;$('asold').hidden=true;$('asell').hidden=true;if(always||JSON.stringify(LOTS.filter(function(l){return l.id===LOTID})[0]||null)!==was)openLot(LOTID,true)}},function(){})}
   setInterval(function(){var i=$('bidn');if(document.hidden||!LOTID||$('alot').hidden||(i&&(document.activeElement===i||i.value!==i.defaultValue||i.disabled)))return;relots()},30000);
   function bidBox(x){var d=el('div','bid');
@@ -786,15 +795,15 @@ export function careerPage(env, now = Date.now(), on = true) {
       b.disabled=i.disabled=true;api('/api/career/auction/bid',{id:x.id,amount:n}).then(function(o){mine(o);shopMe(o);toast(F(${tq('Your bid of {0} leads.')},eur(n)))},
         function(e){if(e.status===401)toast(${tq('Sign in with Steam to bid.')},true);else toast(e.message)}).then(function(){return relots(true)}).then(function(){b.disabled=i.disabled=false})};
     return d}
-  // MY CARS, to sell (the user, 1 Jan 2027: "i cant sell cars for career on the website?"): put up for auction, sold to the house at once,
-  // or taken back while nobody has bid; the app's own calls and rules (src/careerauction.js)
+  // THE GARAGE (the user, 1 Jan 2027: "There should be a garage page so u can see what cars u have and what cards u have ... then when i see
+  // my cars there is a button to sell them as well"): my cars, each to race, repair and sell, and the cards in hand; the app's own calls and rules
   function sold2(pr,b,text){b.disabled=true;return pr.then(function(o){mine(o);shopMe(o);toast(text)},
       function(e){if(e.status===401)toast(${tq('Sign in with Steam to sell your cars.')},true);else toast(e.message)}).then(function(){return relots(true)}).then(function(){b.disabled=false})}
   function takeBack(id,name){var b=el('button','xb',${tq('Take it back')});b.type='button';
     b.onclick=function(){sold2(api('/api/career/auction/withdraw',{id:id}),b,F(${tq('The {0} is back in your garage.')},name))};return b}
   function opt(sel,v,t){var o=el('option',null,t);o.value=v;sel.appendChild(o)}
   function sellForm(c){var f=el('form','sf'),h=el('select'),q=el('select'),i=el('input'),l3=el('label',null,${tq('Your reserve')}),R=AJ.rules||{},E=c.estimate||{},max=(R.reserveMax||2)*E.hi;
-    (R.hours||[24,48,72]).forEach(function(n){opt(h,n,F(${tq('{0} hours')},n))});h.value='48';
+    (R.hours||[24,48,72]).forEach(function(n){opt(h,n,P(${tqp('{0} hour', '{0} hours')},n))});h.value='48';
     opt(q,'0',${tq('No reserve')});opt(q,String(E.lo),F(${tq('Low estimate: {0}')},eur(E.lo)));opt(q,String(E.hi),F(${tq('High estimate: {0}')},eur(E.hi)));opt(q,'x',${tq('Another amount')});q.value=String(E.lo);
     i.type='text';i.inputMode='numeric';i.maxLength=12;l3.appendChild(i);l3.hidden=true;q.onchange=function(){l3.hidden=q.value!=='x';if(!l3.hidden)i.focus()};
     var go=el('button','btn small',${tq('Start auction')}),now=el('button','xb',F(${tq('Sell now: {0}')},eur(c.house))),act=el('div','act');go.type='submit';now.type='button';add(act,go,now);
@@ -806,20 +815,61 @@ export function careerPage(env, now = Date.now(), on = true) {
     now.onclick=function(){if(!sure(now,F(${tq("Sell the {0} to the auction house for {1}? You can't undo this.")},c.name,eur(c.house))))return;
       go.disabled=true;sold2(api('/api/career/car/sell',{id:c.id}),now,F(${tq('Sold: the {0} for {1}.')},c.name,eur(c.house))).then(function(){go.disabled=false})};
     return f}
-  function selldraw(){var box=$('asell');if(!ME||!ON||!MYCARS||LOTID){box.hidden=true;return}
-    if(box.contains(document.activeElement)&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName)&&SELLID)return;   // (a reserve being typed: not drawn over by the lots' refresh)
-    box.hidden=false;box.innerHTML='';add(box,el('h4',null,${tq('Sell your cars')}));
-    var L=MYCARS.filter(function(c){return c.estimate});
-    if(!L.length){add(box,el('p',null,${tq("You have no car to sell. Borrowed and loan cars can't be sold.")}));return}
-    L.forEach(function(c){var r=el('div','sr'),top=el('div','srt'),inf=el('div','inf'),nm=el('div','nm',c.name),lot=c.listed&&(AJ.mine||[]).filter(function(x){return x.carId===c.id})[0];
-      if(c.active)nm.appendChild(el('span','tg',${tq('Your race car')}));if(c.listed)nm.appendChild(el('span','tg me',${tq('Up for auction')}));add(inf,nm,condLine(c.condition));
-      if(lot){var ln=el('div','ln2'),a=el('a',null,eur(lprice(lot))+' · '+P(${tqp('{0} bid', '{0} bids')},lot.bids));a.href='#auction/'+lot.id;add(ln,a,' · ',tlEl(lot.closes));inf.appendChild(ln)}
-      else if(!c.listed)add(inf,el('div','ln2',${tq('Estimate')}+': '+eur(c.estimate.lo)+' – '+eur(c.estimate.hi)));
-      add(top,inf);
-      if(c.listed){if(!lot||!lot.bids)top.appendChild(takeBack(c.listed,c.name))}
-      else{var b=el('button','xb',SELLID===c.id?${tq('Close')}:${tq('Sell')});b.type='button';b.setAttribute('aria-expanded',SELLID===c.id);b.onclick=function(){SELLID=SELLID===c.id?null:c.id;selldraw()};top.appendChild(b)}
-      r.appendChild(top);if(SELLID===c.id&&!c.listed)r.appendChild(sellForm(c));box.appendChild(r)})}
-  function closeLot(){LOTID=null;$('alot').hidden=true;$('alot').innerHTML='';$('ashop').hidden=false;$('asold').hidden=false;selldraw()}
+  var SRC={auction:${tq('Bought at auction')},pack:${tq('From a pack')},loan:${tq("Sponsor's loan car")},rent:${tq('Borrowed')},preseason:${tq('Lent for the Warm-Up')}};
+  var HN={garage:${tq('Garage repairs')},service:${tq('Service Park')},truck:${tq('Recovery truck')},dealer:${tq('Dealer')},borrow:${tq('Historic car')},contract:${tq('Better contract')}};
+  function act(path,body,b,text){b.disabled=true;return api('/api/career/car/'+path,body).then(function(o){mine(o);shopMe(o);toast(text)},
+      function(e){b.disabled=false;if(e.status===401)toast(${tq('Sign in with Steam to see your cars and cards.')},true);else toast(e.message)})}
+  function gbtn(text,on,fn){var b=el('button','xb'+(on?' on':''),text);b.type='button';b.onclick=function(){fn(b)};return b}
+  function gopen(c,k){GO=GO&&GO.id===c.id&&GO.k===k?null:{id:c.id,k:k};gdraw();var n=$('gc'+c.id),b=n&&n.querySelector('.gac .on');if(b)b.focus()}
+  // each worn part with what it costs to mend (less my cards), and all of them
+  function fixForm(c,cash){var d=el('div','sf'),q=c.repair,low=(q.lines||[]).slice().sort(function(a,b){return a.life-b.life});
+    low.forEach(function(x){var r=el('div','pt'),v=el('b',null,Math.round(x.life)+' %'),b=gbtn(eur(x.pay),false,function(b){act('repair',{id:c.id,parts:[x.part]},b,F(${tq('Repaired: {0}.')},partName(x.part)))});
+      v.style.color=ccol(x.life);b.disabled=x.pay>cash;b.setAttribute('aria-label',F(${tq('Repair {0} for {1}')},partName(x.part),eur(x.pay)));add(r,el('span',null,partName(x.part)),v,b);d.appendChild(r)});
+    if(low.length>1){var a=el('div','act'),all=el('button','btn small',F(${tq('Repair all: {0}')},eur(q.pay)));all.type='button';all.disabled=q.pay>cash;all.onclick=function(){act('repair',{id:c.id},all,F(${tq('The {0} is as new.')},c.name))};a.appendChild(all);d.appendChild(a)}
+    if(q.pay<q.total)add(d,el('p',null,F(${tq('Your cards save you {0}.')},eur(q.total-q.pay))));
+    add(d,el('p',null,q.pay>cash?F(${tq('You have {0}.')},eur(cash)):${tq("Damage you don't repair stays on the car. You can also repair at the Service Park.")}));return d}
+  function gcar(c,m){var tier=(DCM[c.car]||{}).tier||m.tier,d=el('div','gc'+(c.active?' race':'')),g=el('div','gb'),tg=el('div','tgs'),own=!!c.estimate,worn=(c.repair.lines||[]).length,open=GO&&GO.id===c.id?GO.k:null;
+    d.id='gc'+c.id;d.style.setProperty('--t',TC[tier]||'#a1a1aa');d.appendChild(carPic(c.car,c.name,tier));
+    add(g,el('div','nm',c.name),el('div','c',[c.cls,c.chassis].filter(Boolean).join(' · ')));
+    if(c.active)add(tg,el('span','tg me',${tq('Your race car')}));if(c.listed)add(tg,el('span','tg w',${tq('Up for auction')}));if(SRC[c.source])add(tg,el('span','tg',SRC[c.source]));
+    if(c.offWeek)add(tg,el('span','tg',${tq('Off weeks')}));else if(!c.fits&&own)add(tg,el('span','tg',${tq('Collection')}));add(g,tg);
+    var st=el('div','gst'),a=Math.round(condAvg(c.condition)),S=c.story||{};function cell(k,v,col){var x=el('div'),b=el('b',null,v);if(col)b.style.color=col;add(x,el('i',null,k),b);st.appendChild(x)}
+    cell(${tq('Condition')},a+' %',ccol(a));cell(${tq('Value')},own?eur(c.value):'–');cell(${tq('Rating')},String(c.rating));
+    cell(${tq('Rallies')},String(c.rounds||0));cell(${tq('Distance')},F(${tq('{0} km')},Math.round(c.km)));cell(${tq('Wins')},String(S.wins||0));g.appendChild(st);
+    var lot=c.listed&&(AJ.mine||[]).filter(function(x){return x.carId===c.id})[0],ac=el('div','gac');
+    if(lot){var ln=el('div','ln2'),la=el('a',null,eur(lprice(lot))+' · '+P(${tqp('{0} bid', '{0} bids')},lot.bids));la.href='#auction/'+lot.id;add(ln,la,' · ',tlEl(lot.closes));g.appendChild(ln)}
+    if(c.listed){if(!lot||!lot.bids)ac.appendChild(takeBack(c.listed,c.name))}
+    else if(c.source!=='preseason'){
+      if(c.fits&&!c.active)ac.appendChild(gbtn(${tq('Race this car')},false,function(b){act('select',{id:c.id},b,F(${tq('You race the {0} now.')},c.name))}));
+      if(worn)ac.appendChild(gbtn(F(${tq('Repair: {0}')},eur(c.repair.pay)),open==='fix',function(){gopen(c,'fix')}));
+      if(own)ac.appendChild(gbtn(${tq('Sell')},open==='sell',function(){gopen(c,'sell')}));
+      if(c.source==='rent')ac.appendChild(gbtn(c.repair.pay?F(${tq('Return: repairs {0}')},eur(c.repair.pay)):${tq('Return')},false,function(b){act('return',{id:c.id},b,F(${tq('You returned the {0}.')},c.name))}))}
+    if(ac.childNodes.length)g.appendChild(ac);if(open==='fix'&&worn)g.appendChild(fixForm(c,m.spendable));if(open==='sell'&&own)g.appendChild(sellForm(c));
+    d.appendChild(g);return d}
+  function hcard(p){var big=p.kind==='garage'||p.kind==='dealer'?'-'+p.pct+' %':p.kind==='contract'?'+'+p.pct+' %':eur(p.save);
+    var what=p.kind==='garage'?F(${tq('Off garage repairs. Saves up to {0}.')},eur(p.left)):p.kind==='dealer'?F(${tq('Off new cars at the dealer. Saves up to {0}.')},eur(p.left)):
+      p.kind==='service'?${tq('Off your Service Park time.')}:p.kind==='truck'?F(${tq('Off recovery trucks, up to {0} each.')},eur(p.each)):p.kind==='borrow'?F(${tq('Off borrowed historic cars, up to {0} each.')},eur(p.each)):
+      F(${tq('More sponsor money, up to {0} a rally.')},eur(p.each));
+    if(/truck|borrow|contract/.test(p.kind))what+=' '+F(${tq('Uses left: {0}.')},p.left);
+    var d=el('div','hc'),cd=el('div','cd'),i=el('img'),w=el('div');cd.style.backgroundImage='url('+PA+'/card-'+p.grade+'.png)';i.src=PA+'/icon-'+p.kind+'.png';i.alt='';i.loading='lazy';cd.appendChild(i);
+    add(w,el('div','nm',HN[p.kind]||p.kind),el('strong',p.grade,big),el('p',null,what));add(d,cd,w);return d}
+  function gdraw(){var box=$('gar');$('asell').hidden=!ME_O||!!LOTID;
+    if(!ON||!ME||!ME_O){if(!READY)return;box.innerHTML='';var s=el('section','sec'),bx=el('div','box');add(s,el('h2',null,${tq('Garage')}),bx);
+      if(!ON)add(bx,el('p',null,${tq('CAREER opens soon.')}));else if(!ME)add(bx,el('p',null,${tq('Sign in with Steam to see your cars and cards.')}),steamBtn());else add(bx,el('p',null,${tq('Open CAREER in the game\'s menu to see it.')}));
+      box.appendChild(s);return}
+    if(box.contains(document.activeElement)&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName)&&GO)return;   // (a reserve being typed: not drawn over)
+    var m=ME_O.me,C=(ME_O.cars||[]).slice().sort(function(a,b){return (b.active-a.active)||((b.fits?1:0)-(a.fits?1:0))||((b.offWeek?1:0)-(a.offWeek?1:0))||b.rating-a.rating}),K=(ME_O.store||{}).perks||[];
+    box.innerHTML='';var s1=el('section','sec'),h1=el('div','ghd');add(h1,el('h2',null,${tq('Your cars')}));if(K.length){var jc=el('a','xb',P(${tqp('{0} card', '{0} cards')},K.length)+' ↓');jc.href='#garage';jc.onclick=function(e){e.preventDefault();$('hand').scrollIntoView({behavior:'smooth'})};h1.appendChild(jc)}add(h1,add(el('span',null,${tq('Money')}+' '),el('b',null,eur(m.spendable))));s1.appendChild(h1);
+    if(!C.some(function(c){return c.active})){var nc=el('div','box');nc.style.marginBottom='14px';
+      if(m.loan){add(nc,el('p',null,F(${tq('You have no car to race. Your sponsor can lend you the {0} until you buy one or the season ends.')},carNm(m.loan))));var lb=el('button','btn small gbtn',${tq('Take the loan car')});lb.type='button';lb.onclick=function(){act('loan',{},lb,F(${tq('You race the {0} now.')},carNm(m.loan)))};nc.appendChild(lb)}
+      else{add(nc,el('p',null,C.some(function(c){return c.fits&&!c.listed})?${tq('Pick the car you want to race.')}:${tq('You have no car to race. Buy one at the auction house, or a new one from the dealer in the app.')}));var ab=el('a','btn small gbtn',${tq('Auction house')});ab.href='#auction';nc.appendChild(ab)}
+      s1.appendChild(nc)}
+    if(C.length){var gr=el('div','gg');C.forEach(function(c){gr.appendChild(gcar(c,m))});s1.appendChild(gr)}box.appendChild(s1);
+    var s2=el('section','sec');s2.id='hand';var h2=el('div','ghd'),pk=el('a','btn small',${tq('Packs')});pk.href='#packs';add(h2,el('h2',null,${tq('Your cards')}));s2.appendChild(h2);
+    if(K.length){var hd=el('div','hand');K.forEach(function(p){hd.appendChild(hcard(p))});add(s2,hd,el('p','note',${tq('Cards are used automatically.')}))}
+    else{var e=el('div','box');pk.classList.add('gbtn');add(e,el('p',null,${tq('You have no cards. You get them from packs, which you open in the app.')}),pk);s2.appendChild(e)}
+    box.appendChild(s2)}
+  function closeLot(){LOTID=null;$('alot').hidden=true;$('alot').innerHTML='';$('ashop').hidden=false;$('asold').hidden=false;$('asell').hidden=!ME_O}
   function openLot(id,stay){LOTID=id;var x=(LOTS||[]).filter(function(l){return l.id===id})[0],v=$('alot');$('ashop').hidden=true;$('asold').hidden=true;$('asell').hidden=true;v.hidden=false;v.innerHTML='';
     if(!x){add(v,backA('#auction',${tq('All cars')}),el('div','note',${tq('This auction has ended.')}));if(!stay)toTop();return}
     v.style.setProperty('--t',TC[x.tier]||'#a1a1aa');var P=el('div','lvp'),L=el('div','lvd'),R=el('div','lvr'),st=x.story||{},kv=el('table','kv');
@@ -904,13 +954,13 @@ export function careerPage(env, now = Date.now(), on = true) {
   window.SUBR=function(k,r){if(k==='auction'&&LOTS){if(+r)openLot(+r);else closeLot()}
     if(k==='dealer'){if(r==='compare')openCmp();else if(DCM[r])openCar(r);else closeCar()}};
   // signed in: the watched models, this season's stock and the driver's own prices (/api/career)
-  function shopMe(o){if(o&&o.cars){MYCARS=o.cars;if(!SELLID||!MYCARS.some(function(c){return c.id===SELLID&&!c.listed}))SELLID=null;selldraw()}if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);if(o&&o.dealer&&o.dealer.new){STOCK={};o.dealer.new.forEach(function(x){STOCK[x.car]=x});dstock()}}
+  function shopMe(o){if(o&&o.started){ME_O=o;if(GO&&!(o.cars||[]).some(function(c){return c.id===GO.id&&!c.listed&&(GO.k!=='fix'||(c.repair.lines||[]).length)}))GO=null}gdraw();if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);if(o&&o.dealer&&o.dealer.new){STOCK={};o.dealer.new.forEach(function(x){STOCK[x.car]=x});dstock()}}
   function route(){var h=location.hash.slice(1),k=h.split('/')[0];window.SUBR(k,decodeURIComponent(h.slice(k.length+1)))}
   route();
   function legends(L){var box=$('legends');if(!L||!L.length)return;box.innerHTML='';var by={};
     L.forEach(function(r){var k=r.season;(by[k]=by[k]||[]).push(r)});
     Object.keys(by).forEach(function(k){var c=el('div','leg'),ol=el('ol');add(c,el('div','s',k));by[k].forEach(function(r){var li=el('li');driverName(li,r);ol.appendChild(li)});c.appendChild(ol);box.appendChild(c)})}
-  account().then(function(){return ON?api('/api/career'):null}).then(function(o){mine(o);if(o)legends(o.legends);shopMe(o)},function(){mine(null)})
+  account().then(function(){return ON?api('/api/career'):null}).then(function(o){READY=true;mine(o);if(o)legends(o.legends);shopMe(o)},function(){READY=true;mine(null);gdraw()})
     .then(function(){SEL=SEL||'rookie-m';chips();table();lots();if(ON)quotes()});
   `, env);
 }

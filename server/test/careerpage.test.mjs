@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 import { careerPage } from '../src/careerpage.js';
-import { CAREER, CHAMPS, ROTATIONS, SPONSORS, carTier, PRICES } from '../src/careerdata.js';
+import { CARDS, CAREER, CHAMPS, ROTATIONS, SPONSORS, carTier, PRICES } from '../src/careerdata.js';
 import { CARS } from '../src/cars.js';
 import { CAR_PHOTOS } from '../src/carphotos.js';
 import { CAREER_ART } from '../src/careerart.js';
@@ -124,9 +124,9 @@ test('the preseason on /career: the New Year Warm-Up, its badge, its days and st
 test('/career in tabs: each tab its panel, the preseason first while it runs; the packs in their own art', () => {
   const pre = careerPage({}, Date.UTC(2026, 11, 21, 20), true);
   const tabs = [...pre.matchAll(/class="ctab[^"]*" href="#(\w+)" data-k="\1"/g)].map((m) => m[1]);
-  assert.deepEqual(tabs, ['pre', 'season', 'ladder', 'rules', 'sponsor', 'money', 'dealer', 'packs', 'auction', 'standings', 'about']);
+  assert.deepEqual(tabs, ['garage', 'pre', 'season', 'ladder', 'rules', 'sponsor', 'money', 'dealer', 'packs', 'auction', 'standings', 'about']);
   for (const k of tabs) assert.match(pre, new RegExp(`<div class="tp" id="t-${k}">`), k);
-  assert.deepEqual([...careerPage({}, CAREER.epoch + 3600000, true).matchAll(/class="ctab[^"]*" href="#(\w+)"/g)].map((m) => m[1])[0], 'season', 'no preseason tab once Season 1 starts');
+  assert.deepEqual([...careerPage({}, CAREER.epoch + 3600000, true).matchAll(/class="ctab[^"]*" href="#(\w+)"/g)].map((m) => m[1])[1], 'season', 'no preseason tab once Season 1 starts');
   for (const p of ['bronze', 'silver', 'gold']) assert.match(pre, new RegExp(`/careerart/packs/pack-${p}\\.png`), p);
   for (const g of ['common', 'rare', 'epic']) assert.match(pre, new RegExp(`/careerart/packs/card-${g}\\.png`), g);
 });
@@ -168,10 +168,15 @@ test('the shops (22 Dec 2026): the dealer a grid of every model with filters, pa
   assert.match(html, /\/api\/career\/watch/);
   assert.match(html, /\/api\/career\/lot\?id=/);
   assert.ok(html.includes("api('/api/career/auction/bid',{id:x.id,amount:n})"), 'bidding on the page itself');
-  // selling my own cars (1 Jan 2027): put up, taken back, or sold at once, which can't be undone: only on a second press
-  assert.match(auction, /id="asell" hidden/, 'hidden until signed in with a career');
-  assert.ok(html.includes("api('/api/career/auction/list',{id:c.id,hours:+h.value,reserve:n})") && html.includes("api('/api/career/auction/withdraw',{id:id})"));
+  // the garage (1 Jan 2027: "a garage page so u can see what cars u have and what cards u have", "a button to sell them as well"): the first
+  // tab, though the page opens on the season; a car raced, repaired, put up, taken back, or sold at once: only on a second press
+  assert.match(html, /<div class="tp" id="t-garage"><div id="gar">/);
+  assert.match(html, /DEF=T\[1\]/, 'who just looks sees the season first');
+  assert.match(auction, /id="asell" hidden><a class="btn small" href="#garage">/, 'the auction house leads there');
+  for (const x of ["act('repair',{id:c.id,parts:[x.part]}", "act('select',{id:c.id}", "act('return',{id:c.id}", "api('/api/career/auction/list',{id:c.id,hours:+h.value,reserve:n})", "api('/api/career/auction/withdraw',{id:id})"]) assert.ok(html.includes(x), x);
   assert.match(html, /now\.onclick=function\(\)\{if\(!sure\(now,.{0,160}\)\)return;\s*go\.disabled=true;sold2\(api\('\/api\/career\/car\/sell'/s);
+  for (const k of new Set(Object.values(CARDS).flat().map((c) => c.kind).filter((k) => k !== 'cash'))) assert.match(html, new RegExp(`HN=\\{[^}]*${k}:`), `a name for the ${k} card`);
+  assert.match(html, /href="\/career#garage" data-k="garage"/, 'in the CAREER menu');
   assert.doesNotMatch(auction, /in the app\./, 'no longer sent to the app to sell');
   assert.doesNotMatch(html, /eBay|Amazon/);
   const body = html.slice(html.indexOf('<main'), html.indexOf('<script', html.indexOf('<main')));
