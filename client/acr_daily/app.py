@@ -5242,6 +5242,8 @@ def main():
     from . import rebuild
     if rebuild.FLAG in sys.argv:                     # (ACR Launcher, before it starts the game: no window, an exit code)
         sys.exit(rebuild.main())
+    from . import shellopen                              # (PLAY, links and folders: opened off the window's thread, report #850)
+    shellopen.install()
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(1)   # sharp text on high-DPI screens
     except Exception:

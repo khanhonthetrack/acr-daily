@@ -5594,6 +5594,8 @@ export default {
  "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "Campeonatos: uma temporada agora pode fixar a classe de cada piloto. A classe da primeira rodada vale então para toda a temporada.",
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Bancos de movimento: TESTAR em CONFIGURAÇÕES inclina o banco por 4 segundos e mostra qual programa recebe os dados.",
  "Time trials in the game: YES to the entry fee now enters you and starts the stage. Before, you were back on the list and nothing happened.": "Contrarrelógio no jogo: SIM na taxa agora inscreve você e inicia a especial. Antes você voltava para a lista e nada acontecia.",
+ "Replays show the livery you drove with. Replays from before this version keep the game's own paint.": "Os replays mostram a pintura com que você correu. Os anteriores a esta versão mantêm a pintura do jogo.",
+ "The app no longer closes by itself when you press PLAY.": "O app não fecha mais sozinho quando você aperta JOGAR.",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Uma atualização bloqueada por um antivírus não fica mais parada em 100 %. O aplicativo informa qual arquivo permitir.",
  "The app no longer asks about a crash after you have installed a newer version.": "O aplicativo não pergunta mais sobre uma falha depois que você instala uma versão mais nova.",
  "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "DOWNLOADS: OCULTAR agora é um botão amarelo, fácil de achar. Ele tira da sua lista uma pista ou um carro que você não quer ver.",
