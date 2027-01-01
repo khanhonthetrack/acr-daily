@@ -297,6 +297,7 @@ export function rsvpApi(token, guildId, fetchFn = fetch) {
     // the interaction's own webhook: no bot token needed (valid 15 minutes after the interaction)
     editOriginal: (appId, itToken, msg) => call('PATCH', `/webhooks/${appId}/${itToken}/messages/@original`, msg, false),
     application: () => call('GET', '/oauth2/applications/@me'),
+    putCommands: (appId, cmds) => call('PUT', `/applications/${appId}/commands`, cmds),   // (global: every server the bot is in)
     putGuildCommands: (appId, cmds) => call('PUT', `/applications/${appId}/guilds/${guildId}/commands`, cmds),
     // Discord checks the URL there and then (a signed PING to it, and a badly signed one it must refuse)
     setEndpoint: (url) => call('PATCH', '/applications/@me', { interactions_endpoint_url: url }),
@@ -306,12 +307,13 @@ export function rsvpApi(token, guildId, fetchFn = fetch) {
 /**
  * Everything /event needs, done once (and again when the command or the endpoint changes): the tables made
  * (ensure()), the application's Public Key kept (store 'app': id, hash = the key), /event registered in the server,
- * and the Interactions Endpoint URL pointed at `endpoint` (left alone when empty or already so).
+ * the global commands (src/discordteams.js) in every server the bot is in, and the Interactions Endpoint URL pointed at `endpoint` (left alone
+ * when empty or already so).
  * store: {get(key) -> {hash}|null, set(key, id, hash)}. -> 'unchanged' | 'registered...' | {error} (tried again later).
  */
-export async function syncCommands({ api, store, hashOf, endpoint = '', ensure = null }) {
+export async function syncCommands({ api, store, hashOf, endpoint = '', ensure = null, global = [] }) {
   const cmds = [EVENT_COMMAND];
-  const hash = await hashOf(JSON.stringify({ cmds, endpoint }));
+  const hash = await hashOf(JSON.stringify({ cmds, endpoint, ...(global.length ? { global } : {}) }));
   const rec = await store.get('commands');
   if (rec && rec.hash === hash) return 'unchanged';
   if (ensure) await ensure();
@@ -322,6 +324,10 @@ export async function syncCommands({ api, store, hashOf, endpoint = '', ensure =
   if (!r.ok) {
     return { error: `registering /event: Discord answered ${r.status}${r.data && r.data.message ? ' ' + r.data.message : ''}` +
       (r.status === 403 ? ': add the bot again with the applications.commands scope (SETUP.md)' : '') };
+  }
+  if (global.length) {
+    const g = await api.putCommands(app.id, global);
+    if (!g.ok) return { error: `/event registered, but not ${global.map((c) => '/' + c.name).join(' and ')}: Discord answered ${g.status}${g.data && g.data.message ? ' ' + g.data.message : ''}` };
   }
   let did = 'registered';
   if (endpoint && app.data.interactions_endpoint_url !== endpoint) {

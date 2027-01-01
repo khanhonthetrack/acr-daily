@@ -137,6 +137,26 @@ export function dayMessage({ date, stages, site }) {
 }
 const EMBEDS_MAX = 5800;     // (Discord's 6000 for a message's embeds together, with room to spare)
 
+const TEAMS_SHOW = 25;
+/** A day's two timing sheets with the drivers of some teams alone ([{tag}]; null: every driver, the first SHOW), their places and gaps those of
+ *  the whole field (src/discordteams.js). final: the day is settled. -> {message, drivers: how many of them are on the sheets} */
+export function teamsMessage({ date, stages, site, teams = null, final = false }) {
+  const tags = teams && new Set(teams.map((t) => t.tag.toUpperCase()));
+  const sheets = stages.map((st) => ({ st, h: heading(st),
+    rows: (st.board || []).filter((e) => !tags || tags.has(tagText(e).slice(1, -2).toUpperCase())) }));
+  const drivers = sheets.reduce((n, s) => n + s.rows.length, 0);
+  const made = (show) => sheets.map(({ st, h, rows }) => ({
+    title: h.title + (final ? ' · final' : ''), url: site ? `${site}/stage/${date}/${st.slot}` : undefined, color: ACR_RED,
+    description: [h.sub && `*${h.sub}*`, ...(rows.length || !tags ? sheetLines(rows, show) : ['No driver of these teams.'])].filter(Boolean).join('\n'),
+    footer: footer(site, tags ? 'ACR Daily · places among all drivers' : 'ACR Daily'),
+  }));
+  const size = (list) => list.reduce((n, e) => n + e.title.length + e.description.length + e.footer.text.length, 0);
+  let show = tags ? TEAMS_SHOW : SHOW, embeds = made(show);
+  while (size(embeds) > EMBEDS_MAX && show > 1) embeds = made(--show);
+  const who = tags ? ` · ${teams.map((t) => clean(t.tag)).join(', ')}` : '';
+  return { drivers, message: { content: `**${dayLabel(date)} · ${final ? 'results' : 'results so far'}${who}**`, embeds } };
+}
+
 // ------------------------------------------------------------------ the webhook
 
 const WEBHOOK_RE = /^https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/;

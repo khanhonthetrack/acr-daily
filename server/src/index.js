@@ -11,7 +11,9 @@
 //          GET  /api/runs/:id/trace       a finished run's trace (the app uses #1's for the live gap)
 //          GET  /api/version              newest app version + download link
 //          GET  /discord                  -> the Discord invite (the server widget's, else DISCORD_URL)
-//          POST /discord/interactions     Discord's calls for /event and its buttons (signed; src/discordrsvp.js)
+//          POST /discord/interactions     Discord's calls for /event and its buttons (signed; src/discordrsvp.js), /results and /results-channel
+//                                         (src/discordteams.js)
+//          GET  /discord/bot              -> Discord's page that adds the bot to a server
 //          GET  /brand/acr-daily-icon-512.png  the logo as a PNG (the Discord bot's avatar)
 //          GET  /brand/no-picture.png, /brand/no-flag.png  the "?" of a driver without a picture, without a flag
 // Auth:    /auth/email/..., /auth/methods, /login's page: signing in by email (src/emaillogin.js)
@@ -76,11 +78,12 @@ import { cached, dropCached, dropExpired, dropNearby, nearby } from './cache.js'
 import { packAssists, unpackAssists } from './assists.js';
 import { metered, patienceFor, patient, shed, tells, whenBusy } from './dbmeter.js';
 import { getTrace, keptTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
-import { boardMessage, dayMessage, webhook } from './discord.js';
+import { boardMessage, dayMessage, teamsMessage, webhook } from './discord.js';
 import { eventsApi, removeEvents, syncEvents } from './discordevents.js';
 import { botChannel, faqApi, syncFaq } from './discordfaq.js';
 import { publishPosted } from './discordpublish.js';
 import { QUEUED, RSVP_TABLES, handleInteraction, postQueued, rsvpApi, syncCommands, verifySignature } from './discordrsvp.js';
+import { TEAM_COMMANDS, TEAM_TABLES, addBotUrl, handleTeamCommand, postTeamResults, teamStore } from './discordteams.js';
 import { changelogFor, CHANNEL as CHANGELOG_CHANNEL, syncChangelogs } from './changelog.js';
 import { changelogPage } from './changelogpage.js';
 import { FAVICON, logoSvg } from './logo.js';
@@ -742,7 +745,7 @@ async function discordCommands(env) {
   if (!api) return { skipped: 'DISCORD_BOT_TOKEN (or DISCORD_GUILD_ID) is not set' };
   const site = (env.SITE_URL || '').replace(/\/+$/, '');
   return syncCommands({ api, hashOf: sha256, endpoint: /^https:\/\//.test(site) ? site + '/discord/interactions' : '',
-    ensure: () => env.DB.batch(RSVP_TABLES.map((sql) => env.DB.prepare(sql))),
+    ensure: () => env.DB.batch([...RSVP_TABLES, ...TEAM_TABLES].map((sql) => env.DB.prepare(sql))), global: TEAM_COMMANDS,
     store: { get: (key) => discordGet(env, key), set: (key, id, hash) => discordSet(env, key, id, hash, dayOf(Date.now())) } });
 }
 
@@ -762,6 +765,28 @@ async function discordQueued(env, now = Date.now()) {
     api: { channels: chat.channels, post: chat.post, createScheduled: rsvp.createScheduled },
     store: { queued: async () => queued, setScheduled: store.setScheduled,
       posted: (id, ch) => env.DB.prepare('UPDATE discord_events SET channel_id = ? WHERE id = ?').bind(ch, id).run() } });
+}
+
+/** A day's two dailies for Discord, each with its timing sheet: the copy everybody gets, so a command costs the database next to nothing. */
+async function dailySheets(env, date) {
+  const heads = await nearby(`heads:${date}`, 300, () => dailyHeads(env, date));
+  return Promise.all(heads.map(async (head) => ({ slot: head.slot, head,
+    board: (await nearby(boardKey(date, head.slot), BOARD_S, () => leaderboard(env, date, head.slot), { lastGood: 600 })).entries })));
+}
+/** The last day whose results are final. */
+const settledDay = (now) => dayOf(now - 86400000 * (now - dayStart(dayOf(now)) > WRAP_AFTER_MS ? 1 : 2));
+
+/** The channels that follow some teams (/results-channel, src/discordteams.js): the last settled day's results, once each. */
+async function discordTeams(env, now = Date.now()) {
+  const api = faqApi(botToken(env), env.DISCORD_GUILD_ID);
+  if (!api) return {};
+  const day = settledDay(now);
+  try {
+    return await postTeamResults({ api, store: teamStore(env), day, now, site: (env.SITE_URL || '').replace(/\/+$/, ''), stages: () => dailySheets(env, day) });
+  } catch (e) {
+    if (/no such table/.test(String(e && e.message))) return {};   // (made with the commands' set-up)
+    throw e;
+  }
 }
 
 /** The event cards' data (discord_events, discord_rsvps: migration 0037). */
@@ -792,9 +817,13 @@ async function discordInteraction(req, env, ctx) {
   if (!ok) return new Response('invalid request signature', { status: 401 });
   let it;
   try { it = JSON.parse(body); } catch { return new Response('bad json', { status: 400 }); }
-  const { response, after } = await handleInteraction(it, { store: rsvpStore(env), now: Date.now(),
-    api: rsvpApi(botToken(env), env.DISCORD_GUILD_ID), site: (env.SITE_URL || '').replace(/\/+$/, '') });
-  if (after) ctx.waitUntil(after().then((r) => { if (r && /^not/.test(String(r.scheduled || r.card))) console.error('discord event', r); })
+  const now = Date.now(), api = rsvpApi(botToken(env), env.DISCORD_GUILD_ID), site = (env.SITE_URL || '').replace(/\/+$/, '');
+  const days = { today: dayOf(now), yesterday: dayOf(now - 86400000) }, settled = settledDay(now);
+  const { response, after } = await handleTeamCommand(it, { store: teamStore(env), now, days, settled,
+    edit: (appId, token, msg) => (api ? api.editOriginal(appId, token, msg) : { ok: false, status: 0 }),
+    results: async (date, teams) => teamsMessage({ date, stages: await dailySheets(env, date), site, teams, final: date <= settled }).message }) ||
+    await handleInteraction(it, { store: rsvpStore(env), now, api, site });
+  if (after) ctx.waitUntil(after().then((r) => { if (r && /^not/.test(String(r.scheduled || r.card || r))) console.error('discord event', r); })
     .catch((e) => console.error('discord event', e)));
   return new Response(JSON.stringify(response), { headers: { 'Content-Type': 'application/json' } });
 }
@@ -1729,7 +1758,7 @@ async function adminCall(req, env, path) {
     const at = Number(body.now);          // tests: as if it were that time (ms)
     const when = Number.isFinite(at) && at > 0 ? at : Date.now();
     return json({ ...await discordTick(env, when, body.force === true), published: await discordPublish(env, when), events: await discordEvents(env, when),
-      faq: await discordFaq(env), commands: await discordCommands(env), queued: await discordQueued(env, when), changelog: await discordChangelog(env), stream: await discordStream(env, when), cups: await cupDiscordTick(env, when),
+      faq: await discordFaq(env), commands: await discordCommands(env), queued: await discordQueued(env, when), teams: await discordTeams(env, when), changelog: await discordChangelog(env), stream: await discordStream(env, when), cups: await cupDiscordTick(env, when),
       teamCups: await teamCupDiscordTick(env, when) });
   }
   // the admin panel's DNF review (src/adminpage.js, the user 24 Nov 2026: "I can see the DNF and dictate if I can remove
@@ -2099,6 +2128,10 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/' && req.method === 'GET') return html(inLang(L, () => sitePage(env)));
     if (path === '/discord/interactions' && req.method === 'POST') return discordInteraction(req, env, ctx);
+    if (path === '/discord/bot' && req.method === 'GET') {
+      const add = addBotUrl((await discordGet(env, 'app') || {}).id);
+      return Response.redirect(add || url.origin + '/discord', 302);
+    }
 
     const qDate = url.searchParams.get('date') || dayOf(Date.now());
     const qSlot = +(url.searchParams.get('slot') || 1);
@@ -2756,6 +2789,10 @@ export default {
       .then(() => whenBusy(() => discordPublish(env, t)))
       .then((r) => { for (const [k, v] of Object.entries(r)) if (v !== 'published') console.error('discord publish', k, v); })
       .catch((e) => console.error('discord publish', e)));
+    // the channels that follow some teams get the settled day (src/discordteams.js)
+    ctx.waitUntil(whenBusy(() => discordTeams(env, t)).then((r) => {
+      for (const [k, v] of Object.entries(r)) if (/^error/.test(v)) console.error('discord teams', k, v);
+    }).catch((e) => console.error('discord teams', e)));
     // event cards queued by the admin (src/discordrsvp.js postQueued)
     ctx.waitUntil(discordQueued(env, t).then((r) => {
       for (const [k, v] of Object.entries(r)) if (v !== 'posted') console.error('discord event card', k, v);
