@@ -5374,5 +5374,8 @@ export default {
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "モーションシート：設定の「テスト」でシートを 4 秒間傾け、データを受信しているプログラムを表示します。",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "ウイルス対策ソフトにブロックされた更新が 100 % で止まらなくなりました。許可が必要なファイルをアプリが表示します。",
  "The app no longer asks about a crash after you have installed a newer version.": "新しいバージョンをインストールした後に、クラッシュについて尋ねることはなくなりました。",
- "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "ダウンロード：「隠す」が見つけやすい黄色のボタンになりました。見たくないコースや車をリストから外せます。"
+ "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "ダウンロード：「隠す」が見つけやすい黄色のボタンになりました。見たくないコースや車をリストから外せます。",
+ "{0} groups of 30": [
+  "30人×{0}グループ"
+ ]
 };
