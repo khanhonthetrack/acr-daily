@@ -72,13 +72,16 @@ export function patienceFor(env, method, path) {
 }
 
 /** env for this request: each call of its DB refused as overloaded is asked again after about 0.7, 1.4 and 2.8 s (a refusal comes with others for
- *  half a second: no use before that), budgetMs of waiting in all. No tries: env itself. Goes on top of metered's. */
-export function patient(env, { tries = 0, waitMs = 700, budgetMs = 4000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), rand = Math.random } = {}) {
+ *  half a second: no use before that), budgetMs of waiting in all, the refusals' own time with it (most come at once, but "queued for too long" is
+ *  one too). No tries: env itself. Goes on top of metered's. */
+export function patient(env, { tries = 0, waitMs = 700, budgetMs = 4000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), rand = Math.random, now = Date.now } = {}) {
   if (!(tries >= 1)) return env;
   let left = budgetMs;
   const again = async (go) => {
     for (let n = 1; ; n++) {
+      const at = now();
       try { return await go(); } catch (e) {
+        left -= now() - at;
         const ms = Math.min(left, Math.round(waitMs * 2 ** (n - 1) * (0.7 + 0.6 * rand())));
         if (n > tries || ms < waitMs / 2 || !/overloaded/.test(String(e))) throw e;
         left -= ms;

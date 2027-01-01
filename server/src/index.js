@@ -1924,6 +1924,14 @@ async function adminCall(req, env, path) {
   return err('not found', 404);
 }
 
+/** What is answered when it failed. Refused by the database to the end (src/dbmeter.js patient): "busy"; a driver's place in the next stage's queue:
+ *  409, as the apps up to 0.3.2 ask again for five minutes after one, and never after a 5xx. */
+function failed(e, req, path) {
+  if (/overloaded/.test(String(e))) return busy(req.method === 'POST' && /^\/api\/liverallies\/[^/]+\/\d{13}\/queue$/.test(path) ? 409 : 503);
+  console.error(e);
+  return err('server error', 500);
+}
+
 /** Every request (fetch), in the language L it wants (src/i18n.js): pages made in it, API messages said in it. */
 async function route(req, env, ctx, L) {
   const url = new URL(req.url);
@@ -2601,11 +2609,7 @@ async function route(req, env, ctx, L) {
     }
     return err('not found', 404);
   } catch (e) {
-    // (refused to the end: src/dbmeter.js patient. A driver's place in the next stage's queue: 409, as the apps up to 0.3.2 ask again for
-    // five minutes after one, and never after a 5xx)
-    if (/overloaded/.test(String(e))) return busy(req.method === 'POST' && /^\/api\/liverallies\/[^/]+\/\d{13}\/queue$/.test(path) ? 409 : 503);
-    console.error(e);
-    return err('server error', 500);
+    return failed(e, req, path);
   }
 }
 
@@ -2628,7 +2632,8 @@ export default {
     const meter = metered(env, `${req.method} ${new URL(req.url).pathname}`);   // (what it asks of the database, for a few: src/dbmeter.js)
     try {
       await freshMods(meter.env, ctx);   // the drivers' mods, known to what follows as the catalogue's own are (src/modset.js)
-      const res = await route(req, patient(meter.env, patienceFor(env, req.method, path)), ctx, L);
+      const res = await route(req, patient(meter.env, patienceFor(env, req.method, path)), ctx, L)
+        .catch((e) => failed(e, req, path));             // (what route gives back without waiting for it, a run, a position, presence: past its own catch)
       const token = req.method === 'POST' && !tells(req.method, path) && (bearerToken(req) || cookieToken(req));
       if (token) await forgetMe(await sha256(token));   // (something done, a sign-out too: who they are is read again. After it, as the app asks all the time)
       return await localized(res, L, req);

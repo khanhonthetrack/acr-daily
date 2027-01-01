@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import worker from '../src/index.js';
 import { newEmailId } from '../src/accounts.js';
 import { apiMessage, CODES } from '../src/i18n.js';
+import { setMods } from '../src/modset.js';
 import { fakeD1, sid } from './faked1.mjs';
 
 const SITE = 'https://acrdaily.com', BUSY = 'The server is busy. Please try again in a moment.';
@@ -107,6 +108,19 @@ test('a look, and what an app says by itself: asked once; the ranked looks once 
   assert.deepEqual(await once('/api/me/events'), [503, 2, 1]);
 });
 
+test('a run, a position, presence, a report (their answers go past the route\'s own catch): "busy" too, never an error the worker dies of', async () => {
+  const w = await world();
+  const all = [['/api/runs', 3], ['/api/live', 0], ['/api/presence', 0], ['/api/runs/1/report', 3], ['/api/routes/contribute', 3]];
+  for (const [path, more] of all) {
+    w.state.refuse = 1e9;
+    const [r, waits] = await quick(() => w.ask(path, { body: { id: 'a'.repeat(32) }, bearer: ANN }));
+    assert.deepEqual([r.status, r.retry, r.cors, r.data, waits.length], [503, '2', '*', { error: BUSY }, more], path);
+  }
+  w.state.words = 'D1_ERROR: Network connection lost.';
+  const [[r], said] = await errorsOff(() => quick(() => w.ask('/api/runs', { body: {}, bearer: ANN })));
+  assert.deepEqual([r.status, r.data, said.length], [500, { error: 'server error' }, 1]);
+});
+
 test('any other error: a server error, asked once', async () => {
   const w = await world();
   Object.assign(w.state, { refuse: 1e9, words: 'D1_ERROR: Network connection lost.' });
@@ -127,9 +141,16 @@ test('the signed-in driver: read once in 30 s for what is looked at, by the app 
   await me({ cookie: ANN_WEB });
   await me({ cookie: ANN_WEB });
   assert.equal(lookups(w), 2, 'another sign-in, another copy');
+  const BEN = 'f'.repeat(64);
+  w.db.prepare("INSERT INTO players (steam_id, name, created) VALUES (?, 'Ben', 0)").run(sid(2));
+  w.db.prepare('INSERT INTO sessions (token_hash, steam_id, created) VALUES (?, ?, 0)').run(hash(BEN), sid(2));
+  const two = await Promise.all([BEN, ANN, BEN, ANN].map((bearer) => me({ bearer })));
+  assert.deepEqual([...two, await me({ bearer: BEN })].map((x) => x.name), ['Ben', 'Ann', 'Ben', 'Ann', 'Ben'], 'never another driver\'s');
+  kept.delete(`${SITE}/_kept/player/${hash(BEN)}`);
+  w.asked.length = 0;
   const nobody = 'c'.repeat(64);
   for (let i = 0; i < 2; i++) assert.deepEqual(await me({ bearer: nobody }), { signedIn: false });
-  assert.deepEqual([lookups(w), kept.size], [4, 2]);
+  assert.deepEqual([lookups(w), kept.size], [2, 2]);
 }));
 
 test('the copy is for nothing else: a page, signing in, a party seat, anything done', () => withCopies(async (kept) => {
@@ -179,12 +200,13 @@ test('LINK STEAM in the browser: the app signed in to the same account has the n
 
 test('SHED: "busy" for half a minute without a question to the database; what it may not close goes on', async () => {
   const w = await world({ SHED: '/api/community,/api/stats,/api/runs,/api/me' });
+  setMods(null, 1);                                       // (an instance just started: the mods' set would be read first)
   for (const p of ['/api/community', '/api/stats?date=2026-12-01&slot=1']) {
     const r = await w.ask(p, { bearer: ANN, lang: 'pl' });
     assert.deepEqual([r.status, r.retry, r.cors, r.data.error], [503, '30', '*', apiMessage('pl', BUSY)], p);
   }
-  assert.equal((await w.ask('/api/community', { method: 'OPTIONS' })).status, 200);
   assert.deepEqual(w.asked, []);
+  assert.equal((await w.ask('/api/community', { method: 'OPTIONS' })).status, 200);
   assert.equal((await w.ask('/api/me', { bearer: ANN })).data.name, 'Ann');
   assert.notEqual((await w.ask('/api/runs', { body: {}, bearer: ANN })).status, 503);
 });

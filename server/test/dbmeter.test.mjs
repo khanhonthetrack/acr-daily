@@ -73,7 +73,7 @@ test('patient: never after another error; so many tries a call, so much waiting 
     assert.deepEqual([b.asked.length, w.waits], [1, []], words);
   }
   const all = async (o, rand = () => 0.5) => {
-    const b = busyDb(99), w = waiting(), { DB } = patient(b.env, { rand, sleep: w.sleep, ...o });
+    const b = busyDb(99), w = waiting(), { DB } = patient(b.env, { rand, sleep: w.sleep, now: () => 0, ...o });
     for (let i = 0; i < 2; i++) await assert.rejects(DB.prepare('A').run(), /overloaded/);
     return [b.asked.length, w.waits];
   };
@@ -81,6 +81,8 @@ test('patient: never after another error; so many tries a call, so much waiting 
   assert.deepEqual(await all({ tries: 1, budgetMs: 1000 }), [3, [700]], 'nothing asked again after less than half the first wait');
   assert.deepEqual(await all({ tries: 1 }, () => 0), [4, [490, 490]]);
   assert.deepEqual(await all({ tries: 1 }, () => 1), [4, [910, 910]]);
+  let t = 0;
+  assert.deepEqual(await all({ tries: 3, budgetMs: 4000, now: () => (t += 2000) }), [3, [700]], 'refusals that take 2 s each: the app is gone after 10');
   const { env: e } = busyDb(0);
   assert.equal(patient(e, { tries: 0 }), e, 'no tries: the environment itself');
   assert.equal(patient(e, { tries: 3 }).DB.of, e.DB, 'what is kept in memory for a database is found (src/cache.js, src/wrs.js)');
