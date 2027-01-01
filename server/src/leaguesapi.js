@@ -70,7 +70,7 @@ import { withTeams } from './drivers.js';
 import { activeHide, hideOf, maskEvent, maskRows, placesUpTo, upTo, viewerOf, viewHide } from './hidden.js';
 import { COMMENT_MODES, commentMode, eventComments } from './comments.js';
 import { liveTiming } from './glide.js';
-import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStart } from './liverallies.js';
+import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStart, queueStmt } from './liverallies.js';
 import { lineupNames, lineupsOf, matchOut, TEAM_KINDS, teamMatchInfo } from './teammatch.js';
 import { describeScoring } from './teamscore.js';
 import { countryName } from './countries.js';
@@ -163,9 +163,10 @@ async function readBody(req) {
 
 export async function routesRows(env) {
   // (a database without routes.remix yet, migration 0063: the routes as before, none remixed; never the leagues' pages
-  // down for a server deployed before its migration)
+  // down for a server deployed before its migration. Only then: the routes without their marks after a refusal put remixed
+  // stages in the draw, and a rally with one is none at all)
   const got = await env.DB.prepare('SELECT track, stage_id, length, remix FROM routes WHERE stage_id IS NOT NULL').all()
-    .catch(() => null);
+    .catch((e) => { if (/no such column/i.test(String(e && e.message))) return null; throw e; });
   if (got) return got.results;
   const { results } = await env.DB.prepare('SELECT track, stage_id, length FROM routes WHERE stage_id IS NOT NULL').all();
   return results;
@@ -1991,6 +1992,17 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const timeMs = Math.round(+b.timeMs), penMs = Math.round(+b.penaltyMs);
     // (on the last stage when the stewards cancelled it: finished already, its time is not needed, issue #126)
     if (entry.status === 'finished' && (JSON.parse(ev.stages)[no2] || {}).cancelled) return json({ done: entry.done, status: 'finished', cancelled: true });
+    // the very same result sent again (the first answer was lost): answered as the first time, nothing counted twice. Another
+    // time for that stage is refused below, as ever
+    if (no2 < entry.done) {
+      const was = await env.DB.prepare('SELECT time_ms, penalty_ms, retired FROM league_stage_times WHERE event_id = ? AND steam_id = ? AND stage_no = ?')
+        .bind(ev.id, me.steam_id, no2).first();
+      if (was && !was.retired && was.time_ms === timeMs && was.penalty_ms === penMs) {
+        await keepRunFiles(env, { kind: 'event', id: ev.id, stage: no2, steamId: me.steam_id }, b.modFiles, now);
+        const all = JSON.parse(ev.stages), next = nextStage(all, no2 + 1);
+        return json({ done: next, status: statusAt(all, next) });
+      }
+    }
     if (entry.status !== 'running') return err(`this entry is ${entry.status}`, 409);
     if (now > ev.closes + LIMITS.graceMs) return err('the event is closed', 409);
     if (no2 !== entry.done) return err(`expected ${ss(entry.done)}`, 409);
@@ -2014,6 +2026,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     // (the shakedown is a warm-up: its car's damage is never kept, SS1 starts with a fresh one)
     const dmg = no2 < sd ? null : carDamage(b.damage, no2);     // (the car at the finish line: the next stage after a crash)
     const whole = no2 < sd ? null : carState(b.carState, no2);  // (all of it, the mod's copy: kept too, replacing the last)
+    const career = await careerStage(env, ev, me.steam_id, dmg, route ? route.length : 0, status === 'finished', now);   // (a career car: its damage and km kept)
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, splits, live_splits, started, created)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(ev.id, me.steam_id, no2, timeMs, penMs, splits ? JSON.stringify(splits) : null,
@@ -2023,9 +2036,11 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
         damage = ?, car_state = ? WHERE event_id = ? AND steam_id = ?`)
         .bind(done, no2 < sd ? 0 : timeMs + penMs, status, now, v, dmg, whole,   // (the shakedown's: in no total)
           ev.id, me.steam_id),
+      // (a ranked rally: in the next stage's queue with it, whether the app's own POST /queue gets through or not)
+      ...(status === 'running' && now < ev.closes && isLiveEvent(ev, l.kind) ? [queueStmt(env, ev, me.steam_id, done, now)] : []),
+      ...career,
     ]);
     await keepRunFiles(env, { kind: 'event', id: ev.id, stage: no2, steamId: me.steam_id }, b.modFiles, now);   // (a mod's stage or car: which files they were)
-    await careerStage(env, ev, me.steam_id, dmg, route ? route.length : 0, status === 'finished', now);   // (a career car: its damage and km kept)
     return json({ done, status });
   }
   // the repairs at a service park, paid from the entry's team (a season with a team budget: src/teambudget.js)

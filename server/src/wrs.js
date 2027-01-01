@@ -148,13 +148,16 @@ export const holderOf = (season, round) => `wrs${season}r${pad2(round)}`;
 
 /** The itineraries (the D1 table wrs_itineraries: season, round, stages = JSON [{id, weather, time}]): Map 'season:round'
  *  -> stages, kept a minute in this isolate. Never sent anywhere before a round's itinerary is out. A database without the
- *  table yet: none (the rounds show no stages, and a session can't be drawn). */
+ *  table yet: none (the rounds show no stages, and a session can't be drawn). Any other error is thrown: a refusal taken for
+ *  "none", and kept a minute, would have cancelled a session with its drivers waiting (1 Jan 2027). */
 let itinCache = null;
 export async function loadItineraries(env, now = Date.now()) {
   const db = env.DB.of || env.DB;                // (a measured request's: src/dbmeter.js)
   if (itinCache && itinCache.db === db && now - itinCache.at < 60000) return itinCache.map;
   let rows = [];
-  try { rows = (await env.DB.prepare('SELECT season, round, stages FROM wrs_itineraries').all()).results || []; } catch { rows = []; }
+  try { rows = (await env.DB.prepare('SELECT season, round, stages FROM wrs_itineraries').all()).results || []; } catch (e) {
+    if (!/no such table/i.test(String(e && e.message))) throw e;
+  }
   const map = new Map();
   for (const r of rows) {
     try { map.set(`${r.season}:${r.round}`, JSON.parse(r.stages)); } catch { /* (a broken one: left out) */ }

@@ -190,17 +190,19 @@ export function wreckOf(x) {
 }
 
 /** A stage of a career event finished: the car keeps its damage (as the finish line had it) and the km; the stage's
- *  live reading is done with. finished: it was the event's last (the preseason pays its finish now). */
+ *  live reading is done with. finished: it was the event's last (the preseason pays its finish now). -> the statements, for
+ *  the batch with the stage's time: written after it, a refusal between the two lost the damage and the km for
+ *  good (the same stage sent again was refused: 1 Jan 2027). */
 export async function careerStage(env, ev, sid, dmgJson, lengthM, finished = false, now = Date.now()) {
   const car = await resultCar(env, ev.id, sid);
-  if (!car) return;
+  if (!car) return [];
   const parts = partsOf(dmgJson);
-  await env.DB.batch([
+  return [
     env.DB.prepare('UPDATE career_cars SET condition = COALESCE(?, condition), km = km + ? WHERE id = ?')
       .bind(parts ? JSON.stringify(parts) : null, Math.max(0, (lengthM || 0) / 1000), car.id),
     env.DB.prepare('UPDATE career_results SET wreck = NULL WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid),
     ...(finished ? finishPayStmts(env, now, sid) : []),
-  ]);
+  ];
 }
 
 /** The app's reading of the car on the stage being driven (POST /api/events/:id/live {wreck}), kept for a DNF, or a car

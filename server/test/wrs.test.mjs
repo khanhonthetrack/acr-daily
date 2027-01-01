@@ -5,7 +5,7 @@
 // awards. node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, countedStandings, placeOfId, roundOf, roundsOf, roundScore, SEASONS, seasonAt, standings, startTotal, withItinerary, WRS, wrsByHolder, wrsListed, wrsSeries } from '../src/wrs.js';
+import { classify, countedStandings, loadItineraries, placeOfId, roundOf, roundsOf, roundScore, SEASONS, seasonAt, standings, startTotal, withItinerary, WRS, wrsByHolder, wrsListed, wrsSeries } from '../src/wrs.js';
 import { breakBefore, liveApi, publish, seriesOf, specialsAt, timingOf, liveSessionOf } from '../src/liverallies.js';
 import { wrsApi, wrsTick } from '../src/wrsapi.js';
 import { MENU_NAMES } from '../src/stages.js';
@@ -212,6 +212,29 @@ test('a session published: its round\'s stages, both WRCs in one table, Hardcore
   assert.equal(v.body.live.breakS, 120);
   assert.equal(v.body.series.wrs.id, 's0r01');
   assert.equal(v.body.series.logoKey, 'wrs');
+});
+
+test('the itineraries refused by the database are not "none": nothing kept, the session published with the next look (1 Jan 2027)', async (t) => {
+  const said = t.mock.method(console, 'error', () => {});
+  const f = world(), s = wrsSeries('wrs001a'), T = s.starts, real = f.env.DB;
+  for (const who of [ANN, BEN]) await call(liveApi, f, `/api/liverallies/wrs001a/${T}/signup`, who, T - 10 * MIN, { car: 'Peugeot 206 WRC' });
+  let refuse = true;
+  const no = () => { throw new Error('D1_ERROR: D1 DB is overloaded. Too many resources consumed within a 10 second window.'); };
+  f.env.DB = { batch: real.batch, prepare: (q) => (refuse && /wrs_itineraries/.test(q) ? { all: async () => no() } : real.prepare(q)) };
+  await assert.rejects(loadItineraries(f.env, T), /overloaded/);
+  await assert.rejects(publish(f.env, s, T, T + 1000), /overloaded/);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM live_sessions').get().n, 0, 'nothing claimed');
+  refuse = false;
+  assert.ok(await publish(f.env, s, T, T + 3000) > 0);
+  // a round that has none, and a database without the table: read, and nothing to draw (said in the log)
+  for (const sql of ['DELETE FROM wrs_itineraries', 'DROP TABLE wrs_itineraries']) {
+    const g = world();
+    for (const who of [ANN, BEN]) await call(liveApi, g, `/api/liverallies/wrs001a/${T}/signup`, who, T - 10 * MIN, { car: 'Peugeot 206 WRC' });
+    g.db.exec(sql);
+    assert.equal((await loadItineraries(g.env, T)).size, 0);
+    assert.equal(await publish(g.env, s, T, T + 1000), 0);
+  }
+  assert.match(said.mock.calls.map((c) => c.arguments.join(' ')).join('\n'), /no itinerary for wrs001a/);
 });
 
 test('a driver who retired comes back for SS6 (the power stage): the stages missed count 30:00, the SS6 queue after the long service', async () => {

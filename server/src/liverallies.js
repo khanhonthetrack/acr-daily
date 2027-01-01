@@ -49,6 +49,7 @@ import { anyCar, CARS, carByName } from './cars.js';
 import { modCar } from './modset.js';
 import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
+import { whenBusy } from './dbmeter.js';
 import { withTeams } from './drivers.js';
 import { classBar } from './classlock.js';
 import { carsForm, catalog, checkEvent, classInEvent, DEFAULT_RULES, eventCars, siteCatalog, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
@@ -480,15 +481,48 @@ const sessionRow = (env, key, starts) => env.DB.prepare('SELECT * FROM live_sess
 export const holderStmt = (env, s, now) => env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created, kind, official)
   VALUES (?, ?, ?, ?, 0, ?, ?, 'live', 1)`).bind(s.holder, s.name, s.about, OFFICIAL_OWNER.id, newCode(), now);
 
+/** In front of a sign-up's or a withdrawal's statements: all of them written, or none once the session is being published.
+ *  The start list is read right after live_sessions has its row, so a sign-up of half a second before the hour that waited for
+ *  the database was told "registered" and was not on it. (The insert finds nothing before that, and its own key after: clash.)
+ *  -> false: closed. */
+async function beforeStart(env, s, starts, stmts) {
+  const shut = env.DB.prepare(`INSERT INTO live_sessions (series, starts, event_id, created)
+    SELECT series, starts, event_id, created FROM live_sessions WHERE series = ? AND starts = ?`).bind(s.key, starts);
+  try { await env.DB.batch([shut, ...stmts]); } catch (e) {
+    if (clash(e) && /live_sessions/.test(String(e && e.message))) return false;
+    throw e;
+  }
+  return true;
+}
+
+const CLAIM_MS = 30000;        // a claim on a session's publishing is taken over after this long
 /** Publish a session at (or after) its hour, once: its rally drawn, its event made for the drivers signed up, SS1's start
  *  list. The first request after the hour does it (a claim on live_sessions: another one meanwhile sees it under way;
- *  one stalled for 30 s is taken over). -> its event id (0: nobody signed up, or no stages), or null: under way. */
+ *  one stalled for CLAIM_MS is taken over). -> its event id (0: nobody signed up, or no itinerary), or null: under way, or
+ *  not drawn yet. Refused by the database: thrown, and the next look tries again at once. */
 export async function publish(env, s, starts, now, rand = Math.random) {
   if (isCustom(s) && s.cancelled) return 0;           // (a CUSTOM event called off: never run)
+  // what it is drawn from, read before the claim: refused here, nobody waits for a claim
+  // (a World Rally Series session: its round's stages, from the itineraries kept off the repository: src/wrs.js)
+  const drawn = isWrs(s) && !s.fixed ? withItinerary(s, await loadItineraries(env, now)) : s;
+  const routes = await routesRows(env);
+  // (a CUSTOM event on a mod's stage or in its car: a Worker whose first look at the mods was refused goes on without any,
+  // mods.js freshMods, and there would be nothing to draw. Read again, or thrown. Imported here: mods.js needs this file too)
+  if (isCustom(s) && !drawSession(s, starts, routes)) await (await import('./mods.js')).loadMods(env, now);
   const claim = await env.DB.prepare(`INSERT INTO live_sessions (series, starts, event_id, created) VALUES (?, ?, NULL, ?)
     ON CONFLICT(series, starts) DO UPDATE SET created = excluded.created
-      WHERE live_sessions.event_id IS NULL AND live_sessions.created < ?`).bind(s.key, starts, now, now - 30000).run();
+      WHERE live_sessions.event_id IS NULL AND live_sessions.created < ?`).bind(s.key, starts, now, now - CLAIM_MS).run();
   if (!claim.meta.changes) return ((await sessionRow(env, s.key, starts)) || {}).event_id ?? null;
+  try { return await publishClaimed(env, s, starts, now, rand, drawn, routes); } catch (e) {
+    // (the claim given back: every driver's app would wait for it otherwise, 30 s of the three minutes before the first turn)
+    await whenBusy(() => env.DB.prepare(`UPDATE live_sessions SET created = 0 WHERE series = ? AND starts = ? AND event_id IS NULL AND created = ?`)
+      .bind(s.key, starts, now).run(), { tries: 2, waitMs: 700 }).catch((x) => console.error('ranked: claim kept', s.key, starts, x));
+    throw e;
+  }
+}
+
+/** (publish) Its claim is ours: the start list, the rally drawn, the event made. */
+async function publishClaimed(env, s, starts, now, rand, drawn, routes) {
   const done = (id) => env.DB.prepare('UPDATE live_sessions SET event_id = ? WHERE series = ? AND starts = ?').bind(id, s.key, starts).run();
   // the start list: the dailies' rating, best first (as a real rally's seeds), the drivers without one after (by sign-up)
   const { results: ups } = await env.DB.prepare(`SELECT u.steam_id, u.car FROM live_signups u JOIN players p ON p.steam_id = u.steam_id
@@ -504,13 +538,13 @@ export async function publish(env, s, starts, now, rand = Math.random) {
       WHERE ls.series = ? AND ls.event_id > 0`).bind(s.sister).first() : null;
     car = drawCar(sis && sis.car, rand);
   }
-  // (a World Rally Series session: its round's stages, from the itineraries kept off the repository: src/wrs.js)
-  let drawn = s;
-  if (isWrs(s) && !s.fixed && ups.length) {
-    drawn = withItinerary(s, await loadItineraries(env, now));
-    if (!drawn) console.error('wrs: no itinerary for', s.key, '(table wrs_itineraries)');
+  if (ups.length && !drawn) console.error('wrs: no itinerary for', s.key, '(table wrs_itineraries)');
+  const spec = ups.length && drawn ? drawSession(drawn, starts, routes, rand, car) : null;
+  // (drivers, and nothing drawn for them: never "nobody came", which is for good. Tried again once this claim is old)
+  if (!spec && ups.length && drawn) {
+    console.error('ranked: nothing drawn for', s.key, starts, `(${ups.length} signed up, ${routes.length} routes)`);
+    return null;
   }
-  const spec = ups.length && drawn ? drawSession(drawn, starts, await routesRows(env), rand, car) : null;
   if (!spec) {
     await done(0);
     return 0;
@@ -560,10 +594,13 @@ function endsOf(r, earlyMs = LIVE.earlyMs) {
  *  stage: 0.. A turn opens when the turn before it ended (endsOf) and its driver is ready (slot_at), to the first in the
  *  queue (slot_at, rid); it ends at its driver's start or LIVE.turnMs on. A row is on its turn while its turn_at is set
  *  and it has not started (one at a time).
+ *  A turn that opened and ended since the last look (nobody got an answer for 80 s, 1 Jan 2027: four turns gone in one look,
+ *  and its driver a DNF for turns no app was shown) goes by as any other, so a start made in it is judged as ever, but it
+ *  takes nobody out: two of a driver's turns missed at most come from those (two: then liveStart knows it may have been any).
  *  -> {rows, each with state ('turn', 'waiting', 'break' (not ready yet), 'started', its out), turnAt, deadline, estAt
  *  (the latest its turn should open), ahead (turns before it); ops: what changed, in order, for settle: {op: 'retire',
  *  row, at} (an entry over: out of the queue; at: its turn ended then), {op: 'turn', row, at} (its turn opened),
- *  {op: 'miss', row, turnAt, from, at} (missed: to the end, ready again from the turn's end), {op: 'out', row, out,
+ *  {op: 'miss', row, turnAt, from, at, moved} (missed: to the end, ready again from the turn's end), {op: 'out', row, out,
  *  turnAt, at} (missed too often), {op: 'jump', row, ms} (started on red: the seconds jumped)}. */
 export function turnsOf(input, first, now, stage = 0, opt = null) {
   // (a CUSTOM event's own turns, timingOf: its turn's length, and a gap between two turns' openings, as a real rally's
@@ -586,18 +623,22 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
       ops.push({ op: 'retire', row: r, at });
     }
   }
+  let shown = onTurn();                                // (the turn an earlier look opened)
   for (let n = 0; n < 5000; n++) {
     const cur = onTurn();
     if (cur) {
       const deadline = cur.turn_at + turnMs;
       if (now < deadline) break;                       // its turn
-      if (cur.moved >= T.maxMoves) {                   // missed once too often: out
+      const unseen = cur !== shown && !T.over;         // (opened and ended since the last look; over: nobody's turn any more)
+      shown = null;
+      if (cur.moved >= T.maxMoves && !unseen) {        // missed once too often: out
         const out = stage ? 'dnf' : 'dns';
         ops.push({ op: 'out', row: cur, out, turnAt: cur.turn_at, at: deadline });
         Object.assign(cur, { out, prev_at: cur.slot_at, moved_at: deadline });
       } else {                                         // missed: to the end, ready again from its turn's end
-        ops.push({ op: 'miss', row: cur, turnAt: cur.turn_at, from: cur.slot_at, at: deadline });
-        Object.assign(cur, { prev_at: cur.slot_at, slot_at: deadline, moved: cur.moved + 1, moved_at: deadline, turn_at: null });
+        const moved = unseen && cur.moved >= 2 ? cur.moved : cur.moved + 1;
+        ops.push({ op: 'miss', row: cur, turnAt: cur.turn_at, from: cur.slot_at, at: deadline, moved });
+        Object.assign(cur, { prev_at: cur.slot_at, slot_at: deadline, moved, moved_at: deadline, turn_at: null });
       }
       continue;
     }
@@ -655,8 +696,8 @@ export async function settle(env, ev, now) {
     WHERE s.event_id = ? ORDER BY s.stage_no, s.slot_at, s.rowid`).bind(ev.id).all();
   const n = JSON.parse(ev.stages).length;
   const out = [], stmts = [];
-  const T = timingOf(ev);
   let full = now > ev.closes;                          // (over: nothing moves any more)
+  const T = { ...timingOf(ev), over: full };
   for (let no = 0; no < n; no++) {
     const q = turnsOf(all.filter((r) => r.stage_no === no), no === 0 ? ev.opens + T.firstStartMs : null,
       Math.min(now, ev.closes), no, T);
@@ -671,9 +712,9 @@ export async function settle(env, ev, now) {
         add.push(env.DB.prepare(`UPDATE live_slots SET turn_at = ? WHERE event_id = ? AND stage_no = ? AND steam_id = ?
           AND turn_at IS NULL AND out IS NULL AND slot_at = ?`).bind(o.at, ...key(o.row), o.row.slot_at));
       } else if (o.op === 'miss') {
-        add.push(env.DB.prepare(`UPDATE live_slots SET slot_at = ?1, moved = moved + 1, moved_at = ?1, prev_at = ?2, turn_at = NULL
+        add.push(env.DB.prepare(`UPDATE live_slots SET slot_at = ?1, moved = ?7, moved_at = ?1, prev_at = ?2, turn_at = NULL
           WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL AND out IS NULL AND slot_at = ?2
-            AND COALESCE(turn_at, ?6) = ?6`).bind(o.at, o.from, ...key(o.row), o.turnAt));
+            AND COALESCE(turn_at, ?6) = ?6`).bind(o.at, o.from, ...key(o.row), o.turnAt, o.moved));
       } else if (o.op === 'out') {
         add.push(env.DB.prepare(`UPDATE live_slots SET out = ?1, moved_at = ?2, prev_at = slot_at, turn_at = ?3 WHERE event_id = ?4
           AND stage_no = ?5 AND steam_id = ?6 AND started IS NULL AND out IS NULL AND COALESCE(turn_at, ?3) = ?3`)
@@ -714,7 +755,8 @@ function startTime(b, ev, now) {
 
 /** A ranked session's stage started (src/leaguesapi.js, after the leagues' own checks: SS1's start, a later stage's
  *  begin): its time kept on its queue row (the turns judge it: settle, turnsOf; a start on red gets the seconds jumped
- *  once the turn it jumped is known). A stage with no queue row (an app that didn't queue): one made, started. ->
+ *  once the turn it jumped is known). A later stage with no queue row (an app that didn't queue): one made, started, in its
+ *  own turn: nobody had told its driver when (59 false jump starts on 1 Jan 2027). ->
  *  {slot: {startedAt} for the app, stmts}: written in ONE batch with the entry's own start, and again when the app sends the
  *  same start once more (a start kept is never changed). They were two calls: the database refused the second while it was
  *  overloaded, the app's next try was told "running", and seven drivers on the stage were made a DNF, "did not start SS2"
@@ -722,15 +764,17 @@ function startTime(b, ev, now) {
 export function liveStart(env, ev, steamId, no, b, now) {
   const at = startTime(b, ev, now);
   return { slot: { startedAt: at }, stmts: [
-    env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
-      .bind(ev.id, no, steamId, at, now),
+    env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created, turn_at) VALUES (?, ?, ?, ?, ?, ?)`)
+      .bind(ev.id, no, steamId, at, now, no ? at : null),
     // (made before the queue moved it on, still on its way to the server, or up to LIVE.lateMs after: in the turn it
-    // missed, back in the queue if that took it out)
+    // missed, back in the queue if that took it out. Whatever turn it has been given since; and older than the last of several
+    // turns missed: in its own, which of them isn't kept. 37 such starts a minute late were jump starts of 56 s, 1 Jan 2027)
     env.DB.prepare(`UPDATE live_slots SET started = ?1,
-        turn_at = CASE WHEN turn_at IS NULL AND moved_at IS NOT NULL AND ?1 < moved_at + ?6 THEN moved_at - ?2 ELSE turn_at END,
+        turn_at = CASE WHEN moved_at IS NULL OR ?1 >= moved_at + ?6 OR ?1 >= turn_at - ?7 THEN turn_at
+          WHEN moved >= 2 AND ?1 < moved_at - ?2 - ?7 THEN ?1 ELSE moved_at - ?2 END,
         out = CASE WHEN out IN ('dns', 'dnf') AND moved_at IS NOT NULL AND ?1 < moved_at + ?6 THEN NULL ELSE out END
       WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL`)
-      .bind(at, timingOf(ev).turnMs, ev.id, no, steamId, LIVE.lateMs),
+      .bind(at, timingOf(ev).turnMs, ev.id, no, steamId, LIVE.lateMs, LIVE.earlyMs),
   ] };
 }
 
@@ -851,9 +895,16 @@ export async function liveRefused(env, ev, steamId, b, now) {
   return `did not start: missed the turn ${slot.moved + 1} times`;
 }
 
+/** (src/leaguesapi.js 'stage', in the batch with the time) The finisher in stage `no`'s queue: apps to 0.3.2 give their own
+ *  POST /queue up for good after one 500, and 111 starts had no place and no countdown (1 Jan 2027). Ready the break after
+ *  now, not after the start + the stage's time: the game may have been paused. The app's own word makes it exact: queueFor. */
+export const queueStmt = (env, ev, steamId, no, now) => env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created)
+  VALUES (?, ?, ?, ?, ?)`).bind(ev.id, no, steamId, now + breakBefore(timingOf(ev), no), now);
+
 /** A driver who finished the stage before (`no` >= 1) in stage `no`'s queue, ready LIVE.breakMs after the finish (then
- *  their turn comes as the queue goes: whoever is ready first, first). Once: asked again, the same. -> the queue row,
- *  or {error, status}. */
+ *  their turn comes as the queue goes: whoever is ready first, first). Once: asked again, the same. Their place made with the
+ *  stage's time (queueStmt) is a little late: brought forward to the break after the finish, while they have not been on turn.
+ *  -> the queue row, or {error, status}. */
 export async function queueFor(env, ev, steamId, no, finishedAt, now) {
   const n = JSON.parse(ev.stages).length;
   if (!(Number.isInteger(no) && no >= 1 && no < n)) return { error: 'which stage?', status: 400 };
@@ -864,9 +915,16 @@ export async function queueFor(env, ev, steamId, no, finishedAt, now) {
   if (entry.status !== 'running' && !(entry.status === 'finished' && entry.done >= no)) return { error: `this entry is ${entry.status}`, status: 410 };
   if (!(entry.done >= no || entry.on_stage === no - 1)) return { error: `SS${no} not driven yet`, status: 409 };
   const fin = Number.isFinite(+finishedAt) ? Math.max(now - 2 * MIN, Math.min(now, Math.round(+finishedAt))) : now;
-  await env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
-    .bind(ev.id, no, steamId, fin + breakBefore(timingOf(ev), no), now).run();
-  return env.DB.prepare('SELECT * FROM live_slots WHERE event_id = ? AND stage_no = ? AND steam_id = ?').bind(ev.id, no, steamId).first();
+  const at = fin + breakBefore(timingOf(ev), no);
+  const r = await env.DB.batch([
+    env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
+      .bind(ev.id, no, steamId, at, now),
+    // (a finish told within two minutes; never into the past: too early would cost them the turn)
+    ...(+finishedAt >= now - 2 * MIN ? [env.DB.prepare(`UPDATE live_slots SET slot_at = ?4 WHERE event_id = ?1 AND stage_no = ?2 AND steam_id = ?3
+      AND slot_at > ?4 AND turn_at IS NULL AND moved = 0 AND started IS NULL AND out IS NULL`).bind(ev.id, no, steamId, Math.max(now, at))] : []),
+    env.DB.prepare('SELECT * FROM live_slots WHERE event_id = ? AND stage_no = ? AND steam_id = ?').bind(ev.id, no, steamId),
+  ]);
+  return r[r.length - 1].results[0];
 }
 
 // ------------------------------------------------------------------ what the app gets
@@ -1154,8 +1212,10 @@ const LIVE_RULES = { signupMin: LIVE.signupMs / MIN, firstStartMin: LIVE.firstSt
 async function sessionView(env, s, starts, me, now, rand, code = null) {
   const t = timesOf(starts, s);
   let row = await sessionRow(env, s.key, starts);
-  if (now >= starts && now < t.closes && (!row || row.event_id == null)) {
-    await publish(env, s, starts, now, rand);
+  // (being published by someone else: not tried here too, 58 drivers asking all of it every 2 s were a storm of their own at the
+  // hour. Refused: this look says it is being published, the next one tries again)
+  if (now >= starts && now < t.closes && (!row || (row.event_id == null && row.created < now - CLAIM_MS))) {
+    await publish(env, s, starts, now, rand).catch((e) => console.error('ranked: not published yet', s.key, starts, e));
     row = await sessionRow(env, s.key, starts);
   }
   const sid = me ? me.steam_id : null;
@@ -1194,7 +1254,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
         ...(s.crew ? { codriver: codriverOf(u) } : {}) })),
       me: { signedIn: !!me, signedUp: !!mine, car: mine ? mine.car : null },
       pollS: phase === 'signup' || now >= starts ? LIVE.pollS.signup : LIVE.pollS.idle });
-    if (out.publishing) out.pollS = 2;
+    if (out.publishing) out.pollS = 5;
     return withTeams(env, out);
   }
   if (row.event_id === 0) {                            // nobody signed up
@@ -1412,7 +1472,8 @@ async function customAction(env, s, starts, me, action, b, now) {
       ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car, role = excluded.role, phone = 0,
         notes_token = COALESCE(live_signups.notes_token, excluded.notes_token)`)
       .bind(s.key, starts, sid, car, now, s.crew ? role : null, s.crew && role === 'driver' ? notesToken() : null));
-    await env.DB.batch(stmts);
+    // (in already, and another car or role too late: as they were)
+    if (!await beforeStart(env, s, starts, stmts) && !row) return { error: 'registration closed at the start', status: 409 };
     return { done: true };
   }
   if (!s.crew) return { error: 'not a crew event', status: 404 };
@@ -1493,20 +1554,23 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
     // series: one of its class)
     const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? anyCar(s.car) : carOfSeries(s, b.car);
     if (!car) return err(pickWords(s), 422);
-    await env.DB.batch([
+    const open = await beforeStart(env, s, starts, [
       env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at) VALUES (?, ?, ?, ?, ?)
         ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car`).bind(s.key, starts, me.steam_id, car.name, now),
       holderStmt(env, s, now),
       holderMemberStmt(env, s.holder, me.steam_id, now),
     ]);
+    // (in already, and another car too late: the one they registered with stays)
+    if (!open && !(await isEntrant(env, s, starts, me.steam_id))) return err('sign-up closed at the start', 409);
     return json(await sessionView(env, s, starts, me, now, rand));
   }
   if (action === 'withdraw') {
     if (now >= starts) return err('the start list has been published, so you can no longer withdraw', 409);
-    await env.DB.batch([
+    const open = await beforeStart(env, s, starts, [
       // (a crew event: a driver's co-driver on a phone goes with them; anyone else they were with is on their own again)
       env.DB.prepare('DELETE FROM live_signups WHERE series = ? AND starts = ? AND partner = ? AND paired = 1 AND phone = 1')
         .bind(s.key, starts, me.steam_id), ...outOfCrew(env, s, starts, me.steam_id)]);
+    if (!open) return err('the start list has been published, so you can no longer withdraw', 409);
     return json(await sessionView(env, s, starts, me, now, rand));
   }
   if (action === 'queue' || action === 'dnf' || action === 'rejoin') {

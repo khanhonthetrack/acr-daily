@@ -48,6 +48,8 @@ const league = async (f, path, me, now, body = null) => {
   return { status: res.status, body: await res.json() };
 };
 const S = (k = 'rally2', h = H) => `/api/liverallies/${k}/${h}`;
+/** The session looked at every 10 s, as the apps of its drivers do: turns are missed one by one, each seen by somebody. */
+const looks = async (f, me, from, to) => { let v; for (let t = from; t < to; t += 10000) await live(f, S(), me, t); v = await live(f, S(), me, to); return v; };
 const signUp = (f, who, car = 'Skoda Fabia RS Rally2', at = H - 10 * MIN) => live(f, `${S()}/signup`, who, at, { car });
 
 test('the schedule: a session every hour, the four series in turn; each in its own country every week', () => {
@@ -101,8 +103,8 @@ test('at the hour: the rally drawn once, the start list by rating, the first tur
   assert.equal(before.body.event, undefined);                   // nothing of the rally before the hour
   const [a, b] = await Promise.all([live(f, S(), ANN, H + 1000), live(f, S(), BEN, H + 1000, null, seeded(7))]);
   assert.equal(a.status, 200, JSON.stringify(a.body));
-  // published once: whoever asks meanwhile sees it being published (the app asks again in 2 s), then the same event
-  assert.ok(b.body.eventId === a.body.eventId || (b.body.publishing && b.body.pollS === 2), JSON.stringify(b.body));
+  // published once: whoever asks meanwhile sees it being published (the app asks again in 5 s), then the same event
+  assert.ok(b.body.eventId === a.body.eventId || (b.body.publishing && b.body.pollS === 5), JSON.stringify(b.body));
   assert.equal((await live(f, S(), BEN, H + 3000, null, seeded(7))).body.eventId, a.body.eventId);
   assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM league_events').get().n, 1);
   const ev = a.body.event;
@@ -190,8 +192,8 @@ test('a turn missed: to the end of the queue, the next turn at once; missed too 
     [['Ben', 'turn', 0, 0, 20000], ['Ann', 'waiting', 0, 1, 40000], ['Cat', 'waiting', 1, 2, 60000]]);
   await start(f, id, BEN, t0 + 25000, t0 + 25000);
   await start(f, id, ANN, t0 + 30000, t0 + 30000);
-  // Cat's turns: 08:05:30, :50, 08:06:10, missed each, the last ending 08:06:30: out (did not start), in one look
-  v = (await live(f, S(), CAT, t0 + 91000)).body;
+  // Cat's turns: 08:05:30, :50, 08:06:10, missed each, the last ending 08:06:30: out (did not start)
+  v = (await looks(f, CAT, t0 + 31000, t0 + 91000)).body;
   const cat = v.queues[0].find((q) => q.name === 'Cat');
   assert.deepEqual([cat.state, cat.moved], ['dns', LIVE.maxMoves]);
   assert.equal(rowOf(f, id, CAT).moved_at, t0 + 90000);
@@ -220,7 +222,7 @@ test('a start on its way while the queue moves on: in the turn it was made in', 
   const id2 = await published(g);
   await live(g, S(), BEN, t0 + 21000);
   await start(g, id2, BEN, t0 + 21000, t0 + 21000);            // Cat's turns then: :21, :41, 08:06:01, out at :21
-  await live(g, S(), BEN, t0 + 82000);
+  await looks(g, BEN, t0 + 22000, t0 + 82000);
   const out = rowOf(g, id2, CAT);
   assert.deepEqual([out.out, out.moved_at], ['dns', t0 + 81000]);
   const inTime = await start(g, id2, CAT, t0 + 85000, t0 + 75000);
@@ -275,7 +277,7 @@ test('a later stage: a begin on its way when the queue made the entry a DNF undo
   await league(f, `/api/events/${id}/stage`, CAT, fin + 40000, { no: 0, timeMs: 360000, penaltyMs: 0 });
   // SS2 never seen starting: her 4 turns go by, then out, a DNF
   const t = slot.readyAt + 4 * LIVE.turnMs;
-  await live(f, S(), CAT, t + 1000);
+  await looks(f, CAT, slot.readyAt + 1000, t + 1000);
   assert.deepEqual([rowOf(f, id, CAT, 1).out, rowOf(f, id, CAT, 1).moved_at], ['dnf', t]);
   assert.equal(f.db.prepare('SELECT status FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, CAT).status, 'dnf');
   // a start made later than that (and LIVE.lateMs): still a DNF
@@ -366,12 +368,12 @@ test('the later stages: ready 3 minutes after the finish, whoever is ready first
   assert.deepEqual(v.queues[1].map((q) => [q.name, q.state, q.turnAt - T]), [['Ben', 'driving', 0], ['Cat', 'turn', 5000]]);
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.timeMs]), [['Cat', 'done', 370000], ['Ben', 'done', 370000]]);
   // Cat never starts SS2: her 4 turns, then a DNF
-  await live(f, S(), BEN, T + 5000 + 4 * LIVE.turnMs + 1000);
+  await looks(f, BEN, T + 16000, T + 5000 + 4 * LIVE.turnMs + 1000);
   const entry = f.db.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, CAT);
   assert.deepEqual([entry.status, entry.reason], ['dnf', 'did not start SS2']);
 });
 
-test('nobody there for a long while: the turns go by a few at a time, as they would have, then out', async () => {
+test('nobody there for a long while: the turns go by a few at a time, as they would have; out only for turns somebody saw', async () => {
   const f = world();
   const who = [CAT, BEN, ANN, DAN];
   for (let k = 5; k <= 12; k++) {
@@ -380,16 +382,22 @@ test('nobody there for a long while: the turns go by a few at a time, as they wo
   }
   const id = await published(f, who);
   const t0 = H + LIVE.firstStartMs;
-  // 12 drivers, none in the game: 4 turns each, 20 s each, the last over at 08:21:00 (looks of 30 writes at most)
+  // 12 drivers, none in the game, and the first look half an hour on: 90 turns gone by (looks of 30 writes at most), two of
+  // them counted for each driver, nobody out
   let v;
-  for (let k = 0; k < 10; k++) {
+  const look = async (at) => {
     const q0 = f.count.queries;
-    v = (await live(f, S(), CAT, t0 + 30 * MIN)).body;
+    v = (await live(f, S(), CAT, at)).body;
     assert.ok(f.count.queries - q0 <= 50, `${f.count.queries - q0} queries`);
-  }
+  };
+  for (let k = 0; k < 10; k++) await look(t0 + 30 * MIN);
+  assert.deepEqual(v.queues[0].map((q) => q.state).sort(), ['turn', ...Array(11).fill('waiting')]);
+  assert.ok(v.queues[0].every((q) => q.moved === 2));
+  // then looked at as ever: two more turns each, the last over 24 turns on
+  for (let at = t0 + 30 * MIN + 10000; at <= t0 + 38 * MIN; at += 10000) await look(at);
   assert.ok(v.queues[0].every((q) => q.state === 'dns'), JSON.stringify(v.queues[0].map((q) => q.state)));
   const ends = f.db.prepare('SELECT moved_at FROM live_slots WHERE event_id = ? ORDER BY moved_at').all(id).map((r) => r.moved_at - t0);
-  assert.deepEqual(ends, Array.from({ length: 12 }, (_, k) => (36 + k + 1) * LIVE.turnMs));
+  assert.deepEqual(ends, Array.from({ length: 12 }, (_, k) => 30 * MIN + (12 + k + 1) * LIVE.turnMs));
   assert.equal(v.resultsOut, true);
 });
 
@@ -681,8 +689,8 @@ test('a driver out for missing their turns is a DNF at once, not when the sessio
   const f = world();
   const id = await published(f, [CAT, BEN]);
   const t0 = H + LIVE.firstStartMs;
-  const late = t0 + 12 * LIVE.turnMs + 5 * MIN;                       // (both missed every turn: out, did not start)
-  await live(f, S(), DAN, late);
+  const late = t0 + 12 * LIVE.turnMs;                                 // (both missed every turn: out, did not start)
+  await looks(f, DAN, t0, late);
   const slots = f.db.prepare("SELECT steam_id, out FROM live_slots WHERE event_id = ? AND stage_no = 0 AND out = 'dns'").all(id);
   assert.ok(slots.length >= 1, JSON.stringify(f.db.prepare('SELECT * FROM live_slots WHERE event_id = ?').all(id)));
   await live(f, S(), DAN, late + 3 * MIN);
