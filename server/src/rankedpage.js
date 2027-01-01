@@ -4,7 +4,7 @@
 // the last sessions' winners. From /api/liverallies (src/liverallies.js), as the app reads it; registering stays in the
 // app (the car is picked there, from the player's game).
 
-import { N_, t, tq } from './i18n.js';
+import { N_, t, tq, tqp } from './i18n.js';
 import { shell } from './leaguepages.js';
 import { SPECIALS } from './liverallies.js';
 import { RANK } from './rankpoints.js';
@@ -15,7 +15,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // (the words its script shows, in the reader's language)
 N_('registration open'); N_('under way'); N_('upcoming'); N_('{0} registered'); N_('starts in {0}'); N_('closes in {0}');
-N_('No ranked sessions in the next hours.'); N_('Winner'); N_('{0} drivers'); N_('Results'); N_('you are in');
+N_('No ranked sessions in the next hours.'); N_('Winner'); N_('Results'); N_('you are in');
 
 const CSS = `<style>
 .rk h2{margin:34px 0 10px}
@@ -104,7 +104,7 @@ export function rankedPage(env) {
     return (h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(x).padStart(2,'0')}
   function ms(v){if(v==null)return '';var m=Math.floor(v/60000),s=((v%60000)/1000).toFixed(3);return m+':'+s.padStart(6,'0')}
   var W={open:${tq('registration open')},run:${tq('under way')},up:${tq('upcoming')},reg:${tq('{0} registered')},starts:${tq('starts in {0}')},
-    closes:${tq('closes in {0}')},none:${tq('No ranked sessions in the next hours.')},win:${tq('Winner')},drivers:${tq('{0} drivers')},res:${tq('Results')},
+    closes:${tq('closes in {0}')},none:${tq('No ranked sessions in the next hours.')},win:${tq('Winner')},drivers:${tqp('{0} driver', '{0} drivers')},res:${tq('Results')},
     mine:${tq('you are in')}};
   var cds=[];
   ${specialJs()}
@@ -114,7 +114,7 @@ export function rankedPage(env) {
     (j.specials||[]).forEach(function(s){if(!s.wrs){add(sp,spCard(s));return}if(wseen[s.wrs.id])return;wseen[s.wrs.id]=1;
       var a=el('a','sphero');a.href=s.wrs.page;a.style.borderTopColor='#FF5B1F';var i=el('img');i.src=s.wrs.art;i.alt=s.wrs.name;add(a,i);
       var ses=(j.specials||[]).filter(function(x){return x.wrs&&x.wrs.id===s.wrs.id}),nx=ses.filter(function(x){return x.phase!=='over'})[0]||s;
-      var b=el('div','b');add(b,el('div','k',"WORLD RALLY SERIES '27"+(s.wrs.counts?'':' · PRESEASON')),el('div','n',s.wrs.name),
+      var b=el('div','b');add(b,el('div','k',"WORLD RALLY SERIES '27"+(s.wrs.counts?'':' · '+${tq('Preseason')}.toUpperCase())),el('div','n',s.wrs.name),
         el('div','w',spWhen(nx.starts)),el('div','f',s.rally+' · '+${tq('3 days, 6 stages, SS6 the power stage')}+' · Peugeot 206 WRC / Citroen Xsara WRC · '+${tq('Hardcore · no ABS · no TC')}),
         el('div','f',${tq('Six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.')}),
         s.wrs.itineraryAt?el('div','f',${tq('Itinerary out on {0}')}.replace('{0}',spWhen(s.wrs.itineraryAt))):null,el('span','go',nx.phase==='signup'?SW.reg:nx.phase==='running'?${tq('Watch it live ›')}:'WRS ›'));
@@ -138,7 +138,7 @@ export function rankedPage(env) {
       var a=el('a',null,W.res+' ›');a.href='/e/'+x.eventId;
       add(tr,add(el('td'),img('/series/'+x.series+'-logo.webp','lg')),
         el('td','t',new Date(x.starts).toLocaleString([],{weekday:'short',hour:'2-digit',minute:'2-digit'})+' · '+(x.rally||'')),
-        el('td','w',w?w.name:''),el('td','t',T(W.drivers,x.drivers||0)),add(el('td'),a));add(r,tr)});
+        el('td','w',w?w.name:''),el('td','t',P(W.drivers,x.drivers||0)),add(el('td'),a));add(r,tr)});
     tick()}
   function tick(){var now=Date.now();cds.forEach(function(p){var s=p[1];p[0].textContent=s.phase==='running'?T(W.closes,span(s.closes-now)):T(W.starts,span(s.starts-now))})}
   function load(){fetch('/api/liverallies',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j)draw(j)},function(){})}

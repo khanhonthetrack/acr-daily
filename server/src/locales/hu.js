@@ -4010,6 +4010,8 @@ export default {
  "Pick your car": "Válassz autót",
  "Points to the top 100 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.": "Minden futamon az első 100 kap pontot, a 12-ből a legjobb 8 számít. A be nem fejezett szakasz 30:00; három vagy több indulásnál az átlagod számít.",
  "Points to the top 100 of each event; the season counts your best 8 of 12.": "Minden futamon az első 100 kap pontot; a szezonban a 12-ből a legjobb 8 számít.",
+ "Unknown author": "Ismeretlen szerző",
+ "Public domain": "Közkincs",
  "Preseason": "Szezon előtt",
  "Preseason this weekend and next, just for fun and practice. Season 1 starts on Friday 1 January 2027.": "Szezon előtti futamok ezen és a jövő hétvégén, szórakozásra és gyakorlásra. Az 1. szezon 2027. január 1-jén, pénteken indul.",
  "Register in the ACR DAILY app or here, in the 30 minutes before a session. Enter as many sessions as you like.": "Nevezz az ACR DAILY appban vagy itt, a menet előtti 30 percben. Annyi menetre nevezhetsz, amennyire szeretnél.",

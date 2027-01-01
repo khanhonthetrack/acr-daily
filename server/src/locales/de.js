@@ -4046,6 +4046,8 @@ export default {
  "Pick your car": "Wähle dein Auto",
  "Points to the top 100 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.": "Punkte für die Top 100 jedes Events, deine besten 8 von 12 zählen. Eine nicht beendete Prüfung zählt als 30:00; ab drei Starts zählt dein Durchschnitt.",
  "Points to the top 100 of each event; the season counts your best 8 of 12.": "Punkte für die Top 100 jedes Events; in der Saison zählen deine besten 8 von 12.",
+ "Unknown author": "Urheber unbekannt",
+ "Public domain": "Gemeinfrei",
  "Preseason": "Vorsaison",
  "Preseason this weekend and next, just for fun and practice. Season 1 starts on Friday 1 January 2027.": "Vorsaison an diesem und dem nächsten Wochenende, zum Spaß und zum Üben. Saison 1 startet am Freitag, 1. Januar 2027.",
  "Register in the ACR DAILY app or here, in the 30 minutes before a session. Enter as many sessions as you like.": "Melde dich in der ACR DAILY App oder hier an, in den 30 Minuten vor einer Session. Fahr so viele Sessions, wie du willst.",

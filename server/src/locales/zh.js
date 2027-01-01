@@ -4010,6 +4010,8 @@ export default {
  "Pick your car": "选择赛车",
  "Points to the top 100 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.": "每站前 100 名得分，12 站中取最好的 8 站。未完成的赛段按 30:00 计；出发三次或以上取平均成绩。",
  "Points to the top 100 of each event; the season counts your best 8 of 12.": "每站前 100 名得分；赛季取 12 站中最好的 8 站。",
+ "Unknown author": "作者未知",
+ "Public domain": "公有领域",
  "Preseason": "季前赛",
  "Preseason this weekend and next, just for fun and practice. Season 1 starts on Friday 1 January 2027.": "本周末和下周末是季前赛，娱乐和练习。第 1 赛季于 2027 年 1 月 1 日（周五）开始。",
  "Register in the ACR DAILY app or here, in the 30 minutes before a session. Enter as many sessions as you like.": "在 ACR DAILY 应用或本页报名，每场开始前 30 分钟开放。想参加几场都可以。",

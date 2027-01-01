@@ -3,7 +3,7 @@
 // poster, the itinerary once out, its six sessions, its classification). Drawn by the page's script from /api/wrs.
 // Registering: POST /api/liverallies/<session>/<hour>/signup {car} (the page's own cookie), as a special event's page.
 
-import { N_, t, tq } from './i18n.js';
+import { N_, t, tq, tqp } from './i18n.js';
 import { shell } from './leaguepages.js';
 import { roundOf, WRS, wrsArt } from './wrs.js';
 
@@ -19,7 +19,7 @@ N_('No results yet.'); N_('Final'); N_('Live'); N_('Itinerary out'); N_('Upcomin
 N_('2nd pass'); N_('Weather'); N_('Time of day'); N_('Length'); N_('Stage'); N_('Place'); N_('Sessions'); N_('The calendar comes soon.');
 N_('Season {0} from {1}'); N_('{0} counted'); N_('dropped'); N_('Watch it live ›'); N_('For streamers: the live overlay ›');
 N_('opens in {0}'); N_('starts in {0}'); N_('closes in {0}'); N_('Your place'); N_('pts');
-N_('Hardcore · no ABS · no TC'); N_('{0} credits for every finish'); N_('Day {0}'); N_('{0} days'); N_('Power stage');
+N_('Hardcore · no ABS · no TC'); N_('{0} credits for every finish'); N_('Day {0}'); N_('Power stage');
 N_('Short service park: 30 min of repairs'); N_('Long service park: 90 min of repairs');
 
 const CSS = `<style>
@@ -252,7 +252,7 @@ export function wrsRoundPage(env, season, no) {
   function fact(f,k,v){add(f,add(el('div','fa'),el('b',null,k),el('span',null,v)))}
   function draw(){CDS=[];var r=V.round,f=document.getElementById('facts');f.innerHTML='';
     fact(f,${tq('When')},dates(r.from));fact(f,${tq('Rally')},r.places.join(' → '));fact(f,${tq('Surface')},r.surfaces.map(surf).join(' + '));
-    fact(f,${tq('Stages')},'6 · '+F(${tq('{0} days')},3)+(r.km&&r.revealed?' · '+r.km+' km':''));fact(f,${tq('Cars')},V.series.cars.join(' · '));
+    fact(f,${tq('Stages')},'6 · '+P(${tqp('{0} day', '{0} days')},3)+(r.km&&r.revealed?' · '+r.km+' km':''));fact(f,${tq('Cars')},V.series.cars.join(' · '));
     fact(f,${tq('Rules')},${tq('Hardcore · no ABS · no TC')});fact(f,${tq('Season')},r.counts?F(W.season,r.season)+' · '+kick(r):W.pre+' · '+W.nc);fact(f,${tq('Prize')},F(${tq('{0} credits for every finish')},50));
     var ses=document.getElementById('ses');ses.innerHTML='';r.sessions.forEach(function(x){add(ses,sessionBox(x,V.series.cars,V.me,load))});
     var it=document.getElementById('itin');it.innerHTML='';

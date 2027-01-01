@@ -73,3 +73,14 @@ test('every page, in every language and in a pseudo-language, is made and its sc
     assert.match(out, /all pages fine/);
   }
 });
+
+test('no word with plural forms asked for as a plain one: it would stay English in every language (RANKED\'s "21 drivers", 1 Jan 2027)', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const src = new URL('../src/', import.meta.url), pl = Object.values(await import('../src/locales/pl.js'))[0], found = [];
+  for (const f of readdirSync(src).filter((x) => x.endsWith('.js'))) {
+    for (const m of readFileSync(new URL(f, src), 'utf8').matchAll(/(?<![\w$.])(t|tq|ts|N_)\(('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/g)) {
+      if (Array.isArray(pl[m[2].slice(1, -1).replace(/\\(['"\\])/g, '$1')])) found.push(`${f}: ${m[1]}(${m[2]})`);
+    }
+  }
+  assert.deepEqual(found, [], 'tqp / tn / forms give these');
+});

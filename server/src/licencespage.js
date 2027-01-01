@@ -14,7 +14,7 @@
 //     LEADERBOARD.
 
 import { shell } from './leaguepages.js';
-import { t, tq } from './i18n.js';
+import { t, tq, tqp } from './i18n.js';
 import { planOf, lineOf, fit, mapSvg, emblemSvg } from './licencemap.js';
 
 // (the map's drawing, for the page's own script: the same functions, as their source)
@@ -227,7 +227,7 @@ export function licencesPage(env) {
       hurt=el('p','le',F(${tq('Your car starts this test damaged: {0}.')},Object.keys(o.damage).sort().map(function(k){return (PART[k.toLowerCase()]||k)+' '+Math.round(o.damage[k])+' %'}).join(' · ')));hurt.style.color='#FFD60A'}
     if(PANE==='board'){add(inn,tg);var bb=el('div');bb.style.marginTop='16px';inn.appendChild(bb);board(o,bb)}
     else add(inn,el('div','ob',o.objective),hurt,el('p','le',o.learn),el('div','nt',${tq('PACE NOTES')}+'  '+o.notes),tg,
-      el('p','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+(whole?${tq('Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.')}:${tq('Only the section after the run-up is timed; a run with a respawn does not count. A medal on every test earns the licence.')})));
+      el('p','note',(me.runs?P(${tqp('{0} run', '{0} runs')},me.runs)+' · ':'')+P(${tqp('{0} driver', '{0} drivers')},o.drivers)+' · '+(whole?${tq('Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.')}:${tq('Only the section after the run-up is timed; a run with a respawn does not count. A medal on every test earns the licence.')})));
     var tb=el('div','stabs');[['desc',${tq('Objective')}],['board',${tq('Leaderboard')}]].forEach(function(p){var x=el('button',PANE===p[0]?'on':'',p[1]);
       x.onclick=function(){PANE=p[0];body()};tb.appendChild(x)});
     add(c,top,map,tb,inn);return c}

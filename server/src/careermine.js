@@ -66,13 +66,13 @@ export const mineJs = () => `
 
   // SEASON: my rallies and side events by date
   function mySeason(o){var box=$('myseason');box.innerHTML='';var s=el('section','sec'),b=el('div','mb'),now=Date.now(),my=(o.standings||[]).filter(function(r){return r.me&&r.rounds})[0];
-    s.appendChild(head2(${tq('Your season')},my?add(el('span'),el('b',null,'P'+my.pos),' · '+F(${tq('{0} points')},my.points)):null));
+    s.appendChild(head2(${tq('Your season')},my?add(el('span'),el('b',null,'P'+my.pos),' · '+P(${tqp('{0} point', '{0} points')},my.points)):null));
     var L=(o.calendar||[]).map(function(c){return {at:c.opens,c:c}}).concat((o.sides||[]).map(function(x){return {at:x.opens,x:x}}));L.sort(function(a,b){return a.at-b.at});
     L.forEach(function(q){var c=q.c||q.x,me=c.me||{},on=c.status==='open',r=el('div','mr'+(on?' now':c.closes<now?' old':'')),d=el('div'),nm=el('div','nm'),rs=el('div','rs'),txt='',sm='',cls='';
       var a=c.eventId?el('a',null,q.c?c.rally:c.title+' · '+c.rally):el('span',null,q.c?c.rally:c.title+' · '+c.rally);if(c.eventId)a.href='/e/'+c.eventId;nm.appendChild(a);if(q.c&&c.finale)nm.appendChild(document.createTextNode(' · '+${tq('Season Finale')}));
       add(d,nm,el('div','wh',days(c.opens,c.closes)+' · '+P(${tqp('{0} stage', '{0} stages')},c.stages)+(q.x&&c.pay?' · '+c.pay:'')));
       if(me.status==='dnf'){txt='DNF';cls='badc'}else if(me.pos){txt='P'+me.pos;cls=me.pos<=3?'good':''}else if(me.status==='running'){txt=${tq('Running')};cls='good'}else if(me.status==='finished'){txt=${tq('Finished')};cls='good'}else if(on){txt=${tq('Live')};cls='good'}else if(c.closes<now)txt='–';
-      if(q.c&&me.status==='running')sm=F(${tq('{0} of {1} stages')},me.done||0,c.stages);else{var bits=[];if(me.points&&me.points.pts!=null)bits.push(F(${tq('{0} points')},me.points.pts));if(me.earned)bits.push(eur(me.earned));sm=bits.join(' · ')}
+      if(q.c&&me.status==='running')sm=F(${tq('{0} of {1} stages')},me.done||0,c.stages);else{var bits=[];if(me.points&&me.points.pts!=null)bits.push(P(${tqp('{0} point', '{0} points')},me.points.pts));if(me.earned)bits.push(eur(me.earned));sm=bits.join(' · ')}
       rs.textContent=txt;if(cls)rs.classList.add(cls);if(sm)rs.appendChild(el('small',null,sm));
       if(q.x&&c.car&&c.closes>now&&!me.status){var h=c.car.have;add(d,el('div','wh',F(${tq('Car: {0}')},c.car.name)+(h?' · '+${tq('in your garage')}:'')));
         if(!h){var bb=el('button','xb',F(${tq('Borrow: {0} per event')},eur(c.car.rent)));bb.type='button';bb.onclick=function(){career('car/borrow',{car:c.car.id},bb,F(${tq('The {0} is in your garage.')},c.car.name))};d.appendChild(bb)}}

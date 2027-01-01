@@ -11,12 +11,12 @@
 // scene=brb (BE RIGHT BACK, the countdown BACK IN) or scene=end (THANKS FOR WATCHING, no countdown): the same page for
 // the stream's break and its end (the user, 2 Dec 2026: "Prepare all necessary scenes").
 
-import { N_, langTag, t } from './i18n.js';
+import { forms, langTag, N_, PLURAL_JS, t } from './i18n.js';
 import { SPECIALS } from './liverallies.js';
 import { LOGO } from './dailiesoverlay.js';
 
 const WORDS = [N_('STARTING SOON'), N_('LIVE IN'), N_('ANY MOMENT NOW'), N_('STARTS IN'), N_('UNDER WAY'), N_('REGISTERED'),
-  N_('DRIVERS REGISTERED'), N_("TODAY'S DAILIES"), N_('LEADERS'), N_('{0} stages'), N_('{0} credits for every finisher'),
+  N_('DRIVERS REGISTERED'), N_("TODAY'S DAILIES"), N_('LEADERS'), N_('{0} credits for every finisher'),
   N_('Free entry'), N_('No times yet.'), N_('NEW DAILIES IN'), N_('RALLY RACING EVERY DAY'),
   N_('BE RIGHT BACK'), N_('BACK IN'), N_('THANKS FOR WATCHING')];
 const SCENES = { soon: ['STARTING SOON', 'LIVE IN', 'Starting soon'], brb: ['BE RIGHT BACK', 'BACK IN', 'Be right back'],
@@ -26,7 +26,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 /** The scene's page; q: its URLSearchParams. */
 export function startingSoonPage(q, site) {
-  const words = Object.fromEntries(WORDS.map((w) => [w, t(w)]));
+  const words = { ...Object.fromEntries(WORDS.map((w) => [w, t(w)])), '{0} stages': forms('{0} stage', '{0} stages') };
   const accent = /^[0-9a-fA-F]{6}$/.test(q.get('accent') || '') ? '#' + q.get('accent') : '#E30613';
   const sp = SPECIALS.find((s) => s.key === q.get('special')) || null;
   const scene = SCENES[q.get('scene')] || SCENES.soon;
@@ -112,7 +112,8 @@ export function startingSoonPage(q, site) {
 <script>
 (function(){
 var C=${JSON.stringify(cfg).replace(/</g, '\\u003c')},W=${JSON.stringify(words).replace(/</g, '\\u003c')};
-function T(w){var v=W[w]||w;for(var i=1;i<arguments.length;i++)v=v.split('{'+(i-1)+'}').join(arguments[i]);return v}
+${PLURAL_JS()}
+function T(w){var v=W[w]||w;if(typeof v!=='string')v=v[Math.min(PI(arguments[1]),v.length-1)];for(var i=1;i<arguments.length;i++)v=v.split('{'+(i-1)+'}').join(arguments[i]);return v}
 var S=document.getElementById('stage');
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);S.style.transform='scale('+k+')';S.style.left=((innerWidth-1920*k)/2)+'px';S.style.top=((innerHeight-1080*k)/2)+'px'}
 addEventListener('resize',fit);fit();

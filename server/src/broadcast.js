@@ -35,7 +35,7 @@
 // in the game (revs round the dial, the speed, the gear on its plate, brake and throttle bars beside it; the user, 25
 // Nov 2026: "did you forget to also include the gauge?"); the page follows WATCH to another stage by itself.
 
-import { N_, langTag, t } from './i18n.js';
+import { forms, langTag, N_, PLURAL_JS, t } from './i18n.js';
 
 export const BROADCAST_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff',
   'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; " +
@@ -50,7 +50,7 @@ const WORDS = [N_("TODAY'S BEST"), N_("THIS WEEK'S BEST"), N_('STAGE BEST'), N_(
   N_('ENTRY LIST'), N_('START QUEUE'), N_('SS{0} QUEUE'), N_('SS{0} RESULTS'), N_('STANDINGS AFTER SS{0}'), N_('STANDINGS'),
   N_('CHAMPIONSHIP'), N_('THE RALLY'), N_('UP NEXT'), N_('RATING'), N_('NO.'), N_('STATE'), N_('POINTS'), N_('WINS'),
   N_('ON THE STAGE'), N_('ON TURN'), N_('WAITING'), N_('BREAK'), N_('DONE'), N_('OUT'), N_('STARTS IN'), N_('STAGES'),
-  N_('{0} stages, drawn at the start'), N_('SS'), N_('KM'), N_('{0} drivers'), N_('Nobody registered yet.'),
+  N_('{0} stages, drawn at the start'), N_('SS'), N_('KM'), N_('Nobody registered yet.'),
   N_('No stage driven yet.'), N_('SPECIAL EVENT'), N_('PRIZE'), N_('{0} credits for every finisher'), N_('ENTRY'),
   N_('Free'), N_('RANKED'), N_('No live event at the moment.'), N_('Results final'), N_('The stages are kept hidden until the event closes.'), N_('BRAKE'), N_('THROTTLE'), N_('GEAR')];
 
@@ -59,7 +59,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 /** The overlay's page. kind: 'daily' | 'tt' | 'event' | 'championship' | 'ranked'; id: the slot, the event's id, the
  *  championship's, or a ranked session's '<series>[/<starts>]'; q: its URLSearchParams. */
 export function broadcastPage(kind, id, q, site) {
-  const words = Object.fromEntries(WORDS.map((w) => [w, t(w)]));
+  const words = { ...Object.fromEntries(WORDS.map((w) => [w, t(w)])), '{0} drivers': forms('{0} driver', '{0} drivers') };
   const accent = /^[0-9a-fA-F]{6}$/.test(q.get('accent') || '') ? '#' + q.get('accent') : '#E30613';
   const parts = (q.get('parts') || 'tower,bug,lower,studio,side').split(',').map((s) => s.trim()).filter(Boolean);
   const pages = (q.get('pages') || '').split(',').map((s) => s.trim()).filter((s) => /^[a-z]+$/.test(s));
@@ -144,7 +144,8 @@ body.bg{background:radial-gradient(ellipse at 30% 30%,#2c3a2a,#0b0f0a 70%)}
 <script>
 (function(){
 var C=${JSON.stringify(cfg).replace(/</g, '\\u003c')},W=${JSON.stringify(words).replace(/</g, '\\u003c')};
-function T(w){var v=W[w]||w;for(var i=1;i<arguments.length;i++)v=v.split('{'+(i-1)+'}').join(arguments[i]);return v}
+${PLURAL_JS()}
+function T(w){var v=W[w]||w;if(typeof v!=='string')v=v[Math.min(PI(arguments[1]),v.length-1)];for(var i=1;i<arguments.length;i++)v=v.split('{'+(i-1)+'}').join(arguments[i]);return v}
 var S=document.getElementById('stage');
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);S.style.transform='scale('+k+')';S.style.left=((innerWidth-1920*k)/2)+'px';S.style.top=((innerHeight-1080*k)/2)+'px'}
 addEventListener('resize',fit);fit();

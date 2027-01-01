@@ -19,13 +19,13 @@
 // voice of its own (the user, 2 Dec 2026: "remove the AI commentary from the stream overlay, i will only use the one in
 // game"): the game's WATCH commentators are heard through the game's sound.
 
-import { N_, langTag, t } from './i18n.js';
+import { forms, langTag, N_, PLURAL_JS, t } from './i18n.js';
 import { BROADCAST_HEADERS } from './broadcast.js';
 
 export { BROADCAST_HEADERS };
 
 const WORDS = [N_('DAILIES'), N_('NEW DAILIES IN'), N_('ON STAGE'), N_('ON CAM'), N_('BETWEEN CARS'), N_('HIGHLIGHTS'),
-  N_('{0} drivers'), N_('No times yet.'), N_('P{0}–{1} of {2}'), N_('Not available'), N_('LIVE'),
+  N_('No times yet.'), N_('P{0}–{1} of {2}'), N_('Not available'), N_('LIVE'),
   N_('The next car on a stage is shown automatically.'),
   // the commentary's lines
   N_('SS{0} today: {1}, {2}, {3} km in the {4}.'), N_('SS{0} conditions: {1}, {2}.'),
@@ -47,7 +47,7 @@ export const LOGO = '<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBo
 
 /** The overlay's page; q: its URLSearchParams. */
 export function dailiesOverlayPage(q, site) {
-  const words = Object.fromEntries(WORDS.map((w) => [w, t(w)]));
+  const words = { ...Object.fromEntries(WORDS.map((w) => [w, t(w)])), '{0} drivers': forms('{0} driver', '{0} drivers') };
   const accent = /^[0-9a-fA-F]{6}$/.test(q.get('accent') || '') ? '#' + q.get('accent') : '#E30613';
   const cfg = { bg: q.get('bg') === '1', feed: q.get('feed') === '1', site, lang: langTag(), alerts: q.get('alerts') !== '0',
     lq: /^[a-z]{2}$/.test(q.get('lang') || '') ? q.get('lang') : '',
@@ -143,7 +143,8 @@ export function dailiesOverlayPage(q, site) {
 <script>
 (function(){
 var C=${JSON.stringify(cfg).replace(/</g, '\\u003c')},W=${JSON.stringify(words).replace(/</g, '\\u003c')};
-function T(w){var v=W[w]||w;for(var i=1;i<arguments.length;i++)v=v.split('{'+(i-1)+'}').join(arguments[i]);return v}
+${PLURAL_JS()}
+function T(w){var v=W[w]||w;if(typeof v!=='string')v=v[Math.min(PI(arguments[1]),v.length-1)];for(var i=1;i<arguments.length;i++)v=v.split('{'+(i-1)+'}').join(arguments[i]);return v}
 var S=document.getElementById('stage');
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);S.style.transform='scale('+k+')';S.style.left=((innerWidth-1920*k)/2)+'px';S.style.top=((innerHeight-1080*k)/2)+'px'}
 addEventListener('resize',fit);fit();

@@ -497,7 +497,7 @@ function card(e){var a=el('a','cuc'+(e.phase==='running'?' run':'')+(e.phase==='
   var b=el('div','b');add(b,add(el('div'),phaseChip(e),e.group&&e.group.of>1?el('span','chip',F(${tq('session {0} of {1}')},e.group.no,e.group.of)):null,
     e.championship?el('span','chip',e.championship.name||${tq('Championship')}):null,e.crew?el('span','chip crew',${tq('crews')}):null,e.public?null:el('span','chip',${tq('private')})),
     el('div','nm',e.name),el('div','ln',hm(e.starts)+' · '+PL(e)),
-    el('div','ln',CR(e)+' · '+F(${tq('{0} stages')},e.stages)),
+    el('div','ln',CR(e)+' · '+P(${tqp('{0} stage', '{0} stages')},e.stages)),
     el('div','ln',F(e.crew?${tq('{0} / {1} crews')}:${tq('{0} / {1} drivers')},e.signups,e.maxDrivers)+(e.owner&&e.owner.name?' · '+F(${tq('by {0}')},e.owner.name):'')));
   add(a,logoOf(e),b);return a}
 `;

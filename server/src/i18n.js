@@ -142,17 +142,21 @@ export function wordsJs(list) {
   return `Object.assign(DW,${js(out)});`;
 }
 
-/** The helpers every page's script has: LANG, LOC (dates), F (fill {0}...), FN (the same with DOM nodes: an array),
- *  P (a plural's form), TD (a data word: a rally, the weather, 'Afternoon (16:00)'). */
-export function I18N_JS() {
+/** PI(n): which of a word's plural forms goes with n, in the language being made. For a page's script (I18N_JS has it). */
+export function PLURAL_JS() {
   const rule = {
     pl: 'n==1?0:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?1:2', fr: 'n<=1?0:1', pt: 'n<=1?0:1', ja: '0', zh: '0', hu: '0',
   }[CUR] || 'n==1?0:1';
+  return `function PI(n){n=Math.abs(Math.trunc(+n||0));return ${rule}}`;
+}
+/** The helpers every page's script has: LANG, LOC (dates), F (fill {0}...), FN (the same with DOM nodes: an array),
+ *  P (a plural's form), TD (a data word: a rally, the weather, 'Afternoon (16:00)'). */
+export function I18N_JS() {
   return `var LANG=${js(CUR)},LOC=${js(langTag())},DW=${js(dataWords())};
   function F(s){var a=arguments;return String(s).replace(/\\{(\\d+)\\}/g,function(m,i){var v=a[+i+1];return v==null?'':String(v)})}
   function FN(s){var a=[].slice.call(arguments,1),out=[];String(s).split(/(\\{\\d+\\})/).forEach(function(p){var m=/^\\{(\\d+)\\}$/.exec(p);
     if(m){var v=a[+m[1]];if(v!=null)out.push(typeof v==='object'?v:String(v))}else if(p)out.push(p)});return out}
-  function PI(n){n=Math.abs(Math.trunc(+n||0));return ${rule}}
+  ${PLURAL_JS()}
   function P(f,n){var s=typeof f==='string'?f:f[Math.min(PI(n),f.length-1)];return F.apply(null,[s].concat([].slice.call(arguments,1)))}
   function TD(w){if(w==null)return w;if(String(w).indexOf(' · ')>0)return String(w).split(' · ').map(TD).join(' · ');var m=/^(.*?)\\s*\\((\\d{1,2}:\\d\\d)\\)$/.exec(w);if(m)return (DW[m[1]]||m[1])+' ('+m[2]+')';return DW[w]||w}
   // one way to write a date on every page (they had six: 17/11/2026, 17 Nov 2026, Tue 17 Nov, Tuesday 17 November,

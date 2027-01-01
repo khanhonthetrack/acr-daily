@@ -419,7 +419,8 @@ export function careerPage(env, now = Date.now(), on = true) {
   // cars?"; chose free-licence photos over drawn cards): Wikimedia Commons files, sized in docs/career/cars, from the
   // repository like the packs' art, each with its author and licence under it (src/carphotos.js; the licences ask for it)
   const CPH = String((env && env.CAR_PHOTOS) || 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/docs/career/cars').replace(/\/$/, '');
-  const photoOf = (id) => (CAR_PHOTOS[id] ? { src: `${CPH}/${id}.webp`, by: CAR_PHOTOS[id].author, lic: CAR_PHOTOS[id].licence, page: CAR_PHOTOS[id].page } : null);
+  const photoOf = (id) => (CAR_PHOTOS[id] ? { src: `${CPH}/${id}.webp`, by: CAR_PHOTOS[id].author === 'Unknown author' ? t('Unknown author') : CAR_PHOTOS[id].author,
+    lic: CAR_PHOTOS[id].licence === 'Public domain' ? t('Public domain') : CAR_PHOTOS[id].licence, page: CAR_PHOTOS[id].page } : null);
   const creditHtml = (p) => `<a class="cr" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(t('Photo: {0}', p.by))} · ${esc(p.lic)}</a>`;
   const TIER_ORDER = ['rookie', 'club', 'national', 'continental', 'world'];
   const lotPhotos = Object.fromEntries(CARS.map((c) => [c.id, photoOf(c.id)]).filter(([, p]) => p));
@@ -579,7 +580,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec"><h2>${esc(t('The dealer'))}</h2>
     <p class="lead">${esc(t('A limited number of new cars each season.'))} ${esc(t('Watch one and we\'ll tell you when new ones come or it\'s almost sold out.'))}</p>
     <div class="shop" id="dshop"><aside class="flt" id="dfl">${dealerFacets}</aside>
-      <div class="res">${sortBar('dsort', t('{0} cars', DC.length), [['tier', t('By tier')], ['plo', t('Price: low to high')], ['phi', t('Price: high to low')], ['rating', t('Rating')]], 'dfl')}
+      <div class="res">${sortBar('dsort', tn('{0} car', '{0} cars', DC.length), [['tier', t('By tier')], ['plo', t('Price: low to high')], ['phi', t('Price: high to low')], ['rating', t('Rating')]], 'dfl')}
         <div class="pgrid" id="dgrid">${dealerCards}</div></div></div>
     <div id="dview" hidden></div>
     <div class="cmpbar" id="cmpbar" hidden></div>

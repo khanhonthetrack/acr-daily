@@ -4010,6 +4010,8 @@ export default {
  "Pick your car": "車を選ぶ",
  "Points to the top 100 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.": "各イベントの上位100人にポイント、12戦中ベスト8戦を採用。完走しなかったステージは30:00、3回以上スタートすると平均を採用。",
  "Points to the top 100 of each event; the season counts your best 8 of 12.": "各イベントの上位100人にポイント。シーズンは12戦中ベスト8戦を採用。",
+ "Unknown author": "作者不明",
+ "Public domain": "パブリックドメイン",
  "Preseason": "プレシーズン",
  "Preseason this weekend and next, just for fun and practice. Season 1 starts on Friday 1 January 2027.": "今週末と来週末はプレシーズン、楽しみと練習のためです。シーズン1は2027年1月1日（金）にスタート。",
  "Register in the ACR DAILY app or here, in the 30 minutes before a session. Enter as many sessions as you like.": "ACR DAILYアプリかこのページで、セッション開始30分前からエントリー。いくつのセッションにでも参加できます。",
