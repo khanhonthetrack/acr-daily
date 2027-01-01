@@ -52,3 +52,5 @@ tools/sunshine-play/*.exe
 # the stage builder's builds (tools/stagebuilder/build.ps1)
 tools/stagebuilder/tools/*/bin/
 tools/stagebuilder/tools/*/obj/
+# what the app's tests write on Linux: a file whose name Windows refuses (a checkout of it fails there)
+client/.\\ACR Daily*
