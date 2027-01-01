@@ -31,8 +31,13 @@ def tyres_total(ev, leg=None, surface=None):
         legs = leagues.legs(ev) if stages else []
     except Exception:
         legs = []
+    surface, n = _base(surface)
+    if n and leg is None:                              # (one of a winter rally's parts: its own leg)
+        leg = (_winter_parts(ev) or [None] * n)[n - 1]
     if leg is not None and 0 <= leg < len(legs):
         legs = [legs[leg]]
+    elif len(legs) > 1 and leagues.shakedown_of(ev):   # (the shakedown, a rally of its own: not the one picked for)
+        legs = legs[1:]
     for a, b in legs:
         part = stages[a:b]
         if surface and not any(_KEY_OF.get(tuple(_surface(s.get('track')))) == surface for s in part):
@@ -89,9 +94,45 @@ def _tracks(ev, leg=None):
     return tracks
 
 
+def _base(k):
+    """A picker's key -> (the surface, which part of a winter rally: 1.., 0 for all of it): 'winter#2' -> ('winter', 2)."""
+    b, _s, n = (k or '').partition('#')
+    return b or None, int(n) if n.isdigit() else 0
+
+
+def surface_name(k):
+    return SURFACE_NAMES[_base(k)[0]]
+
+
+def _roads(ev, a, b):
+    st = (ev.get('stages') or [])[a:b]
+    return bool(st) and all(isinstance(s.get('road'), dict) for s in st)
+
+
+def _winter_parts(ev):
+    """The legs of a rally all on Monte Carlo's winter roads that the game drives as several (over 16 stages: a rally of its own from
+    'leg' on), the shakedown's left out: each has other weather and its own tyres, so its own set (the user, 1 Jan 2027: "make sure
+    tyres are prepared for this"). [] for one leg, several surfaces, or roads not known."""
+    from . import leagues                              # (late: leagues imports this module's neighbours)
+    tracks = _tracks(ev)
+    if not tracks or any(_KEY_OF.get(tuple(_surface(t))) != 'winter' for t in tracks):
+        return []
+    try:
+        ls = leagues.legs(ev)
+    except Exception:
+        return []
+    first = 1 if leagues.shakedown_of(ev) and len(ls) > 1 else 0
+    out = list(range(first, len(ls)))
+    return out if len(out) > 1 and all(_roads(ev, *ls[i]) for i in out) else []
+
+
 def surfaces(ev, leg=None):
     """The surfaces an event (or one of its legs) is driven on, in the order driven: ['tarmac', 'snow']. [] when its
-    places aren't known here."""
+    places aren't known here. A winter rally in several parts: a key each, 'winter#1', 'winter#2' (the shakedown: the first's)."""
+    parts = _winter_parts(ev)
+    if parts:
+        return ['winter#%d' % (i + 1) for i in range(len(parts))] if leg is None else \
+            ['winter#%d' % (parts.index(leg) + 1 if leg in parts else 1)]
     out = []
     for t in _tracks(ev, leg) or [ev.get('rally')]:
         k = _KEY_OF.get(tuple(_surface(t)))
@@ -103,7 +144,9 @@ def surfaces(ev, leg=None):
 def surface_stages(ev, surface):
     """The stage numbers (1.., 0 a shakedown: leagues.named) on that surface: what its picker says it is for."""
     from . import leagues
-    return [leagues.ss_no(ev, k) for k, s in enumerate(ev.get('stages') or ()) if _KEY_OF.get(tuple(_surface(s.get('track')))) == surface]
+    surface, n = _base(surface)
+    a, b = leagues.legs(ev)[_winter_parts(ev)[n - 1]] if n else (0, len(ev.get('stages') or ()))
+    return [leagues.ss_no(ev, k) for k, s in enumerate(ev.get('stages') or ()) if a <= k < b and _KEY_OF.get(tuple(_surface(s.get('track')))) == surface]
 
 
 def _one(ev, leg=None, surface=None):
@@ -119,7 +162,7 @@ def compounds(ev, leg=None, surface=None):
     several surfaces: () unless one is asked for (surface) or the leg's (leg) is one."""
     k = _one(ev, leg, surface)
     if k:
-        return dict(SURFACES)[k]
+        return dict(SURFACES)[_base(k)[0]]
     return _surface(ev.get('rally')) if not _tracks(ev, leg) else ()
 
 
@@ -161,8 +204,54 @@ def scaled(t, total):
     return {r: n for r, n in out.items() if n}
 
 
+def _tyre_for(stages):
+    """The compound for a loop of stages driven on one set, by its roads: full snow on half of them or more: Tarmac snow; any snow:
+    Winter; a wet one: Wet; else Soft (cold, dry or damp)."""
+    snow = [float(s['road'].get('snow') or 0) for s in stages]
+    if any(snow):
+        return 'TarmacSnow' if sum(x >= .75 for x in snow) * 2 >= len(snow) else 'TarmacWinter'
+    return 'TarmacWet' if any(float(s['road'].get('wet') or 0) >= .5 for s in stages) else 'TarmacSoft'
+
+
+def loops(ev, surface=None):
+    """A winter rally's loops, from one service park to the next, each with the compound its roads ask for: [(first SS, last SS, row)].
+    [] elsewhere, or where the roads aren't known."""
+    from . import leagues
+    k = _one(ev, surface=surface)
+    base, n = _base(k)
+    if base != 'winter':
+        return []
+    ls, parts = leagues.legs(ev), _winter_parts(ev)
+    a, b = ls[parts[n - 1]] if n and parts else (leagues.shakedown_of(ev), len(ev['stages']))
+    if not _roads(ev, a, b) or any(_KEY_OF.get(tuple(_surface(s.get('track')))) != 'winter' for s in ev['stages'][a:b]):
+        return []
+    at = [i for i in range(a, b) if i == a or ev['stages'][i].get('service')] + [b]
+    return [(leagues.ss_no(ev, x), leagues.ss_no(ev, y - 1), _tyre_for(ev['stages'][x:y])) for x, y in zip(at, at[1:])]
+
+
+def suggested(ev, surface=None):
+    """A winter rally's tyres by its weather ({row: n}): a set of four for each loop, the spare sets to the longest loops. None elsewhere:
+    the game's own. What AUTO takes there (the game's own allocation isn't known to look at the weather)."""
+    ls = loops(ev, surface)
+    if not ls:
+        return None
+    total, want = tyres_total(ev, surface=_one(ev, surface=surface)), {}
+    for _a, _b, r in ls:
+        want[r] = want.get(r, 0) + 4
+    spare = sorted(ls, key=lambda x: x[0] - x[1])      # (the most stages first)
+    i = 0
+    while sum(want.values()) + 4 <= total:
+        want[spare[i % len(spare)][2]] += 4
+        i += 1
+    return scaled(want, total)
+
+
 def start_counts(ev, surface=None):
-    """The counts the picker starts from: the tyres shared out across the rally's compounds, the middle ones first."""
+    """The counts the picker starts from: a winter rally's by its weather (suggested), else the tyres shared out across the rally's
+    compounds, the middle ones first."""
+    got = suggested(ev, surface)
+    if got:
+        return got
     rows = [r for r in compounds(ev, surface=surface) if r not in ('TarmacWinter', 'TarmacSnow')] or \
         list(compounds(ev, surface=surface))
     if not rows:
@@ -321,12 +410,20 @@ def for_daily(s, car_id):
     return {}
 
 
+def _sd_leg(ev):
+    from . import leagues
+    return bool(leagues.shakedown_of(ev)) and len(leagues.legs(ev)) > 1
+
+
 def for_setup(s, ev, car_id, leg=None):
     """What an event's in-game DRIVE adds to its set-up: {'tyres': ..., 'livery': ...}, only what was picked. leg: the
     leg being set up (an event in several places: the tyres picked only where their surface is)."""
     out = {}
     if ev.get('kind') != 'live':                        # (a ranked session: everyone alike)
         t = tyres_of(s, ev, leg)
+        if not t:                                      # (AUTO in the winter: by the weather, never all slicks in the snow)
+            k = _one(ev, leg)
+            t = suggested(ev, k) if k and not (leg == 0 and _sd_leg(ev)) else None
         if t:
             out['tyres'] = t
     lv = livery_of(s, car_id)

@@ -5375,6 +5375,7 @@ export default {
  "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "クラスを固定する場合、シーズンのすべてのラウンドに同じクラスが必要です：{0} は {1}、{2} は {3}",
  "Fixed classes for championships": "選手権のクラス固定",
  "ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.": "ROAD TO PRO：Rookieは全員が1つの大きなグループで戦います。ポイントも新しくなり、優勝は500。完走者の上位半分が賞金を獲得します。",
+ "Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.": "冬のラリー：AUTOが天候に合わせてタイヤを選び、どのステージにどのタイヤが合うかもアプリに表示されます。タイヤの本数の表示も直りました。",
  "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "選手権：シーズンごとに各ドライバーのクラスを固定できるようになりました。最初に参加したラウンドのクラスがシーズン全体に適用されます。",
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "モーションシート：設定の「テスト」でシートを 4 秒間傾け、データを受信しているプログラムを表示します。",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "ウイルス対策ソフトにブロックされた更新が 100 % で止まらなくなりました。許可が必要なファイルをアプリが表示します。",

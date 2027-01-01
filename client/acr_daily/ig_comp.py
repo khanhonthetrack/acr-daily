@@ -452,7 +452,7 @@ def gear_picker(ig, ev):
                    ol=None if not mine else LINE2)
         head = _('Tyres · %d') % gear.tyres_total(ev, surface=k)
         if len(kinds) > 1:
-            head += ' · %s · %s' % (i18n.data(gear.SURFACE_NAMES[k]),
+            head += ' · %s · %s' % (i18n.data(gear.surface_name(k)),
                                     leagues.named(', '.join('SS%d' % n for n in gear.surface_stages(ev, k))))
         out += [row(kicker(head, fg=WHITE if mine else SOFT, va='c'), sp(14), auto, pad=[0, 14, 0, 0]),
                 row(*cells, pad=[0, 6, 0, 0])]

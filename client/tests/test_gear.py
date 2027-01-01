@@ -88,6 +88,82 @@ class TyresTotal(unittest.TestCase):
             self.assertFalse(os.path.exists(p), 'none picked: the game\'s own, the older pick gone')
 
 
+ROADS = {'dry': (0, 0), 'damp': (.3, 0), 'wet': (.6, 0), 'soaked': (1, 0), 'some': (0, .5), 'snow': (0, 1)}
+
+
+def winter(loops, leg=None, shakedown=True):
+    """A Monte Carlo rally: loops [(day, [roads])], each from a service park; leg: the loop (1..) that opens a rally of its own."""
+    st = [{'day': 1, 'service': True, 'shakedown': True, 'road': {'wet': 0, 'snow': 0}}] if shakedown else []
+    for i, (day, roads) in enumerate(loops, 1):
+        for j, r in enumerate(roads):
+            st.append({'day': day, 'service': j == 0, 'road': dict(zip(('wet', 'snow'), ROADS[r])),
+                       **({'leg': True} if j == 0 and (i == leg or (i == 1 and shakedown)) else {})})
+    return {'id': 50, 'rally': 'Monte Carlo', 'kind': 'league',
+            'stages': [dict(x, track='Monte Carlo Sisteron - Mézien', stageId='MonteCarloS2SisteronCut1Forward') for x in st]}
+
+
+class WinterTyres(unittest.TestCase):
+    """A winter rally's tyres by its weather (the user, 1 Jan 2027: "make sure tyres are prepared for this")."""
+    ROOKIE = winter([(1, ['dry', 'dry', 'damp']), (1, ['wet', 'wet', 'soaked']), (2, ['damp'])])
+    WORLD = winter([(1, ['dry', 'dry', 'damp']), (1, ['wet', 'wet', 'soaked']), (1, ['some', 'some']), (2, ['damp', 'dry', 'some']),
+                    (2, ['soaked', 'wet']), (2, ['snow', 'snow', 'snow']), (3, ['some', 'damp']), (3, ['damp'])], leg=4)
+
+    def setUp(self):
+        p = mock.patch('acr_daily.gear.settings.save')
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_the_rallys_own_total_not_the_shakedowns(self):
+        self.assertEqual(gear.tyres_total(self.ROOKIE), 24)
+        self.assertEqual([gear.tyres_total(self.ROOKIE, leg) for leg in (0, 1)], [16, 24])
+
+    def test_a_tyre_for_each_loop(self):
+        self.assertEqual(gear.loops(self.ROOKIE), [(1, 3, 'TarmacSoft'), (4, 6, 'TarmacWet'), (7, 7, 'TarmacSoft')])
+        self.assertEqual(gear.surfaces(self.WORLD), ['winter#1', 'winter#2'])
+        self.assertEqual([r for _a, _b, r in gear.loops(self.WORLD, 'winter#2')],
+                         ['TarmacWinter', 'TarmacWet', 'TarmacSnow', 'TarmacWinter', 'TarmacSoft'])
+
+    def test_auto_has_a_set_for_every_loop(self):
+        for ev in (self.ROOKIE, self.WORLD):
+            for k in gear.surfaces(ev):
+                got = gear.suggested(ev, k)
+                self.assertEqual(sum(got.values()), gear.tyres_total(ev, surface=k))
+                for row in {r for _a, _b, r in gear.loops(ev, k)}:
+                    self.assertGreaterEqual(got[row], 4 * sum(r == row for _a, _b, r in gear.loops(ev, k)))
+        legs = [gear.for_setup({}, self.WORLD, 'NoSuchCar', i).get('tyres') for i in range(3)]
+        self.assertIsNone(legs[0], "the shakedown: the game's own")
+        self.assertEqual(legs[1:], [gear.suggested(self.WORLD, 'winter#1'), gear.suggested(self.WORLD, 'winter#2')])
+
+    def test_each_part_its_own_pick(self):
+        s = {}
+        gear.step_tyres(s, self.WORLD, 'TarmacSnow', 1, surface='winter#2')
+        self.assertEqual(list(s['eventTyres']['50']), ['@winter#2'])
+        two = gear.for_setup(s, self.WORLD, 'NoSuchCar', 2)['tyres']
+        self.assertEqual((sum(two.values()), two['TarmacSnow']), (24, gear.suggested(self.WORLD, 'winter#2')['TarmacSnow'] + 1))
+        self.assertEqual(gear.for_setup(s, self.WORLD, 'NoSuchCar', 1)['tyres'], gear.suggested(self.WORLD, 'winter#1'))
+
+    def test_elsewhere_and_ranked_the_games_own(self):
+        self.assertIsNone(gear.suggested(monte(2)), 'roads not known')
+        self.assertEqual(gear.for_setup({}, monte(2), 'NoSuchCar', 0), {})
+        self.assertEqual(gear.for_setup({}, dict(self.ROOKIE, kind='live'), 'NoSuchCar', 1), {})
+
+    def test_the_set_up_screen(self):
+        import json
+        from acr_daily import ig_prep, ingamekit
+        a = mock.Mock(s={})
+        a._league_event.return_value, a._league_car.return_value = self.WORLD, None
+        ig = mock.Mock(app=a, prep={'kind': 'event', 'key': 50})
+        nodes = ig_prep.tyres(ig, self.WORLD)
+        said = json.dumps(nodes, ensure_ascii=False)
+        for w in ('WINTER · SS1, SS2', 'WINTER · SS9', '16 tyres in all', 'SS1-3 Soft', 'SS7-8 Winter'):
+            self.assertIn(w, said)
+        ig_prep.click(ig, 'tyretab', 'winter#2')
+        self.assertIn('SS14-16 Tarmac snow', json.dumps(ig_prep.tyres(ig, self.WORLD), ensure_ascii=False))
+        ig_prep.click(ig, 'tyre', 'winter#2:TarmacSnow:1')
+        self.assertIn('@winter#2', a.s['eventTyres']['50'])
+        self.assertEqual(ingamekit.check(ig_prep.page(ig)), [])
+
+
 MIXED = {'id': 9, 'rally': 'Alsace · Wales · Sweden', 'kind': 'league',
          'stages': [{'track': 'Alsace Obersteigen', 'stageId': 'AlsaceS4SaverneShort1Forward', 'day': 1},
                     {'track': 'Wales Afon Bidno', 'stageId': 'WelesS4HafrenSouthFullForward', 'day': 1},

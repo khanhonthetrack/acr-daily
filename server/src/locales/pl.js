@@ -5447,6 +5447,7 @@ export default {
  "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "przy stałej klasie w sezonie każda runda musi mieć te same klasy: {0} ma {1}, a {2} ma {3}",
  "Fixed classes for championships": "Stałe klasy w mistrzostwach",
  "ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.": "ROAD TO PRO: wszyscy Rookie ścigają się teraz w jednej dużej grupie, z nowymi punktami: 500 za zwycięstwo. Lepsza połowa tych, którzy ukończą rajd, dostaje nagrody.",
+ "Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.": "Zimowe rajdy: AUTO dobiera teraz opony do pogody, a aplikacja mówi, która opona pasuje na które odcinki. Liczba opon znów się zgadza.",
  "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "Mistrzostwa: w sezonie można teraz ustalić stałą klasę każdego kierowcy. Klasa z pierwszej rundy kierowcy obowiązuje wtedy przez cały sezon.",
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "Platformy ruchu: TEST w USTAWIENIACH przechyla fotel przez 4 sekundy i pokazuje, który program odbiera dane.",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Aktualizacja zablokowana przez antywirus nie zatrzymuje się już na 100 %. Aplikacja podaje, na który plik trzeba zezwolić.",
