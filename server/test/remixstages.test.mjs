@@ -65,7 +65,7 @@ test('an event made with one before keeps it for its results; nothing more to ma
 
 test('a database without routes.remix yet (its migration not applied): the routes as before, nothing broken', async () => {
   const w = world();
-  w.db.exec('ALTER TABLE routes DROP COLUMN remix');
+  w.db.exec('DROP INDEX routes_list; ALTER TABLE routes DROP COLUMN remix');     // (the index came later: 0129)
   const rows = await routesRows(w.env);
   assert.equal(rows.length, 2);
   assert.equal(rows[0].remix, undefined);

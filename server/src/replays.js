@@ -27,6 +27,7 @@
 import { routeInfo, teleported } from './validate.js';
 import { noticeStmt } from './social.js';
 import { ssName } from './leagues.js';
+import { cached } from './cache.js';
 
 export const REPLAY = {
   maxBytes: 1500000,          // a gzip'd file (about 2 h 30 min of stage)
@@ -839,8 +840,12 @@ export async function adminReplays(env, now) {
 /** The names the game gives each stage in its players' languages, as their apps reported them, with the stage's own:
  *  {"Grèce Elatia inversé": "Greece Elatia Reverse", "希腊 埃拉蒂亚反向": "Greece Elatia Reverse", ...}. Learned from the
  *  replays' heads (the game's name) and their daily or event (the stage's). The live relay keys its rooms by it, so one
- *  stage driven in two languages is one room (11 Dec 2026). A game name seen on two stages, or that is a stage's own, is left out. */
-export async function stageNames(env) {
+ *  stage driven in two languages is one room (11 Dec 2026). A game name seen on two stages, or that is a stage's own, is left out.
+ *  Kept for NAMES_KEPT_MS: it reads every replay's head, and the relay asks at each start and every 5 minutes after a failure; on 1 Jan
+ *  2027 each such look overloaded the database for everybody, failed for that, and was asked again. */
+const NAMES_KEPT_MS = 12 * 3600000;
+export const stageNames = (env) => cached(env, 'stagenames', NAMES_KEPT_MS, () => readStageNames(env));
+async function readStageNames(env) {
   const seen = new Map();                     // game name -> Set of stage names
   const add = (game, stage) => {
     if (!game || !stage || game === stage) return;

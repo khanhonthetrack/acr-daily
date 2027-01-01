@@ -148,15 +148,35 @@ export async function roundData(env, season, no, me, now) {
     me: { signedIn: !!me } });
 }
 
+// What this Worker last answered for each page and viewer. The database refuses questions for seconds at a time when it is overloaded ("D1 DB
+// is overloaded", 1 Jan 2027): the page is then given as it was, if that is not long ago, instead of an error.
+const LAST_MS = 2 * 60000, LAST_N = 50;
+const last = new Map();
+async function orLast(key, now, build) {
+  let d;
+  try { d = await build(); } catch (e) {
+    const had = last.get(key);
+    if (!/D1 DB is overloaded/.test(String(e && e.message)) || !had || now - had.at > LAST_MS) throw e;
+    console.warn('wrs: the last answer given,', String(e.message));
+    return { ...had.d, now };
+  }
+  last.delete(key);
+  if (d) last.set(key, { at: now, d });
+  if (last.size > LAST_N) last.delete(last.keys().next().value);
+  return d;
+}
+
 /** /api/wrs... -> a Response, or null (not ours). */
 export async function wrsApi(req, env, path, me, now = Date.now()) {
   if (req.method !== 'GET' || (path !== '/api/wrs' && !path.startsWith('/api/wrs/'))) return null;
+  const who = me ? me.steam_id : '';
   if (path === '/api/wrs') {
     const q = new URL(req.url).searchParams.get('season');
-    return json(await seasonData(env, q != null && q !== '' ? +q : null, me, now));
+    const no = q != null && q !== '' ? +q : null;
+    return json(await orLast(`${no}:${who}`, now, () => seasonData(env, no, me, now)));
   }
   const m = /^\/api\/wrs\/s(\d)r(\d\d)$/.exec(path);
-  const d = m ? await roundData(env, +m[1], +m[2], me, now) : null;
+  const d = m ? await orLast(`${m[0]}:${who}`, now, () => roundData(env, +m[1], +m[2], me, now)) : null;
   return d ? json(d) : json({ error: 'no such round' }, 404);
 }
 
