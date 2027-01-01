@@ -295,6 +295,7 @@ test('driverResult: a time, a DNF, still driving, waiting for the board', () => 
   assert.deepEqual(driverResult(sid(1), board(3), [], now, now), { wait: 'board', resets: 0 });
   assert.deepEqual(driverResult(sid(101), board(3), [], now, now), { done: 'time', rank: 2, totalMs: 241000, resets: 0 });
   assert.equal(driverResult(sid(1), [], [car(1, 1, 0.5, now)], now, now).wait, 'running');
+  assert.deepEqual([25000, 31000].map((ms) => driverResult(sid(1), [], [car(1, 1, 0.5, now - ms)], now, now).wait), ['running', 'board'], 'on the stage for 30 s after the last word, as on the live lists');
   assert.deepEqual(driverResult(sid(1), [], [car(1, 1, 0.5, now, { state: 'dnf' })], now, now), { done: 'dnf' });
   assert.deepEqual(driverResult(sid(1), [], [], now - 11 * 60000, now), { done: 'dnf' });
 });

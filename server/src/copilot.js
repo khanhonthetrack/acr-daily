@@ -99,7 +99,7 @@ export const copilotOn = (env, date) => !!firstDay(env) && date >= firstDay(env)
 // and drivers"): the driver's app sends its position as for a daily, kept in the dailies' own `live` table under this
 // slot (never 1 or 2: the dailies' maps leave it out, index.js getLive), one row per driver and day.
 export const LIVE_SLOT = 90;
-const LIVE_STALE_MS = 15000, LIVE_KEEP_DONE_MS = 60000;
+const LIVE_STALE_MS = 30000, LIVE_KEEP_DONE_MS = 60000;   // (as the dailies', index.js)
 
 /** A crew driver's position (POST /api/copilot/live, the app's ttui _tt_send_live): their started lobby's, today. */
 async function postLive(env, me, b, now, deps) {

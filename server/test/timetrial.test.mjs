@@ -324,7 +324,7 @@ test('a week of time trial on TT2: enter, drive as often as you like (the best c
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM tt_schedule WHERE week = ?').get(shiftWeek(WEEK, 1)).n, 2);
 });
 
-test('the live map: entrants on a stage show for 15 s after their last position (a finish for a minute)', async () => {
+test('the live map: entrants on a stage show for 30 s after their last position (a finish for a minute)', async () => {
   const { call } = world();
   const now = T0 + 3 * D;
   const s2 = (await call('GET', '/api/tt', { now })).data.stages[1];
@@ -345,7 +345,8 @@ test('the live map: entrants on a stage show for 15 s after their last position 
   assert.deepEqual(r.data.drivers.map((d) => [d.steamId, d.slot, d.name]), [[sid(2), 2, 'Driver 2'], [sid(1), 2, 'Driver 1']]);
   assert.deepEqual((await live(now + 2000, '?slot=1')).data.drivers, []);
   await pos(1, now + 5000, { progress: 1, state: 'finished' });
-  r = await live(now + 20000);
+  assert.equal((await live(now + 26000)).data.drivers.length, 2, 'a few positions lost: still on it');
+  r = await live(now + 32000);
   assert.deepEqual(r.data.drivers.map((d) => [d.steamId, d.state]), [[sid(1), 'finished']], 'a driver gone quiet leaves; a finish stays');
   assert.deepEqual((await live(now + 70000)).data.drivers, []);
   assert.equal((await call('POST', '/api/tt/live', { who: 1, now, body: { challengeId: `tt:${shiftWeek(WEEK, -1)}/1` } })).status, 400,

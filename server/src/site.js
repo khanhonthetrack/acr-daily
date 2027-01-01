@@ -5,6 +5,7 @@ import { COMMUNITIES, communityImage } from './communities.js';
 import { coinSvg, FAVICON } from './logo.js';
 import { BONUS_CSS, BONUS_JS } from './bonus.js';
 import { STAGE_MAP_CSS, STAGE_MAP_JS } from './stagemap.js';
+import { LIVE_COPY_S } from './glide.js';
 import { I18N_JS, LANG_CSS, langTag, t, tq, tqp, ts } from './i18n.js';
 import { HEADER_CSS, siteHeader } from './header.js';
 import { metaTags } from './pagemeta.js';
@@ -408,7 +409,7 @@ ${STAGE_MAP_JS()}
       // (with someone on stage: never more often than 2 updates less 2 s, 8 s for 5 s updates, so samples stay under LIVE_GAP
       // apart and the cars still glide, a few seconds later; it was every 3 s, most of the Worker's requests: the user, 3 Dec 2026)
       if(tm){LIVE_BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);LIVE_IDLE=tm.liveIdleS;
-        LIVE_DELAY=(tm.liveSendS+LIVE_BUSY+1)*1000;LIVE_GAP=3*tm.liveSendS*1000}
+        LIVE_DELAY=(tm.liveSendS+LIVE_BUSY+1+${LIVE_COPY_S})*1000;LIVE_GAP=(3*tm.liveSendS+${LIVE_COPY_S})*1000}
       r.challenges.forEach(function(ch){
         ends=ch.endsAt;var x=stageBlock(ch);box.appendChild(x.node);x.m=drawMap(x.map,ch.route,EARTH[ch.track],EARTH[ch.track]?(window.innerWidth<=700?74:92):0);x.slot=ch.slot;maps[ch.slot]=x;
         satButton(x.map,ch,cur===today);

@@ -356,8 +356,9 @@ test('CODRIVER DAILY on the website: the crews on the stage only to those who ha
     assert.equal(r.hidden, undefined);
     assert.deepEqual(r.drivers.map((d) => [d.steamId, d.name, d.progress, d.state, d.slot]), [[sid(1), 'Driver 1 / Driver 2', 0.4, 'live', 90]]);
   }
-  // a minute later without a word: gone from the map
-  assert.deepEqual((await w.call('GET', '/api/copilot/live', { who: 3, now: now + 20000 })).data.drivers, []);
+  // half a minute without a word: gone from the map
+  assert.equal((await w.call('GET', '/api/copilot/live', { who: 3, now: now + 25000 })).data.drivers.length, 1);
+  assert.deepEqual((await w.call('GET', '/api/copilot/live', { who: 3, now: now + 31000 })).data.drivers, []);
   // the dailies' map never shows a crew (the same table, its own slot)
   const rows = w.db.prepare("SELECT slot FROM live WHERE date = ?").all(DAY);
   assert.deepEqual(rows.map((r) => r.slot), [90]);

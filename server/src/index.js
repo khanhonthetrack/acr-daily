@@ -56,7 +56,7 @@ import { sitePage } from './site.js';
 import { inLang, langTag, localized, pickLang, t as tr } from './i18n.js';
 import { viewerPage } from './viewer.js';
 import { liveKey, liveTicket } from './livetickets.js';
-import { liveTiming } from './glide.js';
+import { LIVE_COPY_S, liveTiming } from './glide.js';
 import { statsPage } from './statspage.js';
 import { dailyStats, toFinish, runProfile } from './stats.js';
 import { guidePage } from './guidepage.js';
@@ -86,7 +86,7 @@ import { changelogPage } from './changelogpage.js';
 import { FAVICON, logoSvg } from './logo.js';
 import { officialDay, WEEKEND_RULES } from './weekend.js';
 import { normCode } from './leagues.js';
-import { adminDeleteRally, bannerResponse, leagueDiscordTick, leaguesApi, removeBanner, replayStageTime } from './leaguesapi.js';
+import { adminDeleteRally, bannerResponse, eventPosition, leagueDiscordTick, leaguesApi, removeBanner, replayStageTime } from './leaguesapi.js';
 import { adminAccept, adminRecheck, adminReplays, replaysApi, stageNames } from './replays.js';
 import { replayPage } from './replaypage.js';
 import { setupsApi } from './setups.js';
@@ -155,7 +155,7 @@ import { driverPage, rankingPage, teamPage, teamsPage } from './driverpages.js';
 import { calendarApi } from './calendar.js';
 import { rateLate, resultsTick } from './rating.js';
 import { rankTick } from './rankpoints.js';
-import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
+import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttPosition, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
 import { copilotApi, copilotTick } from './copilot.js';
 import { licencesApi } from './licences.js';
@@ -820,10 +820,47 @@ async function discordChangelog(env) {
 
 // ------------------------------------------------------------------ live positions
 
-const LIVE_STALE_MS = 15000;      // a driver disappears from the map 15 s after their last update
+// a driver disappears from the map 30 s after their last update (15 until 1 Jan 2027: two positions the database refused, and a car on the stage
+// was gone from the map and from WATCH)
+const LIVE_STALE_MS = 30000;
 const LIVE_KEEP_DONE_MS = 60000;  // a finish / DNF stays on the map for a minute
+const LIVE_SET = `ON CONFLICT (steam_id, date, slot) DO UPDATE SET x = excluded.x, z = excluded.z, progress = excluded.progress,
+  total_ms = excluded.total_ms, resets = excluded.resets, state = excluded.state, updated = excluded.updated`;
+/** What the app sends of its car on the stage, as `live` keeps it: [x, z, progress, total_ms, resets]. */
+function carAt(b) {
+  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+  return [n(b.x), n(b.z), Math.max(0, Math.min(1, n(b.progress))), Math.round(n(b.totalMs)), n(b.resets) | 0];
+}
+
+/** The app's token as `sessions` keeps it, for a position told to the database in one question (postLiveQuick, ttPosition, eventPosition). null: none,
+ *  the website's cookie, a party's seat: the ways below know them. */
+const appSession = async (req) => (bearerToken(req) && !req.headers.has('X-ACR-Seat') ? sha256(bearerToken(req)) : null);
+
+/** A position on a daily already under way, in one question instead of 6 or 7: the row goes in only if postLive has nothing else to do (their start
+ *  is in, their flag known) and nothing to refuse (it is that start's run, none before it, the stake in when it started). -> the answer, or null:
+ *  not taken here, and postLive does as ever. */
+async function postLiveQuick(req, env) {
+  const token = await appSession(req), b = token && await req.clone().json().catch(() => null);
+  const c = b && parseChallengeId(b.challengeId), now = Date.now(), clock = b ? Number(b.totalMs) : NaN;
+  if (!c || c.date !== dayOf(now) || !(Number(b.startedAt) > 0) || !(clock >= 0 && clock < 4 * 3600000)) return null;
+  if (tooOld(env, req, null, c.date) || wagerTooOld(env, req, null, c.date, c.slot)) return null;
+  const staked = c.slot === WAGER.slot && creditsOn(env, c.date) ? 1 : 0;
+  const r = await env.DB.prepare(`INSERT INTO live (steam_id, date, slot, x, z, progress, total_ms, resets, state, updated)
+      SELECT a.steam_id, a.date, a.slot, ?10, ?11, ?12, ?13, ?14, ?15, ?4
+      FROM sessions s JOIN players p ON p.steam_id = s.steam_id JOIN attempts a ON a.steam_id = s.steam_id AND a.date = ?2 AND a.slot = ?3
+      WHERE s.token_hash = ?1 AND ABS(a.started - ?5) <= ?6 AND (?7 IS NULL OR p.country_set IS NOT NULL OR p.country = ?7)
+        AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.steam_id = a.steam_id AND r.date = a.date AND r.slot = a.slot AND COALESCE(r.started_at, r.created) < ?5 - ?6)
+        AND (?8 = 0 OR EXISTS (SELECT 1 FROM wagers w WHERE w.date = a.date AND w.slot = a.slot AND w.steam_id = a.steam_id AND w.created <= ?4 - ?9))
+      ${LIVE_SET}`)
+    .bind(token, c.date, c.slot, now, startedMs(b.startedAt, now), START_SAME_MS, (b.country && countryCode(b.country)) || null, staked, clock,
+      ...carAt(b), ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live').run();
+  if (!r.meta.changes) return null;
+  return json(b.others ? { ok: true, drivers: (await liveNow(env, c.date, c.slot)).drivers } : { ok: true });
+}
 
 async function postLive(req, env) {
+  const quick = await postLiveQuick(req, env);
+  if (quick) return quick;
   const player = await playerFrom(req, env);
   if (!player) return err('sign in with Steam first', 401);
   const b = await req.json().catch(() => null);
@@ -839,7 +876,6 @@ async function postLive(req, env) {
   const seenStart = Number.isFinite(clock) && clock >= 0 && clock < 4 * 3600000 ? now0 - clock : startedMs(b.startedAt, now0);
   const gate = await wagerGate(env, player.steam_id, c.date, c.slot, seenStart);
   if (gate) return err(gate.error, gate.status);
-  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
   const state = ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live';
   if (state === 'live') {   // the first start of this daily: the run that started then is the one that counts
     const ins = await env.DB.prepare('INSERT OR IGNORE INTO attempts (steam_id, date, slot, started) VALUES (?, ?, ?, ?)')
@@ -853,17 +889,14 @@ async function postLive(req, env) {
   if (!(await countingRun(env, player.steam_id, c.date, c.slot, b.startedAt))) {
     await env.DB.prepare(`DELETE FROM live WHERE steam_id = ? AND date = ? AND slot = ? AND state = 'live'`)
       .bind(player.steam_id, c.date, c.slot).run();
-    return json(b.others ? { ok: true, practice: true, drivers: (await getLive(env, c.date, c.slot)).drivers }
+    return json(b.others ? { ok: true, practice: true, drivers: (await liveNow(env, c.date, c.slot)).drivers }
       : { ok: true, practice: true });
   }
   await env.DB.prepare(
-    `INSERT INTO live (steam_id, date, slot, x, z, progress, total_ms, resets, state, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT (steam_id, date, slot) DO UPDATE SET x = excluded.x, z = excluded.z, progress = excluded.progress,
-       total_ms = excluded.total_ms, resets = excluded.resets, state = excluded.state, updated = excluded.updated`)
-    .bind(player.steam_id, c.date, c.slot, n(b.x), n(b.z), Math.max(0, Math.min(1, n(b.progress))),
-      Math.round(n(b.totalMs)), n(b.resets) | 0, state, Date.now()).run();
+    `INSERT INTO live (steam_id, date, slot, x, z, progress, total_ms, resets, state, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ${LIVE_SET}`)
+    .bind(player.steam_id, c.date, c.slot, ...carAt(b), state, Date.now()).run();
   // an app showing the others on its displays gets them with its own position: one request, not two
-  return json(b.others ? { ok: true, drivers: (await getLive(env, c.date, c.slot)).drivers } : { ok: true });
+  return json(b.others ? { ok: true, drivers: (await liveNow(env, c.date, c.slot)).drivers } : { ok: true });
 }
 
 /** Is the run the app reports (its startedAt) the driver's counting one on this daily: the run of their first start
@@ -898,6 +931,10 @@ async function getLive(env, date, slot = null) {
   });
   return { date, slot, now, drivers };
 }
+/** getLive for whoever asks: the same for everybody, so one answer for LIVE_COPY_S (cache.js nearby), its `now` always this moment's. A date that
+ *  is none (it comes from the address) keeps no copy. */
+const liveNow = async (env, date, slot = null) => ({ ...await (/^\d{4}-\d{2}-\d{2}$/.test(date)
+  ? nearby(`live:${date}/${slot ?? 'all'}`, LIVE_COPY_S, () => getLive(env, date, slot)) : getLive(env, date, slot)), now: Date.now() });
 
 // ------------------------------------------------------------------ app versions
 // The board only takes runs judged the same way: from MIN_APP_VERSION of the app on (for dailies from MIN_APP_FROM on,
@@ -2098,9 +2135,9 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/api/live') {
       if (req.method === 'POST') return postLive(req, env);
-      if (url.searchParams.get('slot') === 'all') return json(await getLive(env, qDate, null));
+      if (url.searchParams.get('slot') === 'all') return json(await liveNow(env, qDate, null));
       if (![1, 2].includes(qSlot)) return err('bad slot');
-      return json(await getLive(env, qDate, qSlot));
+      return json(await liveNow(env, qDate, qSlot));
     }
     if (path === '/api/cars') return json(CARS);
     if (path === '/api/mod-cars') return json(await cached(env, 'mod-cars', 10 * 60e3, () => modCarNames(env)));
@@ -2328,6 +2365,8 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/live') return Response.redirect(url.origin + '/', 302);   // (the LIVE page is gone: the stage maps show who drives)
     if (path === '/api/tt' || path.startsWith('/api/tt/')) {   // the weekly time trial (src/timetrial.js)
+      const quick = path === '/api/tt/live' && req.method === 'POST' && await ttPosition(req, env, await appSession(req), Date.now(), ttDeps(env));
+      if (quick) return quick;
       const res = await ttApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
@@ -2456,6 +2495,9 @@ async function route(req, env, ctx, L) {
       const res = await customApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
       if (res) return res;
     }
+    const evLive = req.method === 'POST' && path.match(/^\/api\/events\/(\d+)\/live$/);   // (a car's position: one question, when nothing is unusual)
+    const quick = evLive && await eventPosition(req, env, +evLive[1], await appSession(req), Date.now());
+    if (quick) return quick;
     if (path.startsWith('/api/leagues') || path.startsWith('/api/events') || path.startsWith('/api/seasons') || path === '/api/rallies' ||
         path === '/api/catalog' || path === '/api/me' || path === '/api/me/events' || path === '/api/places') {
       const res = await leaguesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));

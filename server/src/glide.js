@@ -15,6 +15,10 @@ export function liveTiming(env) {
     boardS: n(env.BOARD_S, 120), boardIdleS: n(env.BOARD_IDLE_S, 300) };
 }
 
+/** Who is on a daily's or a time trial's stage is the same answer for everybody this many seconds (index.js liveNow, timetrial.js ttLiveNow): on their
+ *  maps the cars run that much later, or they would stop and jump between two checks. */
+export const LIVE_COPY_S = 4;
+
 /** A route [[x, z], ...] in game metres -> {len, at(progress)}: the point that far along it (0..1 of its length, as the
  *  app measures progress: the route's own points, client/acr_daily/route.py). */
 export function routeTrack(pts) {

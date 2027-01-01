@@ -50,7 +50,7 @@ import { keepRunFiles } from './modprints.js';
 import { WEEKEND_RULES } from './weekend.js';
 import { routeInfo, validateRun } from './validate.js';
 import { timesAt } from './realism.js';
-import { cached, dropCached } from './cache.js';
+import { cached, dropCached, nearby } from './cache.js';
 import { keptTrace, packTrace } from './traces.js';
 import { LOOK_COLS, lookJoin, lookOfRow, unlooked } from './shop.js';
 import { balanceOf, clash, CREDITS, creditsOn, giveManyWhenStmts, payOnce, takeWhenStmts } from './credits.js';
@@ -59,6 +59,7 @@ import { APP_FLAG } from './apptime.js';
 import { boardComments, commentsAt } from './commentboard.js';
 import { packAssists, unpackAssists } from './assists.js';
 import { isRemixed } from './remixstages.js';
+import { LIVE_COPY_S } from './glide.js';
 
 export const TT = {
   stages: 2,                    // TT1 and TT2
@@ -73,7 +74,7 @@ const DAY = 86400000, WEEK = 7 * DAY;
 const MAX_BODY = 2_000_000;
 const ENTRY_SLACK_MS = 2 * 60000;   // the PC's clock against the server's, for a start just after entering
 const SETTLE_WEEKS_BACK = 4;        // the weeks the cron looks at (a cron that was down)
-const LIVE_STALE_MS = 15000;        // as the dailies' (index.js): a driver leaves the map 15 s after their last update,
+const LIVE_STALE_MS = 30000;        // as the dailies' (index.js): a driver leaves the map 30 s after their last update,
 const LIVE_KEEP_DONE_MS = 60000;    // a finish or a DNF stays on it for a minute
 
 const dayStr = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -702,6 +703,33 @@ export async function ttLive(env, week, slot = null, now = Date.now()) {
   return { week, slot, now, drivers: results.map((r) => { const look = lookOfRow(r), d = unlooked(r); return look ? { ...d, look } : d; }) };
 }
 
+/** ttLive for whoever asks: one answer for LIVE_COPY_S, as the dailies' (index.js liveNow). A private stage's few drivers: asked each time. */
+const ttLiveNow = async (env, week, slot, now) => (isPrivateWeek(week) ? ttLive(env, week, slot, now)
+  : { ...await nearby(`ttlive:${week}/${slot ?? 'all'}`, LIVE_COPY_S, () => ttLive(env, week, slot, now)), now });
+
+const TT_LIVE_SET = `ON CONFLICT (steam_id, week, slot) DO UPDATE SET x = excluded.x, z = excluded.z, progress = excluded.progress,
+  total_ms = excluded.total_ms, state = excluded.state, updated = excluded.updated`;
+/** What the app sends of its car on the stage, as tt_live keeps it: [x, z, progress, total_ms, state]. */
+function carAt(b) {
+  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+  return [n(b.x), n(b.z), Math.max(0, Math.min(1, n(b.progress))), Math.round(n(b.totalMs)), ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live'];
+}
+
+/** A position on this week's stage in one question to the database instead of 3: the row goes in only if postLive has nothing to refuse. Called before
+ *  the driver is looked up (index.js). token: the app's, as `sessions` keeps it, or null. -> the answer, or null: not taken here, and postLive
+ *  does as ever (its refusals, a private stage). */
+export async function ttPosition(req, env, token, now, deps) {
+  const b = token && await req.clone().json().catch(() => null), id = parseTtId(b && b.challengeId);
+  if (!id || id.private || id.week !== weekOf(now) || !ttOn(env, id.week) || deps.tooOld(req, b)) return null;
+  const r = await env.DB.prepare(`INSERT INTO tt_live (steam_id, week, slot, x, z, progress, total_ms, state, updated)
+      SELECT p.steam_id, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9 FROM sessions s JOIN players p ON p.steam_id = s.steam_id
+      WHERE s.token_hash = ?1 AND p.banned = 0
+        AND (?10 = 0 OR EXISTS (SELECT 1 FROM tt_entries e WHERE e.week = ?2 AND e.slot = ?3 AND e.steam_id = p.steam_id)) ${TT_LIVE_SET}`)
+    .bind(token, id.week, id.slot, ...carAt(b), now, feeOf(env, id.week, id.slot)).run();
+  if (!r.meta.changes) return null;
+  return deps.json(b.others ? { ok: true, drivers: (await ttLiveNow(env, id.week, id.slot, now)).drivers } : { ok: true });
+}
+
 /** The app's position on this week's stage (every liveSendS while on it, and at its start, finish or DNF): body
  *  {challengeId, x, z, progress, totalMs, state, others}. On a stage with an entry fee, only an entrant's (a 402
  *  "invalid run" otherwise). others: the answer brings who else is on the stage (the app's stage strip). */
@@ -720,14 +748,9 @@ async function postLive(req, env, me, now, deps) {
     .bind(id.week, id.slot, me.steam_id).first()) {
     return err(`invalid run: enter TT${id.slot} first (DRIVE in ACR Daily)`, 402);
   }
-  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
-  const state = ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live';
-  await env.DB.prepare(
-    `INSERT INTO tt_live (steam_id, week, slot, x, z, progress, total_ms, state, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT (steam_id, week, slot) DO UPDATE SET x = excluded.x, z = excluded.z, progress = excluded.progress,
-       total_ms = excluded.total_ms, state = excluded.state, updated = excluded.updated`)
-    .bind(me.steam_id, id.week, id.slot, n(b.x), n(b.z), Math.max(0, Math.min(1, n(b.progress))), Math.round(n(b.totalMs)), state, now).run();
-  return json(b.others ? { ok: true, drivers: (await ttLive(env, id.week, id.slot, now)).drivers } : { ok: true });
+  await env.DB.prepare(`INSERT INTO tt_live (steam_id, week, slot, x, z, progress, total_ms, state, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ${TT_LIVE_SET}`)
+    .bind(me.steam_id, id.week, id.slot, ...carAt(b), now).run();
+  return json(b.others ? { ok: true, drivers: (await ttLiveNow(env, id.week, id.slot, now)).drivers } : { ok: true });
 }
 
 // ------------------------------------------------------------------ the API
@@ -831,7 +854,7 @@ export async function ttApi(req, env, path, url, me, sameOrigin, now, deps) {
   if (path === '/api/tt/live' && !post) {
     const week = url.searchParams.get('week') || cur, s = url.searchParams.get('slot') || 'all';
     if (!isWeek(week) || !['all', '1', '2'].includes(s)) return err('bad week or slot');
-    return json(await ttLive(env, week, s === 'all' ? null : +s, now));
+    return json(await ttLiveNow(env, week, s === 'all' ? null : +s, now));
   }
   const tm = path.match(/^\/api\/tt\/runs\/(\d+)\/trace$/);
   if (tm && !post) {

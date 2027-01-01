@@ -1953,13 +1953,8 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const no2 = Math.round(+b.no), state = ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live';
     if (!(no2 >= 0 && no2 < nStages)) return err('which stage?');
     if (entry.dsq || now > ev.closes + LIMITS.graceMs) return json({ shown: false });
-    const n1 = (x) => (Number.isFinite(+x) && x !== null && x !== '' ? Math.round(+x * 10) / 10 : null);
     await env.DB.prepare(`INSERT INTO event_live (event_id, steam_id, stage_no, x, z, progress, total_ms, state, updated)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(event_id, steam_id) DO UPDATE SET stage_no = excluded.stage_no, x = excluded.x, z = excluded.z,
-        progress = excluded.progress, total_ms = excluded.total_ms, state = excluded.state, updated = excluded.updated`)
-      .bind(ev.id, me.steam_id, no2, n1(b.x), n1(b.z), Math.max(0, Math.min(1, +b.progress || 0)),
-        Number.isFinite(+b.totalMs) && b.totalMs !== null ? Math.round(+b.totalMs) : null, state, now).run();
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ${EVENT_LIVE_SET}`).bind(ev.id, me.steam_id, no2, ...carAt(b), state, now).run();
     if (b.wreck) await careerWreck(env, ev, me.steam_id, b.wreck);   // (a career car on the stage: its worst so far)
     return json({ shown: true });
   }
@@ -2249,8 +2244,38 @@ export async function holderRows(env, holder, now, ids = null) {
   return new Map(evs.filter((ev) => !want || want.has(ev.id)).map((ev) => [ev.id, standingsOf(ev, res.get(ev.id) || EMPTY, now).rows]));
 }
 
-// a driver on an event's stage drops off 15 s after their last position; a finish or a DNF stays a minute
-export const EVENT_LIVE = { staleMs: 15000, keepDoneMs: 60000 };
+// a driver on an event's stage drops off 30 s after their last position (as the dailies', index.js); a finish or a DNF stays a minute
+export const EVENT_LIVE = { staleMs: 30000, keepDoneMs: 60000 };
+const EVENT_LIVE_SET = `ON CONFLICT(event_id, steam_id) DO UPDATE SET stage_no = excluded.stage_no, x = excluded.x, z = excluded.z,
+  progress = excluded.progress, total_ms = excluded.total_ms, state = excluded.state, updated = excluded.updated`;
+/** What the app sends of its car on the stage, as event_live keeps it: [x, z, progress, total_ms]. */
+function carAt(b) {
+  const n1 = (x) => (Number.isFinite(+x) && x !== null && x !== '' ? Math.round(+x * 10) / 10 : null);
+  return [n1(b.x), n1(b.z), Math.max(0, Math.min(1, +b.progress || 0)),
+    Number.isFinite(+b.totalMs) && b.totalMs !== null ? Math.round(+b.totalMs) : null];
+}
+
+/** The app's position on an event's stage (POST /api/events/:id/live) in one question to the database: the row goes in only if all that eventAction
+ *  checks for it holds. Every car on a stage sends one every 5 s, and at 6 to 8 questions each they were a tenth of all the database was asked on
+ *  1 Jan 2027, when it refused them. Called before the driver is looked up (index.js). token: the app's, as `sessions` keeps it, or null.
+ *  -> {shown: true}, or null: not taken here, and eventAction does as ever: its refusals, a wreck (CAREER), an old app. */
+export async function eventPosition(req, env, eventId, token, now) {
+  const v = appVersion(req);
+  if (!token || !v || ['0.3.0', env.LEAGUES_MIN_APP || '0', hiddenMinApp(env)].some((min) => older(v, min))) return null;
+  const b = await readBody(req.clone()) || {}, no = Math.round(+b.no);
+  if (!(no >= 0) || b.wreck) return null;
+  const r = await env.DB.prepare(`INSERT INTO event_live (event_id, steam_id, stage_no, x, z, progress, total_ms, state, updated)
+      SELECT e.event_id, e.steam_id, ?3, ?4, ?5, ?6, ?7, ?8, ?9
+      FROM sessions s JOIN players p ON p.steam_id = s.steam_id
+        JOIN league_entries e ON e.event_id = ?2 AND e.steam_id = s.steam_id JOIN league_events ev ON ev.id = e.event_id
+      WHERE s.token_hash = ?1 AND p.banned = 0 AND e.dsq IS NULL AND ?9 <= ev.closes + ?10 AND ?3 < json_array_length(ev.stages)
+        AND (ev.only_ids IS NULL OR EXISTS (SELECT 1 FROM json_each(ev.only_ids) WHERE value = e.steam_id))
+        AND (EXISTS (SELECT 1 FROM league_members m WHERE m.league_id = ev.league_id AND m.steam_id = e.steam_id)
+          OR EXISTS (SELECT 1 FROM leagues l WHERE l.id = ev.league_id AND l.owner = e.steam_id))
+      ${EVENT_LIVE_SET}`)
+    .bind(token, eventId, no, ...carAt(b), ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live', now, LIMITS.graceMs).run();
+  return r.meta.changes ? json({ shown: true }) : null;
+}
 
 /** Who is on these events' stages right now: [{eventId, steamId, name, country, avatar, look, stageNo, x, z, progress,
  *  totalMs, state, updated}] (one query). */

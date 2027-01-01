@@ -11,7 +11,7 @@ import { FAVICON } from './logo.js';
 import { GEO_FITS } from './geofits.js';
 import { modEarths } from './modset.js';
 import { TM_JS } from './tmtext.js';
-import { GLIDE_JS } from './glide.js';
+import { GLIDE_JS, LIVE_COPY_S } from './glide.js';
 import { I18N_JS, langTag, t, tq, ts } from './i18n.js';
 
 // The stages whose name in the game isn't the one people read ("Goworów Goworów", "World: Portugal Full"): {track: "Poland
@@ -248,7 +248,7 @@ if(EV){   // a league event (a cup match): a tab a stage
 }else fetch('/api/challenges/today').then(function(r){return r.json()}).then(function(j){
   // (with someone on stage, checked twice an app's update: the cars then run one update and one check late)
   (j.challenges||[]).forEach(function(c){stages[c.slot]=c;var tm=c.timing;
-    if(tm){BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);IDLE=tm.liveIdleS;DELAY=(tm.liveSendS+BUSY+1)*1000;GAP=3*tm.liveSendS*1000}});
+    if(tm){BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);IDLE=tm.liveIdleS;DELAY=(tm.liveSendS+BUSY+1+${LIVE_COPY_S})*1000;GAP=(3*tm.liveSendS+${LIVE_COPY_S})*1000}});
   var want=new URLSearchParams(location.search).get('stage');   // ?stage=<name>: open that stage
   if(want&&FITS[want]){pick.value=want;pick.onchange()}else show(/[?&]ss=2/.test(location.search)?2:1);
 }).catch(function(){document.getElementById('info').innerHTML='<h1>${ts("Could not load today's stages")}</h1>'});

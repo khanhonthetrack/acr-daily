@@ -4,6 +4,7 @@
 
 import { shell } from './leaguepages.js';
 import { STAGE_MAP_CSS, STAGE_MAP_JS } from './stagemap.js';
+import { LIVE_COPY_S } from './glide.js';
 import { t, tq, tqp } from './i18n.js';
 import { ASSISTS_CSS, ASSISTS_JS } from './assists.js';
 
@@ -122,7 +123,7 @@ export function timeTrialPage(env, opts = {}) {
     if(!t.stages.length){box.appendChild(el('div','empty',${tq('No stages this week.')}));return}
     var tm=t.stages[0].timing;   // how often the server wants the live map asked (wrangler.toml), as on the home page
     if(tm){LIVE_BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);LIVE_IDLE=tm.liveIdleS;
-      LIVE_DELAY=(tm.liveSendS+LIVE_BUSY+1)*1000;LIVE_GAP=3*tm.liveSendS*1000}
+      LIVE_DELAY=(tm.liveSendS+LIVE_BUSY+1+${LIVE_COPY_S})*1000;LIVE_GAP=(3*tm.liveSendS+${LIVE_COPY_S})*1000}
     t.stages.forEach(function(s){box.appendChild(stage(t,s,open))});
     pollLive(true)}
   // OFFICIAL / COMMUNITY (the user, 24 Nov 2026: "2 tabs, official and community, instead of community being pretty
