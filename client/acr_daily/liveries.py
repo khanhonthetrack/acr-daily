@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from . import USER_AGENT, dlfolder, settings
+from . import USER_AGENT, dlfolder, opener, settings
 from .i18n import _, n_
 from .names import same_car
 
@@ -501,7 +501,7 @@ def open_folder(base=None):
     base = base or root()
     os.makedirs(base, exist_ok=True)
     try:
-        os.startfile(base)                           # (Windows)
+        opener.start(base)                           # (Windows)
     except (AttributeError, OSError):
         pass
     return base

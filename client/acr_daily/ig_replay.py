@@ -15,7 +15,7 @@ import os
 import threading
 import time
 
-from . import replays
+from . import opener, replays
 from .i18n import _
 from .ingamekit import (ACC, FG2, GOOD, LINE, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, box, btn, chip, col, edit,
                         empty, kicker, link, primary, quiet, row, rule, size, sp, tab_id, txt)
@@ -251,7 +251,7 @@ def click(ig, action, arg):
         d = os.path.join(replays.folder(), 'import')
         os.makedirs(d, exist_ok=True)
         try:
-            os.startfile(d)                          # noqa: S606  (Explorer, behind the game)
+            opener.start(d)                          # noqa: S606  (Explorer, behind the game)
             ig.note(_('The import folder is open on the desktop. Place a replay file there, then open REPLAY again.'))
         except (OSError, AttributeError):
             ig.note(d)

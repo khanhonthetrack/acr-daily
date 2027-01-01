@@ -2824,6 +2824,9 @@ class LeaguesUI:
         if run['ev'].get('kind') != 'live' and self._league_not_here():          # (not started from ACR DAILY)
             return c.START_HEAD_NORALLY, (_("This run won't count"), _('CONTINUE on the event in ACR DAILY')), 'stop'
         ev = run['ev']
+        other = c.App.other_road_alert(j, ev.get('kind') == 'live' or (not leagues.opens_rally(ev, run.get('no', 0)) and bool(ev.get('entry'))))
+        if other:
+            return other
         problems = self.settings_changed(ev.get('rules'))
         if problems:
             # (a ranked session: any start counts; a later stage of a started entry: the rally ran with them, the entry

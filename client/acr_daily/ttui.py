@@ -975,6 +975,8 @@ class TimeTrialUI:
                 if self.set_up_here() is False and self._tt_entered(slot):     # (set up by hand in the game's menus)
                     return _c().START_HEAD_NORALLY, _c().START_NORALLY, 'stop'
                 continue
+            if _c().App.other_road_alert(j):
+                return _c().App.other_road_alert(j)
             problems = self.settings_changed((t.get('ch') or {}).get('weekend'))
             if problems:
                 return self.problems_alert(problems, self.check_rows((t.get('ch') or {}).get('weekend')))

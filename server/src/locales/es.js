@@ -5588,6 +5588,8 @@ export default {
  "Your class this season": "Tu clase esta temporada",
  "your class in this season is {0}: pick a car of that class": "tu clase en esta temporada es {0}: elige un coche de esa clase",
  "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "con la clase fija, todas las rondas de la temporada necesitan las mismas clases: {0} tiene {1}, {2} tiene {3}",
+ "The app no longer closes by itself when you press PLAY or open a folder or a web page.": "La app ya no se cierra sola al pulsar JUGAR o al abrir una carpeta o una página web.",
+ "If the displays in the game are missing, the app now tells you.": "Si faltan los indicadores en el juego, la app ahora te avisa.",
  "Fixed classes for championships": "Clases fijas para campeonatos",
  "ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.": "ROAD TO PRO: todos los Rookies corren ahora en un solo grupo grande, con puntos nuevos: 500 por ganar. La mejor mitad de los que terminan gana dinero.",
  "Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.": "Rallies de invierno: AUTO elige ahora los neumáticos según el tiempo y la app dice cuál conviene en cada tramo. El número de neumáticos vuelve a ser correcto.",

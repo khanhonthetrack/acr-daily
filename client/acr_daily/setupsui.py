@@ -10,7 +10,7 @@ import threading
 import time
 import tkinter as tk
 
-from . import acrlauncher, gear, setups
+from . import acrlauncher, gear, opener, setups
 from .i18n import _, n_
 from .ingamekit import stage_name
 from .stars import Stars
@@ -221,7 +221,7 @@ def click(ig, action, arg):
         _open_code(ig, (s.get('code') or '').strip().lower())
     elif action == 'setfolder':
         os.makedirs(setups.DIR, exist_ok=True)
-        os.startfile(setups.DIR)          # noqa (Windows: the folder in Explorer, in front)
+        opener.start(setups.DIR)          # noqa (Windows: the folder in Explorer, in front)
     elif action == 'setfileuse':
         try:
             _p, x = s['files'][int(arg)]

@@ -22,6 +22,8 @@ import subprocess
 import urllib.request
 import webbrowser
 
+from . import opener
+
 EXE = 'AcrLauncher.exe'
 PAGE = 'https://github.com/VictorLab75/AssettoCorsaRally-Launcher/releases/latest'
 API = 'https://api.github.com/repos/VictorLab75/AssettoCorsaRally-Launcher/releases/latest'
@@ -188,7 +190,7 @@ def open_it():
         _say_game()
         try:
             if p.lower().endswith('.lnk'):
-                os.startfile(p)                          # noqa: S606
+                opener.start(p)                          # noqa: S606
             else:
                 from .community import child_env
                 subprocess.Popen([p], cwd=os.path.dirname(p), env=child_env(), close_fds=True)
@@ -255,7 +257,7 @@ def _from_the_web(p, url):
 def run_setup(p):
     """Its setup opened, with its own window and questions, as a double click on it does (Windows' warnings too). Raises OSError."""
     try:
-        os.startfile(p)                                  # noqa: S606
+        opener.start(p)                                  # noqa: S606
     except AttributeError:
         raise OSError('Windows only') from None
     _let_front()

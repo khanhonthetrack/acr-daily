@@ -165,5 +165,6 @@ export function webhook(url, fetchFn = fetch, allowLocal = false) {
     post: (msg) => call('POST', '?wait=true', msg),
     edit: (id, { username, avatar_url, ...msg }) => call('PATCH', `/messages/${id}`, msg),   // the sender is set when posting
     remove: (id) => call('DELETE', `/messages/${id}`),
+    about: () => call('GET', ''),                                      // (data.channel_id: where it posts)
   };
 }

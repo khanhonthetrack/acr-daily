@@ -17,7 +17,7 @@ from .i18n import N_, _, local, n_, said
 from .api import TOO_OLD, Api, ApiError, refused
 from .judge import Judge, fmt_ms
 from . import (assists, autodrive, commentator, community, drivermods, gamelog, gamewatch, ghostui, ingamedrive, ingamehud,
-               leagues, liverally, modprint, notify, modinstall, nextcard, photos, setupprogress,
+               leagues, liverally, modprint, notify, modinstall, nextcard, opener, photos, setupprogress,
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet, load as load_ghost
 from .copilot import CP_SLOT
@@ -1745,6 +1745,14 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if cam:
             points.append(CHECK_FIX_CAMERA)
         return (CHECK_HEAD_DNF if dnf else CHECK_HEAD_COUNT), tuple(points[:ALERT_LINES]), 'stop', rows
+
+    @staticmethod
+    def other_road_alert(j, dnf=False):
+        """The start line of a stage the game runs in another version (judge.other_road), or None. Said before the clock starts: in a rally
+        such a start is a DNF (issue #252, 1 Jan 2027)."""
+        m = getattr(j, 'other_road', None)
+        return (CHECK_HEAD_DNF if dnf else CHECK_HEAD_COUNT, (_('The game has another version of this stage. Its start is %d m away.') % m,
+                _('Turn one of the two off in DOWNLOADS or ACR Launcher, then restart the game.')), 'stop') if isinstance(m, int) else None
 
     @staticmethod
     def problems_hint(label, problems):
@@ -3569,11 +3577,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """Is ACR DAILY inside the game (0.2: ingameapp.py)? Then no window of the app's over the game, no Windows sound."""
         return getattr(self, 'ingame_app', None) is not None
 
-    def _notify(self, ok, title, text):
+    def _notify(self, ok, title, text, over_game=False):
         """A sound and a Windows notification: how a run's wait for its official time ended (notify.py). Not with ACR DAILY
         in the game while the game runs: its strip in the game says it (a Windows sound over the game, the user, 20 Nov
-        2026)."""
-        if self.in_game_app() and saveslot.game_running():
+        2026). over_game: even then (modsilence.py: that strip is what is missing)."""
+        if self.in_game_app() and saveslot.game_running() and not over_game:
             return
         if self.notifier is None:
             def hwnd():          # (an int, never anything else: ctypes handed an object it can't convert can crash)
@@ -5226,6 +5234,38 @@ def watch_hang(root, clock=time.monotonic):
     tick()
 
 
+def crash_note(text):
+    """A line of its own in crash.txt (it goes with the diagnostics)."""
+    try:
+        _crash_file.write('== %s %s (pid %d)\n' % (text, time.strftime('%Y-%m-%d %H:%M:%S'), os.getpid()))
+        _crash_file.flush()
+    except Exception:
+        pass
+
+
+EXITS_MAX = 5            # ... a stray exit caught this often in one run of the app at most
+
+
+def run_window(root):
+    """The window, until it is closed. Anything run by it that asks Python or Tk to exit (Tk's own `exit` is such a call) ended the app on the
+    spot: exit code 0, no "closed" line, nothing in Windows' records, four times in two days on one PC (issue #254, report #846). Nothing of
+    the app's means to: where it came from is written down, and the window goes on."""
+    try:                                                 # (Windows asking everything to close: signing out, an installer)
+        root.protocol('WM_SAVE_YOURSELF', lambda: crash_note('Windows asked the app to end'))
+    except tk.TclError:
+        pass
+    for left in range(EXITS_MAX, -1, -1):
+        try:
+            root.mainloop()
+            return
+        except SystemExit:
+            import traceback
+            crash_note('an exit asked for inside the window, %s, at\n%s' % ('the app goes on' if left else 'once too often: the app ends',
+                                                                            traceback.format_exc()))
+            if not left:
+                raise
+
+
 def record_closed():
     """crash.txt told that the app was closed (quit, an update, a restart): a start without this line after it is an app
     that went away by itself (gamelog.crash_text)."""
@@ -5270,6 +5310,7 @@ def main():
     # (only now, the one copy there is: a second start wrote itself down as one that never closed, and the next one asked
     # "The app closed by itself" for nothing; issue #209, report #825)
     gone_at = gamelog.vanished()                     # (before this start is written there)
+    opener.pages()                                   # (web pages never opened on the window's own thread: opener.py)
     record_crashes()
     rebuild.say_where()
     App.start_hidden = True                          # (seen first as the launcher: launcher.show puts it on the screen)
@@ -5307,7 +5348,9 @@ def main():
     # what's new in this version, once (whatsnew.py): after the window is up
     app.root.after(1500, lambda: whatsnew.check(app, __version__, '--updated' in sys.argv))
     watch_hang(app.root)
-    app.root.mainloop()
+    from . import modsilence                         # (the game mod gone silent: said, its log kept)
+    app.root.after(modsilence.LOOK_MS, modsilence.Watch(app).tick)
+    run_window(app.root)
     record_closed()
 
 

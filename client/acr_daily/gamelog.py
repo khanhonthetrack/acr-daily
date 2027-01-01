@@ -561,7 +561,13 @@ def app_trace(since):
         events = []
     return (['', "== The app's own starts, closes and crashes (crash.txt; a start with no close: it went away by itself) =="] +
             [crash_text() or '(none)'] + ['', "== Windows' records of the app =="] + (events or ['(none)']) +
-            ['', '== The game mod in the game\'s folder =='] + [scrub(x) for x in modstart.describe()] + install_logs())
+            ['', '== The game mod in the game\'s folder =='] + [scrub(x) for x in modstart.describe()] + install_logs() +
+            ['', '== The game mod\'s log as it went silent (modsilence.py) =='] + ([scrub(x) for x in modsilence_lines()] or ['(never)']))
+
+
+def modsilence_lines():
+    from . import modsilence                          # (late: it imports this module)
+    return modsilence.kept_lines()
 
 
 def log_tail(limit):

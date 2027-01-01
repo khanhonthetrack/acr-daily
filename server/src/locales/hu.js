@@ -5552,6 +5552,8 @@ export default {
  "Your class this season": "A kategóriád ebben a szezonban",
  "your class in this season is {0}: pick a car of that class": "a kategóriád ebben a szezonban {0}: válassz egy autót ebből a kategóriából",
  "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "rögzített kategóriánál a szezon minden fordulójában ugyanazoknak a kategóriáknak kell lenniük: {0}: {1}, {2}: {3}",
+ "The app no longer closes by itself when you press PLAY or open a folder or a web page.": "Az alkalmazás már nem záródik be magától, ha megnyomod a JÁTÉK gombot, vagy megnyitsz egy mappát vagy weboldalt.",
+ "If the displays in the game are missing, the app now tells you.": "Ha hiányoznak a játékbeli kijelzők, az alkalmazás most szól.",
  "Fixed classes for championships": "Rögzített kategóriák a bajnokságokban",
  "ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.": "ROAD TO PRO: minden Rookie egyetlen nagy csoportban versenyzik, új pontokkal: a győzelem 500 pont. A célba érők jobbik fele pénzdíjat kap.",
  "Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.": "Téli ralik: az AUTO mostantól az időjáráshoz választ gumit, és az app megmondja, melyik szakaszhoz melyik illik. A kiírt gumiszám újra helyes.",

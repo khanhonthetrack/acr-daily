@@ -26,7 +26,7 @@ import shutil
 import struct
 import threading
 import time
-from . import settings
+from . import opener, settings
 from .i18n import _
 
 # (never the player's own in the unit tests: settings.TESTING)
@@ -675,4 +675,4 @@ def launch_game(set_up=False):
     if proton.is_wine():                          # (Linux: the app closes for it, and comes back with it)
         proton.play(set_up)
         return
-    os.startfile('steam://rungameid/%d' % STEAM_APP)
+    opener.start('steam://rungameid/%d' % STEAM_APP)

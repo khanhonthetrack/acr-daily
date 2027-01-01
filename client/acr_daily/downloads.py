@@ -28,7 +28,7 @@ import time
 import tkinter as tk
 import webbrowser
 
-from . import dlfolder, photos, settings, setupprogress, trackfilter
+from . import dlfolder, opener, photos, settings, setupprogress, trackfilter
 from .i18n import _, n_
 from .stars import Stars, weight
 from .trackfilter import put
@@ -825,7 +825,7 @@ class DownloadsPage:
     # ---- the folder
     def open_folder(self):
         try:
-            os.startfile(dlfolder.root())
+            opener.start(dlfolder.root())
         except (AttributeError, OSError):
             self.d.moved = (dlfolder.ready() or _("Couldn't open %s.") % dlfolder.root(), False)
             self._foot()
@@ -838,7 +838,7 @@ class DownloadsPage:
     def open_game_folder(self):
         p = self._mods()
         try:
-            os.startfile(p if p and os.path.isdir(p) else os.path.dirname(p or ''))
+            opener.start(p if p and os.path.isdir(p) else os.path.dirname(p or ''))
         except (AttributeError, OSError, TypeError):
             self.d.moved = (_("Couldn't open %s.") % (p or '~mods'), False)
             self._foot()

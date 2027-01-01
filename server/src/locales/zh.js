@@ -5552,6 +5552,8 @@ export default {
  "Your class this season": "你本赛季的组别",
  "your class in this season is {0}: pick a car of that class": "你本赛季的组别是 {0}：请选择该组别的赛车",
  "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "固定组别时，赛季的每一轮都必须有相同的组别：{0} 为 {1}，{2} 为 {3}",
+ "The app no longer closes by itself when you press PLAY or open a folder or a web page.": "按下“开始游戏”或打开文件夹、网页时，应用不再自行关闭。",
+ "If the displays in the game are missing, the app now tells you.": "如果游戏内的显示不见了，应用现在会告诉你。",
  "Fixed classes for championships": "锦标赛固定组别",
  "ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.": "ROAD TO PRO：所有 Rookie 车手现在都在同一个大组里比赛，积分也更新了：冠军 500 分。完赛者中排名前一半的车手获得奖金。",
  "Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.": "冬季拉力赛：AUTO 现在会根据天气选择轮胎，应用也会提示哪些赛段适合哪种轮胎。显示的轮胎数量也已修正。",

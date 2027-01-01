@@ -78,6 +78,7 @@ import { getTrace, packTrace, putTrace, traceText, trimTraces } from './traces.j
 import { boardMessage, dayMessage, webhook } from './discord.js';
 import { eventsApi, removeEvents, syncEvents } from './discordevents.js';
 import { botChannel, faqApi, syncFaq } from './discordfaq.js';
+import { publishPosted } from './discordpublish.js';
 import { QUEUED, RSVP_TABLES, handleInteraction, postQueued, rsvpApi, syncCommands, verifySignature } from './discordrsvp.js';
 import { changelogFor, CHANNEL as CHANGELOG_CHANNEL, syncChangelogs } from './changelog.js';
 import { changelogPage } from './changelogpage.js';
@@ -686,6 +687,16 @@ async function discordTick(env, now = Date.now(), force = false) {
   if (!r.ok || !r.id) return { ...did, error: `posting the live board: Discord answered ${r.status}` };
   await discordSet(env, 'board', r.id, hash, today);
   return { ...did, board: 'posted' };
+}
+
+/** What discordTick posted in #live-timing, published by the bot for the servers that follow the channel (src/discordpublish.js). Off until
+ *  DISCORD_BOT_TOKEN is set. */
+async function discordPublish(env, now = Date.now()) {
+  const hook = webhook(env.DISCORD_WEBHOOK_URL, fetch, env.DEV_LOGIN === '1'), api = faqApi(botToken(env), env.DISCORD_GUILD_ID);
+  if (!hook || !api) return {};
+  const today = dayOf(now), yday = dayOf(now - 86400000);
+  return publishPosted({ hook, api, now, keys: ['day:' + yday, 'board'],
+    store: { get: (key) => discordGet(env, key), set: (key, id, hash) => discordSet(env, key, id, hash, today) } });
 }
 
 /** The bot's token as pasted into the secret: a stray newline / space or a "Bot " in front would otherwise read as
@@ -1622,7 +1633,7 @@ async function adminCall(req, env, path) {
   if (path === '/api/admin/discord') {   // run the Discord bot's tick now (the cron runs it every 5 minutes anyway)
     const at = Number(body.now);          // tests: as if it were that time (ms)
     const when = Number.isFinite(at) && at > 0 ? at : Date.now();
-    return json({ ...await discordTick(env, when, body.force === true), events: await discordEvents(env, when),
+    return json({ ...await discordTick(env, when, body.force === true), published: await discordPublish(env, when), events: await discordEvents(env, when),
       faq: await discordFaq(env), commands: await discordCommands(env), queued: await discordQueued(env, when), changelog: await discordChangelog(env), stream: await discordStream(env, when), cups: await cupDiscordTick(env, when),
       teamCups: await teamCupDiscordTick(env, when) });
   }
@@ -2621,7 +2632,8 @@ export default {
       ctx.waitUntil(syncLibrary(env, t).then((r) => { if (r.error || r.errors.length) console.error('ACR Launcher library', r.error || r.errors.join(' / ')); })
         .catch((e) => console.error('ACR Launcher library', e)));
     }
-    ctx.waitUntil(discordTick(env, event.scheduledTime).then((r) => { if (r.error) console.error('discord', r.error); })
+    ctx.waitUntil(discordTick(env, event.scheduledTime).then((r) => { if (r.error) console.error('discord', r.error); return discordPublish(env, t); })
+      .then((r) => { for (const [k, v] of Object.entries(r)) if (v !== 'published') console.error('discord publish', k, v); })
       .catch((e) => console.error('discord', e)));
     // event cards queued by the admin (src/discordrsvp.js postQueued)
     ctx.waitUntil(discordQueued(env, t).then((r) => {

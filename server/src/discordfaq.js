@@ -100,6 +100,7 @@ export function faqApi(token, guildId, fetchFn = fetch) {
     createChannel: (body) => call('POST', `/guilds/${guildId}/channels`, body),
     post: (channelId, msg) => call('POST', `/channels/${channelId}/messages`, msg),
     edit: (channelId, messageId, msg) => call('PATCH', `/channels/${channelId}/messages/${messageId}`, msg),
+    publish: (channelId, messageId) => call('POST', `/channels/${channelId}/messages/${messageId}/crosspost`),   // (src/discordpublish.js)
     pin: (channelId, messageId) => call('PUT', `/channels/${channelId}/pins/${messageId}`),
     guildId,
   };

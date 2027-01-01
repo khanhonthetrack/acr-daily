@@ -24,6 +24,7 @@ from .names import same_car, same_remix, same_track
 from .route import Route
 
 START_NEAR_M = 60.0       # car this close to the route start when the clock starts
+OTHER_ROAD_M = (195, 228)  # Semetín's other version: its start is 211 or 212 m off
 APPROACH_M = 1000.0       # the game puts the car a few hundred metres before the start line (285 m on Forêt de Munster):
                           # the daily's car this close, clock at zero, on a stage known only by its start = drive up
 FINISH_NEAR_M = 80.0      # clock stopping this close to the route end = finish
@@ -247,6 +248,7 @@ class Judge:
             return
         if f.clock_ms <= 0:
             self.state, self.message = 'armed', _('Ready. Timing starts with the stage clock.')
+            self.other_road = self._other_road(f)
             return
         if self.state == 'armed' and prev is not None and prev.clock_ms <= 0:
             self._anchor(f)
@@ -257,7 +259,8 @@ class Judge:
             self._freeze_since = None
             self._start_wall = time.time()
             if d > START_NEAR_M:
-                self._end('invalid', said('the clock started %.0f m away from the stage start', d), ev)
+                self._end('invalid', said('the game has another version of the stage: the clock started %.0f m away from the stage start', d)
+                          if self._other_road(f, moving=True) else said('the clock started %.0f m away from the stage start', d), ev)
                 return
             self._trace_add(f, force=True)
             self.message = _('On stage')
@@ -265,6 +268,16 @@ class Judge:
             return
         self.state = 'waiting'
         self.message = _('A run is already going: restart the stage to take part')
+
+    other_road = None           # on the start line: how far off (m) the start of another version of the stage is, or None
+
+    def _other_road(self, f, moving=False):
+        """Semetín is around in two versions under the same names, the start of one 211 m from the other's (issue #252): ours until 7 January
+        2027, ACR Launcher's from then on. With both in the game it may load either. -> how far off this start is, or None."""
+        if not str(self.ch.get('stageId') or '').lower().startswith('semetin') or not self.route or (f.speed > 3 and not moving):
+            return None
+        d = math.dist((f.x, f.z), self.route.start)
+        return round(d) if OTHER_ROAD_M[0] <= d <= OTHER_ROAD_M[1] else None
 
     ANCHOR_WITHIN_M = 40.0      # (anchorStart) the car this close to the route as the clock starts...
     ANCHOR_FIRST_M = 600.0      # ...within its first metres: the route starts there

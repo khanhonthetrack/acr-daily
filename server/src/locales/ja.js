@@ -5552,6 +5552,8 @@ export default {
  "Your class this season": "今シーズンのあなたのクラス",
  "your class in this season is {0}: pick a car of that class": "今シーズンのあなたのクラスは {0} です。このクラスの車両を選択してください",
  "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "クラスを固定する場合、シーズンのすべてのラウンドに同じクラスが必要です：{0} は {1}、{2} は {3}",
+ "The app no longer closes by itself when you press PLAY or open a folder or a web page.": "「プレイ」を押したときや、フォルダー・ウェブページを開いたときに、アプリが勝手に終了しなくなりました。",
+ "If the displays in the game are missing, the app now tells you.": "ゲーム内の表示が出ていないとき、アプリが知らせるようになりました。",
  "Fixed classes for championships": "選手権のクラス固定",
  "ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.": "ROAD TO PRO：Rookieは全員が1つの大きなグループで戦います。ポイントも新しくなり、優勝は500。完走者の上位半分が賞金を獲得します。",
  "Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.": "冬のラリー：AUTOが天候に合わせてタイヤを選び、どのステージにどのタイヤが合うかもアプリに表示されます。タイヤの本数の表示も直りました。",

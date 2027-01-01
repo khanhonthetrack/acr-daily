@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 
-from . import USER_AGENT, __version__, settings
+from . import USER_AGENT, __version__, opener, settings
 from . import i18n, waiting, who
 from .i18n import _
 
@@ -60,7 +60,7 @@ def open_signin(url):
     from . import proton                                     # (Linux: Proton's steam.exe isn't the Steam client)
     if os.name == 'nt' and not proton.is_wine() and steam_running() and not settings.load().get('signInBrowser'):
         try:
-            os.startfile('steam://openurl/' + url)          # noqa: S606  (Steam's own URL handler)
+            opener.start('steam://openurl/' + url)          # noqa: S606  (Steam's own URL handler)
             return 'steam'
         except OSError:
             pass
