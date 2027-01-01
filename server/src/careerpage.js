@@ -653,7 +653,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       add(el('div'),el('div','k',${tq('Place')}),el('b',row&&row.zone==='up'?'up':row&&row.zone==='down'?'bad':null,row?'P'+row.pos:'–')));b.appendChild(n);
     var rv=o.sponsor&&o.sponsor.goal&&o.sponsor.goal.rival;if(rv)add(b,el('p',null,F(${tq('Rival: {0} ({1}–{2} this season)')},rv.name,rv.score.me,rv.score.them)));
     var car=(o.cars||[]).filter(function(c){return c.active})[0];
-    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):${tq('No car yet')}));var ga=el('a','btn small',${tq('Garage')}+' · '+P(${tqp('{0} car', '{0} cars')},(o.cars||[]).length));ga.href='#garage';add(b,add(el('p'),ga));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;
+    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):${tq('No car yet')}));var ga=el('a','btn small',${tq('Garage')});ga.href='#garage';add(b,add(el('p'),ga));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;
     if(o.calendarLinks){var cl=el('div','cal');var g=el('a','btn small',${tq('My calendar: Google')});g.href=o.calendarLinks.google;g.target='_blank';var ol=el('a','btn small',${tq('Outlook')});ol.href=o.calendarLinks.outlook;ol.target='_blank';add(cl,g,ol);b.appendChild(cl)}}
   function chips(){var c=$('chips');c.innerHTML='';CH.forEach(function(x){var b=el('button',x.key===SEL?'on':'');b.title=x.name+' · '+TN[x.tier];b.appendChild(logo('champ-'+x.key,x.name));
     b.onclick=function(){SEL=x.key;GRP=1;chips();table()};c.appendChild(b)})}
