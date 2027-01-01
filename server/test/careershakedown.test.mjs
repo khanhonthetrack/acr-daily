@@ -169,7 +169,7 @@ test('rallies made without one get it before they open; one open already, or wit
   const { env, db } = setup();
   await makeSeason(env, seasonAt(NOW), CAREER.opens);
   const want = rounds(db).map((r) => r.stages);
-  for (const r of rounds(db)) db.prepare('UPDATE league_events SET stages = ? WHERE id = ?').run(JSON.stringify(r.stages.slice(1).map(({ leg, ...x }) => x)), r.event_id);
+  for (const r of rounds(db)) db.prepare('UPDATE league_events SET stages = ? WHERE id = ?').run(JSON.stringify(r.stages.slice(1).map(({ leg, ...x }, i) => (i && leg ? { ...x, leg } : x))), r.event_id);   // (SS1's own)
   const n = [];
   for (let k = 0; k < 7; k++) n.push(await addShakedowns(env, seasonAt(NOW), CAREER.opens));
   assert.deepEqual(n, [5, 5, 5, 5, 5, 0, 0]);

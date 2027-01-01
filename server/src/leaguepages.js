@@ -1437,8 +1437,9 @@ export function eventPage(id, env, meta = {}) {
     var cols=1+(noName?0:1)+(noLen?0:1)+(noTime?0:1)+(noWx?0:1);
     var h=el('tr');h.appendChild(el('th',null,''));if(!noName)h.appendChild(el('th',null,${tq('Stage')}));if(!noLen)h.appendChild(el('th','r',${tq('Length')}));
     if(!noTime)h.appendChild(el('th','r',${tq('Start')}));if(!noWx)h.appendChild(el('th',null,${tq('Weather')}));if(cols>1)t.appendChild(h);
-    var day=0;S.forEach(function(s){if(s.day!==day){day=s.day;var tr=el('tr','day'),td=el('td',null,F(${tq('Day {0}')},day));td.colSpan=cols;tr.appendChild(td);t.appendChild(tr)}
-      if(s.service){var sp=el('tr','sp'),td2=el('td',null,${tq('Service park')});td2.colSpan=cols;sp.appendChild(td2);t.appendChild(sp)}
+    // (the shakedown: day 0, before the rally's own first day; the user, 1 Jan 2027)
+    var day=-1;S.forEach(function(s){var d=s.shakedown?0:s.day;if(d!==day){day=d;var tr=el('tr','day'),td=el('td',null,F(${tq('Day {0}')},day));td.colSpan=cols;tr.appendChild(td);t.appendChild(tr)}
+      if(s.service){var sp=el('tr','sp'),pk={short:30,long:90}[s.zone],td2=el('td',null,${tq('Service park')}+(pk?' · '+F(${tq('{0} min')},pk):''));td2.colSpan=cols;sp.appendChild(td2);t.appendChild(sp)}
       var ps=e.season&&e.season.power&&e.season.power.length&&s.no===S.length?' ('+${tq('Power Stage')}+')':'';
       var tr2=el('tr');tr2.appendChild(el('td','pos',(s.shakedown?${tq('Shakedown')}:ssn(e,s.no))+(noName?ps:'')));if(!noName)tr2.appendChild(el('td','drv',hid(s.name)+ps));
       if(!noLen)tr2.appendChild(el('td','r',km(s.lengthM)));if(!noTime)tr2.appendChild(el('td','r',hid(s.time)));if(!noWx)tr2.appendChild(el('td',null,hid(s.weatherLabel==null?null:TD(s.weatherLabel)+(s.turnsToLabel?' → '+TD(s.turnsToLabel):'')+(s.road?' · '+TD(s.road.label):''))));t.appendChild(tr2)})}
