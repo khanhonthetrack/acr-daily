@@ -5578,6 +5578,7 @@ export default {
  "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "選手権：シーズンごとに各ドライバーのクラスを固定できるようになりました。最初に参加したラウンドのクラスがシーズン全体に適用されます。",
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "モーションシート：設定の「テスト」でシートを 4 秒間傾け、データを受信しているプログラムを表示します。",
  "Time trials in the game: YES to the entry fee now enters you and starts the stage. Before, you were back on the list and nothing happened.": "ゲーム内のタイムトライアル：参加費で「はい」を選ぶとエントリーしてステージが始まります。以前は一覧に戻るだけでした。",
+ "Replays show the livery you drove with. Replays from before this version keep the game's own paint.": "リプレイに、走ったときのリバリーが表示されます。以前のバージョンのリプレイはゲーム標準の塗装のままです。",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "ウイルス対策ソフトにブロックされた更新が 100 % で止まらなくなりました。許可が必要なファイルをアプリが表示します。",
  "The app no longer asks about a crash after you have installed a newer version.": "新しいバージョンをインストールした後に、クラッシュについて尋ねることはなくなりました。",
  "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "ダウンロード：「隠す」が見つけやすい黄色のボタンになりました。見たくないコースや車をリストから外せます。",

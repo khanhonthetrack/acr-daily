@@ -19,11 +19,12 @@ class ReplayUI:
     _replay_polling = False       # (class defaults: the tests build bare apps, _replay_init never run)
 
     def _replay_init(self):
-        from . import ingamedrive
+        from . import ingamedrive, liveries_ui
         self.replays = replays.Recorder(self.s, self.api, me=lambda: {'steamId': self.s.get('steamId'), 'name': self.s.get('name')},
                                         app_version=__version__, penalty=self._live_penalty,
                                         damage=ingamedrive.read_damage,   # (the car at the finish line: the mod's)
-                                        look=ingamedrive.read_look)       # (its dents as they come: the replay shows them)
+                                        look=ingamedrive.read_look,       # (its dents as they come: the replay shows them)
+                                        livery=lambda: liveries_ui.mine(self))
         self.replays.on_saved = self._replay_saved
         self.replay_asks = []
         self._replay_polling = False

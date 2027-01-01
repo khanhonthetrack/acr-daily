@@ -49,6 +49,7 @@ COMMIT_S = 10.0                # the chain's hash to the server this often while
 PART_S = 5.0                   # the rows so far on disk this often (an app closed mid-stage keeps them: recover())
 AFTER_S = 3.0                  # rows kept this long after the run's end (the car rolling past the finish line)
 HOLD_S = 0.3                   # the clock standing this long between two rows: its exact clock kept as a row
+LIVERY_S = 2.0                 # the car's livery looked at this often while driving (head 'livery', 'liveryId')
 LOOK_S = 0.5                   # the car's drawn damage looked at this often while driving (kept when it changes: doc 'looks')
 RETRY_S, RETRY_MAX_S = 5.0, 60.0  # the server's part tried again this often (doubling up to the max)
 RUN_HOURS = 4                  # ... for at most this long after the run's start (the server takes commits as long)
@@ -370,12 +371,13 @@ class Recorder:
     api: the app's Api, s: the settings dict, me: () -> {steamId, name}; penalty: () -> (ms, dq) or None (the game's
     penalties, the mod); damage: () -> {part: life points} or None (the car as the mod read it at the finish line)."""
 
-    def __init__(self, s, api=None, me=None, app_version='', penalty=None, damage=None, look=None):
+    def __init__(self, s, api=None, me=None, app_version='', penalty=None, damage=None, look=None, livery=None):
         self.s, self.api, self.me = s, api, me or (lambda: {})
         self.app_version = app_version
         self.penalty_fn = penalty
         self.damage_fn = damage
         self.look_fn = look              # () -> the car's damage as drawn (ingamedrive.read_look), or None
+        self.livery_fn = livery          # () -> (your car's livery, its catalogue id or None): liveries_ui.mine
         self.run = None
         self.saved = []                  # (file names saved this session, newest last: the app's notes)
         self.on_saved = None             # a function (name, doc) called on the main thread when one is kept
@@ -454,6 +456,9 @@ class Recorder:
             if isinstance(look, str) and look != r.get('look_last'):
                 r['look_last'] = look
                 r.setdefault('looks', []).append([int(f.clock_ms), look])
+        if not r.get('ended') and self.livery_fn is not None and now - r.get('livery_at', -1e9) >= LIVERY_S:
+            r['livery_at'] = now                 # (the car's livery: a replay showed the game's own paint, Discord, 1 Jan 2027)
+            self._read_livery(r)
         if not (r.get('ended') and now - r['ended'] >= AFTER_S):
             if f.clock_ms >= r['last'] + ROW_MS:
                 r['rows'].append(row_of(f))
@@ -494,6 +499,15 @@ class Recorder:
             r['head']['penaltyMs'] = int(pen[0])
             if pen[1]:
                 r['head']['dq'] = True
+
+    def _read_livery(self, r):
+        """(the last one the game told while driving: the mod looks every 2 s, so a new car's may come a moment after the start)"""
+        try:
+            name, lid = self.livery_fn()
+        except Exception:
+            return
+        if isinstance(name, str) and name:
+            r['head'].update(livery=name[:80], liveryId=lid if isinstance(lid, int) else None)
 
     def _read_damage(self, r):
         """The car as it crossed the line (the mod keeps it from there: drive.lua): with the replay, so an online

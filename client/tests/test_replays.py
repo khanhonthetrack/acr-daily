@@ -112,6 +112,24 @@ class Recording(Base):
         self.assertTrue(20000 <= doc['looks'][1][0] <= 21000)
         self.assertTrue(replays.check(doc)['signed'])                  # (not in the signature: still signed)
 
+    def test_the_livery_kept_and_shown(self):
+        now = {'v': (None, None)}
+        rec = replays.Recorder({}, livery=lambda: now['v'])
+        drive(rec, 100.0, 4000)                                # (the game hasn't said it yet)
+        now['v'] = ('usergen_RedBull_élan', 41)
+        for c in range(4050, 20001, 50):
+            rec.feed(frame(c), 100.0 + c / 1000.0)
+        rec.feed(None, 200.0)
+        from acr_daily import replayplay
+        doc = replays.read(replays.path_of(rec.saved[0]))
+        self.assertEqual((doc['head']['livery'], doc['head']['liveryId']), ('usergen_RedBull_élan', 41))
+        self.assertTrue(replays.check(doc)['signed'])
+        d = replayplay.ReplayDriver(doc)
+        self.assertEqual((d.livery, d.livery_id), ('usergen_RedBull_élan', 41))
+        for head in ({}, {'livery': 5, 'liveryId': 'x'}, {'livery': 'x' * 200}):      # (an older replay, or one made by hand)
+            d = replayplay.ReplayDriver({'head': head, 'rows': doc['rows']})
+            self.assertEqual((d.livery, d.livery_id), (None, None))
+
     def test_a_restart_is_a_new_run_and_a_joined_run_is_not_kept(self):
         rec = replays.Recorder({})
         drive(rec, 0.0, 10000)

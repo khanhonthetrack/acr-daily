@@ -42,6 +42,10 @@ class ReplayDriver(livelink.LiveDriver):
         self.rate, self.paused = 1.0, True       # (paused at its start until the car is in view: start())
         self._at_ms, self._at_wall = float(self.first), time.monotonic()
         self.track = h.get('track') or ''
+        # (the livery it was driven in, painted on as WATCH does a driver's: ghostui, liveries_ui.ready. An older replay has none)
+        lv, lid = h.get('livery'), h.get('liveryId')
+        self.livery = lv if isinstance(lv, str) and 0 < len(lv) <= 80 else None
+        self.livery_id = lid if isinstance(lid, int) and not isinstance(lid, bool) else None
         self.waiting, self._there_at = True, None   # (until the viewer's car is at the stage's start line: arm())
 
     def arm(self, f, now=None):
@@ -194,6 +198,7 @@ def start(ig, name):
     if f is not None and getattr(f, 'track', None) and same_track(f.track, {'track': h.get('track')}) and \
             (not mod or same_car(getattr(f, 'car', None), {'car': h.get('car')})):
         begin()                                  # (on its stage already, a run just driven: watched from here)
+        a.watch.own_car = getattr(f, 'car', None)   # (the car sat in, not an earlier WATCH's: only its own model is painted)
         ig.note(_('Replay on: it plays from its start.'))
         return
     ig_watch._when_ready(ig, lambda: ig_watch._go(ig, setup, ch, begin))
