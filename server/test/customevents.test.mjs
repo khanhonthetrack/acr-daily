@@ -492,6 +492,12 @@ test('a championship\'s live round (the user, 6 Dec 2026): its staff make it; it
   assert.deepEqual(page.liveRounds.map((r) => [r.id, r.seasonId, r.page]), [[id, se, `/c/${id}`]]);
   // registering: with no code; whoever registers joins the championship
   const S = `/api/liverallies/cu${id}/${START}`;
+  // (its season's rating limits, issue #137: refused as they register; nobody in it yet has a rating, so 1500)
+  const limit = (min) => f.db.prepare('UPDATE league_seasons SET rating_min = ? WHERE id = ?').run(min, se);
+  limit(1501);
+  const out = await live(f, `${S}/signup`, CAT, NOW, { car: 'Skoda Fabia RS Rally2' });
+  assert.deepEqual([out.status, out.body.error], [409, 'this season is for drivers rated 1501 or higher, and your rating is 1500']);
+  limit(1500);
   for (const who of [CAT, DAN]) assert.equal((await live(f, `${S}/signup`, who, NOW, { car: 'Skoda Fabia RS Rally2' })).status, 200);
   assert.ok(f.db.prepare("SELECT 1 FROM league_members WHERE league_id = 'champ001' AND steam_id = ?").get(DAN), 'a driver in it');
   // at the start: its rally, one of the championship's events in its season, its live timing
@@ -506,10 +512,12 @@ test('a championship\'s live round (the user, 6 Dec 2026): its staff make it; it
   const e = after.events.find((x) => x.id === v.eventId);
   assert.deepEqual(e.live, { series: `cu${id}`, page: `/c/${id}` });
   assert.ok(after.seasons[0].events.includes(v.eventId), 'a round of the season');
+  limit(1501);                                    // (registered in range: a rating out of it since keeps nobody from the start)
   // the app: a live session (its turns), not a club event
   const mine = await lg('/api/me/events', CAT, START + 1000);
   const app = [...(mine.open || []), ...(mine.events || []), ...(mine.upcoming || [])].find((x) => x.id === v.eventId);
   assert.ok(app, JSON.stringify(mine).slice(0, 400));
+  assert.equal(app.budget, undefined);
   assert.equal(app.kind, 'live');
   assert.equal(app.series, `cu${id}`);
   // nobody else's championship

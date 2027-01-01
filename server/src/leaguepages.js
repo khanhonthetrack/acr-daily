@@ -310,7 +310,10 @@ function seasonAbout(s){if(!s||!s.points)return (s&&s.about)||'';var t=s.points.
   if(s.power&&s.power.length)o+=F(${tq("; Power Stage (each event's last stage): {0} bonus points")},s.power.join('-'));
   if(s.drop)o+=P(${tqp("; each driver's worst round is dropped", "; each driver's {0} worst rounds are dropped")},s.drop);
   if(s.drop&&s.power&&s.power.length)o+=${tq(', Power Stage points included')};
-  return o+(s.points.retired===false?${tq('. A DNF or DSQ scores nothing.')}:${tq('. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.')})+(s.classLock?' '+${tq('Drivers keep the class of their first round for the whole season.')}:'')}
+  return o+(s.points.retired===false?${tq('. A DNF or DSQ scores nothing.')}:${tq('. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.')})+(s.classLock?' '+${tq('Drivers keep the class of their first round for the whole season.')}:'')+(hasLimits(s)?' '+F(${tq('For drivers with a daily rating of {0} when they start their first round.')},ratingRange(s)):'')}
+// a season's rating limits (src/classlock.js): "1400 to 1600", "1400 or higher", "1600 or lower"
+function hasLimits(s){return !!s&&(s.ratingMin!=null||s.ratingMax!=null)}
+function ratingRange(s){return s.ratingMin==null?F(${tq('{0} or lower')},s.ratingMax):s.ratingMax==null?F(${tq('{0} or higher')},s.ratingMin):F(${tq('{0} to {1}')},s.ratingMin,s.ratingMax)}
 var COIN=${JSON.stringify(coinSvg())};   // an amount of credits (the credits pages): the coin by it
 ${BONUS_JS()}function cr(n,cls){var s=el('span','cr'+(cls?' '+cls:''),String(n));s.insertAdjacentHTML('beforeend',COIN);return s}
 function flag(p,c){var i=el('img','flagimg');i.src=c?'https://flagcdn.com/w40/'+c+'.png':'/brand/no-flag.png';i.alt=c?c.toUpperCase():'?';p.appendChild(i)}
@@ -815,7 +818,23 @@ export function leaguePage(id, env, meta = {}) {
         td.title=e.name+(c&&c.pos?': P'+c.pos+(c.classified?' ('+${tq('DNF')}+')':'')+(c.power?', '+F(${tq('Power Stage +{0}')},c.power):''):'')+(c&&c.dropped?' '+${tq('(dropped)')}:'');return td});
       row(tr,{pos:el('td','pos',String(p.rank)),drv:d,wins:el('td','r',String(p.wins)),pts:el('td','r tot',String(p.points)),rs:rs});t.appendChild(tr)});
     h.setAttribute('data-nopage','');paginate(t,'season'+s.id+'|'+(g?GSEL:''),tw);   // (30 a page: src/pager.js)
-    if(rows.length)scrollHint(tw,${tq('Swipe the table sideways for each round')});if(s.teamChamp&&l.teams)teamTable(box,l,s,evs);if(s.budget&&s.budget.teams)budgetTable(box,l,s)}
+    if(rows.length)scrollHint(tw,${tq('Swipe the table sideways for each round')});if(s.teamChamp&&l.teams)teamTable(box,l,s,evs);if(s.budget&&s.budget.teams)budgetTable(box,l,s);if(s.staff)seasonDrivers(box,l,s)}
+  // for its staff: each driver's rating and class in a season that limits or fixes them, and the exceptions (src/classlock.js)
+  function seasonDrivers(box,l,s){var S=s.staff,det=el('details');det.id='sdrv';det.open=!!seasonDrivers.open;det.ontoggle=function(){seasonDrivers.open=det.open};det.style.marginTop='14px';
+    add(det,el('summary',null,F(${tq('Drivers of this season ({0})')},S.drivers.length)),el('p','note',(hasLimits(s)?${tq('An exception lets a driver in outside the rating limits.')}+' ':'')+
+      (s.classLock?${tq('A new class applies from the next round the driver starts. Results already driven stay in the class they were driven in.')}:'')),el('div','msg'));det.lastChild.id='sdm';
+    var tw=el('div','tablewrap'),t=el('table');tw.appendChild(t);det.appendChild(tw);var h=el('tr');add(h,el('th',null,${tq('Driver')}),el('th','r',${tq('Daily rating')}));
+    if(hasLimits(s))h.appendChild(el('th',null,${tq('Participation')}));if(s.classLock)h.appendChild(el('th',null,${tq('Class')}));t.appendChild(h);
+    function pick(opts,v,label,send){var x=el('select','div');x.setAttribute('aria-label',label);opts.forEach(function(o){var e=el('option',null,o[1]);e.value=o[0];e.selected=o[0]===v;x.appendChild(e)});
+      x.onchange=function(){x.disabled=true;api('/api/seasons/'+s.id+'/driver',send(x.value)).then(load,function(e){x.disabled=false;x.value=v;msg('sdm',e.message)})};return x}
+    S.drivers.forEach(function(d){var m=l.members.filter(function(y){return y.steamId===d.steamId})[0];if(!m)return;
+      var tr=el('tr'),n=el('td','drv');flag(n,m.country);teamTag(n,m);add(n,m.name);add(tr,n,el('td','r',d.rating==null?'1500 ('+${tq('no rating yet')}+')':String(d.rating)));
+      if(hasLimits(s)){var c=el('td');if(d.started)c.textContent=${tq('In the season')};
+        else c.appendChild(pick([['',d.out?${tq('Outside the limits')}:${tq('Within the limits')}],['1',${tq('Exception: may enter')}]],d.allow?'1':'',F(${tq('Entry of {0}')},m.name),function(v){return{steamId:d.steamId,allow:v==='1'}}));tr.appendChild(c)}
+      if(s.classLock){var k=el('td');k.appendChild(pick([['',d.cls&&!d.put?F(${tq('{0} (first round)')},d.cls):${tq('Class of their first round')}]].concat(S.classes.map(function(x){return[x,x]})),d.put||'',F(${tq('Class of {0}')},m.name),
+        function(v){return{steamId:d.steamId,cls:v||null}}));tr.appendChild(k)}
+      t.appendChild(tr)});
+    h.setAttribute('data-nopage','');paginate(t,'sdrv'+s.id,tw);box.appendChild(det)}
   function seasonForm(s){var box=$('sform');box.innerHTML='';var f=el('div','card');f.style.margin='14px 0';box.appendChild(f);
     add(f,el('h3',null,s?F(${tq('Edit {0}')},s.name):${tq('New season')}));
     var g=el('div','twocol');g.innerHTML='<label><span>${ts('Name')}</span><input type="text" id="sn" maxlength="60" placeholder="${ts('e.g. 2026 Autumn')}"></label>'+
@@ -828,21 +847,24 @@ export function leaguePage(id, env, meta = {}) {
       // (#162: a DNF kept in an event's results by its retirement rule)
       '<label><span>${ts("A DNF kept in by an event's retirement rule")}</span><select id="sr"><option value="no">${ts('Scores nothing')}</option><option value="yes">${ts('Scores for its place')}</option></select></label>'+
       // (issue #190: src/classlock.js)
-      '<label><span>${ts("Each driver's class")}</span><select id="scl"><option value="">${ts('Any class, in every round')}</option><option value="1">${ts('The class of their first round, all season')}</option></select><small>${ts('With a fixed class, every round needs the same classes. Drivers can still change cars within their class.')}</small></label>';
+      '<label><span>${ts("Each driver's class")}</span><select id="scl"><option value="">${ts('Any class, in every round')}</option><option value="1">${ts('The class of their first round, all season')}</option></select><small>${ts('With a fixed class, every round needs the same classes. Drivers can still change cars within their class.')}</small></label>'+
+      // (issue #137: src/classlock.js)
+      '<label><span>${ts('Lowest daily rating')}</span><input type="number" id="srl" min="0" max="5000" step="1" placeholder="${ts('No limit')}"></label>'+
+      '<label><span>${ts('Highest daily rating')}</span><input type="number" id="srh" min="0" max="5000" step="1" placeholder="${ts('No limit')}"><small>${ts('Checked once, when a driver starts their first round. After that they stay in the season. Drivers without a rating count as 1500.')}</small></label>';
     f.appendChild(g);
     Object.keys(PRESETS).forEach(function(k){var o=el('option',null,PRESETS[k].label);o.value=k;$('sp').appendChild(o)});var oc=el('option',null,${tq('Your own…')});oc.value='custom';$('sp').appendChild(oc);
     for(var i=0;i<=5;i++){var od=el('option',null,i?String(i):${tq('None: every round counts')});od.value=String(i);$('sd').appendChild(od)}
     var pts=s?s.points:PRESETS.wrc,pw=s?s.power:[];
     var pk=Object.keys(PRESETS).filter(function(k){return PRESETS[k].table.join()===pts.table.join()&&PRESETS[k].finisher===pts.finisher})[0];
     $('sn').value=s?s.name:F(${tq('Season {0}')},L.seasons.length+1);$('sp').value=pk||'custom';$('st').value=pts.table.join(', ');$('sf').value=String(pts.finisher||0);
-    $('sw').value=!pw.length?'':pw.join()===POWER.join()?'wrc':'custom';$('swt').value=pw.join(', ');$('sd').value=String(s?s.drop:0);$('sr').value=s&&s.points.retired!==false?'yes':'no';$('scl').value=s&&s.classLock?'1':'';
+    $('sw').value=!pw.length?'':pw.join()===POWER.join()?'wrc':'custom';$('swt').value=pw.join(', ');$('sd').value=String(s?s.drop:0);$('sr').value=s&&s.points.retired!==false?'yes':'no';$('scl').value=s&&s.classLock?'1':'';$('srl').value=s&&s.ratingMin!=null?s.ratingMin:'';$('srh').value=s&&s.ratingMax!=null?s.ratingMax:'';
     function vis(){[].forEach.call(f.querySelectorAll('.cust'),function(x){x.style.display=$('sp').value==='custom'?'':'none'});
       [].forEach.call(f.querySelectorAll('.custw'),function(x){x.style.display=$('sw').value==='custom'?'':'none'})}
     $('sp').onchange=function(){var p=PRESETS[this.value];if(p){$('st').value=p.table.join(', ');$('sf').value=String(p.finisher)}vis()};$('sw').onchange=vis;vis();
     var tg=champFields(f,s&&s.teamChamp),bg=budgetFields(f,s&&s.budget&&s.budget.rules);
     var r=el('div','row');r.style.marginTop='14px';
     var sv=el('button','btn small',s?${tq('Save season')}:${tq('Make season')});sv.onclick=function(){sv.disabled=true;
-      var w=$('sw').value,body={name:$('sn').value,points:{table:$('st').value,finisher:$('sf').value,retired:$('sr').value},power:w==='wrc'?POWER:w==='custom'?$('swt').value:[],drop:+$('sd').value,classLock:$('scl').value==='1'};
+      var w=$('sw').value,body={name:$('sn').value,points:{table:$('st').value,finisher:$('sf').value,retired:$('sr').value},power:w==='wrc'?POWER:w==='custom'?$('swt').value:[],drop:+$('sd').value,classLock:$('scl').value==='1',ratingMin:$('srl').value,ratingMax:$('srh').value};
       if(tg)body.teamChamp=tg();if(bg)body.budget=bg();
       api(s?'/api/seasons/'+s.id+'/edit':'/api/leagues/'+id+'/seasons',body).then(function(j){if(!s)SEL=j.id;load()},function(e){sv.disabled=false;msg('sfm',e.message)})};
     var cn=el('button','btn ghost small',${tq('Cancel')});cn.onclick=function(){box.innerHTML=''};add(r,sv,cn);
@@ -1179,6 +1201,7 @@ export function eventPage(id, env, meta = {}) {
     else if(e.pickedCars)fact(${tq('Cars')},F(${tq('{0} (pick one)')},e.pickedCars.join(', ')));
     else fact(e.car?${tq('Car')}:e.carClasses?${tq('Car classes')}:${tq('Car class')},e.car||(e.carClasses?F(${tq('{0} (pick a car of one)')},e.carClasses.join(', ')):F(${tq('{0} (pick one)')},e.carClass)));
     if(e.classLock)fact(${tq('Your class this season')},e.classLock);
+    if(hasLimits(e.season))fact(${tq('Daily rating')},ratingRange(e.season)+(e.ratingBar?' · '+${tq('your rating is outside these limits')}:''));
     if(e.byClass===false)fact(${tq('Results')},${tq('one table for every class')});
     fact(${tq('Stages')},(e.stages.length-sdOf(e))+(sdOf(e)?' + '+${tq('Shakedown')}:'')+' · '+P(${tqp('{0} day', '{0} days')},e.days)+' · '+km(e.lengthM));
     fact(e.status==='upcoming'?${tq('Opens')}:${tq('Opened')},when(e.opens));

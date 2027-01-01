@@ -30,6 +30,14 @@ class Helpers(unittest.TestCase):
         ev['entry'] = {'status': 'running', 'done': 1}
         self.assertIsNone(leagueui.budget_refusal(ev))                     # (entered: goes on)
 
+    def test_a_seasons_rating_limits(self):
+        """Issue #137: the server sends them as a budget that can't enter (classlock.js barredBudget), so every app refuses DRIVE; no credits named."""
+        why = 'this season is for drivers rated 1400 to 1600, and your rating is 1620'
+        ev = event(2, B_IDS)
+        ev['budget'] = {'kind': 'rating', 'team': None, 'balance': 0, 'fee': 0, 'perMin': 0, 'paid': False, 'canEnter': False, 'why': why}
+        self.assertIn(why, leagueui.budget_refusal(ev))
+        self.assertEqual(leagueui.budget_line(ev), why)
+
     def test_minutes_take_the_unpaid_fee_first(self):
         ev = event(2, B_IDS)
         self.assertIsNone(leagueui.service_minutes(ev))

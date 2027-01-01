@@ -151,6 +151,8 @@ def budget_line(ev):
     b = ev.get('budget')
     if not isinstance(b, dict):
         return ''
+    if b.get('kind') == 'rating':                # (a season's rating limits keep this driver out: server classlock.js)
+        return local(b.get('why') or '')
     if b.get('kind') == 'career':
         eur = lambda n: '€{:,}'.format(int(n or 0))
         parts = [_('%s to spend') % eur(b.get('balance'))]

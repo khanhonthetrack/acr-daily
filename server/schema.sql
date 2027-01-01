@@ -293,7 +293,19 @@ CREATE TABLE IF NOT EXISTS league_seasons (
   created    INTEGER NOT NULL,
   team_champ TEXT,                      -- JSON: its team championship (src/teamscore.js checkTeamChamp), NULL: none (0042)
   budget     TEXT,                      -- JSON {start, fee, perMin}: its team budget (src/teambudget.js), NULL: none (0071)
-  class_lock INTEGER NOT NULL DEFAULT 0 -- 1: a driver keeps the class of their first round (src/classlock.js; 0127)
+  class_lock INTEGER NOT NULL DEFAULT 0, -- 1: a driver keeps the class of their first round (src/classlock.js; 0127)
+  rating_min INTEGER,                   -- the daily rating a driver needs as they start their first round (src/classlock.js; 0134), NULL: no limit
+  rating_max INTEGER
+);
+-- What a season's staff decided for one driver (src/classlock.js; 0134)
+CREATE TABLE IF NOT EXISTS league_season_drivers (
+  season_id INTEGER NOT NULL,
+  steam_id  TEXT NOT NULL,
+  allow     INTEGER NOT NULL DEFAULT 0,   -- 1: may enter outside the season's rating limits
+  cls       TEXT,                         -- their class in a season with the class lock, NULL: that of their first round
+  by        TEXT NOT NULL,
+  updated   INTEGER NOT NULL,
+  PRIMARY KEY (season_id, steam_id)
 );
 CREATE INDEX IF NOT EXISTS league_seasons_league ON league_seasons (league_id);
 
