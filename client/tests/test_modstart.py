@@ -2,6 +2,7 @@
 after ~10 GB of new stages went in). A game the app started is started again once; any other is said."""
 import json
 import os
+import sys
 import tempfile
 import time
 import unittest
@@ -66,6 +67,13 @@ class ModStart(unittest.TestCase):
             self.assertIn('antivirus', self.watch.words)
             self.tick(t, t + 115)
             note.assert_called_once()
+            # ... with what the game had loaded, for diagnostics sent after it is closed
+            self.watch.words, self.watch._looked = '', -1e9
+            with mock.patch.object(modstart, 'loaded', lambda: ['loaded in it: C:\\Windows\\System32\\dwmapi.dll']), \
+                    mock.patch.object(modstart, 'windows_rules', lambda: ['MitigationOptions = 0010']):
+                self.tick(t, t + 118)
+            self.assertEqual([c.args[0] for c in note.call_args_list[2:]],
+                             ['loaded in it: C:\\Windows\\System32\\dwmapi.dll', "Windows' own rules for the game: MitigationOptions = 0010"])
             self.watch.app._pulse.return_value.alive.return_value = True
             self.tick(t, t + 130)
             self.assertEqual(self.watch.words, '', 'heard of after all')
@@ -147,6 +155,30 @@ class Diagnostics(unittest.TestCase):
         self.assertIn('administrator', self.said(pids=[4], mods=None))
         with tempfile.TemporaryDirectory() as other:
             self.assertIn('THE RUNNING GAME IS IN ANOTHER FOLDER', self.said(running=other))
+
+    def test_windows_own_rules_for_the_game(self):
+        """Its exploit protection can have the game take Windows' dwmapi.dll instead of the loader beside it (issue #237)."""
+        keys = {(1, modstart.IMAGE): [('MitigationOptions', bytes([0, 16]), 3)],
+                (2, modstart.LAYERS): [('C:\\Steam\\acr.exe', '~ RUNASADMIN', 1), ('C:\\other.exe', '~ WIN7RTM', 1)]}
+
+        class Key(list):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_a):
+                pass
+
+        def opened(root, key):
+            if (root, key) not in keys:
+                raise FileNotFoundError(key)
+            return Key(keys[(root, key)])
+        reg = mock.Mock(HKEY_LOCAL_MACHINE=1, HKEY_CURRENT_USER=2, OpenKey=opened, QueryInfoKey=lambda k: (0, len(k), 0), EnumValue=lambda k, i: k[i])
+        with mock.patch.dict(sys.modules, winreg=reg):
+            self.assertEqual(modstart.windows_rules(), ['MitigationOptions = 0010', 'compatibility = ~ RUNASADMIN'])
+            self.assertIn("Windows' own rules for the game: MitigationOptions = 0010; compatibility = ~ RUNASADMIN", self.said())
+            keys.clear()
+            self.assertEqual(modstart.windows_rules(), [])
+            self.assertIn("Windows' own rules for the game: none", self.said())
 
     def test_a_failure_leaves_the_rest_of_the_diagnostics(self):
         with mock.patch.object(modinstall, 'state', side_effect=RuntimeError):

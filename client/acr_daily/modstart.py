@@ -71,6 +71,45 @@ def _at(p):
     return '%d bytes, %s UTC' % (st.st_size, time.strftime('%Y-%m-%d %H:%M', time.gmtime(st.st_mtime)))
 
 
+def loaded(pids=None):
+    """What of the game mod the running game has loaded: a line a game."""
+    from . import modinstall
+    if pids is None:
+        pids = modinstall._game_pids(modinstall._kernel32()) if os.name == 'nt' else []
+    out = []
+    for pid in pids[:2]:
+        mods = modinstall.loaded_modules(pid)
+        ls = [m for m in mods or [] if os.path.basename(m).lower() in ('dwmapi.dll', 'ue4ss.dll', 'acrnative.dll')]
+        out.append('loaded in it: ' + ('Windows doesn\'t say (is the game run as administrator?)' if mods is None else
+                                       '; '.join(ls) or 'none of dwmapi.dll, UE4SS.dll, acrnative.dll'))
+    return out
+
+
+IMAGE = r'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\acr.exe'
+LAYERS = r'SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
+
+
+def windows_rules():
+    """What Windows is set to do for acr.exe alone: its exploit protection ("prefer System32 images" would have the game take Windows'
+    dwmapi.dll, not the loader beside it) and its compatibility settings. Read only. [] on another system, or with none."""
+    try:
+        import winreg
+    except ImportError:
+        return []
+    out = []
+    for root, key, all_of_it in ((winreg.HKEY_LOCAL_MACHINE, IMAGE, True), (winreg.HKEY_CURRENT_USER, LAYERS, False),
+                                 (winreg.HKEY_LOCAL_MACHINE, LAYERS, False)):
+        try:
+            with winreg.OpenKey(root, key) as k:
+                for i in range(winreg.QueryInfoKey(k)[1]):
+                    name, value, _kind = winreg.EnumValue(k, i)
+                    if all_of_it or name.lower().endswith('\\acr.exe'):
+                        out.append('%s = %s' % (name if all_of_it else 'compatibility', value.hex() if isinstance(value, bytes) else value))
+        except OSError:                                  # (no such key: nothing set)
+            pass
+    return out
+
+
 def describe(game=None, running=None, pids=None):
     """The diagnostics' lines about the game mod: is it in the game's folder, is it ours, did UE4SS start it, and what has the running
     game loaded ("(none)" said none of it: reports #837 and #838, issue #237). For us, so in English. Never raises."""
@@ -120,11 +159,8 @@ def describe(game=None, running=None, pids=None):
             pids = modinstall._game_pids(modinstall._kernel32()) if os.name == 'nt' else []
         started = saveslot.game_started_at() if pids else None
         out.append('The game runs now: %s' % ('yes%s' % (', for %d s' % (time.time() - started) if started else '') if pids else 'no'))
-        for pid in pids[:2]:
-            mods = modinstall.loaded_modules(pid)
-            ls = [m for m in mods or [] if os.path.basename(m).lower() in ('dwmapi.dll', 'ue4ss.dll', 'acrnative.dll')]
-            out.append('  loaded in it: ' + ('Windows doesn\'t say (is the game run as administrator?)' if mods is None else
-                                            '; '.join(ls) or 'none of dwmapi.dll, UE4SS.dll, acrnative.dll'))
+        out += ['  ' + x for x in loaded(pids)]
+        out.append('Windows\' own rules for the game: %s' % ('; '.join(windows_rules()) or 'none'))
         if running or pids:
             out.append('What the window would say if it were missing: ' + why_missing(game, running))
     except Exception as e:                               # (the rest of the diagnostics still goes)
@@ -168,6 +204,12 @@ class Watch:
             from . import modinstall, waiting
             self.words = why_missing(self.game_dir or modinstall.game_dir(running=False), self.game_dir or modinstall._running_game_dir())
             waiting.note('the game mod is not in the running game: %s' % self.words)
+            # (kept for the diagnostics, sent once the game is closed more often than not: reports #837 and #841, issue #237)
+            try:
+                for x in loaded() + ['Windows\' own rules for the game: ' + r for r in windows_rules()]:
+                    waiting.note(x)
+            except Exception:
+                pass
 
     def tick(self, now=None):
         """-> 'again' (started again), 'said' (the player told), or None."""
