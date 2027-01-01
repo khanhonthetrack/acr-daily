@@ -57,8 +57,7 @@ ${group('career', t('Career'), C.career, [
     // CAREER: Road to Pro and the licences (the user, 22 Dec 2026: "Generate new tab on the website called career which
     // includes road to pro and licences"; src/careerpage.js, src/licencespage.js), as the game's CAREER tile
     item('roadtopro', '/career', t('Road to Pro'), t('Rally seasons with your own cars and money'), C.career),
-    // (the user, 1 Jan 2027: "There should be a garage page so u can see what cars u have and what cards u have")
-    item('garage', '/career#garage', t('Garage'), t('Your career cars and cards'), C.career),
+    // (the garage is in it, a tab; not an entry of its own: the user, 1 Jan 2027)
     item('licences', '/licences', t('Licences'), t('75 short driving tests, from Rookie to World'), C.licences)])}
 ${group('comm', t('Community'), C.comm, [
     item('ranking', '/ranking', t('Ranking'), t('Driver rating and world rank'), C.ranking),

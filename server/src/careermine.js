@@ -46,9 +46,9 @@ export const MINE_CSS = `
 export const mineJs = () => `
   // ---- my own career (src/careermine.js)
   var LN={start:${tq('Savings')},finish:${tq('Sponsor: finish')},target:${tq('Sponsor: target')},rival:${tq('Sponsor: rival')},prize:${tq('Prize money')},season:${tq('Season prize')},promotion:${tq('Promotion')},licence:${tq('Licence')},bonus:${tq('Better contract')},
-    pack:${tq('Packs opened')},packcash:${tq('Cash from packs')},medal:${tq('Licence medal')},rent:${tq('Car borrowed')},goldlicence:${tq('Gold licence')},side:${tq('Side event')},sale:${tq('Car sold')},service:${tq('Service Park')},garage:${tq('Garage')},recovery:${tq('Recovery truck')},
+    pack:${tq('Packs opened')},packcash:${tq('Cash from packs')},medal:${tq('Licence medal')},rent:${tq('Car borrowed')},goldlicence:${tq('Gold licence')},gold:${tq('Gold licence')},side:${tq('Side event')},sale:${tq('Car sold')},service:${tq('Service Park')},garage:${tq('Garage')},recovery:${tq('Recovery truck')},
     car:${tq('Car bought')},press:${tq('Interview')},auction:${tq('Won at auction')},commission:${tq('Auction house commission')}};
-  var ANS={},MOREN=false,MOREP=false;
+  var ANS={},MOREP=false;
   function career(path,body,b,text,then){b.disabled=true;return api('/api/career/'+path,body).then(function(o){b.disabled=false;mine(o);shopMe(o);if(text)toast(text);if(then)then(o)},
       function(e){b.disabled=false;if(e.status===401)toast(${tq('Sign in with Steam first.')},true);else toast(e.message)})}
   function signed(n){return (n>0?'+':'')+eur(n)}
@@ -63,28 +63,6 @@ export const mineJs = () => `
     if(!(o.cars||[]).some(function(c){return c.active}))L.push(['#garage',${tq('Get a car')}]);
     if(o.press&&(o.press.open||[]).length)L.push(['#sponsor/interview',${tq('Do your interview')}]);
     if(!L.length)return null;var u=el('ul','todo');L.forEach(function(x){var li=el('li'),a=el('a',null,x[1]);a.href=x[0];li.appendChild(a);u.appendChild(li)});return u}
-
-  // SEASON: my rallies and side events by date
-  function mySeason(o){var box=$('myseason');box.innerHTML='';var s=el('section','sec'),b=el('div','mb'),now=Date.now(),my=(o.standings||[]).filter(function(r){return r.me&&r.rounds})[0];
-    s.appendChild(head2(${tq('Your season')},my?add(el('span'),el('b',null,'P'+my.pos),' · '+P(${tqp('{0} point', '{0} points')},my.points)):null));
-    var L=(o.calendar||[]).map(function(c){return {at:c.opens,c:c}}).concat((o.sides||[]).map(function(x){return {at:x.opens,x:x}}));L.sort(function(a,b){return a.at-b.at});
-    L.forEach(function(q){var c=q.c||q.x,me=c.me||{},on=c.status==='open',r=el('div','mr'+(on?' now':c.closes<now?' old':'')),d=el('div'),nm=el('div','nm'),rs=el('div','rs'),txt='',sm='',cls='';
-      var a=c.eventId?el('a',null,q.c?c.rally:c.title+' · '+c.rally):el('span',null,q.c?c.rally:c.title+' · '+c.rally);if(c.eventId)a.href='/e/'+c.eventId;nm.appendChild(a);if(q.c&&c.finale)nm.appendChild(document.createTextNode(' · '+${tq('Season Finale')}));
-      add(d,nm,el('div','wh',days(c.opens,c.closes)+' · '+P(${tqp('{0} stage', '{0} stages')},c.stages)+(q.x&&c.pay?' · '+c.pay:'')));
-      if(me.status==='dnf'){txt='DNF';cls='badc'}else if(me.pos){txt='P'+me.pos;cls=me.pos<=3?'good':''}else if(me.status==='running'){txt=${tq('Running')};cls='good'}else if(me.status==='finished'){txt=${tq('Finished')};cls='good'}else if(on){txt=${tq('Live')};cls='good'}else if(c.closes<now)txt='–';
-      if(q.c&&me.status==='running')sm=F(${tq('{0} of {1} stages')},me.done||0,c.stages);else{var bits=[];if(me.points&&me.points.pts!=null)bits.push(P(${tqp('{0} point', '{0} points')},me.points.pts));if(me.earned)bits.push(eur(me.earned));sm=bits.join(' · ')}
-      rs.textContent=txt;if(cls)rs.classList.add(cls);if(sm)rs.appendChild(el('small',null,sm));
-      if(q.x&&c.car&&c.closes>now&&!me.status){var h=c.car.have;add(d,el('div','wh',F(${tq('Car: {0}')},c.car.name)+(h?' · '+${tq('in your garage')}:'')));
-        if(!h){var bb=el('button','xb',F(${tq('Borrow: {0} per event')},eur(c.car.rent)));bb.type='button';bb.onclick=function(){career('car/borrow',{car:c.car.id},bb,F(${tq('The {0} is in your garage.')},c.car.name))};d.appendChild(bb)}}
-      add(r,el('div','no',q.c?(c.finale?'F':String(c.no)):'·'),d,rs);b.appendChild(r)});
-    if(!L.length)add(b,el('p',null,${tq('No rallies yet.')}));s.appendChild(b);
-    box.appendChild(s);
-    // the news
-    var N=o.news||[],s2=el('section','sec'),n=el('div','mb');s2.appendChild(head2(${tq('News')}));if(!N.length)add(n,el('p',null,${tq('Nothing yet.')}));
-    N.slice(0,MOREN?99:6).forEach(function(x){var r=el('div','nw'),t=el('time',null,FDATE(x.at));add(r,t,el('div',null,x.text));if(x.amount)add(r,el('b',x.amount>0?'good':'badc',signed(x.amount)));n.appendChild(r)});
-    if(N.length>6&&!MOREN)n.appendChild(moreBtn(${tq('Show more')},function(){MOREN=true;mySeason(ME_O)}));s2.appendChild(n);box.appendChild(s2);
-    var H=o.history||[];if(H.length){var s3=el('section','sec'),OUT={up:${tq('Promoted')},down:${tq('Relegated')}};add(s3,head2(${tq('Past seasons')}),htable([${tq('Season')},${tq('Championship')},${tq('Place')},${tq('Points')},''],H.map(function(h){
-      return [h.season,h.champName||h.champ,h.pos?'P'+h.pos+' / '+h.field:'–',String(h.points||0),OUT[h.outcome]||'']})));box.appendChild(s3)}}
 
   // SPONSOR: three offers, or the one signed with its target and my rival
   var OFC={safe:'#30D158',fair:'#5BA8FF',bold:'#FF4655'},OFN={safe:${tq('Safe')},fair:${tq('Fair')},bold:${tq('Bold')}};
@@ -123,7 +101,7 @@ export const mineJs = () => `
 
   // MONEY
   function myMoney(o){var box=$('mymoney'),m=o.me,M=o.money||{},S=(M.season||[]).filter(function(r){return r.kind!=='start'&&r.kind!=='adjust'&&r.amount}),net=S.reduce(function(a,r){return a+r.amount},0),top=Math.max.apply(null,[1].concat(S.map(function(r){return Math.abs(r.amount)})));box.innerHTML='';
-    var s=el('section','sec'),c=el('div','mcells');function cell(k,v,cl){add(c,add(el('div','mb'),kk(k),el('b',cl,v)))}cell(${tq('Money')},eur(m.money));cell(${tq('In your bids')},eur(m.held));cell(${tq('This season')},signed(net),net<0?'badc':net>0?'good':null);add(s,head2(${tq('Your money')}),c);
+    var s=el('section','sec'),c=el('div','mcells');function cell(k,v,cl){add(c,add(el('div','mb'),kk(k),el('b',cl,v)))}cell(${tq('Money')},eur(m.money));cell(${tq('In your bids')},eur(m.held));cell(${tq('This season')},signed(net),net<0?'badc':net>0?'good':null);add(s,head2(${tq('Budget')}),c);
     if(S.length){var g=el('div','mgrid');[[${tq('Money in')},1,'#30D158'],[${tq('Money out')},-1,'#FF453A']].forEach(function(z){var b=el('div','mb'),L=S.filter(function(r){return r.amount*z[1]>0}).sort(function(a,b){return Math.abs(b.amount)-Math.abs(a.amount)});b.appendChild(kk(z[0]));
         L.forEach(function(r){var d=el('div','fl'),i=el('i'),x=el('s');x.style.width=Math.max(2,Math.abs(r.amount)/top*100)+'%';x.style.setProperty('--b',z[2]);i.appendChild(x);add(d,el('span',null,LN[r.kind]||r.kind),el('b',null,eur(Math.abs(r.amount))),i);b.appendChild(d)});if(!L.length)add(b,el('p',null,${tq('Nothing yet.')}));g.appendChild(b)});s.appendChild(g)}
     var L=(M.ledger||[]).filter(function(r){return r.amount}),b=el('div','mb');b.appendChild(kk(${tq('Last payments')}));L.slice(0,MOREP?99:10).forEach(function(r){var d=el('div','nw pay'),w=el('div',null,LN[r.kind]||(r.kind==='adjust'?${tq('Correction')}:r.kind));if(r.note)add(w,' ',el('small',null,r.note));add(d,el('time',null,FDATE(r.at)),w,el('b',r.amount>0?'good':'badc',signed(r.amount)));b.appendChild(d)});
@@ -175,6 +153,6 @@ export const mineJs = () => `
     if(again){v.classList.add('torn');table();return}
     st.appendChild(bag);bag.onclick=function(){if(v.classList.contains('torn'))return;v.classList.add('torn');hint.textContent='';setTimeout(table,matchMedia('(prefers-reduced-motion:reduce)').matches?60:1050)};bag.focus({preventScroll:true})}
 
-  function mdraw(){var o=ME_O;if(!o){buys();myPacks(null);if(READY&&ON&&!ME)[['mysponsor',${tq('Sign in with Steam to pick your sponsor.')}],['mymoney',${tq('Sign in with Steam to see your money.')}],['myseason',${tq('Sign in with Steam to see your season.')}]].forEach(function(x){var b=$(x[0]),d=el('div','mb');b.innerHTML='';add(d,el('p',null,x[1]),steamBtn());d.style.marginTop='22px';b.appendChild(d)});return}
+  function mdraw(){var o=ME_O;if(!o){buys();myPacks(null);if(READY&&ON&&!ME){var b=$('mysponsor'),d=el('div','mb');b.innerHTML='';add(d,el('p',null,${tq('Sign in with Steam to pick your sponsor.')}),steamBtn());d.style.marginTop='22px';b.appendChild(d)}mySeason(null);return}
     mySeason(o);mySponsor(o);myInterview(o);myMoney(o);buys();myPacks(o)}
 `;

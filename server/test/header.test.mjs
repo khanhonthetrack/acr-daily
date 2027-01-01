@@ -26,7 +26,7 @@ test('every page has the one header, and no other', () => {
     const h = make();
     assert.equal((h.match(/<header\b/g) || []).length, 1, `${name}: one header`);
     assert.match(h, /<header class="site">/, name);
-    assert.deepEqual(hrefs(h), ['daily', 'tt', 'leagues', 'wrs', 'cups', 'ranked', 'custom', '1v1', 'roadtopro', 'garage', 'licences', 'ranking', 'teams', 'mods', 'liveries', 'discord', 'stats', 'donate', 'guide', 'inbox'], name);
+    assert.deepEqual(hrefs(h), ['daily', 'tt', 'leagues', 'wrs', 'cups', 'ranked', 'custom', '1v1', 'roadtopro', 'licences', 'ranking', 'teams', 'mods', 'liveries', 'discord', 'stats', 'donate', 'guide', 'inbox'], name);
     assert.match(h, /header\.site \.dd\{/, `${name}: the header's CSS`);
     assert.doesNotMatch(h, /class="hof|class="hnav"><a class="l home"/, `${name}: no old header`);
   }
