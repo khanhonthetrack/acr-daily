@@ -372,3 +372,12 @@ test('in the middle of a rally: its results as they stood after my last stage, a
   b = await see(BEN);
   assert.deepEqual([b.upTo, table(b)[0]], [undefined, ['Ann', 1, 'finished', 405000, [250000, 155000]]]);
 });
+
+test('hidden until a moment set beforehand: CAREER\'s itinerary, for everyone a day before the rally opens', async () => {
+  const until = NOW + 3600000, { env, id } = world({ weather: true, times: false, stages: true, until });
+  const seen = async (now) => (await call(env, `/api/events/${id}`, CID, { now })).body;
+  const before = await seen(until - 1), after = await seen(until);
+  assert.deepEqual(before.stages.map((s) => [s.track, s.weather]), [[null, null], [null, null]]);
+  assert.deepEqual(after.stages.map((s) => [s.track, s.weather]), STAGES.map((s) => [s.track, s.weather]));
+  assert.equal(after.hidden, null);
+});

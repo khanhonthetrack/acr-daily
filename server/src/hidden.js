@@ -6,6 +6,7 @@
 //   stages   the stages' names, lengths and maps (the location stays)
 // It ends when the event does: a league event or a 1V1 once it has closed (and its grace for late results is over), or a
 // 1V1 when it is settled; a cup's matches when the cup is over (every round races the same stages: src/cups.js clears it).
+// Or at a moment set beforehand, for everyone (hide.until, ms): CAREER's rallies show their itinerary 24 hours before they open.
 //
 // Who sees what before then: the league's owner and admins see everything (they set it up and steward it); a 1V1's
 // challenger and a cup's maker see the set-up (not the others' results); a driver sees the set-up once their app has
@@ -20,7 +21,7 @@ export const hideOf = (ev) => (ev && ev.hide ? JSON.parse(ev.hide) : null);
 /** The event's hide flags while they still hold: null when nothing is hidden (any more). kind: its league's kind. */
 export function activeHide(ev, kind, now) {
   const h = hideOf(ev);
-  if (!h || !(h.weather || h.times || h.stages)) return null;
+  if (!h || !(h.weather || h.times || h.stages) || (h.until && now >= h.until)) return null;
   if (kind !== 'cup' && kind !== 'tcup' && now > ev.closes + LIMITS.graceMs) return null;   // (a cup's, a team cup's: till it is over)
   return h;
 }
