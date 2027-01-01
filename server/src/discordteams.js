@@ -6,6 +6,7 @@
 // Both are global commands: they work in every Discord server the bot is in (GET /discord/bot adds it). Data: discord_teams (migration 0133).
 
 import { teamsMessage } from './discord.js';
+import { tmPlain } from './tmtext.js';
 
 const COMMAND = 2, MESSAGE = 4, DEFERRED = 5, EPHEMERAL = 1 << 6;
 const MANAGE_CHANNELS = 1n << 4n, VIEW_CHANNEL = 1n << 10n, SEND_MESSAGES = 1n << 11n, EMBED_LINKS = 1n << 14n;
@@ -17,14 +18,14 @@ const TEAMS_OPTION = { type: 3, name: 'teams', max_length: 100 };
 export const TEAM_COMMANDS = [
   { name: 'results', type: 1, contexts: [0], integration_types: [0], description: 'Daily results of the teams you follow',
     options: [
-      { ...TEAMS_OPTION, description: 'Team tags, for example: EXR VBR. Kept for the next time.' },
+      { ...TEAMS_OPTION, description: `Up to ${TEAMS_MAX} team tags, for example: EXR VBR GFX 0BAD. Kept for the next time.` },
       { type: 3, name: 'day', description: 'Today, if not given', choices: [{ name: 'Today', value: 'today' }, { name: 'Yesterday', value: 'yesterday' }] },
       { type: 5, name: 'private', description: 'Only you see the answer' },
     ] },
   { name: 'results-channel', type: 1, contexts: [0], integration_types: [0], description: 'Post the daily results of chosen teams in this channel every day',
     default_member_permissions: MANAGE_CHANNELS.toString(),
     options: [
-      { ...TEAMS_OPTION, description: 'Team tags, for example: EXR VBR' },
+      { ...TEAMS_OPTION, description: `Up to ${TEAMS_MAX} team tags, for example: EXR VBR GFX 0BAD` },
       { type: 5, name: 'stop', description: 'End the daily post in this channel' },
     ] },
 ];
@@ -45,20 +46,37 @@ export function tagsIn(text) {
   return [...new Set(words)];
 }
 const FILLERS = new Set(['AND', 'ONLY', 'TEAM', 'TEAMS']);   // (left out unless a team has that tag)
+/** Letters and digits that look the same by a driver's name read as one: 0BAD's own captain typed OBAD (2 Jan 2027). */
+const alike = (tag) => tag.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1');
+const ALIKE_SQL = "REPLACE(REPLACE(REPLACE(tag_key, 'O', '0'), 'I', '1'), 'L', '1')";
 
-/** The teams behind what was typed: {teams: [{id, tag}]} in the order typed, or {error}. byTags(tags) -> [{id, tag, tag_key}]. */
-async function teamsFor(text, byTags) {
-  const tags = tagsIn(text);
-  if (!tags.length) return { error: 'Please name at least one team by its tag, for example `EXR VBR`.' };
+/** The teams behind what was typed: {teams: [{id, tag}]} in the order typed, or {error}. A tag nobody has: the one team whose tag looks the
+ *  same, or the team of that whole name; its $ colour codes, as a captain pastes them from the team's page, are taken off first.
+ *  byTags(tags) -> [{id, tag, tag_key}]; near(alike tags, names) -> [{id, tag, tag_key, name}]. */
+async function teamsFor(typed, { byTags, near }) {
+  const text = /\$/.test(typed) ? tmPlain(String(typed)) : String(typed), tags = tagsIn(text);
+  if (!tags.length) return { error: 'Please name at least one team by its tag, for example `EXR VBR GFX`.' };
   if (tags.length > 40) return { error: `Please name ${TEAMS_MAX} teams at most.` };
-  const found = new Map((await byTags(tags)).map((t) => [t.tag_key, { id: t.id, tag: t.tag }]));
-  const missing = tags.filter((t) => !found.has(t) && !FILLERS.has(t));
+  const found = new Map((await byTags(tags)).map((t) => [t.tag_key, t]));
+  let missing = tags.filter((t) => !found.has(t) && !FILLERS.has(t));
+  if (missing.length) {
+    const pieces = text.split(/[,;\n]/).map((x) => x.trim()).filter(Boolean), others = await near(missing.map(alike), pieces);
+    for (const p of pieces) {
+      const named = others.filter((t) => t.name.toLowerCase() === p.toLowerCase()), words = tagsIn(p);
+      if (named.length === 1 && words.some((w) => missing.includes(w))) for (const w of words) found.set(w, named[0]);
+    }
+    for (const t of missing) {
+      const same = others.filter((x) => alike(x.tag_key) === alike(t));
+      if (!found.has(t) && same.length === 1) found.set(t, same[0]);
+    }
+    missing = missing.filter((t) => !found.has(t));
+  }
   if (missing.length || !found.size) {
     return { error: `No team has the tag ${(missing.length ? missing : tags).slice(0, TEAMS_MAX).map((t) => `\`${t.slice(0, 20)}\``).join(', ')}. ` +
       'Please use the tag shown in front of the drivers\' names.' };
   }
-  if (found.size > TEAMS_MAX) return { error: `Please name ${TEAMS_MAX} teams at most.` };
-  return { teams: tags.filter((t) => found.has(t)).map((t) => found.get(t)) };
+  const teams = [...new Map(tags.filter((t) => found.has(t)).map((t) => [found.get(t).id, { id: found.get(t).id, tag: found.get(t).tag }])).values()];
+  return teams.length > TEAMS_MAX ? { error: `Please name ${TEAMS_MAX} teams at most.` } : { teams };
 }
 
 const list = (teams) => teams.map((t) => `**${t.tag}**`).join(', ');
@@ -86,7 +104,7 @@ export async function handleTeamCommand(it, { store, results, edit, days, settle
   async function showResults() {
     let teams;
     if (opt.teams != null) {
-      const r = await teamsFor(opt.teams, store.byTags);
+      const r = await teamsFor(opt.teams, store);
       if (r.error) return quiet(r.error);
       teams = r.teams;
     } else teams = await store.teamsOf('user', user);        // (none kept, or none of them left: every driver)
@@ -114,9 +132,9 @@ export async function handleTeamCommand(it, { store, results, edit, days, settle
     if (opt.teams == null) {
       const teams = await store.teamsOf('channel', channel);
       return quiet(teams.length ? `This channel receives the daily results of ${list(teams)}. To end it: \`/results-channel stop:True\`.`
-        : 'This channel receives no daily results. To set them up: `/results-channel teams:EXR VBR`.');
+        : 'This channel receives no daily results. To set them up, with up to 10 teams: `/results-channel teams:EXR VBR GFX`.');
     }
-    const r = await teamsFor(opt.teams, store.byTags);
+    const r = await teamsFor(opt.teams, store);
     if (r.error) return quiet(r.error);
     // what the bot may do in this channel comes with the call
     const may = BigInt(it.app_permissions || 0), need = [[VIEW_CHANNEL, 'View Channel'], [SEND_MESSAGES, 'Send Messages'], [EMBED_LINKS, 'Embed Links']];
@@ -134,6 +152,8 @@ export function teamStore(env) {
   return {
     byTags: async (tags) => (await env.DB.prepare('SELECT id, tag, tag_key FROM teams WHERE tag_key IN (SELECT value FROM json_each(?))')
       .bind(JSON.stringify(tags)).all()).results,
+    near: async (tags, names) => (await env.DB.prepare(`SELECT id, tag, tag_key, name FROM teams WHERE ${ALIKE_SQL} IN (SELECT value FROM json_each(?))
+      OR name COLLATE NOCASE IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(tags), JSON.stringify(names)).all()).results,
     teamsOf: async (scope, id) => {
       const row = await env.DB.prepare('SELECT teams FROM discord_teams WHERE scope = ? AND id = ?').bind(scope, id).first();
       if (!row) return [];

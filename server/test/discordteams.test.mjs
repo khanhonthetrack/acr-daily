@@ -93,6 +93,19 @@ test('/results: a tag nobody has is named, and nothing is kept', async () => {
   assert.match((await run(f, call('results', { teams: many }))).response.data.content, /10 teams at most/);
 });
 
+test('a tag that looks the same, its colour codes, a team\'s whole name (0BAD\'s captain typed OBAD, 2 Jan 2027)', async () => {
+  const f = withTeams(), add = (id, tag, name) => f.db.prepare("INSERT INTO teams (id, name, tag, tag_key, color, captain, code, created) VALUES (?, ?, ?, ?, '', '', ?, 0)").run(id, name, tag, tag, 'x' + id);
+  add('zero', '0BAD', '0BIAD Racing Team');
+  const got = async (teams) => { const r = await run(f, call('results', { teams })); return r.asked[0] ? r.asked[0][1] : r.response.data.content; };
+  for (const typed of ['OBAD', '0bad', '$f0$51BB$f00AD', '$f0$51BB$f00IAD $f31Racing $f99Team', '0biad racing team']) assert.deepEqual(await got(typed), ['0BAD'], typed);
+  assert.deepEqual(await got('EXR, 0BIAD Racing Team, VBR'), ['EXR', '0BAD', 'VBR']);
+  assert.deepEqual(await got('EXR team'), ['EXR']);
+  add('oh', 'OBAD', 'Oh Bad');                                                    // (one with the letter now: each by its own)
+  assert.deepEqual([await got('OBAD'), await got('0BAD')], [['OBAD'], ['0BAD']]);
+  add('i1', 'AI1', 'One'); add('l1', 'AL1', 'Two');
+  assert.match(await got('A11'), /No team has the tag `A11`/, 'two look the same: not guessed');
+});
+
 test('a busy database: said, not silence', async () => {
   const f = withTeams(), bad = { ...teamStore(f.env), byTags: async () => { throw new Error('D1 DB is overloaded'); } };
   assert.match((await run(f, call('results', { teams: 'EXR' }), { store: bad })).response.data.content, /busy/);
@@ -141,6 +154,7 @@ test('the channels\' post: once a day, tried again when Discord is down, a chann
 test('the commands fit Discord, are registered in every server, and the table is the migration\'s', async () => {
   for (const c of TEAM_COMMANDS) {
     assert.match(c.name, /^[-a-z]{1,32}$/);
+    assert.match(c.options[0].description, /^Up to 10 team tags/);
     for (const d of [c, ...c.options]) assert.ok(d.description.length <= 100, d.description);
   }
   const calls = [], kept = new Map();
