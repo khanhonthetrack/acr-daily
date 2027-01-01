@@ -288,8 +288,8 @@ def menu(ig):
     lics = ((lc.data if lc is not None else None) or {}).get('licences') or []
     mine = next((x for x in lics if held and x['id'] == held['id']), lics[0] if lics else None)   # (none yet: Rookie's)
     lic = face(LIC_PHOTO, _('CAREER'), _('LICENCES'),
-               [_('Five licences from Rookie to World with 75 short tests. A medal on every test of a licence '
-                  'earns it.'), state],
+               [_('Five licences from Rookie to World, 75 short tests. Get a medal on every test and the licence is '
+                  'yours.'), state],
                _('OPEN NOW'), WHITE, False, card=_card(ig, mine) if mine else None)
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
                sp(24),
@@ -379,11 +379,12 @@ def page(ig):
         progress += ' · ' + _('REQUIRES THE PREVIOUS LICENCE')
     left = size(col(kicker(progress, fg=GOOD if lic.get('earned') else MUTED, pad=[0, 0, 0, 12]), _grid(tests, pick, open_, lc),
                     _build_all(lc, lic, open_),
-                    txt((_('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
-                           'Each test is short, timed from the start line to the finish line, and a run with a respawn does '
-                           'not count.') if any(stage_timed(x) for x in tests) else
-                         _('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
-                           'Each test is short: only the section after the run-up is timed, and a run with a respawn does not count.'))
+                    txt((_('Get at least bronze on every test and the licence is yours. Gold on every test gets you the '
+                           'gold licence. The tests are short, timed from the start line to the finish line. A run with '
+                           'a respawn doesn\'t count.') if any(stage_timed(x) for x in tests) else
+                         _('Get at least bronze on every test and the licence is yours. Gold on every test gets you the '
+                           'gold licence. The tests are short, and only the part after the run-up is timed. A run with '
+                           'a respawn doesn\'t count.'))
                         + ' ' + _('The tests, their stages and the medal times may still change.'),
                         15, 'medium', MUTED, wrap=True, pad=[0, 16, 0, 0])), w=GRID_W)
     t = next(x for x in tests if x['test'] == pick)
@@ -543,8 +544,10 @@ def _detail(ig, t, open_):
                txt(_('PACE NOTES  ') + (t.get('notes') or ''), 15, 'bold', MUTED, sp=60, wrap=True, pad=[0, 10, 0, 0]),
                size(medals, pad=[0, 14, 0, 0]),
                action,
-               txt(_('The first DRIVE makes the stage on this PC with ACR Remixer (a minute or two) and restarts the game '
-                     'with it. Each test is a Single Rally Stage: RESTART after the finish for another go. Gold and silver ask for a quick, clean run; bronze for a steady one: any medal counts for the licence, gold for the gold licence.'), 14, 'medium', MUTED, wrap=True,
+               txt(_('The first DRIVE makes the stage on this PC with ACR Remixer (a minute or two) and restarts the '
+                     'game. Want another go? Press RESTART after the finish. You need a quick, clean run for gold or '
+                     'silver, a steady one is enough for bronze. Any medal counts for the licence, gold for the gold '
+                     'licence.'), 14, 'medium', MUTED, wrap=True,
                    pad=[0, 12, 0, 0]),
                pad=[22, 16, 22, 18])
     return col(stack(photo, over), the_map, bar, box(info, bg=BLACK, ol=LINE2), fill=1)

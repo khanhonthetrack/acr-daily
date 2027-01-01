@@ -352,21 +352,21 @@ def about(ig, d):
     warm = [(_('the warm-up'), _('A rally before the first season, in a car lent to you. Repairs are free and it pays money. The first season starts on %s.')
              % _when(_racing(d), '%d %b %Y'))] if early else []
     parts = warm + [
-        (_('your tier'), _('Everyone has a career. On 1 January 2027 your place in the daily ranking decides your tier: the first 30 drivers start in World, the next 60 in Continental, then 120 in National and 240 in Club. Everyone else starts in Rookie, and so does anyone who joins later.')),
-        (_('a season'), _('A season is 13 weeks: four rallies of two weeks each, then the Season Finale in week 12. The Finale pays double prize money and 1.5x points. Your best 4 results of 5 count.')),
-        (_('a rally'), _('Each rally has 20 stages. Rookie drives the first 8, Club 12, National 16, Continental 18 and World all 20.') + ' '
-         + _('Start it any time while it is open, and stop and go on when you like. It is Hardcore Mode with no respawn. If you retire you can rejoin once, at the next Service Park: each stage missed counts 30 minutes.')),
-        (_('points and promotion'), _('A win is 60 points, P10 is 22 and P30 is 1. The ten fastest on the Power Stage get 10 to 1 points. You race in a group of 30. At the end of the season the top 5 go up a tier and the bottom 10 go down. If you drive no rally, you go down.')),
-        ('Rookie', _('All Rookies race in one big group. A win is 500 points, P11 is 400, and every place after that is one point less. The best half of the finishers win prize money. At the end of the season the top 80 go up to Club. Nobody goes down.')),
-        (_('your sponsor and your rival'), _('Pick a sponsor for the season. At each rally it gives you a target and a rival, and pays you for each finish, for reaching the target and for beating the rival. Missing one costs nothing.')),
-        (_('your car and its damage'), _('You race your own car. Damage stays on it until you pay for the repairs, in the garage or at the Service Park. If you retire you also pay the recovery truck.')),
-        (_('money'), _('You earn it with prize money, your sponsor, side events and licence medals. It can\'t go below zero. If you have no car and can\'t buy one, your sponsor lends you one.')),
-        (_('the off weeks'), _('Between the rallies there are side events in historic cars. Each event\'s car is picked at random, and each tier gets its own. Use yours, or borrow it for up to %s per event in Rookie. They pay money, no points.')
+        (_('your tier'), _('Everyone\'s in. On 1 January 2027 the daily ranking decided your tier: the top 30 went to World, the next 60 to Continental, then 120 to National and 240 to Club. Everyone else starts in Rookie, and so do new drivers.')),
+        (_('a season'), _('Four rallies, two weeks each, then the Finale in week 12 with double prize money and 1.5x points. Your best 4 of 5 count.')),
+        (_('a rally'), _('8 stages in Rookie, 12 in Club, 16 in National, 18 in Continental and 20 in World. Start whenever you want while it\'s live, take a break and carry on later. It\'s Hardcore Mode, no respawn.') + ' '
+         + _('If you retire, you can come back once, at the next Service Park. Every stage you miss counts 30 minutes.')),
+        (_('points and promotion'), _('From Club up, a win is 60 points, P10 gets 22 and P30 gets 1. The ten fastest on the Power Stage get 10 to 1 more. You race in a group of 30: the top 5 go up, the bottom 10 go down. If you don\'t drive all season, you go down too.')),
+        ('Rookie', _('Everyone in one big group. A win is 500 points, P11 gets 400, then it\'s one less per place. The top half of the finishers win money. After the season the top 80 go up to Club, and nobody goes down.')),
+        (_('your sponsor and your rival'), _('Pick one for the season. They pay for every finish, for hitting your target and for beating your rival. If you miss, it costs you nothing.')),
+        (_('your car and its damage'), _('You race your own car. Damage stays until you pay to fix it, in the garage or at the Service Park. If you retire, you pay the recovery truck too.')),
+        (_('money'), _('You get it from prize money, your sponsor, side events and licence medals. You can\'t go below zero. No car and no money? Your sponsor lends you one.')),
+        (_('the off weeks'), _('Side events in old rally cars, between the rallies. The car is picked for you: use your own, or borrow one for up to %s in Rookie. You win money, no points.')
          % eur(rents[0] if rents else 1400)),
-        (_('new cars, packs and used cars'), _('The dealer sells a limited number of new cars each season. A pack can contain a car, discounts, cash or a better sponsor contract. At the auction house you buy used cars and sell your own.')),
-        (_('licence bonuses'), _('Every licence medal pays once, including those you already have: bronze %s, silver %s, gold %s. Higher licences pay more.')
+        (_('new cars, packs and used cars'), _('The dealer gets a limited number of new cars each season. Packs can have cars, cash and discounts in them. At the auction house you buy used cars and sell yours.')),
+        (_('licence bonuses'), _('Every licence medal pays once, old ones too: bronze %s, silver %s, gold %s. Higher licences pay more.')
          % tuple(eur(medals.get(k)) for k in ('bronze', 'silver', 'gold'))),
-        (_('interviews'), _('After a rally you can answer three questions. The answers are public and change your sponsor money at the next rally.')),
+        (_('interviews'), _('After each rally you get three questions. Everyone can read your answers, and they change what your sponsor pays next rally.')),
     ]
     cw = (PAGE_W - 2 * GAP) // 3
     cards = [_panel(kicker(k, fg=ACC_TEXT), txt(x, 17, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 0]), w=cw, p=[20, 14, 20, 16]) for k, x in parts]
@@ -586,7 +586,7 @@ def _offers(d, w):
                           pad=[0 if i == 0 else 14, 0, 0, 0]))
     return _panel(row(txt(_('PICK YOUR SPONSOR'), 34, 'bold', WHITE), sp(16), kicker(_('for the whole season  ·  %s') % (so.get('season') or '')), va='c',
                       pad=[0, 0, 0, 4]),
-                  txt(_('Before each rally your sponsor gives you a target and a rival. Harder targets pay more. Missing one costs nothing.'), 16, 'medium', FG2, wrap=True, pad=[0, 0, 0, 14]),
+                  txt(_('You get a target and a rival for every rally. Harder targets pay more, and missing one costs nothing.'), 16, 'medium', FG2, wrap=True, pad=[0, 0, 0, 14]),
                   row(*cards, va='t'), w=w, bg=PANEL2, pad=[0, 0, 0, 14])
 
 
@@ -605,9 +605,9 @@ def _goals(d, w):
     tbox = _panel(_head(_('your target'), logo('sponsor', signed.get('key'), 120) if signed else None),
                   row(txt(_('P%d OR BETTER') % target if target else _('SET WHEN THE RALLY OPENS') if signed else _('PICK A SPONSOR FIRST'),
                           44 if target else 28, 'bold', WHITE), sp(fill=1), mark(last.get('targetMet') if last else None), va='c'),
-                  txt(_('Expected from your pace: P%d of %d.') % (g.get('expected') or 1, g.get('field') or 1) if target else
+                  txt(_('Your pace is good for P%d of %d.') % (g.get('expected') or 1, g.get('field') or 1) if target else
                       _('Last rally: P%d or better.') % last['target'] if last.get('target') else
-                      _('Your target is based on your pace.'), 16, 'semi', SOFT, pad=[0, 4, 0, 0]),
+                      _('It depends on your pace.'), 16, 'semi', SOFT, pad=[0, 4, 0, 0]),
                   txt(_('%s if you make it') % eur(pay.get('target'), True) if signed else '', 17, 'bold', GOOD, pad=[0, 8, 0, 0]), w=half)
     rv = g.get('rival')
     if rv:
@@ -617,14 +617,14 @@ def _goals(d, w):
             # (one rival all season, no one standing in: the user, 21 Dec 2026, "if you win a rally where the other driver
             # doesnt take part, youre lucky ansd u get money")
             line = _('Last rally: a draw.') if last.get('rivalBeaten') is None else \
-                (_('Last rally your rival didn\'t drive: you finished, so you beat them.') if last.get('rivalAway') else
-                 _('Last rally you finished ahead.') if last.get('rivalBeaten') else _('Last rally your rival finished ahead.'))
+                (_('They didn\'t drive the last rally, so you won that one.') if last.get('rivalAway') else
+                 _('You beat them last rally.') if last.get('rivalBeaten') else _('They beat you last rally.'))
         elif gap:
             line = (_('You lead by %s after SS%d.') if gap['ms'] < 0 else _('You are %s behind after SS%d.')) % (_secs(gap['ms']).lower(), gap['stages'])
         elif rv.get('started'):
-            line = _('Your rival has set times.')
+            line = _('They\'re already driving.')
         else:
-            line = _('Not started yet. If they don\'t drive this rally, finish it and you beat them.')
+            line = _('Hasn\'t started yet. If they don\'t drive, you just have to finish.')
         rbox = _panel(_head(_('your rival'), txt(_('THIS SEASON  %d - %d') % (sc.get('me', 0), sc.get('them', 0)), 16, 'bold', WHITE, sp=60)),
                       row(txt(_('BEAT %s') % (rv.get('name') or '').upper(), 44 if len(rv.get('name') or '') < 13 else 30, 'bold', WHITE, wrap=True, fill=1),
                           mark(last.get('rivalBeaten') if last else None), va='c'),
@@ -632,7 +632,7 @@ def _goals(d, w):
                       txt(_('%s if you finish ahead') % eur(pay.get('rival'), True) if signed else '', 17, 'bold', GOOD, pad=[0, 8, 0, 0]), w=half)
     else:
         rbox = _panel(_head(_('your rival')), txt(_('NOBODY YET'), 28, 'bold', WHITE),
-                      txt(_('The driver closest to your pace. The same rival all season.'), 16, 'semi', SOFT, wrap=True, pad=[0, 4, 0, 0]), w=half)
+                      txt(_('You\'ll get someone about as fast as you, for the whole season.'), 16, 'semi', SOFT, wrap=True, pad=[0, 4, 0, 0]), w=half)
     return row(tbox, sp(GAP), rbox, va='t')
 
 
@@ -667,10 +667,10 @@ def _repairs(d, car, w=200, label_w=150, wide=False):
     if len(lines) > 1 and not locked and q.get('pay', q.get('total') or 0) <= free:
         rows.append(row(quiet(tab_id(TAB, 'repair', car['id']), _('REPAIR ALL  ·  %s') % eur(q.get('pay', q.get('total'))), sz=15), pad=[0, 12, 0, 0]))
     if car.get('patch'):
-        rows.append(txt(_('You can\'t afford the worst of it, so the mechanics repair it to %d %% for free at the start.')
+        rows.append(txt(_('You can\'t pay for the worst part, so the mechanics fix it to %d %% for free at the start.')
                         % (((d.get('rules') or {}).get('econ') or {}).get('patch') or 40), 15, 'semi', SLOW, wrap=True, pad=[0, 10, 0, 0]))
     else:
-        rows.append(txt(_('Damage you don\'t repair stays on the car. You can also repair at the Service Park.'), 14, 'medium',
+        rows.append(txt(_('You can also repair at the Service Park. Until then the damage stays.'), 14, 'medium',
                         MUTED, wrap=True, pad=[0, 10, 0, 0]))
     return col(*rows)
 
@@ -679,7 +679,7 @@ def _no_car(d, w):
     """No car to race: buy one, or the sponsor's loan car when there isn't the money."""
     loan = (d.get('me') or {}).get('loan')
     return _panel(_head(_('your car')), txt(_('NO CAR'), 34, 'bold', BAD),
-                  txt(_('Your sponsor can lend you the %s until you buy a car or the season ends.') % _car_name(d, loan) if loan else
+                  txt(_('Your sponsor lends you a %s until you buy a car or the season ends.') % _car_name(d, loan) if loan else
                       _('Buy one at the dealer or the auction house.'), 17, 'medium', FG2, wrap=True),
                   row(primary(tab_id(TAB, 'loan', '1'), _('TAKE THE LOAN CAR'), sz=16, p=[20, 8, 20, 8]) if loan else
                       primary(tab_id(TAB, 'sub', 'dealer'), _('DEALER'), sz=16, p=[20, 8, 20, 8]), sp(10),
@@ -912,7 +912,7 @@ def standings(ig, d, cr, m):
                                                               16, 'semi', SOFT), va='c') if t.get('up') else None,
                  row(size(box(None, bg=BAD), w=4, h=20), txt(_('  the bottom 10 of a group go down'),
                                                              16, 'semi', SOFT), va='c', pad=[0, 6, 0, 0]) if t.get('down') else None,
-                 txt(_('If you drive no rally, you go down. Free places go to the best of the tier below.') if t.get('down') else
+                 txt(_('If you don\'t drive all season, you go down. Free places go to the best from the tier below.') if t.get('down') else
                      _('Nobody goes down from Rookie.'), 15, 'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]),
                  txt(_('Points: %s, then one less per place down to P%d. Retiring scores 0. Power Stage: %s. Season Finale: 1.5x points. Your best %d of %d count.') % (
                      '-'.join(str(x) for x in ((rules.get('points') or {}).get('table') or [])[:11]),
@@ -1277,7 +1277,7 @@ def auctions(ig, d, cr, m):
     mine_lots = [x for x in lots if x.get('mine') or x.get('leading')]
     free = (me.get('money') or 0) - (me.get('held') or 0)
     head = _panel(row(col(txt(_('USED CARS'), 38, 'bold', WHITE),
-                          size(txt(_('Your bid is held from your money until you are outbid. A bid in the last %d minutes extends the auction. The auction house keeps %d %% of each sale. It also buys any car right away for %d %% of its value.')
+                          size(txt(_('Your money is locked until someone bids more. A bid in the last %d minutes adds extra time. The house keeps %d %% of each sale. In a hurry? It buys your car right away for %d %% of its value.')
                                    % ((rules.get('snipeMs') or 300000) // 60000, round((rules.get('commission') or 0.05) * 100),
                                       round((rules.get('houseShare') or 0.6) * 100)), 15, 'medium', FG2, wrap=True), w=1100, pad=[0, 4, 0, 0])),
                       sp(fill=1),
@@ -1296,7 +1296,7 @@ def auctions(ig, d, cr, m):
     if f == 'mine':
         shown = sorted(mine_lots, key=lambda x: (not x.get('leading'), x.get('closes') or 0))
         return col(head, bar, *([_lot_row(d, x, now, PAGE_W, watched) for x in shown] or
-                                [_panel(empty(_('No bids or lots of yours now. Bid on a car, or sell one of yours.')), w=PAGE_W)]))
+                                [_panel(empty(_('You have no bids or auctions right now. Bid on a car, or sell one of yours.')), w=PAGE_W)]))
     # BROWSE: the filters, the sort, the list
     af = m.setdefault('af', {})
     keys = dict(AU_KEYS, watched=lambda x: '1' if x.get('car') in watched else '')
@@ -1317,7 +1317,7 @@ def auctions(ig, d, cr, m):
     left = _filter_col('af', groups, af, counts)
     results = [_sort_bar('aus', AU_SORTS, sort, _n(len(shown), _('%d car'), _('%d cars')))]
     results += [_lot_row(d, x, now, RES_W, watched) for x in shown] or \
-        [_panel(empty(_('No cars match these filters.') if any(af.values()) else _('No cars here now. New ones come every week.')), w=RES_W)]
+        [_panel(empty(_('No cars match these filters.') if any(af.values()) else _('Nothing here right now. New cars come every week.')), w=RES_W)]
     return col(head, bar, row(col(left, sp(h=14), _recent(d, FILTER_W, 5, more=True)), sp(GAP), size(col(*results), w=RES_W), va='t'))
 
 
@@ -1391,7 +1391,7 @@ def _sell(d, m, mine_cars, rules):
                                   p=[20, 8, 20, 8]), sp(12),
                           quiet(tab_id(TAB, 'sell', car_id), _('SELL NOW  ·  %s') % eur(c.get('house')), sz=15),
                           va='c', pad=[0, 22, 0, 0]),
-                      txt(_('You can\'t use the car until the auction ends. Up to %d auctions at once.') % (rules.get('listings') or 3),
+                      txt(_('You can\'t drive it while it\'s up for auction. Up to %d auctions at a time.') % (rules.get('listings') or 3),
                           15, 'medium', MUTED, wrap=True, pad=[0, 18, 0, 0]), fill=1), va='t', pad=[0, 16, 0, 0]),
                   w=LEFT_W)
 
@@ -1426,7 +1426,7 @@ def lot_page(ig, d, cr, m, x, now, watched):
     cond = _panel(_head(_('condition, part by part'), txt(_('REPAIRS TO AS NEW: %s') % eur(x.get('bill')) if x.get('bill') else _('NO REPAIRS NEEDED'),
                                                          15, 'bold', SLOW if x.get('bill') else GOOD, sp=60)),
                   _parts_all(x.get('condition')),
-                  txt(_('You pay the repairs after you buy it, at the garage or the Service Park.'), 14, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]),
+                  txt(_('Repairs are on you once it\'s yours, in the garage or at the Service Park.'), 14, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]),
                   w=LEFT_W, pad=[0, 14, 0, 0])
     champs = ', '.join(_champ(d, k).get('name') or k for k in x.get('champs') or [])
     story = [_spec(_('seller'), _origin(x), i=0),
@@ -1462,10 +1462,10 @@ def lot_page(ig, d, cr, m, x, now, watched):
                  txt(_when(x.get('closes'), '%a %d %b %H:%M'), 14, 'bold', MUTED, sp=40),
                  row(_lot_act(x, 16), pad=[0, 18, 0, 0]),
                  txt(_('Free to bid: %s.') % eur(max(0, free)), 15, 'semi', SOFT if free > 0 else BAD, pad=[0, 12, 0, 0]) if not x.get('mine') else None,
-                 row(_watch(car, car in watched, 15), sp(12), txt(_('Get a message about new bids, the end of the '
-                                                                    'auction and new listings.'), 13, 'medium', MUTED, wrap=True, fill=1),
+                 row(_watch(car, car in watched, 15), sp(12), txt(_('We\'ll tell you about new bids, when it ends and when new '
+                                                                    'ones turn up.'), 13, 'medium', MUTED, wrap=True, fill=1),
                      va='c', pad=[0, 16, 0, 0]),
-                 txt(_('A bid in the last %d minutes extends the auction.') % ((rules.get('snipeMs') or 300000) // 60000), 13, 'medium', MUTED, wrap=True,
+                 txt(_('A bid in the last %d minutes adds extra time.') % ((rules.get('snipeMs') or 300000) // 60000), 13, 'medium', MUTED, wrap=True,
                      pad=[0, 12, 0, 0]),
                  w=RIGHT_W, bg=PANEL2)
     by = ((d.get('auction') or {}).get('soldBy') or {}).get(car) or {}
@@ -1608,7 +1608,7 @@ def calendar(ig, d, cr):
             fr = row(size(sp(), w=fi * (cw + gap)), size(box(col(txt(_('WEEKEND'), 11, 'bold', GOOD, sp=100),
                                                                   txt(_('FRI - SUN'), 13, 'bold', WHITE)), bg=BLACK, ol=GOOD, p=[8, 6, 8, 6]),
                                                           w=cw), pad=[0, gap, 0, 0])
-    legend = txt(_('Rallies are open for two weeks, the Finale for one. Finale: prize money x2, points x1.5. Your best %d of %d count. Side events pay money, no points.') % (rules.get('best') or 4, rules.get('rallies') or 5), 14, 'semi', MUTED, wrap=True, pad=[0, 12, 0, 0])
+    legend = txt(_('Rallies are live for two weeks, the Finale for one. The Finale pays double prize money and 1.5x points. Your best %d of %d count. Side events pay money, no points.') % (rules.get('best') or 4, rules.get('rallies') or 5), 14, 'semi', MUTED, wrap=True, pad=[0, 12, 0, 0])
     timeline = _panel(row(txt((s.get('name') or '').upper(), 44, 'bold', WHITE), sp(16),
                           kicker(_('13 weeks')), va='c', pad=[0, 0, 0, 12]),
                       head, row(*bars, va='t'), fr, legend, w=LEFT_W)
@@ -1642,8 +1642,8 @@ def press(ig, d, cr, m):
                      or [txt(_('No answers yet.'), 14, 'semi', MUTED)]), w=RIGHT_W)
     if not pr:
         return row(_panel(txt(_('NO INTERVIEW NOW'), 40, 'bold', WHITE),
-                          txt(_('There is an interview after each rally and before each season. Your answers are '
-                                'public. If you challenge a rival, the rival is notified.'),
+                          txt(_('You get an interview after each rally and before each season. Everyone can read your '
+                                'answers. If you call out a rival, they get a message.'),
                               17, 'medium', FG2, wrap=True, pad=[0, 8, 0, 0]), w=LEFT_W), sp(GAP), likes, va='t')
     qs = pr.get('questions') or []
     store = m.setdefault('answers', {}).setdefault(str(pr['id']), [None] * len(qs))
@@ -1656,7 +1656,7 @@ def press(ig, d, cr, m):
     top = _panel(row(img(icon, 126, 120) if icon else None, sp(26) if icon else None,
                      col(kicker('%s  ·  %s' % (pr.get('title') or '', _('question %d of %d') % (k + 1, len(qs)))),
                          txt(q.get('q') or '', 34, 'bold', WHITE, wrap=True, pad=[0, 8, 0, 0]),
-                         txt(_('Your answers change your sponsor money at your next rally.'), 15, 'semi', FG2, pad=[0, 8, 0, 0]), fill=1), va='c'), w=LEFT_W, p=[26, 24, 26, 24])
+                         txt(_('Your answers change what your sponsor pays next rally.'), 15, 'semi', FG2, pad=[0, 8, 0, 0]), fill=1), va='c'), w=LEFT_W, p=[26, 24, 26, 24])
     answers = []
     letters = 'ABCD'
     for i, a in enumerate(q.get('answers') or []):
@@ -1684,7 +1684,7 @@ def press(ig, d, cr, m):
     last = k == len(qs) - 1
     done = all(x is not None for x in store)
     nav = row(quiet(tab_id(TAB, 'pq', str(k - 1)), _('‹  BACK'), sz=15) if k else None, sp(fill=1),
-              txt(_('Your answers are public: on your driver page and in WATCH › INTERVIEWS.'), 14, 'medium', MUTED), sp(16),
+              txt(_('Everyone can read your answers, on your driver page and in WATCH › INTERVIEWS.'), 14, 'medium', MUTED), sp(16),
               primary(tab_id(TAB, 'presssend', str(pr['id'])), _('SEND MY ANSWERS'), sz=17, p=[22, 9, 22, 9]) if last and done else
               primary(tab_id(TAB, 'pq', str(k + 1)), _('NEXT QUESTION  ›'), sz=17, p=[22, 9, 22, 9]) if store[k] is not None and not last else None,
               va='c', pad=[0, 14, 0, 0])
@@ -1874,8 +1874,8 @@ def car_page(ig, d, cr, m, c, watched, free, cmp):
                  row(_buy_btn(c, free, 17), sp(10), quiet(tab_id(TAB, 'borrow', c['car']), _('BORROW  ·  %s') % eur(c.get('rent')), sz=15) if hist else None,
                      va='c', pad=[0, 18, 0, 0]),
                  txt(_('You can\'t race it in your championship.'), 15, 'semi', SLOW, wrap=True, pad=[0, 10, 0, 0]) if not fits and not hist else None,
-                 row(_watch(c['car'], c['car'] in watched, 15), sp(12), txt(_('Get a message about dealer stock and auctions of '
-                                                                              'this model.'),
+                 row(_watch(c['car'], c['car'] in watched, 15), sp(12), txt(_('We\'ll tell you about dealer stock and auctions of this '
+                                                                              'model.'),
                                                                           13, 'medium', MUTED, wrap=True, fill=1), va='c', pad=[0, 16, 0, 0]),
                  row(_cmp_btn(c, cmp, 15), pad=[0, 12, 0, 0]),
                  txt(_('Free to spend: %s.') % eur(free), 15, 'semi', SOFT, pad=[0, 12, 0, 0]),
@@ -1923,7 +1923,7 @@ def click(ig, action, arg):
         if o:
             pay = o.get('pay') or {}
             ig.ask(_('SIGN'), [_('%s, for the whole season?') % o['name'],
-                               _('Target now: P%d or better. It pays %s for the target, %s for beating your rival and %s for each finish.') % (
+                               _('Your target now: P%d or better. You get %s for hitting it, %s for beating your rival and %s for every finish.') % (
                                    o.get('target') or 1, eur(pay.get('target')), eur(pay.get('rival')), eur(pay.get('finish')))],
                    _('SIGN'), lambda: cr.act('sign', {'key': arg}, _('Done: %s is your sponsor.') % o['name']))
     elif action == 'fix':                        # (one part: '<car id>:<part>')
@@ -1938,7 +1938,7 @@ def click(ig, action, arg):
             amount = max(lot.get('next') or 0, lot.get('lo') or 0) if action == 'bidlo' else lot.get('next')
             ig.ask(_('BID'), [_('%s for the %s (%s)?') % (eur(amount), lot['name'], _chassis(lot)),
                               _('Estimate %s to %s. Repairs: %s.') % (eur(lot.get('lo')), eur(lot.get('hi')), eur(lot.get('bill') or 0)),
-                              _('The money is held until you are outbid or the auction ends.')],
+                              _('Your money is locked until someone bids more.')],
                    _('BID'), lambda: cr.act('auction/bid', {'id': lot['id'], 'amount': amount}, _('Done: you lead at %s.') % eur(amount)))
     elif action == 'withdraw':
         ig.ask(_('WITHDRAW'), [_('Take this car out of the auction?')], _('WITHDRAW'),
@@ -1951,7 +1951,7 @@ def click(ig, action, arg):
             est = c.get('estimate') or {}
             reserve = 0 if res == 'none' else est.get('hi') if res == 'hi' else est.get('lo')
             ig.ask(_('START AUCTION'), [_('%s, %d hours. Estimate %s to %s.') % (c['name'], hours, eur(est.get('lo')), eur(est.get('hi'))),
-                                    _('Reserve: %s. The auction house keeps %d %%. You can\'t use the car until the auction ends.') % (
+                                    _('Reserve: %s. The house keeps %d %%. You can\'t drive it while it\'s up for auction.') % (
                                         eur(reserve) if reserve else _('none'), round(((d.get('auction') or {}).get('rules') or {}).get('commission', 0.05) * 100))],
                    _('START AUCTION'), lambda: cr.act('auction/list', {'id': c['id'], 'hours': hours, 'reserve': reserve}, _('Done: the auction has started.'), lambda: m.update(auf='mine')),
                    safe=True)
@@ -1983,7 +1983,7 @@ def click(ig, action, arg):
         if on and len(cr.watching()) >= (w.get('max') or 30):
             cr.msg, cr.ok = _('You can watch up to %d cars. Stop watching one first.') % (w.get('max') or 30), False
         elif arg:
-            cr.act('watch', {'car': arg, 'on': on}, _('Done: you watch the %s. News of it comes in CAREER and your inbox.') % name if on else
+            cr.act('watch', {'car': arg, 'on': on}, _('Watching the %s. We\'ll message you when something happens.') % name if on else
                    _('Done: you no longer watch the %s.') % name)
     elif action == 'lot':                        # (a lot's own page; '': back to the list)
         m['lot'] = int(arg) if str(arg).isdigit() else None

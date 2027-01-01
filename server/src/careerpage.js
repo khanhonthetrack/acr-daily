@@ -514,7 +514,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     [t('Your car and its damage'), t('You race your own car. Damage stays until you pay to fix it, in the garage or at the Service Park. If you retire, you pay the recovery truck too.')],
     [t('Money'), t('You get it from prize money, your sponsor, side events and licence medals. You can\'t go below zero. No car and no money? Your sponsor lends you one.')],
     [t('Off weeks'), t('Side events in old rally cars, between the rallies. The car is picked for you. You win money, no points.')],
-    [t('New cars, packs and used cars'), t('The dealer only has so many new cars each season. Packs can have cars, cash and discounts in them. At the auction house you buy used cars and sell yours.')],
+    [t('New cars, packs and used cars'), t('The dealer gets a limited number of new cars each season. Packs can have cars, cash and discounts in them. At the auction house you buy used cars and sell yours.')],
   ].map(([k, x]) => `<div class="box"><h4>${esc(k)}</h4><p>${esc(x)}</p></div>`).join('');
   // (the banner stays the season's: the Warm-Up has its own section under it)
   const shot = `/career/shot/${SHOT[rot[shown - 1]]}.webp`;
@@ -577,7 +577,7 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   <div class="tp" id="t-dealer">
   <section class="sec"><h2>${esc(t('The dealer'))}</h2>
-    <p class="lead">${esc(t('New cars, but only so many each season.'))} ${esc(t('Watch one and we\'ll tell you when new ones come or it\'s almost sold out.'))}</p>
+    <p class="lead">${esc(t('A limited number of new cars each season.'))} ${esc(t('Watch one and we\'ll tell you when new ones come or it\'s almost sold out.'))}</p>
     <div class="shop" id="dshop"><aside class="flt" id="dfl">${dealerFacets}</aside>
       <div class="res">${sortBar('dsort', t('{0} cars', DC.length), [['tier', t('By tier')], ['plo', t('Price: low to high')], ['phi', t('Price: high to low')], ['rating', t('Rating')]], 'dfl')}
         <div class="pgrid" id="dgrid">${dealerCards}</div></div></div>

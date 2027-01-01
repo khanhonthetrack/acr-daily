@@ -235,9 +235,9 @@ class Pages(unittest.TestCase):
         self.assertTrue(any(w.startswith('You lead by 32.0 s after SS8') for w in words), [w for w in words if 'SS8' in w])
         d = load('settled')                                    # (between rallies: how the last one's went)
         self.assertIn('DONE', texts(self.draw(Ig(d), 'event')))
-        for last, line in (({'target': 2, 'targetMet': True, 'rivalBeaten': True, 'standIn': False}, 'Last rally you finished ahead.'),
+        for last, line in (({'target': 2, 'targetMet': True, 'rivalBeaten': True, 'standIn': False}, 'You beat them last rally.'),
                            ({'target': 2, 'targetMet': True, 'rivalBeaten': True, 'rivalAway': True},   # (no stand-in: 21 Dec 2026)
-                            'Last rally your rival didn\'t drive: you finished, so you beat them.'),
+                            'They didn\'t drive the last rally, so you won that one.'),
                            ({'target': 2, 'targetMet': False, 'rivalBeaten': None, 'standIn': False}, 'Last rally: a draw.')):
             e = json.loads(json.dumps(d))
             e['sponsor']['last'] = last
@@ -514,8 +514,8 @@ class Actions(unittest.TestCase):
             node = ig_career.page(Ig(load(name), sub='about'))
             self.assertEqual(ingamekit.check(node), [])
             words = ' | '.join(texts(node))
-            for w in ('YOUR TIER', 'your place in the daily ranking decides your tier', 'POINTS AND PROMOTION', 'YOUR SPONSOR AND YOUR RIVAL',
-                      'YOUR CAR AND ITS DAMAGE', 'THE OFF WEEKS', 'picked at random', 'up to €1,400 per event', 'LICENCE BONUSES',
+            for w in ('YOUR TIER', 'the daily ranking decided your tier', 'POINTS AND PROMOTION', 'YOUR SPONSOR AND YOUR RIVAL',
+                      'YOUR CAR AND ITS DAMAGE', 'THE OFF WEEKS', 'The car is picked for you', 'up to €1,400 in Rookie', 'LICENCE BONUSES',
                       'bronze €150, silver €300, gold €550', 'Start money: €25,000', 'Start money: €556,000'):
                 self.assertIn(w, words)
             self.assertEqual('THE WARM-UP' in words, name == 'preseason')
