@@ -5534,6 +5534,7 @@ export default {
  "please enter an email address for our reply": "adj meg egy e-mail-címet a válaszunkhoz",
  "please describe your work and add a link to the original": "írd le a munkádat, és adj hozzá linket az eredetihez",
  "the daily limit has been reached. Please try again tomorrow": "elérted a napi korlátot. Próbáld újra holnap",
+ "The server is busy. Please try again in a moment.": "A szerver most túlterhelt. Próbáld újra egy kis idő múlva.",
  "please select stage or car": "válassz: szakasz vagy autó",
  "please select a file": "válassz egy fájlt",
  "please confirm that you are allowed to share this mod": "erősítsd meg, hogy jogod van megosztani ezt a modot",

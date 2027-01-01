@@ -74,7 +74,7 @@ import { catalog, COMMUNITY_STAGE_IDS, itemOfStage } from './community.js';
 import { remixersOut } from './remixers.js';
 import { cached, dropCached, dropExpired, dropNearby, nearby } from './cache.js';
 import { packAssists, unpackAssists } from './assists.js';
-import { metered, whenBusy } from './dbmeter.js';
+import { metered, patienceFor, patient, shed, tells, whenBusy } from './dbmeter.js';
 import { getTrace, keptTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
 import { boardMessage, dayMessage, webhook } from './discord.js';
 import { eventsApi, removeEvents, syncEvents } from './discordevents.js';
@@ -201,6 +201,8 @@ const json = (data, status = 200, extra = {}) =>
     headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', ...extra },
   });
 const err = (msg, status = 400) => json({ error: msg }, status);
+/** The database refuses questions. (Never "invalid" or "too late" in it, in any language: the apps drop a waiting run on those words.) */
+const busy = (status = 503, retryS = 2) => json({ error: 'The server is busy. Please try again in a moment.' }, status, { 'Retry-After': String(retryS) });
 // every page: never inside another site's frame (a click there would be a click here), no guessing of content types, no
 // <base> or plugins from injected markup, and only this site's name (not the page) sent to the sites it links to
 const PAGE_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
@@ -974,10 +976,30 @@ async function playerFrom(req, env) {
   if (seat) return seat;
   const token = bearerToken(req) || cookieToken(req);
   if (!token) return null;
-  return env.DB.prepare(
+  const hash = await sha256(token), cache = mayKeepMe(req) ? nearCopies() : null;
+  const hit = cache && await cache.match(meCopy(hash)).catch(() => null);
+  if (hit) return hit.json();
+  const me = await env.DB.prepare(
     'SELECT p.* FROM sessions s JOIN players p ON p.steam_id = s.steam_id WHERE s.token_hash = ?')
-    .bind(await sha256(token)).first();
+    .bind(hash).first();
+  // (nobody found is never kept: an app told 401 forgets its sign-in)
+  if (me && cache) {
+    await cache.put(meCopy(hash), new Response(JSON.stringify(me), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=30' } }))
+      .catch((e) => console.error('player copy', e));
+  }
+  return me;
 }
+
+// The signed-in driver's own row, 30 s in Cloudflare's copies where they are (1 Jan 2027: one question in eight was this one). Only for what is looked
+// at in the API and the replays' commits; whatever is done reads the database, and once it is answered the copy goes, so a new name or picture
+// shows at once (not with a position every 5 s: a driver on a stage would never have one). A ban, or a sign-out on another device: 30 s late at most.
+const nearCopies = () => (typeof caches !== 'undefined' && caches.default ? caches.default : null);
+const meCopy = (hash) => `https://acrdaily.com/_kept/player/${hash}`;
+function mayKeepMe(req) {
+  const path = new URL(req.url).pathname;
+  return !req.headers.has('X-ACR-Seat') && (req.method === 'GET' ? path.startsWith('/api/') : req.method === 'POST' && path === '/api/replays/commit');
+}
+const forgetMe = async (hash) => nearCopies() && nearCopies().delete(meCopy(hash)).catch(() => false);
 
 /** A request signed in with the website's cookie must come from this site's own pages (Origin), so another site can't
  *  act for a signed-in visitor. The app's Bearer token is never sent by a browser on its own. */
@@ -1072,6 +1094,8 @@ async function linkTicket(req, env, t, steamId) {
   if (me.banned || (there && there.banned)) return 'This account is banned.';
   await linkSteam(env, t.l, steamId, await steamProfile(steamId, env), Date.now());
   await looksChanged(env)();                           // (today's timing sheets have the old id in them)
+  const on = await env.DB.prepare('SELECT token_hash FROM sessions WHERE steam_id = ?').bind(steamId).all().catch(() => ({ results: [] }));
+  await Promise.all(on.results.map((x) => forgetMe(x.token_hash)));   // (and so have the copies of whoever is signed in to it: the app)
   return null;
 }
 
@@ -2577,6 +2601,9 @@ async function route(req, env, ctx, L) {
     }
     return err('not found', 404);
   } catch (e) {
+    // (refused to the end: src/dbmeter.js patient. A driver's place in the next stage's queue: 409, as the apps up to 0.3.2 ask again for
+    // five minutes after one, and never after a 5xx)
+    if (/overloaded/.test(String(e))) return busy(req.method === 'POST' && /^\/api\/liverallies\/[^/]+\/\d{13}\/queue$/.test(path) ? 409 : 503);
     console.error(e);
     return err('server error', 500);
   }
@@ -2596,10 +2623,15 @@ export const liveInternal = {
 export default {
   async fetch(req, env, ctx) {
     const L = pickLang(req);   // the language: ?lang=, the cookie, the browser's (src/i18n.js)
+    const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
+    if (shed(env, req.method, path)) return localized(busy(503, 30), L, req);   // (SHED, wrangler.toml: before anything asks the database)
     const meter = metered(env, `${req.method} ${new URL(req.url).pathname}`);   // (what it asks of the database, for a few: src/dbmeter.js)
     try {
       await freshMods(meter.env, ctx);   // the drivers' mods, known to what follows as the catalogue's own are (src/modset.js)
-      return await localized(await route(req, meter.env, ctx, L), L, req);
+      const res = await route(req, patient(meter.env, patienceFor(env, req.method, path)), ctx, L);
+      const token = req.method === 'POST' && !tells(req.method, path) && (bearerToken(req) || cookieToken(req));
+      if (token) await forgetMe(await sha256(token));   // (something done, a sign-out too: who they are is read again. After it, as the app asks all the time)
+      return await localized(res, L, req);
     } finally { meter.done(); }
   },
 

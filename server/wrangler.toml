@@ -35,6 +35,13 @@ crons = ["*/5 * * * *"]
 [vars]
 # One request in so many says in the log what it asked of the database (src/dbmeter.js); "" : none
 DB_METER = "25"
+# How often a look at the ranked sessions or the driver's events is asked again when the database refuses it (src/dbmeter.js patienceFor; what a driver
+# does is asked again either way); "" : not at all. "1" only once the load is down: it adds 2 to 5 % of questions just when there are too many.
+BUSY_GET_TRIES = ""
+# The emergency switch: these addresses, each with all that is under it, answer "busy" (503, again in 30 s) at once and ask the database nothing.
+# With commas: "/api/career,/api/replays/wanted,/api/stats". Never closed, listed or not (src/dbmeter.js shed): starts, finishes, sign-ups, the ranked
+# and custom sessions, a driver's own events, signing in. "" : none
+SHED = ""
 # MODS_MAX_GB = "200"
 # The mods' weekly check (src/modrounds.js; the user, 31 Dec 2026): a round closes on this day (1: Monday, "deadline is monday midnight") at 23:59 in that
 # zone, its answers are out so many days later (2: Wednesday), and none closes before the first day here.

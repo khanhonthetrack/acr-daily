@@ -5606,6 +5606,7 @@ export default {
  "please enter an email address for our reply": "podaj adres e-mail do odpowiedzi",
  "please describe your work and add a link to the original": "opisz swoją pracę i dodaj link do oryginału",
  "the daily limit has been reached. Please try again tomorrow": "osiągnięto dzienny limit. Spróbuj ponownie jutro",
+ "The server is busy. Please try again in a moment.": "Serwer jest przeciążony. Spróbuj ponownie za chwilę.",
  "please select stage or car": "wybierz odcinek lub samochód",
  "please select a file": "wybierz plik",
  "please confirm that you are allowed to share this mod": "potwierdź, że masz prawo udostępnić ten mod",

@@ -54,3 +54,56 @@ export async function whenBusy(go, { tries = 5, waitMs = 3000, sleep = (ms) => n
     }
   }
 }
+
+// ---- a question D1 refused as overloaded, asked again for what a driver does (1 Jan 2027: one call in thirteen was refused, and a start, a finish
+// or a sign-up asks several). Such a call never ran (Cloudflare: it fails before any SQL begins), so it may be asked again, a write too. Any
+// other error (a timeout, a connection lost) may come after the write was done: never asked again.
+
+/** What an app sends by itself every few seconds (positions, "I am open", a replay's commits): the next one is the second try. */
+const TELLS = /^\/api\/(?:live|tt\/live|copilot\/live|events\/\d+\/live|presence|replays\/commit)$/;
+export const tells = (method, path) => method === 'POST' && TELLS.test(path);
+
+/** How long a request waits for a refused question: {tries: again so many times, budgetMs: this long in all}. What is only looked at is asked
+ *  once (the looks are most of the load); the ranked ones once more with BUSY_GET_TRIES (wrangler.toml). The apps wait 10 s for a sign-up. */
+export function patienceFor(env, method, path) {
+  if (method === 'POST') return { tries: tells(method, path) ? 0 : 3, budgetMs: 4000 };
+  const ranked = method === 'GET' && /^\/api\/(?:liverallies(?:\/.*)?|me\/events)$/.test(path);
+  return { tries: ranked ? Number(env.BUSY_GET_TRIES) || 0 : 0, budgetMs: 1000 };
+}
+
+/** env for this request: each call of its DB refused as overloaded is asked again after about 0.7, 1.4 and 2.8 s (a refusal comes with others for
+ *  half a second: no use before that), budgetMs of waiting in all. No tries: env itself. Goes on top of metered's. */
+export function patient(env, { tries = 0, waitMs = 700, budgetMs = 4000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), rand = Math.random } = {}) {
+  if (!(tries >= 1)) return env;
+  let left = budgetMs;
+  const again = async (go) => {
+    for (let n = 1; ; n++) {
+      try { return await go(); } catch (e) {
+        const ms = Math.min(left, Math.round(waitMs * 2 ** (n - 1) * (0.7 + 0.6 * rand())));
+        if (n > tries || ms < waitMs / 2 || !/overloaded/.test(String(e))) throw e;
+        left -= ms;
+        await sleep(ms);
+      }
+    }
+  };
+  const real = new WeakMap();                          // (a statement of ours -> the one below, for batch)
+  const statement = (st) => {
+    const x = { bind: (...a) => statement(st.bind(...a)) };
+    for (const k of ['first', 'all', 'run', 'raw']) x[k] = (...a) => again(() => st[k](...a));
+    real.set(x, st);
+    return x;
+  };
+  const DB = { of: env.DB.of || env.DB, prepare: (sql) => statement(env.DB.prepare(sql)),
+    batch: (list) => again(() => env.DB.batch(list.map((x) => real.get(x) || x))), exec: (sql) => again(() => env.DB.exec(sql)) };
+  return new Proxy(env, { get: (t, k) => (k === 'DB' ? DB : t[k]) });
+}
+
+// ---- the emergency switch: SHED (wrangler.toml), the addresses answered "busy" before anything asks the database
+/** Never, listed or not: signing in, the ranked and custom sessions, a driver's own events. */
+const KEPT = /^\/(?:auth|login|logout|q)(?:\/|$)|^\/api\/(?:me|liverallies|wrs|custom|events\/\d+)(?:\/|$)/;
+/** ... and nothing an app or a page sends (a start, a finish, a sign-up), but for these, which start and end nothing. */
+const MAY_MISS = /^\/api\/(?:presence|tt\/live|copilot\/live)$/;
+export function shed(env, method, path) {
+  if (!env.SHED || KEPT.test(path) || !(method === 'GET' || method === 'HEAD' || (method === 'POST' && MAY_MISS.test(path)))) return false;
+  return String(env.SHED).split(',').map((x) => x.trim().replace(/\/+$/, '')).some((p) => p && (path === p || path.startsWith(p + '/')));
+}

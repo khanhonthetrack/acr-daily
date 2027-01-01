@@ -5534,6 +5534,7 @@ export default {
  "please enter an email address for our reply": "请输入用于回复的邮箱地址",
  "please describe your work and add a link to the original": "请描述你的作品并附上原作链接",
  "the daily limit has been reached. Please try again tomorrow": "已达到每日上限，请明天再试",
+ "The server is busy. Please try again in a moment.": "服务器繁忙，请稍后再试。",
  "please select stage or car": "请选择赛段或赛车",
  "please select a file": "请选择文件",
  "please confirm that you are allowed to share this mod": "请确认你有权分享此模组",

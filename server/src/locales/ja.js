@@ -5534,6 +5534,7 @@ export default {
  "please enter an email address for our reply": "返信先のメールアドレスを入力してください",
  "please describe your work and add a link to the original": "作品の説明と、元の作品へのリンクを記入してください",
  "the daily limit has been reached. Please try again tomorrow": "1日の上限に達しました。明日もう一度お試しください",
+ "The server is busy. Please try again in a moment.": "サーバーが混み合っています。少し待ってからもう一度お試しください。",
  "please select stage or car": "ステージか車を選択してください",
  "please select a file": "ファイルを選択してください",
  "please confirm that you are allowed to share this mod": "この MOD を共有する許可があることを確認してください",

@@ -5570,6 +5570,7 @@ export default {
  "please enter an email address for our reply": "introduce un correo para nuestra respuesta",
  "please describe your work and add a link to the original": "describe tu trabajo y añade un enlace al original",
  "the daily limit has been reached. Please try again tomorrow": "se ha alcanzado el límite diario. Inténtalo de nuevo mañana",
+ "The server is busy. Please try again in a moment.": "El servidor está saturado. Inténtalo de nuevo en un momento.",
  "please select stage or car": "selecciona tramo o coche",
  "please select a file": "selecciona un archivo",
  "please confirm that you are allowed to share this mod": "confirma que tienes permiso para compartir este mod",

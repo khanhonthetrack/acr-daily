@@ -243,6 +243,7 @@ export const API_MESSAGES = [
   "stakes need credits, which are not on yet: make it a friendly (0)",
   "{0} challenges waiting for an answer at most",
   "a 1V1 is open for {0} days at most, from within the next {1} days",
+  "The server is busy. Please try again in a moment.",
   "invalid run: this ACR Daily ({0}) is a test build from before the public release. {1}",
   "Download the app at {0}.",
   "invalid run: ACR Daily {0} is too old for the leaderboard. {1}",
