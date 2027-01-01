@@ -299,7 +299,12 @@ test('a season\'s rallies: five championships, five rallies, one route (each tie
     for (const t of TIERS) {
       const [m] = CHAMPS.filter((c) => c.tier === t.id).map((c) => c.key);
       const a = roundOf(db, m, no);
-      assert.deepEqual(JSON.parse(a.stages), route.slice(0, t.stages), `${t.id} rally ${no}: the route's first ${t.stages}`);
+      const plain = (l) => l.map(({ leg, ...x }) => x), mine = JSON.parse(a.stages);
+      assert.deepEqual(plain(mine), plain(route.slice(0, t.stages)), `${t.id} rally ${no}: the route's first ${t.stages}`);
+      // (the app sets up 16 stages in one go: a longer route's last day is a rally of its own in the game)
+      const own = mine.findIndex((x, i) => i && x.leg);               // (SS1, after the shakedown, always is one)
+      assert.equal(own, t.stages > 16 ? 16 : -1, `${t.id} rally ${no}`);
+      if (own > 0) assert.deepEqual([mine[own].day, mine[own].service, mine[own - 1].day], [3, true, 2]);
       assert.equal(a.opens, rallyWindow(s, no).opens);
       assert.equal(a.closes, rallyWindow(s, no).closes);
       assert.deepEqual(JSON.parse(a.hide), { weather: true, times: false, stages: true, until: a.opens - 24 * 3600000 });   // (shown a day before)

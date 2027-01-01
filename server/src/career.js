@@ -113,6 +113,16 @@ export function drawRally(cat, s, no, rand = seeded(`rally:${s.index}:${no}`)) {
 }
 export { rallyName };
 
+/** A route of more stages than the app sets up as one Rally Weekend (client rallyweekend.MAX_STAGES: 16; Continental drives 18 and World 20,
+ *  which DRIVE refused; found 1 Jan 2027, before the first rally): its last day a rally of its own in the game ('leg', as the World Rally
+ *  Series' SS6), the car going on from the day before. */
+export const GAME_STAGES = 16;
+export const inParts = (stages) => {
+  if (stages.length <= GAME_STAGES) return stages;
+  const k = stages.findIndex((x) => x.day === stages[stages.length - 1].day);
+  return stages.map((x, i) => (i === k ? { ...x, leg: true } : x));
+};
+
 /** The shakedown before a championship rally's SS1 (the user, 26 Dec 2026: "Put this in career as well, starting from
  *  first official one. The shakedown is free, single stage, you can skip or take part and retire"): a short stage of the
  *  country that no tier drives (used: the route's tracks), on a road the route doesn't use when there is one; SS1's
@@ -173,7 +183,7 @@ export async function makeSeason(env, s, now, o = {}) {
       for (const c of champsOfTier(tier.id)) {
         if (!seasons.get(c.key)) { console.error('career rally', c.key, no, 'no season row'); continue; }
         const k = checkEvent({ name: rallyName(no, d.rally), rally: d.rally, carClasses: c.classes, rules: tier.rules,
-          hide: CAREER_HIDE, stages: [...(sd ? [sd] : []), ...d.stages.slice(0, isFinale(no) ? tier.finaleStages : tier.stages)], opens, closes }, cat, now,
+          hide: CAREER_HIDE, stages: [...(sd ? [sd] : []), ...inParts(d.stages.slice(0, isFinale(no) ? tier.finaleStages : tier.stages))], opens, closes }, cat, now,
           { maxStages: ROUTE_STAGES, shakedown: true });
         if (k.error) { console.error('career rally', c.key, no, k.error); continue; }
         const v = k.value;
