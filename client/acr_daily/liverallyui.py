@@ -25,7 +25,7 @@ import tkinter as tk
 from tkinter import messagebox
 
 from . import avatars, eventroom, liverally, names, photos, rankedcard, rankedgate, settings, tiles, tmtext, waiting, widgets
-from .api import ApiError, is_busy, paced
+from .api import ApiError, asked_at, is_busy, paced
 from . import i18n
 from .i18n import N_, _, local, n_, said
 
@@ -204,7 +204,7 @@ class LiveRallyUI:
                 r, msg = self.api.live_rallies(), ''
             except ApiError as e:
                 r, msg = None, str(e)
-            _c().ui(self.root, self._lr_set_info, r, msg, t0, time.time())
+            _c().ui(self.root, self._lr_set_info, r, msg, asked_at(t0), time.time())
         threading.Thread(target=go, daemon=True).start()
 
     @staticmethod
@@ -364,7 +364,7 @@ class LiveRallyUI:
             r, e = None, None
             try:
                 r = (self.api.live_withdraw(*key) if withdraw else self.api.live_signup(key[0], key[1], car))
-            except ApiError as x:
+            except Exception as x:                       # (any: the button must come back)
                 r, e = signed_after_all(self.api, key, not withdraw, x)
             _c().ui(self.root, self._lr_signed, key, r, e, withdraw)
         self._lr_busy.discard(key)
@@ -652,9 +652,10 @@ class LiveRallyUI:
         return key not in self.lr_data or liverally.old_news(self.lr_data[key], now - self._lr_good.get(key, now))
 
     def _lr_view(self, key):
-        """A session's last answer; none yet (the app opened again in the middle of it, the server busy): just its event, as
-        the app follows it."""
-        return self.lr_data.get(key) or {'phase': 'running', 'event': self.league_run['ev'], 'me': {'signedUp': True}}
+        """A session's last answer; none yet with its rally (the app opened again in the middle of it, or the last one from
+        before the hour, the server busy since): just its event, as the app follows it."""
+        v = self.lr_data.get(key)
+        return v if v and v.get('event') else {'phase': 'running', 'event': self.league_run['ev'], 'me': {'signedUp': True}}
 
     def _lr_line_up(self, key):
         """The stage (0..) of a session I follow whose start line I am on, or driving up to, its start still to come; else

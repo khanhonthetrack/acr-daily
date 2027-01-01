@@ -940,8 +940,9 @@ class LiveLink:
 
     def _keep_s(self, d):
         """How long a driver is kept with nothing heard: a car standing where you are STAND_KEEP_S (those past the 12
-        nearest dropped out of the list and came back every 5 s, in a ranked rally of 58), else STALE_S."""
-        stands = getattr(d, 'standing', False) and not getattr(d, 'pre', False) and d.seen >= self._here_at
+        nearest dropped out of the list and came back every 5 s, in a ranked rally of 58), else STALE_S. (Not the crew's
+        driver heard straight, -1: the direct link lost, they go on under the relay's id, and their co-driver with them.)"""
+        stands = getattr(d, 'standing', False) and not getattr(d, 'pre', False) and d.seen >= self._here_at and d.id != -1
         return STAND_KEEP_S if stands else STALE_S
 
     def others(self, now=None):

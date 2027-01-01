@@ -859,6 +859,13 @@ class Lost(unittest.TestCase):
         there = lambda s: [d.id for d in link.others(now + s)]             # noqa: E731
         self.assertEqual([there(s) for s in (1, 4.9, 5.5, 14.5, 15.5)], [[1, 2], [1, 2], [2], [2], []])
 
+    def test_the_crews_driver_heard_straight_goes_after_five_seconds(self):
+        """(the direct link lost at the start line: they drive on under the relay's id, their co-driver not left behind)"""
+        link = self.link()
+        link.take_direct({'sid': '71', 'name': 'N71', 'car': 'Skoda', 'run': -7, 's': self.POSE})
+        self.assertEqual([d.id for d in link.others(time.monotonic() + 4.9)], [-1])
+        self.assertEqual(link.others(time.monotonic() + 5.5), [])
+
     def test_on_another_stage_the_last_ones_cars_are_not_kept(self):
         link = self.link()
         link.feed(frame(0, 0, 0))

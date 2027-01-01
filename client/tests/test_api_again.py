@@ -120,6 +120,25 @@ class Again(Case):
         self.ask('GET', '/api/leaderboard?slot=1', [200])
         self.assertEqual(self.ask('GET', '/api/leaderboard?slot=1', [500, 200]), {'ok': 1})
 
+    def test_never_in_the_name_of_another_driver(self):
+        """(two drivers on one PC, switched while REGISTER was being asked again: who.py)"""
+        self.a._nap = lambda _s: self.a.s.update(token='theirs')
+        self.assertEqual(self.ask('POST', SIGNUP, [503, 200]).code, 503)
+        self.assertEqual(len(self.asked), 1)
+
+    def test_when_the_last_try_went_out(self):
+        """(the server's clock is worked out from it: with the waits taken for the round trip, the countdowns and a ranked
+        start were seconds off)"""
+        t = [1000.0]
+        self.a._nap = lambda s: t.__setitem__(0, t[0] + s)
+        got = []
+        answer = lambda *a, **k: got.append(api_mod.asked_at(1000.0))                            # noqa: E731
+        with mock.patch.object(api_mod, 'time', types.SimpleNamespace(time=lambda: t[0])), \
+                mock.patch('json.loads', side_effect=lambda x: (answer(), {})[1]):
+            self.ask('GET', '/api/liverallies', [(503, '2'), (503, '2'), 200])
+        self.assertEqual((got[0], got[-1]), (1000.0, t[0]))
+        self.assertGreater(t[0], 1004.0)
+
 
 class Pace(Case):
     def test_twice_the_interval_while_the_last_answer_was_a_5xx(self):

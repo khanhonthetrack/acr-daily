@@ -148,6 +148,15 @@ def paced(app, path, every):
     return every * 2 if isinstance(slow, set) and _kind(path) in slow else every
 
 
+_asked = threading.local()     # .at: when this thread's last request went out (time.time())
+
+
+def asked_at(t0):
+    """When the request just answered went out: t0, or later when it was asked again (_req). For the server's clock
+    (liverally.Clock): with the tries before and their waits taken for its round trip, it was 6 s off."""
+    return max(t0, getattr(_asked, 'at', t0))
+
+
 OFFICIAL_WORKER, WEBSITE = '://acr-daily.acr-daily-server.workers.dev', '://acrdaily.com'
 
 
@@ -243,6 +252,7 @@ class Api:
             again = bool(ONCE.match(path.split('?')[0])) if method == 'POST' else \
                 method == 'GET' and kind not in self._busy and not POLLED.match(path.split('?')[0])
         waits = AGAIN_S if again and threading.current_thread() is not threading.main_thread() else ()
+        token = self.s.get('token')
         for n in range(len(waits) + 1):
             try:
                 r = self._ask(method, path, body, auth=auth, admin=admin, timeout=timeout, raw=raw, seat=seat)
@@ -258,6 +268,8 @@ class Api:
                 if e.retry_after:                        # (asked to wait: at least that, and a little more, each its own)
                     wait = max(wait, e.retry_after + random.uniform(0, 0.5))
                 self._nap(wait)
+                if auth and self.s.get('token') != token:    # (another driver of this PC meanwhile: not in their name)
+                    raise
             else:
                 self._busy.discard(kind)
                 return r
@@ -285,6 +297,7 @@ class Api:
             headers['X-ACR-Seat'] = str(seat)
         if admin:
             headers['Authorization'] = 'Bearer ' + (self.s.get('adminKey') or '')
+        _asked.at = time.time()
         try:
             with self._open(lambda b: urllib.request.Request(b + path, data=data, headers=headers, method=method),
                             timeout) as r:

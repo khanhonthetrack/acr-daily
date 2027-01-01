@@ -550,6 +550,11 @@ class Page(Harness):
         self.assertEqual(self.registering(busy, self.IN, withdraw=True), ['The server is busy. Try again in a moment.'])
         self.assertEqual(self.registering(busy, SIGNUP, withdraw=True), [])    # (out after all)
 
+    def test_the_button_comes_back_whatever_goes_wrong(self):
+        self.assertEqual(self.registering(ValueError('odd'), SIGNUP), ['odd'])
+        self.assertEqual(self.a._lr_signing, set())
+        self.assertIn('REGISTER  ›', self.page())
+
     def test_register_is_off_while_it_runs(self):
         a = self.a
         a.nav('live')
@@ -821,6 +826,27 @@ class Following(unittest.TestCase):
         self.assertEqual(a._league_overlay_state(None)[2][4], 'WAIT · ' + said)
         self.assertEqual(a._lr_gate_state()[1]['line'], said)
         self.assertEqual(liverally.session_every(a, ('rally2', H)), liverally.FIRST_S)     # (asked sooner than another's)
+
+    def test_the_last_answer_from_before_the_hour(self):
+        """(the session still open for sign-up in it, its rally known from the events' list, the server busy since)"""
+        a = self.on_the_line(0)
+        a.lr_data[('rally2', H)] = dict(SIGNUP, me={'signedIn': True, 'signedUp': True})
+        a._lr_good[('rally2', H)] = __import__('time').monotonic() - 90
+        said = "No answer from the server. Don't start yet."
+        self.assertEqual(a._league_overlay_state(None)[2][4], 'WAIT · ' + said)
+        self.assertEqual(a._lr_gate_state()[1]['line'], said)
+
+    def test_the_servers_clock_when_the_list_was_asked_for_again(self):
+        """The list refused twice, then there: the tries before are not its round trip."""
+        a = self.app()
+        with mock.patch('acr_daily.liverallyui.time') as t, mock.patch('acr_daily.liverallyui.asked_at', return_value=1006.0) as at:
+            t.time.side_effect, t.monotonic.return_value = [1000.0, 1006.2], 1.0
+            self.sync(a)
+            a.api.live_rallies.return_value = dict(INFO, now=1006100.0)
+            a._render_lr = mock.Mock()
+            a.refresh_live_rallies()
+        at.assert_called_once_with(1000.0)
+        self.assertAlmostEqual(a.lr_clock.offset_ms, 0.0, places=3)
 
     def test_a_place_in_the_queue_asked_for_from_the_start_line(self):
         a = self.on_the_line(1)
