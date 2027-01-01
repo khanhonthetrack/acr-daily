@@ -364,7 +364,7 @@ test('the later stages: ready 3 minutes after the finish, whoever is ready first
   assert.equal(bb.status, 200, JSON.stringify(bb.body));
   const q0 = f.count.queries;
   v = (await live(f, S(), CAT, T + 6000)).body;
-  assert.ok(f.count.queries - q0 <= 15, `a session's view: ${f.count.queries - q0} queries`);   // (the free plan: 50 a request)
+  assert.ok(f.count.queries - q0 <= 3, `a session's view: ${f.count.queries - q0} queries`);   // (the free plan: 50 a request)
   assert.deepEqual(v.queues[1].map((q) => [q.name, q.state, q.turnAt - T]), [['Ben', 'driving', 0], ['Cat', 'turn', 5000]]);
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.timeMs]), [['Cat', 'done', 370000], ['Ben', 'done', 370000]]);
   // Cat never starts SS2: her 4 turns, then a DNF

@@ -260,12 +260,13 @@ const ENTRY_COLS = ENTRY.map((c) => `e.${c}`).join(', ');
 
 /** The entries (ENTRY: without their cars), stage times and penalties of one event, or of every event of a league: Map eventId -> {entries,
  *  times, penalties}. Three queries, whatever the number of events. */
-async function resultsOf(env, { leagueId = null, eventId = null, eventIds = null }) {
+async function resultsOf(env, which) { return readResults(await env.DB.batch(resultStmts(env, which))); }
+function resultStmts(env, { leagueId = null, eventId = null, eventIds = null }) {
   const one = eventId != null, some = Array.isArray(eventIds);
   const where = (col) => (one ? `${col} = ?` : some ? `${col} IN (SELECT value FROM json_each(?))`
     : `${col} IN (SELECT id FROM league_events WHERE league_id = ?)`);
   const key = one ? eventId : some ? JSON.stringify(eventIds) : leagueId;
-  const [en, ti, pe] = await env.DB.batch([
+  return [
     env.DB.prepare(`SELECT ${ENTRY_COLS}, p.name, p.country, p.avatar, s.name AS dsq_by_name, m.division FROM league_entries e
       LEFT JOIN players p ON p.steam_id = e.steam_id LEFT JOIN players s ON s.steam_id = e.dsq_by
       LEFT JOIN league_events v ON v.id = e.event_id LEFT JOIN league_members m ON m.league_id = v.league_id AND m.steam_id = e.steam_id
@@ -274,7 +275,9 @@ async function resultsOf(env, { leagueId = null, eventId = null, eventIds = null
     env.DB.prepare(`SELECT x.*, s.name AS by_name, d.name AS driver_name FROM league_penalties x
       LEFT JOIN players s ON s.steam_id = x.by LEFT JOIN players d ON d.steam_id = x.steam_id WHERE ${where('x.event_id')}
       ORDER BY x.created`).bind(key),
-  ]);
+  ];
+}
+function readResults([en, ti, pe]) {
   const out = new Map();
   const of = (id) => { if (!out.has(id)) out.set(id, { entries: [], times: [], penalties: [] }); return out.get(id); };
   for (const r of en.results) of(r.event_id).entries.push(r);
@@ -2247,6 +2250,14 @@ export async function matchRows(env, eventId, now) {
   const ev = await env.DB.prepare('SELECT * FROM league_events WHERE id = ?').bind(eventId).first();
   if (!ev) return [];
   return standingsOf(ev, (await resultsOf(env, { eventId })).get(eventId) || EMPTY, now).rows;
+}
+
+/** matchRows in two halves, for a look with a batch of its own (a ranked session's, src/liverallies.js): what it asks, and what its
+ *  answers say: -> {rows, entries (the event's, as ENTRY has them)}. */
+export const matchStmts = (env, eventId) => resultStmts(env, { eventId });
+export function matchRead(ev, answers, now) {
+  const res = readResults(answers).get(ev.id) || EMPTY;
+  return { rows: standingsOf(ev, res, now).rows, entries: res.entries };
 }
 
 /** matchRows for these events in one look (RANKED's results list: who won each, where I came): -> Map eventId -> rows. */

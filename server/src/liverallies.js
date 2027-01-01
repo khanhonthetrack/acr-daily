@@ -50,10 +50,10 @@ import { modCar } from './modset.js';
 import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
 import { whenBusy } from './dbmeter.js';
-import { withTeams } from './drivers.js';
+import { TEAM_COLS, withTeams } from './drivers.js';
 import { classBar, ratingBar } from './classlock.js';
 import { carsForm, catalog, checkEvent, classInEvent, DEFAULT_RULES, eventCars, siteCatalog, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
-import { eventOut, eventsRows, holderMemberStmt, matchRows, routesRows } from './leaguesapi.js';
+import { eventOut, eventsRows, holderMemberStmt, matchRead, matchStmts, routesRows } from './leaguesapi.js';
 import { drawWeather } from './officialleagues.js';
 import { badWord } from './wordfilter.js';
 import { clash, giveManyWhenStmts } from './credits.js';
@@ -484,15 +484,14 @@ export const holderStmt = (env, s, now) => env.DB.prepare(`INSERT OR IGNORE INTO
 /** In front of a sign-up's or a withdrawal's statements: all of them written, or none once the session is being published.
  *  The start list is read right after live_sessions has its row, so a sign-up of half a second before the hour that waited for
  *  the database was told "registered" and was not on it. (The insert finds nothing before that, and its own key after: clash.)
- *  -> false: closed. */
-async function beforeStart(env, s, starts, stmts) {
+ *  ask(all of them): asks them, with what it likes after them (sessionView). -> what it gave, or false: closed. */
+async function beforeStart(env, s, starts, stmts, ask = (all) => env.DB.batch(all)) {
   const shut = env.DB.prepare(`INSERT INTO live_sessions (series, starts, event_id, created)
     SELECT series, starts, event_id, created FROM live_sessions WHERE series = ? AND starts = ?`).bind(s.key, starts);
-  try { await env.DB.batch([shut, ...stmts]); } catch (e) {
+  try { return await ask([shut, ...stmts]); } catch (e) {
     if (clash(e) && /live_sessions/.test(String(e && e.message))) return false;
     throw e;
   }
-  return true;
 }
 
 const CLAIM_MS = 30000;        // a claim on a session's publishing is taken over after this long
@@ -686,15 +685,13 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
   return { rows, ops };
 }
 
-/** The turns of an event's stages moved on (turnsOf) and written, in one batch, each change guarded to the row as it was
+/** The turns of an event's stages moved on (turnsOf), and what writes it, for one batch, each change guarded to the row as it was
  *  (two looks at the same moment write it once; a start that came in between is not moved): turns opened, the ones who
  *  missed theirs to the end of the queue or out (a later stage's entry then a DNF), a jump start's seconds on that stage
  *  (a league_penalties row by ACR Daily), the entries over taken out. At most LIVE.writes statements a look (the rest the
- *  next look: the turns come out the same from what was written). -> [per stage: turnsOf's rows] for the view. */
-export async function settle(env, ev, now) {
-  const { results: all } = await env.DB.prepare(`SELECT s.rowid AS rid, s.*, e.status AS entry FROM live_slots s
-      LEFT JOIN league_entries e ON e.event_id = s.event_id AND e.steam_id = s.steam_id
-    WHERE s.event_id = ? ORDER BY s.stage_no, s.slot_at, s.rowid`).bind(ev.id).all();
+ *  next look: the turns come out the same from what was written). all: the event's queue rows (sessionView).
+ *  -> {turns: [per stage: turnsOf's rows] for the view, stmts}. */
+export function settle(env, ev, all, now) {
   const n = JSON.parse(ev.stages).length;
   const out = [], stmts = [];
   let full = now > ev.closes;                          // (over: nothing moves any more)
@@ -743,8 +740,7 @@ export async function settle(env, ev, now) {
       stmts.push(...add);
     }
   }
-  if (stmts.length) await env.DB.batch(stmts);
-  return out;
+  return { turns: out, stmts };
 }
 
 /** When a stage's start was, in server time: the app's (its PC clock set by the server's, b.serverAt) when it is
@@ -879,16 +875,20 @@ export async function rejoin(env, ev, steamId, now) {
  *  Nobody has an entry until they start, so the results had nobody in them: "1 driver" and an empty page. Idempotent.
  *  ids: the sessions' events. */
 export async function dnsEntries(env, ids, now) {
-  if (!ids.length) return;
-  await env.DB.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, reason, done, on_stage, total_ms, started, updated)
+  if (ids.length) await dnsStmt(env, ids, now).run();
+}
+const dnsStmt = (env, ids, now) => env.DB.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, reason, done, on_stage, total_ms, started, updated)
     SELECT e.id, j.value, COALESCE(u.car, e.car, ''), 'dnf', 'did not start', 0, NULL, 0, ?1, ?1
     FROM league_events e JOIN json_each(e.only_ids) j JOIN live_sessions ls ON ls.event_id = e.id
       LEFT JOIN live_signups u ON u.series = ls.series AND u.starts = ls.starts AND u.steam_id = j.value
     WHERE e.id IN (SELECT value FROM json_each(?2)) AND NOT EXISTS (SELECT 1 FROM league_entries le WHERE le.event_id = e.id AND le.steam_id = j.value)
       AND (e.closes <= ?1 OR EXISTS (SELECT 1 FROM live_slots sl WHERE sl.event_id = e.id AND sl.steam_id = j.value AND sl.stage_no = 0
         AND sl.out = 'dns' AND sl.moved_at IS NOT NULL AND sl.moved_at < ?1 - 120000))
-    ON CONFLICT (event_id, steam_id) DO NOTHING`).bind(now, JSON.stringify(ids)).run();
-}
+    ON CONFLICT (event_id, steam_id) DO NOTHING`).bind(now, JSON.stringify(ids));
+/** Does a session's event lack such an entry now? turns: settle' (out in this same look: now). Asked of D1 in every look, it was 46,000
+ *  writes of nothing in two hours (1 Jan 2027). */
+const dnsDue = (ev, turns, now) => (turns[0] || []).some((r) => !r.entry
+  && (ev.closes <= now || (r.out === 'dns' && r.moved_at != null && r.moved_at < now - 120000)));
 
 /** SS1's start refused (src/leaguesapi.js, before the entry is made): the driver missed their start too often and is out
  *  of the session (did not start), unless this start was made before they were taken out (on its way to the server
@@ -1212,17 +1212,43 @@ export async function driverRanked(env, sid, rows, now = Date.now()) {
 const LIVE_RULES = { signupMin: LIVE.signupMs / MIN, firstStartMin: LIVE.firstStartMs / MIN, turnS: LIVE.turnMs / 1000,
   earlyS: LIVE.earlyMs / 1000, breakS: LIVE.breakMs / 1000, maxMoves: LIVE.maxMoves, stages: LIVE.stages };
 
+/** What a look at a session asks first, all at once: its row, its sign-ups (a CUSTOM crew event: the co-drivers too), their teams' tags, and
+ *  its event with every queue row (not before its last minute: there is none yet; an answer that waited for the database past the hour may
+ *  find them). pre: statements that go before (a sign-up: written and answered, or neither). */
+async function firstLook(env, s, starts, now, pre = []) {
+  const of = (sql) => env.DB.prepare(sql).bind(s.key, starts);
+  const got = await env.DB.batch([...pre,
+    of('SELECT * FROM live_sessions WHERE series = ? AND starts = ?'),
+    of(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal, u.notes_token, u.phone,
+        p.name, p.country, p.avatar, r.rating
+      FROM live_signups u JOIN players p ON p.steam_id = u.steam_id LEFT JOIN ratings r ON r.steam_id = u.steam_id
+      WHERE u.series = ? AND u.starts = ? ORDER BY r.rating IS NULL, r.rating DESC, u.at, u.steam_id`),
+    of(`SELECT m.steam_id, ${TEAM_COLS} FROM live_signups u JOIN team_members m ON m.steam_id = u.steam_id JOIN teams t ON t.id = m.team_id
+      WHERE u.series = ? AND u.starts = ?`),
+    ...(now < starts - MIN ? [] : [
+      of('SELECT e.* FROM live_sessions l JOIN league_events e ON e.id = l.event_id WHERE l.series = ? AND l.starts = ?'),
+      of(`SELECT s.rowid AS rid, s.*, e.status AS entry FROM live_sessions l JOIN live_slots s ON s.event_id = l.event_id
+          LEFT JOIN league_entries e ON e.event_id = s.event_id AND e.steam_id = s.steam_id
+        WHERE l.series = ? AND l.starts = ? ORDER BY s.stage_no, s.slot_at, s.rowid`)]),
+  ]);
+  const [row, everyone, tags, ev, slots] = got.slice(pre.length).map((r) => r.results);
+  return { row: row[0] || null, everyone, tags, ev: (ev && ev[0]) || null, slots: slots || [] };
+}
+
 /** One session: before its hour its sign-ups; from then its rally (as /api/me/events gives an event: the app drives it
- *  through the leagues' DRIVE), each stage's queue (start list on SS1), the standings and my next slot. */
-async function sessionView(env, s, starts, me, now, rand, code = null) {
+ *  through the leagues' DRIVE), each stage's queue (start list on SS1), the standings and my next slot. In two questions to the database, each a
+ *  batch: firstLook, and what it writes with the standings read after it. They were twelve, a fifth of all it was asked on 1 Jan 2027, and
+ *  half the looks failed on one of them. */
+async function sessionView(env, s, starts, me, now, rand, code = null, pre = []) {
   const t = timesOf(starts, s);
-  let row = await sessionRow(env, s.key, starts);
+  let look = await firstLook(env, s, starts, now, pre);
   // (being published by someone else: not tried here too, 58 drivers asking all of it every 2 s were a storm of their own at the
   // hour. Refused: this look says it is being published, the next one tries again)
-  if (now >= starts && now < t.closes && (!row || (row.event_id == null && row.created < now - CLAIM_MS))) {
-    await publish(env, s, starts, now, rand).catch((e) => console.error('ranked: not published yet', s.key, starts, e));
-    row = await sessionRow(env, s.key, starts);
+  if (now >= starts && now < t.closes && (!look.row || (look.row.event_id == null && look.row.created < now - CLAIM_MS))) {
+    const id = await publish(env, s, starts, now, rand).catch((e) => (console.error('ranked: not published yet', s.key, starts, e), null));
+    if (id != null) look = await firstLook(env, s, starts, now);
   }
+  const { row, everyone, tags, ev } = look;
   const sid = me ? me.steam_id : null;
   const phase = phaseOf(starts, now, s);
   const out = { now, series: seriesOut(s, starts), starts, ...t, phase, rally: rallyOfWeek(s, starts),
@@ -1231,10 +1257,6 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
       : isSpecial(s) ? { ...LIVE_RULES, stages: s.stages || LIVE.stages } : LIVE_RULES,
     ...(isSpecial(s) ? { special: true } : {}), ...(isCustom(s) ? { custom: customOut(s, sid) } : {}) };
   // (a CUSTOM crew event: every sign-up, the co-drivers too, and who rides with whom; my part in it, out.crew)
-  const { results: everyone } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal, u.notes_token, u.phone,
-      p.name, p.country, p.avatar, r.rating
-    FROM live_signups u JOIN players p ON p.steam_id = u.steam_id LEFT JOIN ratings r ON r.steam_id = u.steam_id
-    WHERE u.series = ? AND u.starts = ? ORDER BY r.rating IS NULL, r.rating DESC, u.at, u.steam_id`).bind(s.key, starts).all();
   const person = (u) => (u ? { steamId: u.steam_id, name: u.name, country: u.country || null, avatar: u.avatar || null } : null);
   const bySid = new Map(everyone.map((u) => [u.steam_id, u]));
   const codriverOf = (u) => (u && u.paired && u.partner ? person(bySid.get(u.partner)) : null);
@@ -1252,7 +1274,8 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
     // src/rating.js worldPlaces counts it), the drivers without one after, by registration
     const ups = everyone.filter((u) => (u.role || 'driver') === 'driver');
     const mine = ups.find((u) => u.steam_id === sid);
-    const place = ups.some((u) => u.rating != null) ? await worldPlaces(env) : () => null;
+    // (the world ranking refused: without the places. The sign-up it may be answering is written)
+    const place = ups.some((u) => u.rating != null) ? await worldPlaces(env).catch(() => () => null) : () => null;
     Object.assign(out, { publishing: now >= starts && now < t.closes, rankRule: rankRule(env, s.key, starts, ups.map((u) => u.steam_id)),
       entrants: ups.map((u) => ({ ...person(u), car: u.car,
         rating: u.rating == null ? null : Math.round(u.rating), rank: place(u.rating),
@@ -1260,27 +1283,25 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
       me: { signedIn: !!me, signedUp: !!mine, car: mine ? mine.car : null },
       pollS: phase === 'signup' || now >= starts ? LIVE.pollS.signup : LIVE.pollS.idle });
     if (out.publishing) out.pollS = now < starts + 5 * MIN ? 5 : LIVE.pollS.signup;   // (minutes of it: nothing to draw from, a mod taken down)
-    return withTeams(env, out);
+    return withTeams(env, out, tags);
   }
   if (row.event_id === 0) {                            // nobody signed up
     return Object.assign(out, { phase: phase === 'running' ? 'empty' : phase, entrants: [], queues: [], standings: [],
       me: { signedIn: !!me, signedUp: false }, pollS: LIVE.pollS.idle });
   }
-  const ev = await env.DB.prepare('SELECT * FROM league_events WHERE id = ?').bind(row.event_id).first();
-  const turns = await settle(env, ev, now);
-  await dnsEntries(env, [ev.id], now);
-  let [{ results: people }, standings, routes, mineEntry] = await Promise.all([
-    env.DB.prepare(`SELECT p.steam_id, p.name, p.country, p.avatar, u.car FROM json_each(?) j JOIN players p ON p.steam_id = j.value
-        LEFT JOIN live_signups u ON u.series = ? AND u.starts = ? AND u.steam_id = p.steam_id`)
-      .bind(ev.only_ids || '[]', s.key, starts).all(),
-    matchRows(env, ev.id, now),
-    routesRows(env),
-    sid ? env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first() : null,
-  ]);
-  // (WRS: a stage not finished counts as 30:00 here too, every start over ranked by it, as the series counts it)
-  if (isWrs(s)) standings = countedStandings(standings, stagesOf(ev));
   const only = JSON.parse(ev.only_ids || '[]');
-  const who = new Map(people.map((p) => [p.steam_id, p]));
+  const { turns, stmts } = settle(env, ev, look.slots, now);
+  const gone = only.filter((id) => !bySid.has(id));    // (on the start list, their sign-up taken out since: their names asked for)
+  const first = [...stmts, ...(dnsDue(ev, turns, now) ? [dnsStmt(env, [ev.id], now)] : []), ...(gone.length
+    ? [env.DB.prepare('SELECT steam_id, name, country, avatar FROM players WHERE steam_id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(gone))] : [])];
+  const routes = await routesRows(env);                // (before the writes: nothing after them can fail this look)
+  const got = await env.DB.batch([...first, ...matchStmts(env, ev.id)]);
+  const { rows, entries } = matchRead(ev, got.slice(first.length), now);
+  // (WRS: a stage not finished counts as 30:00 here too, every start over ranked by it, as the series counts it)
+  const standings = isWrs(s) ? countedStandings(rows, stagesOf(ev)) : rows;
+  const mineEntry = entries.find((e) => e.steam_id === sid) || null;
+  const names = new Map(gone.length ? got[first.length - 1].results.map((p) => [p.steam_id, p]) : []);
+  const who = new Map(only.map((id) => [id, bySid.get(id) || names.get(id)]));
   const byDriver = new Map(standings.map((r) => [r.steamId, r]));
   // each stage's queue as its turns go: the turns gone by (finished: their time; on stage; DNF), the driver whose turn
   // it is, the waiting (each with the latest its turn should open), the ones on their break, the out
@@ -1342,7 +1363,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
     if (s.prize) out.prize = { each: s.prize, paid: resultsOut ? (await payPrize(env, s, ev, now), true) : false };
     if (s.award) out.award = { ...awardOut(s.award), given: resultsOut ? (await giveAward(env, s, ev, now), true) : false };
   }
-  return withTeams(env, out);
+  return withTeams(env, out, gone.length ? null : tags);
 }
 
 // ------------------------------------------------------------------ the API
@@ -1551,12 +1572,18 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
     if (r.error) return err(r.error, r.status || 400);
     if (r.done) return json(r.done === true ? await sessionView(env, s, starts, me, now, rand) : r.done);
   }
+  // (a sign-up or a withdrawal and the session as it is then, its answer: one batch, both or neither. On 1 Jan 2027 six errors in ten
+  // came to a driver who was registered)
+  const ask = (pre) => sessionView(env, s, starts, me, now, rand, null, pre);
   if (action === 'signup') {
     if (now < t.signupOpens) {
       return err(isSpecial(s) ? `registration opens on ${new Date(t.signupOpens).toISOString().slice(0, 10)}`
         : `sign-up opens at ${hhmmss(t.signupOpens).slice(0, 5)} UTC, 30 minutes before the start`, 409);
     }
-    if (now >= starts) return err('sign-up closed at the start', 409);
+    // (the hour gone by, and in already: an app that had no answer to its sign-up sends it again)
+    if (now >= starts) {
+      return await isEntrant(env, s, starts, me.steam_id) ? json(await sessionView(env, s, starts, me, now, rand)) : err('sign-up closed at the start', 409);
+    }
     // (a special event's one car: given or not, it is the car; a mystery car: MYSTERY until the start draws it; a
     // series: one of its class)
     const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? anyCar(s.car) : carOfSeries(s, b.car);
@@ -1566,9 +1593,10 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
         ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car`).bind(s.key, starts, me.steam_id, car.name, now),
       holderStmt(env, s, now),
       holderMemberStmt(env, s.holder, me.steam_id, now),
-    ]);
+    ], ask);
+    if (open) return json(open);
     // (in already, and another car too late: the one they registered with stays)
-    if (!open && !(await isEntrant(env, s, starts, me.steam_id))) return err('sign-up closed at the start', 409);
+    if (!(await isEntrant(env, s, starts, me.steam_id))) return err('sign-up closed at the start', 409);
     return json(await sessionView(env, s, starts, me, now, rand));
   }
   if (action === 'withdraw') {
@@ -1576,9 +1604,8 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
     const open = await beforeStart(env, s, starts, [
       // (a crew event: a driver's co-driver on a phone goes with them; anyone else they were with is on their own again)
       env.DB.prepare('DELETE FROM live_signups WHERE series = ? AND starts = ? AND partner = ? AND paired = 1 AND phone = 1')
-        .bind(s.key, starts, me.steam_id), ...outOfCrew(env, s, starts, me.steam_id)]);
-    if (!open) return err('the start list has been published, so you can no longer withdraw', 409);
-    return json(await sessionView(env, s, starts, me, now, rand));
+        .bind(s.key, starts, me.steam_id), ...outOfCrew(env, s, starts, me.steam_id)], ask);
+    return open ? json(open) : err('the start list has been published, so you can no longer withdraw', 409);
   }
   if (action === 'queue' || action === 'dnf' || action === 'rejoin') {
     const row = await sessionRow(env, s.key, starts);

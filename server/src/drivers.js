@@ -140,10 +140,12 @@ export async function teamRoleOf(env, steamId) {
 /** Can this part run the team in competitions (sign it up, challenge, name lineups)? */
 export const runsTeam = (role) => role === 'captain' || role === 'manager';
 
+export const TEAM_COLS = 't.tag, t.color, t.tag_fmt';
 /** Every driver in an answer (an object with a steamId and a name, however deep) gets their team's tag, as on the
  *  ranking: team {tag, color, tagFmt}. One query for all of them. For the leagues, 1V1s, cups and the inbox (the timing
- *  sheets have theirs in the look: src/shop.js). Lists of points (a stage's route) are not looked into. -> data */
-export async function withTeams(env, data) {
+ *  sheets have theirs in the look: src/shop.js). Lists of points (a stage's route) are not looked into. rows: their tags, asked for already
+ *  (steam_id, TEAM_COLS of everybody who may be in it): no question then. -> data */
+export async function withTeams(env, data, rows = null) {
   const drivers = [];
   (function walk(x) {
     if (!x || typeof x !== 'object') return;
@@ -157,7 +159,7 @@ export async function withTeams(env, data) {
   })(data);
   if (!drivers.length) return data;
   const ids = [...new Set(drivers.map((d) => d.steamId))];
-  const { results } = await env.DB.prepare(`SELECT m.steam_id, t.tag, t.color, t.tag_fmt FROM team_members m
+  const { results } = rows ? { results: rows } : await env.DB.prepare(`SELECT m.steam_id, ${TEAM_COLS} FROM team_members m
     JOIN teams t ON t.id = m.team_id WHERE m.steam_id IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(ids)).all();
   const teams = new Map(results.map((r) => [r.steam_id, { tag: r.tag, color: r.color, ...(r.tag_fmt ? { tagFmt: r.tag_fmt } : {}) }]));
   for (const d of drivers) if (teams.has(d.steamId)) d.team = teams.get(d.steamId);
