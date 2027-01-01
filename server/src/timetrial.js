@@ -657,8 +657,9 @@ async function submit(req, env, me, now, deps) {
   const v = validateRun(sub, routeInfo(ch.route), 0, true);
   // (a run sent again, its first answer an error or lost, is stored once: as the dailies', index.js sameRun. started === now: no start it could use)
   const stage = [week, slot, me.steam_id];
-  const same = `week = ? AND slot = ? AND steam_id = ? AND total_ms = ? AND ${started === now ? 'clock_ms = ? AND created > ?' : 'started_at = ?'}`;
-  const sameArgs = [...stage, v.totalMs, ...(started === now ? [v.clockMs, now - SAME_RUN_MS] : [started])];
+  const unsure = started === now, said = deps.startedMs(sub.startedAt, now, Infinity);   // (said: for one sent again the day after)
+  const same = `week = ? AND slot = ? AND steam_id = ? AND total_ms = ? AND ${unsure ? '(started_at = ? OR (clock_ms = ? AND created > ?))' : 'started_at = ?'}`;
+  const sameArgs = [...stage, v.totalMs, said === now ? null : said, ...(unsure ? [v.clockMs, now - SAME_RUN_MS] : [])];
   // (top: the driver's run on the board; was: their best without this one. +: by the driver's index, not the whole board's)
   const before = () => env.DB.prepare(`SELECT r.id,
       (SELECT id FROM tt_runs WHERE week = ? AND slot = ? AND steam_id = ? AND +status = 'finished' ORDER BY total_ms, created, id LIMIT 1) AS top,

@@ -163,6 +163,33 @@ test('the day\'s last run may be sent again, a new one is too many; a run that i
   assert.equal(rows(f).length, 300);
 });
 
+test('sent again once the app is opened in the evening, over 6 h after its start: still that run', async () => {
+  const f = world(), at = Date.now() / 1000, H7 = 7 * 3600;
+  const earlier = (t) => f.db.exec(`UPDATE ${t} SET created = created - ${H7 * 1000}, started_at = started_at - ${H7 * 1000}`);
+  const body = (ago) => daily({ startedAt: at - ago }), stage = (ago) => tt(f, 296000, { startedAt: at - ago });
+  const [, r] = await f.post('/api/runs', body(400)), [, t] = await f.post('/api/tt/runs', stage(400));
+  earlier('runs'), earlier('tt_runs');
+  f.db.exec("UPDATE runs SET trace = NULL, profile = NULL; DELETE FROM credit_ledger WHERE kind = 'finish'");   // (what its first time missed)
+  const [, r2] = await f.post('/api/runs', body(400 + H7)), [, t2] = await f.post('/api/tt/runs', stage(400 + H7));
+  assert.deepEqual([r2.id, r2.counted, r2.credits], [r.id, true, 50]);
+  await whole(f, r.id, 'in the evening');
+  assert.deepEqual([t2.id, t2.best, t2.runs], [t.id, true, 1]);
+  // another start that day, the same time: another run
+  await f.post('/api/runs', body(900 + H7));
+  await f.post('/api/tt/runs', stage(900 + H7));
+  assert.deepEqual([rows(f).length, rows(f, 'tt_runs').length], [2, 2]);
+});
+
+test('the same run twice at the same moment: one row, paid once, the same id for both', async () => {
+  for (const o of [{}, { startedAt: 0 }]) {
+    const f = world(), body = daily(o), stage = tt(f, 296000, o), both = (path, b) => Promise.all([f.post(path, b), f.post(path, b)]);
+    const [[c1, a], [c2, b]] = await both('/api/runs', body), [[c3, c], [c4, d]] = await both('/api/tt/runs', stage);
+    assert.deepEqual([c1, c2, c3, c4, a.id, c.id], [200, 200, 200, 200, b.id, d.id]);
+    await whole(f, a.id, 'together');
+    assert.deepEqual([rows(f, 'tt_runs').length, c.best, d.best, paid(f, 'tt-finish').length], [1, true, true, 1]);
+  }
+});
+
 test('looking for the same run reads the driver\'s own runs of that daily or stage, by the index', async () => {
   const f = world(), real = f.env.DB.prepare, asked = [];
   f.env.DB.prepare = (sql) => { asked.push(sql); return real(sql); };

@@ -1164,12 +1164,13 @@ const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 const SAME_RUN_MS = 2 * 3600000;
 /** The rows that are this very run, as a WHERE. An app sends a run again when its first answer was an error or never came: it is stored once, and
  *  the steps its first time never got to are done then (1 Jan 2027, the database refusing: 134 rows too many, the counted run without its trace
- *  and its 50 credits). The same start, clock and time; no start time it could use (startedAt null): the same clock and time within SAME_RUN_MS.
+ *  and its 50 credits). The same start, clock and time; no start time it could use (unsure): the same clock and time within SAME_RUN_MS, or the
+ *  start the app said (startedAt, null: none) when its first time could still use it (startedMs: 6 h; the app opened again in the evening).
  *  (the slot, and + before what isn't the driver's own: for the index runs_driver_day, not every driver's DNFs of the day) -> {sql, args} */
-const sameRun = ({ steamId, date, slot, status, clockMs, totalMs, startedAt }, now) => ({
+const sameRun = ({ steamId, date, slot, status, clockMs, totalMs, startedAt, unsure }, now) => ({
   sql: `steam_id = ? AND date = ? AND slot = ? AND +status = ? AND +total_ms IS ? AND clock_ms IS ? AND ${
-    startedAt == null ? 'clock_ms > 0 AND created > ?' : 'started_at = ?'}`,
-  args: [steamId, date, slot, status, totalMs, clockMs, startedAt ?? now - SAME_RUN_MS] });
+    unsure ? '(started_at = ? OR (clock_ms > 0 AND created > ?))' : 'started_at = ?'}`,
+  args: [steamId, date, slot, status, totalMs, clockMs, startedAt, ...(unsure ? [now - SAME_RUN_MS] : [])] });
 
 async function submitRun(req, env) {
   const player = await playerFrom(req, env);
@@ -1233,7 +1234,8 @@ async function submitRun(req, env) {
   }
   const clockMs = v.ok ? v.clockMs : sub.clockMs | 0, totalMs = v.ok ? v.totalMs : null;
   let startedAt = startedMs(sub.startedAt, now);
-  const same = sameRun({ steamId: player.steam_id, date, slot, status, clockMs, totalMs, startedAt: startedAt === now ? null : startedAt }, now);
+  const said = startedMs(sub.startedAt, now, Infinity);
+  const same = sameRun({ steamId: player.steam_id, date, slot, status, clockMs, totalMs, startedAt: said === now ? null : said, unsure: startedAt === now }, now);
   // (of several the oldest: the one countedRuns counts)
   const before = () => env.DB.prepare(`SELECT id, profile IS NOT NULL AS kept FROM runs WHERE ${same.sql} ORDER BY created, id LIMIT 1`)
     .bind(...same.args).first();
@@ -1321,12 +1323,12 @@ function cleanJumps(j, clockMs, lengthM) {
   return out;
 }
 
-/** The app sends time.time() seconds; older apps nothing (then the arrival time stands in). */
-function startedMs(v, now) {
+/** The app sends time.time() seconds; older apps nothing (then the arrival time stands in, as for one further than `within` from it). */
+function startedMs(v, now, within = 6 * 3600000) {
   const n = Number(v);
   if (!Number.isFinite(n) || n <= 0) return now;
   const ms = n < 1e11 ? Math.round(n * 1000) : Math.round(n);
-  return Math.abs(ms - now) < 6 * 3600000 ? ms : now;
+  return Math.abs(ms - now) < within ? ms : now;
 }
 
 /** The country the app read from the in-game driver profile: the driver's flag until they pick one on their page. */
