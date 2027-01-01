@@ -43,6 +43,7 @@ const markStmt = (env, key, now) => env.DB.prepare('INSERT OR IGNORE INTO career
 const memberStmt = (env, leagueId, sid, now) => env.DB.prepare(`INSERT OR IGNORE INTO league_members (league_id, steam_id, joined, role)
   VALUES (?, ?, ?, 'member')`).bind(leagueId, sid, now);
 export const CAREER_HIDE = { stages: true, weather: true, times: false };   // (the results as they come in)
+export const SHOWN_BEFORE = 24 * 3600000;   // ... and a championship rally's itinerary for everyone this long before it opens (the user, 1 Jan 2027)
 
 // ------------------------------------------------------------------ the championships and their rounds
 
@@ -179,7 +180,7 @@ export async function makeSeason(env, s, now, o = {}) {
         stmts.push(env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, car_classes, rules,
           stages, opens, closes, created, hide) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(leagues.get(c.key), seasons.get(c.key).id,
           v.name, v.rally, v.car, v.car_class, v.car_classes ? JSON.stringify(v.car_classes) : null, JSON.stringify(v.rules),
-          JSON.stringify(v.stages), v.opens, v.closes, now, v.hide ? JSON.stringify(v.hide) : null),
+          JSON.stringify(v.stages), v.opens, v.closes, now, JSON.stringify({ ...v.hide, until: v.opens - SHOWN_BEFORE })),
         env.DB.prepare(`INSERT INTO career_rounds (event_id, kind, season, tier, champ, no, created)
           VALUES (last_insert_rowid(), 'round', ?, ?, ?, ?, ?)`).bind(s.index, tier.id, c.key, no, now));
         n++;
