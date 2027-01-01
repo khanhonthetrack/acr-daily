@@ -23,7 +23,7 @@
 //
 // A session's rally is a league event of a hidden holder of kind 'live' (one a series), open to its entrants only
 // (only_ids), as a cup match is: DRIVE, the judging, the official times, the DNFs and the standings are the leagues'
-// (src/leaguesapi.js calls liveStarted on each stage's start). RANK counts it with 6 or more signed up (src/rankpoints.js).
+// (src/leaguesapi.js writes liveStart with each stage's start). RANK counts it with 6 or more signed up (src/rankpoints.js).
 // Ghost cars: the app joins the live relay in a room of the session's own (live/relay.py), so only its drivers see each
 // other. Nothing runs in the cron: a session is published by the first request after its hour, and the turns move on
 // whenever the session is looked at (every entrant's app asks every 2 to 10 s, as near as its turn is).
@@ -425,7 +425,7 @@ export function drawSession(s, starts, routes, rand = Math.random, car = null) {
     const c = checkEvent({ name: s.name, rally: (sp.rally || '').split(' · ')[0],
       ...carsForm(sp), rules: sp.rules, stages: sp.stages, hide: sp.hide, opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
     if (c.error) return null;
-    // (its turns: settle, queueFor and liveStarted read them from the event, timingOf)
+    // (its turns: settle, queueFor and liveStart read them from the event, timingOf)
     // (series: which session it is, so a championship's live round is told apart from its other events: isLiveEvent)
     c.value.rules = { ...c.value.rules, live: { turnMs: s.timing.turnMs, gapMs: s.timing.gapMs, breakMs: s.timing.breakMs,
       firstStartMs: s.timing.firstStartMs, series: s.key } };
@@ -612,7 +612,7 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
       r.penalty_ms = Math.max(1, Math.round(r.turn_at - r.started));
       ops.push({ op: 'jump', row: r, ms: r.penalty_ms });
     } else if (r.turn_at != null && r.started != null && r.started > r.turn_at + turnMs && !r.penalty_ms) {
-      // a start after its turn ended, still counted in it (LIVE.lateMs, liveStarted): the seconds late added (the user,
+      // a start after its turn ended, still counted in it (LIVE.lateMs, liveStart): the seconds late added (the user,
       // 5 Dec 2026: "10 seconds grace but they are added the late penalty still"), exact to the millisecond, not
       // rounded ("Exact, 3.7, not rounded")
       r.penalty_ms = Math.max(1, Math.round(r.started - r.turn_at - turnMs));
@@ -680,8 +680,8 @@ export async function settle(env, ev, now) {
           // ("again" for one back for this stage already: rejoin is once)
           add.push(env.DB.prepare(`UPDATE league_entries SET status = 'dnf', updated = ?2,
               reason = CASE WHEN reason LIKE 'back for SS%' OR reason LIKE ?5 THEN ?1 || ' again' ELSE ?1 END
-            WHERE event_id = ?3 AND steam_id = ?4 AND status = 'running'`)
-            .bind(`did not start SS${no + 1}`, now, ev.id, o.row.steam_id, MISSED_ONCE + '%'));
+            WHERE event_id = ?3 AND steam_id = ?4 AND status = 'running' AND on_stage IS NOT ?6`)   // (on that stage: started, whatever its row says)
+            .bind(`did not start SS${no + 1}`, now, ev.id, o.row.steam_id, MISSED_ONCE + '%', no));
         }
       } else if (o.op === 'retire') {
         add.push(env.DB.prepare(`UPDATE live_slots SET out = 'retired', moved_at = COALESCE(?, moved_at), prev_at = slot_at
@@ -713,10 +713,13 @@ function startTime(b, ev, now) {
 /** A ranked session's stage started (src/leaguesapi.js, after the leagues' own checks: SS1's start, a later stage's
  *  begin): its time kept on its queue row (the turns judge it: settle, turnsOf; a start on red gets the seconds jumped
  *  once the turn it jumped is known). A stage with no queue row (an app that didn't queue): one made, started. ->
- *  {startedAt} for the app. */
-export async function liveStarted(env, ev, steamId, no, b, now) {
+ *  {slot: {startedAt} for the app, stmts}: written in ONE batch with the entry's own start, and again when the app sends the
+ *  same start once more (a start kept is never changed). They were two calls: the database refused the second while it was
+ *  overloaded, the app's next try was told "running", and seven drivers on the stage were made a DNF, "did not start SS2"
+ *  (1 Jan 2027, #258). */
+export function liveStart(env, ev, steamId, no, b, now) {
   const at = startTime(b, ev, now);
-  await env.DB.batch([
+  return { slot: { startedAt: at }, stmts: [
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
       .bind(ev.id, no, steamId, at, now),
     // (made before the queue moved it on, still on its way to the server, or up to LIVE.lateMs after: in the turn it
@@ -726,8 +729,7 @@ export async function liveStarted(env, ev, steamId, no, b, now) {
         out = CASE WHEN out IN ('dns', 'dnf') AND moved_at IS NOT NULL AND ?1 < moved_at + ?6 THEN NULL ELSE out END
       WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL`)
       .bind(at, timingOf(ev).turnMs, ev.id, no, steamId, LIVE.lateMs),
-  ]);
-  return { startedAt: at };
+  ] };
 }
 
 /** A later stage's start (src/leaguesapi.js begin) for an entry the queue made a DNF (settle: SS(no) not started after

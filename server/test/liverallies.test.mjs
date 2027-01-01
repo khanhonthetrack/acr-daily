@@ -290,6 +290,37 @@ test('a later stage: a begin on its way when the queue made the entry a DNF undo
   assert.deepEqual(v.queues[1].map((q) => [q.name, q.state, q.penaltyMs]), [['Cat', 'driving', 0]]);
 });
 
+test('the database refusing in the middle of a start: nothing half written, the same start sent again counts, never "did not start"', async () => {
+  // (1 Jan 2027, #258: seven drivers on SS2 were a DNF, "did not start SS2": the entry had their start, the queue not)
+  const f = world(), real = f.env.DB, id = await published(f, [CAT, BEN]), t0 = H + LIVE.firstStartMs;
+  let refuse = 0;
+  const no = () => { if (refuse > 0) { refuse -= 1; throw new Error('D1_ERROR: D1 DB is overloaded. Too many resources consumed within a 10 second window.'); } };
+  f.env.DB = { prepare: real.prepare, batch: async (l) => { if (l.some((x) => /live_slots SET started/.test(x.sql))) no(); return real.batch(l); } };
+  const entry = (who) => f.db.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, who);
+  refuse = 1;
+  await assert.rejects(start(f, id, CAT, t0 + 1000, t0 + 500), /overloaded/);      // (SS1: no entry without its start)
+  assert.equal(entry(CAT), undefined);
+  assert.equal((await start(f, id, CAT, t0 + 11000, t0 + 500)).body.status, 'running');
+  assert.equal(rowOf(f, id, CAT).started, t0 + 500);
+  const fin = t0 + 6 * MIN, go = fin + LIVE.breakMs, begin = (now, at = 7) => league(f, `/api/events/${id}/begin`, CAT, now, { no: 1, at, serverAt: go + 3000 });
+  await live(f, `${S()}/queue`, CAT, fin + 300, { no: 1, finishedAt: fin });
+  await league(f, `/api/events/${id}/stage`, CAT, fin + 40000, { no: 0, timeMs: 360000, penaltyMs: 0 });
+  refuse = 2;
+  await assert.rejects(begin(go + 3500), /overloaded/);
+  assert.deepEqual([entry(CAT).on_stage, rowOf(f, id, CAT, 1).started], [null, null]);
+  await assert.rejects(begin(go + 13500), /overloaded/);
+  assert.deepEqual((await begin(go + 23500)).body, { status: 'running', slot: { startedAt: go + 3000 } });
+  assert.deepEqual([entry(CAT).on_stage, rowOf(f, id, CAT, 1).started], [1, go + 3000]);
+  // as it was before: the entry on the stage, the queue never told. Her turns go by, she is not out...
+  f.db.prepare('UPDATE live_slots SET started = NULL, turn_at = NULL WHERE stage_no = 1').run();
+  await live(f, S(), BEN, go + 5 * LIVE.turnMs);
+  assert.deepEqual([entry(CAT).status, entry(CAT).reason], ['running', null]);
+  // ...and the app's same start once more puts the queue right, twice as once; another start on that stage is a second one
+  for (let k = 0; k < 2; k++) assert.equal((await begin(go + 6 * LIVE.turnMs)).body.status, 'running');
+  assert.deepEqual([rowOf(f, id, CAT, 1).started, rowOf(f, id, CAT, 1).out], [go + 3000, null]);
+  assert.equal((await league(f, `/api/events/${id}/stage`, CAT, go + 10 * MIN, { no: 1, timeMs: 300000, penaltyMs: 0 })).body.done, 2);
+});
+
 test('publishing taken over after a stall makes no second event', async () => {
   const f = world();
   const id = await published(f);

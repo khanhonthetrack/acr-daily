@@ -70,7 +70,7 @@ import { withTeams } from './drivers.js';
 import { activeHide, hideOf, maskEvent, maskRows, placesUpTo, upTo, viewerOf, viewHide } from './hidden.js';
 import { COMMENT_MODES, commentMode, eventComments } from './comments.js';
 import { liveTiming } from './glide.js';
-import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStarted } from './liverallies.js';
+import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStart } from './liverallies.js';
 import { lineupNames, lineupsOf, matchOut, TEAM_KINDS, teamMatchInfo } from './teammatch.js';
 import { describeScoring } from './teamscore.js';
 import { countryName } from './countries.js';
@@ -1830,6 +1830,14 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   // start. Without it (an older app) every repeat is one.
   const at = Number.isFinite(+b.at) && +b.at > 0 ? Math.round(+b.at) : null;
   const same = (e) => at !== null && e.stage_at === at;
+  // (a ranked rally, src/liverallies.js: the start on the driver's queue row too, its turn judges it. A championship's live round as well: isLiveEvent)
+  const queued = (no) => (isLiveEvent(ev, l.kind) ? liveStart(env, ev, me.steam_id, no, b, now) : null);
+  // the same start sent again: what the first try left out is written now (its answer, or a part of it, was lost)
+  const sameAgain = async (no, more = {}) => {
+    const q = queued(no);
+    if (q) await env.DB.batch(q.stmts);
+    return json({ ...more, status: 'running', ...(q ? { slot: q.slot } : {}) });
+  };
   const again = async (no) => {
     // (the shakedown again, after a crash of the game or the app: practice, it may be started again)
     if (no < sd) {
@@ -1847,7 +1855,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (now >= ev.closes) return err('the event is closed', 409);
     if (entry && entry.dsq) return json({ status: 'dsq', reason: entry.dsq });
     if (entry && entry.status === 'running' && entry.done === 0 && entry.on_stage === 0) {
-      return same(entry) ? json({ started: true, car: entry.car, status: 'running' }) : again(0);
+      return same(entry) ? sameAgain(0, { started: true, car: entry.car }) : again(0);
     }
     if (entry) return json({ error: 'already started: the first start counts', entry: { status: entry.status, done: entry.done } }, 409);
     const car = anyCar(ev.car && modCar(ev.car) ? ev.car : b.car) || CARS.find((c) => c.id === b.car);
@@ -1879,18 +1887,17 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       paid = ` WHERE ${PAID_SQL}`;
     }
     // the entry, and the team its driver drives it for (a league with teams: src/leagueteams.js)
+    const q = queued(0);
     await env.DB.batch([...fee, env.DB.prepare(`INSERT OR IGNORE INTO league_entries (event_id, steam_id, car, status, done, on_stage, total_ms, started, updated,
       app_version, stage_at) SELECT ?, ?, ?, 'running', 0, 0, 0, ?, ?, ?, ?${paid}`).bind(ev.id, me.steam_id, car.name, now, now, v, at,
         ...(paid ? [ev.id, me.steam_id] : [])),
-      ...entryTeamStmts(env, l, ev.id, me.steam_id, now)]);
+      ...entryTeamStmts(env, l, ev.id, me.steam_id, now), ...(q && !eb ? q.stmts : [])]);
     if (eb) {                                            // (the last credits taken by a team-mate starting at the same moment)
       const made = await env.DB.prepare('SELECT 1 AS x FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, me.steam_id).first();
       if (!made) return json({ status: 'dnf', reason: 'your team can\'t pay another car\'s entry', budget: true });
+      if (q) await env.DB.batch(q.stmts);                // (only once the entry is paid and made)
     }
-    // a ranked rally (src/liverallies.js): the start kept on the driver's queue row (its turn judges it)
-    // (a championship's live round too: in the championship, its turns the same: isLiveEvent)
-    const live = isLiveEvent(ev, l.kind) ? { slot: await liveStarted(env, ev, me.steam_id, 0, b, now) } : {};
-    return json({ started: true, car: car.name, status: 'running', ...live });
+    return json({ started: true, car: car.name, status: 'running', ...(q ? { slot: q.slot } : {}) });
   }
   // the shakedown skipped (the user, 26 Dec 2026: "you can skip or take part and retire"): on to SS1, whether it was
   // started or not. Not in a live rally: its drivers go one at a time, in turn
@@ -1962,7 +1969,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (isLiveEvent(ev, l.kind) && entry.status === 'dnf' && await liveRevived(env, ev, entry, no2, b, now)) entry.status = 'running';
     if (entry.status !== 'running') return json({ status: entry.status, reason: entry.reason || '' });
     if (no2 !== entry.done) return err(`expected ${ss(entry.done)}`, 409);
-    if (entry.on_stage === no2) return same(entry) ? json({ status: 'running' }) : again(no2);
+    if (entry.on_stage === no2) return same(entry) ? sameAgain(no2) : again(no2);
     // SS1 after a shakedown: the rally starts here. A CAREER round's own start (its car, the free patch-up, its goals:
     // src/careerhooks.js), in the career car as it is now, or no start (the entry stays before SS1)
     if (sd && no2 === sd) {
@@ -1974,9 +1981,10 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       if (cs && cs.refuse) return json({ status: 'dnf', reason: cs.refuse, budget: true });
       if (cs && car.name !== entry.car) await env.DB.prepare('UPDATE league_entries SET car = ? WHERE event_id = ? AND steam_id = ?').bind(car.name, ev.id, me.steam_id).run();
     }
-    await env.DB.prepare('UPDATE league_entries SET on_stage = ?, stage_at = ?, updated = ? WHERE event_id = ? AND steam_id = ?')
-      .bind(no2, at, now, ev.id, me.steam_id).run();
-    return json({ status: 'running', ...(isLiveEvent(ev, l.kind) ? { slot: await liveStarted(env, ev, me.steam_id, no2, b, now) } : {}) });
+    const q = queued(no2);
+    await env.DB.batch([env.DB.prepare('UPDATE league_entries SET on_stage = ?, stage_at = ?, updated = ? WHERE event_id = ? AND steam_id = ?')
+      .bind(no2, at, now, ev.id, me.steam_id), ...(q ? q.stmts : [])]);
+    return json({ status: 'running', ...(q ? { slot: q.slot } : {}) });
   }
   if (action === 'stage') {
     const no2 = Math.round(+b.no);
