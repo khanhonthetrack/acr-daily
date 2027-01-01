@@ -347,6 +347,16 @@ class Pages(unittest.TestCase):
         self.assertEqual(ingamekit.check(ig_career.page(ig)), [])
         self.assertFalse(ig_careerpages.click(ig, 'buy', 'x'))
 
+    def test_my_place_in_rookies_one_big_group(self):
+        # the list is cut short (the top and the places around me): "of" says how many there are, not how many are listed
+        d = load('settled')
+        mine = dict(next(r for r in d['standings'] if r.get('me')), pos=312, points=99, rounds=1, zone=None)
+        d['standings'] = [dict(mine, me=False, steamId='x', pos=1, points=500), mine]
+        d['zones'] = {'up': 80, 'down': 0, 'classified': 448}
+        words = texts(ig_career.page(Ig(d, sub='standings')))
+        self.assertIn('P312', words)
+        self.assertTrue(any(w.startswith('OF 448') for w in words), words[:20])
+
 
 class Preseason(unittest.TestCase):
     """THE PRESEASON (server src/careerpreseason.js; the user, 21 Dec 2026: "Basically i slowly open career mode"): with
