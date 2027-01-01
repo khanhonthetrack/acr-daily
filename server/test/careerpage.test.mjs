@@ -35,8 +35,9 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(html, /€25,000/);
   // ROAD TO PRO: best 4 of 5, the Finale's points, groups, the sponsor market, the press, the calendar buttons
   assert.match(body, /Your best 4 of 5 results count/);
-  assert.match(body, /1\.5x points: 90 for the win, 15 for the fastest/);
-  assert.match(body, /Groups of 30, made by the daily ranking/);
+  assert.match(body, /The Season Finale pays 1\.5x points\./);
+  assert.match(body, /Then 400 for P11, one less a place, to 1 for P410/, 'Rookie, one big group: its own points');
+  assert.match(body, /groups of 30, made by the daily ranking.*All Rookies are in one group/);
   assert.match(body, /P19 or better.*P14 or better.*P9 or better/s, 'the three offers');
   assert.match(body, /Your money can't go below zero/);
   assert.match(body, /the top 5 of each group go up and the bottom 10 go down/);

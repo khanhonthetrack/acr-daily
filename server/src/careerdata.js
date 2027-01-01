@@ -50,6 +50,15 @@ export const CAREER = {
   // the Season Finale: one day (about half a tier's stages), its prize money x2, its points x1.5
   finale: { purse: 2, points: 1.5 },
 };
+// Rookie is one big group, hundreds of drivers in every rally (the user, 1 Jan 2027: "all rookies are in one group lets go. Adjust points so
+// its nice"): 500 for the win, 400 for P11, then one less a place to 1 for P410, and 1 for every finisher after it; the Power Stage 50 to 5
+export const ROOKIE_POINTS = { table: [500, 480, 460, 445, 435, 428, 422, 416, 410, 405, ...Array.from({ length: 400 }, (_, i) => 400 - i)], finisher: 1 };
+export const ROOKIE_POWER = [50, 45, 40, 35, 30, 25, 20, 15, 10, 5];
+/** A tier's points: {points: {table, finisher}, power}. */
+export const pointsOfTier = (tierId) => (tierId === 'rookie' ? { points: ROOKIE_POINTS, power: ROOKIE_POWER } : { points: CAREER.points, power: CAREER.power });
+/** The same at the Season Finale: x1.5, rounded. */
+export const finaleOf = ({ points, power }) => ({ points: { ...points, table: points.table.map((x) => Math.round(x * CAREER.finale.points)) },
+  power: power.map((x) => Math.round(x * CAREER.finale.points)) });
 /** The Finale's points: the table and the Power Stage's x1.5, rounded (90-75-65-57-51-47-42-39-36-33, 30 for P11 to 2 for P30; 15-14-12-11-9-8-6-5-3-2). */
 export const FINALE_POINTS = { table: CAREER.points.table.map((x) => Math.round(x * CAREER.finale.points)), finisher: 1 };
 export const FINALE_POWER = CAREER.power.map((x) => Math.round(x * CAREER.finale.points));
@@ -439,6 +448,7 @@ export const ECON = {
   // % of the purse, P1 to P15: half a full group is paid (the user, 17 Dec 2026: "Balance the money"; it was the top nine,
   // so the midfield lived on the sponsor alone)
   split: [20, 14, 11, 9, 8, 7, 6, 5, 4, 4, 3, 3, 2, 2, 2],
+  podium: [2000, 1000, 500],                          // ... and on top for the first three of a field of more than a group (prizePlace)
   fieldBase: 0.4, fieldPer: 0.04,                    // a purse × (0.4 + 0.04 a finisher), at most × 1 (15 finishers)
   recovery: 500,                                      // a DNF
   serviceMin: 50, serviceMaxMin: 60,                  // a minute of the game's mechanics; a park's most
@@ -512,7 +522,14 @@ export function purseOf(tierId, finishers, finale = false) {
 }
 /** A licence's medals' multiplier (ECON.licenceM). */
 export const licenceM = (licId) => ECON.licenceM[licId] || 1;
-export const prizeOf = (pos, purse) => (pos >= 1 && pos <= ECON.split.length ? Math.round(purse * ECON.split[pos - 1] / 100) : 0);
+/** The place a prize goes by: in a field of more than a group (Rookie's), the place out of 30 that stands for it, so the best half of any
+ *  field is paid, and the money a driver can win stays what it was in a group: P1 to P6 of 180 each earn a group's first prize. */
+export const prizePlace = (pos, field) => (field > GROUPS.max ? Math.ceil(pos * GROUPS.max / field) : pos);
+/** A rally's prize money for a place. field: its finishers (left out: a group's). */
+export function prizeOf(pos, purse, field = 0) {
+  const p = prizePlace(pos, field);
+  return pos >= 1 && p <= ECON.split.length ? Math.round(purse * ECON.split[p - 1] / 100) + (field > GROUPS.max ? ECON.podium[pos - 1] || 0 : 0) : 0;
+}
 
 /** A garage bill: parts (names, or null: every part not new) of a car's condition ({part: life 0-100}) put back to new.
  *  tierId: the car's own tier (carTier), so a cheap tier's price never mends a dearer car. -> {lines: [{part, life, cost}],
@@ -780,11 +797,12 @@ export const PYRAMID = {
   continental: { groups: 2, up: 10, down: 20 },
   national: { groups: 4, up: 20, down: 40 },
   club: { groups: 8, up: 40, down: 80 },
-  rookie: { groups: null, up: 80, down: 0 },
+  rookie: { groups: null, one: true, up: 80, down: 0 },             // (one: all of them together, however many; the user, 1 Jan 2027)
 };
 export const placesOf = (tierId) => (PYRAMID[tierId].groups ? PYRAMID[tierId].groups * GROUPS.max : Infinity);
 /** How many groups a tier of n drivers is dealt into: groups of 30, at most the tier's (Rookie: as many as it takes). */
 export const groupsFor = (n, tierId = 'rookie') => {
+  if (PYRAMID[tierId] && PYRAMID[tierId].one) return 1;
   const k = Math.max(1, Math.ceil(n / GROUPS.max));
   return PYRAMID[tierId] && PYRAMID[tierId].groups ? Math.min(PYRAMID[tierId].groups, k) : k;
 };

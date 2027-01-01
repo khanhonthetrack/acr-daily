@@ -73,7 +73,7 @@ export async function careerCalendar(env, path, url, now, epoch = CAREER.epoch) 
     const d = await env.DB.prepare('SELECT d.champ, d.grp, p.name, p.country FROM career_drivers d LEFT JOIN players p ON p.steam_id = d.steam_id WHERE d.steam_id = ?')
       .bind(m[1]).first();
     if (d) tz = zoneOf(null, d.country);        // (their country's only: this address is no secret, their own zone isn't said here)
-    if (d) { champ = d.champ; who = `${d.name || 'Driver'} · ${champOf(d.champ).name} ${groupName(d.grp)}`; }
+    if (d) { champ = d.champ; who = `${d.name || 'Driver'} · ${champOf(d.champ).name}${champOf(d.champ).tier === 'rookie' ? '' : ` ${groupName(d.grp)}`}`; }
   }
   const s = seasonAt(Math.max(now, epoch), epoch);
   const body = icsOf(calendarEvents(s.index, champ, epoch, url.origin), `ACR Daily · Road to Pro${who ? ` · ${who}` : ''}`, now, tz);

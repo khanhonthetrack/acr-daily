@@ -225,7 +225,8 @@ test('promotion and relegation: the pyramid', () => {
   assert.deepEqual(promotionOf(thirty.slice(0, 6), 'club', 5, 5).down, [ids(5, 6)[0]], 'a small group: the rest after the 5 up');
   assert.equal(promotionOf(thirty.map((r) => ({ ...r, rounds: 0 })), 'club').classified.length, 30, 'no rally driven: still in the standings');
   assert.deepEqual([shareOf(40, 8), shareOf(10, 2), shareOf(20, 3), shareOf(10, 1)], [[5, 5, 5, 5, 5, 5, 5, 5], [5, 5], [7, 7, 6], [10]]);
-  assert.deepEqual(TIERS.map((t) => groupsFor(400, t.id)), [14, 8, 4, 2, 1], 'Rookie as many as it takes; the rest their own');
+  assert.deepEqual(TIERS.map((t) => groupsFor(400, t.id)), [1, 8, 4, 2, 1], 'Rookie one big group; the rest their own');
+  assert.equal(groupsFor(2200, 'rookie'), 1);
   assert.deepEqual(['continental', 'national', 'club'].map((t) => [PYRAMID[t].up / PYRAMID[t].groups, PYRAMID[t].down / PYRAMID[t].groups]),
     [[5, 10], [5, 10], [5, 10]], 'every group: top 5 up, bottom 10 down');
   assert.deepEqual(TIERS.map((t) => groupsFor(20, t.id)), [1, 1, 1, 1, 1], 'groups of 30: one while it is small');
@@ -241,10 +242,10 @@ test('promotion and relegation: the pyramid', () => {
 
 test('ROAD TO PRO\'s rules: groups dealt evenly, interviews, the calendar', () => {
   // groups: 30 at most, dealt back and forth by rating so each is as strong as the others
-  assert.deepEqual([1, 30, 31, 60, 61, 70].map((n) => groupsFor(n)), [1, 1, 2, 2, 3, 3]);
+  assert.deepEqual([1, 30, 31, 60, 61, 70].map((n) => groupsFor(n, 'club')), [1, 1, 2, 2, 3, 3]);
   const g = dealGroups(['a', 'b', 'c', 'd', 'e', 'f', 'g'], 3);
   assert.deepEqual(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((x) => g.get(x)), [1, 2, 3, 3, 2, 1, 1]);
-  const sizes = [...dealGroups([...Array(70).keys()].map(String)).values()].reduce((m, k) => ({ ...m, [k]: (m[k] || 0) + 1 }), {});
+  const sizes = [...dealGroups([...Array(70).keys()].map(String), 3).values()].reduce((m, k) => ({ ...m, [k]: (m[k] || 0) + 1 }), {});
   assert.deepEqual(sizes, { 1: 23, 2: 23, 3: 24 });
   // the press: questions picked for how it went, the same on every look
   assert.deepEqual(contextsOf({ finished: true, pos: 1 }), ['win']);
@@ -1047,7 +1048,7 @@ test('the calendar feed: a driver\'s championship and its next season, for Googl
   assert.equal(r.headers.get('Content-Type'), 'text/calendar; charset=utf-8');
   assert.match(r.headers.get('Content-Disposition'), /road-to-pro\.ics/);
   const ics = await r.text();
-  assert.match(ics, /X-WR-CALNAME:ACR Daily · Road to Pro · Driver 1 · Junior Rally Cup A/);
+  assert.match(ics, /X-WR-CALNAME:ACR Daily · Road to Pro · Driver 1 · Junior Rally Cup\r/);
   assert.match(ics, /SUMMARY:Rally 1 · Monte Carlo · Road to Pro · Junior Rally Cup/);
   assert.match(ics, /SUMMARY:Season Finale · Greece/);
   assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, calendarEvents(0, 'rookie-m').length);
