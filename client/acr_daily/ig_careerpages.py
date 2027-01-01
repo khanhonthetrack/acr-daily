@@ -300,7 +300,7 @@ def hero(ig, d, subs, on, sub=None):
                 col(kicker(_('money')), txt(eur(me.get('money')), 40, 'bold', WHITE),
                     txt(_('%s HELD IN BIDS') % eur(held) if held else ' ', 14, 'bold', MUTED)), sp(60),
                 col(kicker(_('championship')), txt(('P%d' % mine['pos']) if mine and scored else '-', 40, 'bold', GOOD if zone == 'up' else BAD if zone == 'down' else WHITE),
-                    txt(_('NO POINTS YET') if not scored else (_('PROMOTION PLACE') if zone == 'up' else _('RELEGATION PLACE') if zone == 'down' else _('OF %d') % len(d.get('standings') or []))
+                    txt(_('NO POINTS YET') if not scored else (_('PROMOTION PLACE') if zone == 'up' else _('RELEGATION PLACE') if zone == 'down' else _('OF %d') % ((d.get('zones') or {}).get('classified') or len(d.get('standings') or [])))   # (Rookie's list: cut short)
                         + '  ·  ' + _('%d PTS') % pts, 14, 'bold', SOFT)), sp(34), va='c')
     top = size(stack(back, veil, dict(words, al='f', va='f')), w=PAGE_W, h=HERO_H, clip=True)
     return col(top, tabs(tab_id(TAB, 'sub'), subs, on, pad=[0, 12, 0, 16]))
