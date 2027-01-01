@@ -5375,6 +5375,7 @@ export default {
  "the season's class lock needs the same classes in every round: {0} has {1}, {2} has {3}": "固定组别时，赛季的每一轮都必须有相同的组别：{0} 为 {1}，{2} 为 {3}",
  "Fixed classes for championships": "锦标赛固定组别",
  "ROAD TO PRO: all Rookies now race in one big group, with new points: 500 for a win. The best half of the finishers win prize money.": "ROAD TO PRO：所有 Rookie 车手现在都在同一个大组里比赛，积分也更新了：冠军 500 分。完赛者中排名前一半的车手获得奖金。",
+ "Winter rallies: AUTO now picks tyres for the weather, and the app says which tyre suits which stages. The number of tyres shown is right again.": "冬季拉力赛：AUTO 现在会根据天气选择轮胎，应用也会提示哪些赛段适合哪种轮胎。显示的轮胎数量也已修正。",
  "Championships: a season can now fix each driver's class. The class of a driver's first round then applies all season.": "锦标赛：赛季现在可以固定每位车手的组别。车手首个参赛轮次的组别将适用于整个赛季。",
  "Motion seats: TEST in SETTINGS tilts the seat for 4 seconds and shows which program receives the data.": "动感座椅：设置中的“测试”会让座椅倾斜 4 秒，并显示接收数据的程序。",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "被杀毒软件拦截的更新不再停在 100 %。应用会说明需要允许哪个文件。",

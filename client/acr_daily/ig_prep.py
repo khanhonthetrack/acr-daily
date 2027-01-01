@@ -96,7 +96,7 @@ def tyres(ig, ev):
         for k in kinds:
             here = k == on
             mine = len(gear.compounds(ev, surface=k)) > 1 and gear.tyres_of(a.s, ev, surface=k)
-            label = '%s · %s' % (i18n.data(gear.SURFACE_NAMES[k]).upper(),
+            label = '%s · %s' % (i18n.data(gear.surface_name(k)).upper(),
                                  leagues.named(', '.join('SS%d' % n for n in gear.surface_stages(ev, k))))
             face = row(txt(label, 16, 'bold', WHITE if here else FG2, sp=60, va='c'),
                        # (the dot's room kept on every tab: a pick doesn't move the tabs after it)
@@ -132,6 +132,10 @@ def tyres(ig, ev):
                for k in kinds)                  # (every tab as tall as the tallest: switching doesn't move the page)
     out.append(size(row(col(auto, va='t'), col(*lines)), minh=ROW_H * tall))
     out.append(txt(_('%d tyres in all') % gear.tyres_total(ev, surface=on), 15, 'medium', MUTED, pad=[0, 6, 0, 0]))
+    tips = gear.loops(ev, on)                  # (a winter rally: the tyre for each loop, service park to service park)
+    if tips:
+        out.append(txt(_('For the weather: %s') % '  ·  '.join('%s %s' % (
+            'SS%d' % x if x == y else 'SS%d-%d' % (x, y), gear.NAMES[r]) for x, y, r in tips), 15, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]))
     return out
 
 
