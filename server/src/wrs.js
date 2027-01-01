@@ -151,14 +151,15 @@ export const holderOf = (season, round) => `wrs${season}r${pad2(round)}`;
  *  table yet: none (the rounds show no stages, and a session can't be drawn). */
 let itinCache = null;
 export async function loadItineraries(env, now = Date.now()) {
-  if (itinCache && itinCache.db === env.DB && now - itinCache.at < 60000) return itinCache.map;
+  const db = env.DB.of || env.DB;                // (a measured request's: src/dbmeter.js)
+  if (itinCache && itinCache.db === db && now - itinCache.at < 60000) return itinCache.map;
   let rows = [];
   try { rows = (await env.DB.prepare('SELECT season, round, stages FROM wrs_itineraries').all()).results || []; } catch { rows = []; }
   const map = new Map();
   for (const r of rows) {
     try { map.set(`${r.season}:${r.round}`, JSON.parse(r.stages)); } catch { /* (a broken one: left out) */ }
   }
-  itinCache = { db: env.DB, at: now, map };
+  itinCache = { db, at: now, map };
   return map;
 }
 /** (tests: the next loadItineraries reads the table again) */

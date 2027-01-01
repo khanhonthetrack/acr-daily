@@ -74,6 +74,7 @@ import { catalog, COMMUNITY_STAGE_IDS, itemOfStage } from './community.js';
 import { remixersOut } from './remixers.js';
 import { cached, dropCached, dropExpired } from './cache.js';
 import { packAssists, unpackAssists } from './assists.js';
+import { metered, whenBusy } from './dbmeter.js';
 import { getTrace, keptTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
 import { boardMessage, dayMessage, webhook } from './discord.js';
 import { eventsApi, removeEvents, syncEvents } from './discordevents.js';
@@ -2586,8 +2587,11 @@ export const liveInternal = {
 export default {
   async fetch(req, env, ctx) {
     const L = pickLang(req);   // the language: ?lang=, the cookie, the browser's (src/i18n.js)
-    await freshMods(env, ctx);   // the drivers' mods, known to what follows as the catalogue's own are (src/modset.js)
-    return localized(await route(req, env, ctx, L), L, req);
+    const meter = metered(env, `${req.method} ${new URL(req.url).pathname}`);   // (what it asks of the database, for a few: src/dbmeter.js)
+    try {
+      await freshMods(meter.env, ctx);   // the drivers' mods, known to what follows as the catalogue's own are (src/modset.js)
+      return await localized(await route(req, meter.env, ctx, L), L, req);
+    } finally { meter.done(); }
   },
 
   // cron (wrangler.toml [triggers]): every 5 minutes, the Discord bot, and live positions not updated for 2 minutes go
@@ -2634,9 +2638,11 @@ export default {
       ctx.waitUntil(syncLibrary(env, t).then((r) => { if (r.error || r.errors.length) console.error('ACR Launcher library', r.error || r.errors.join(' / ')); })
         .catch((e) => console.error('ACR Launcher library', e)));
     }
-    ctx.waitUntil(discordTick(env, event.scheduledTime).then((r) => { if (r.error) console.error('discord', r.error); return discordPublish(env, t); })
+    // (published whether or not the day's messages could be made this time: on 1 Jan 2027 the busy database stopped it run after run)
+    ctx.waitUntil(discordTick(env, event.scheduledTime).then((r) => { if (r.error) console.error('discord', r.error); }, (e) => console.error('discord', e))
+      .then(() => whenBusy(() => discordPublish(env, t)))
       .then((r) => { for (const [k, v] of Object.entries(r)) if (v !== 'published') console.error('discord publish', k, v); })
-      .catch((e) => console.error('discord', e)));
+      .catch((e) => console.error('discord publish', e)));
     // event cards queued by the admin (src/discordrsvp.js postQueued)
     ctx.waitUntil(discordQueued(env, t).then((r) => {
       for (const [k, v] of Object.entries(r)) if (v !== 'posted') console.error('discord event card', k, v);

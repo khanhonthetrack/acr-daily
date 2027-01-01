@@ -11,8 +11,9 @@ const MAX_BODY = 1_500_000;   // D1 rows hold 2 MB at most; anything bigger is j
 const HELD_MAX = 12_000_000;                  // characters held, all keys together (an instance has 128 MB)
 const heldOf = new WeakMap();                 // the database -> {size, map: key -> {expires, body}}, the longest unused first
 function held(env) {
-  if (!heldOf.has(env.DB)) heldOf.set(env.DB, { size: 0, map: new Map() });
-  return heldOf.get(env.DB);
+  const db = env.DB.of || env.DB;             // (a measured request's: src/dbmeter.js)
+  if (!heldOf.has(db)) heldOf.set(db, { size: 0, map: new Map() });
+  return heldOf.get(db);
 }
 function hold(env, key, expires, body) {
   const h = held(env), old = h.map.get(key);
