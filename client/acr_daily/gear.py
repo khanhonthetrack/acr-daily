@@ -17,14 +17,27 @@ import threading
 from . import liveries, settings
 from .i18n import _
 
-TYRES = 16                              # a one-day rally's tyres, all compounds together (the game's tyre screen: 0/16)
-# a rally's tyres by its days (the game's own total for its calendar, probed 29 Nov 2026: Short 16, Medium 24, Long 36;
-# the app counted 16 for all, and a 3-day rally had 36: drivers saw more tyres in the game than they picked)
-TYRES_BY_DAYS = {1: 16, 2: 24, 3: 36}
+TYRES = 16                              # a one-stage rally's tyres, all compounds together (the game's tyre screen: 0/16)
+RAIN = ('WT_LIGHT_RAIN', 'WT_HEAVY_RAIN', 'WT_STORM')
+
+
+def game_total(stages, parks, rain=False):
+    """The tyres the game gives a Rally Weekend: by its stages, its service parks (the first one too) and whether it rains on any stage.
+    Probed in the game 1 Jan 2027, its own allocation read for 200 calendars (tests/fixtures/tyre-totals.json): the days, the stages'
+    lengths, snow, the place and the car change nothing. (Counted by days before: 16 / 24 / 36. World's Monte Carlo had 44 and 60.)"""
+    return 4 * -(-(5 * stages + 15 * parks + 22 + (18 if rain else 0)) // 12)
+
+
+def _part_total(ev, a, b, opens=True):
+    """game_total of the event's stages a to b (excluded), a rally of their own in the game. opens: a service park before the first,
+    as every leg has; False: as the event has it there (set up from a later stage of its leg: leagues.calendar's start)."""
+    part = ev['stages'][a:b]
+    parks = sum(bool(s.get('service')) or k == 0 and (opens or (ev.get('entry') or {}).get('superrally') == a) for k, s in enumerate(part))
+    return game_total(len(part), parks, any(s.get(x) in RAIN for s in part for x in ('weatherGame', 'turnsToGame')))
 
 
 def tyres_total(ev, leg=None, surface=None):
-    """The tyres the game gives the rally (the leg) a surface is driven in: by its days. -> 16, 24 or 36."""
+    """The tyres the game gives the rally (the leg) a surface is driven in (game_total)."""
     from . import leagues                              # (late: leagues imports this module's neighbours)
     stages = ev.get('stages') or []
     try:
@@ -42,9 +55,10 @@ def tyres_total(ev, leg=None, surface=None):
         part = stages[a:b]
         if surface and not any(_KEY_OF.get(tuple(_surface(s.get('track')))) == surface for s in part):
             continue
-        days = (part[-1].get('day') or 1) - (part[0].get('day') or 1) + 1 if part else 1
-        return TYRES_BY_DAYS.get(days, TYRES_BY_DAYS[3] if days > 3 else TYRES)
+        return _part_total(ev, a, b, not leagues.carried(ev, a)) if part else TYRES
     return TYRES
+
+
 GRAVEL = ('GravelSoft', 'GravelMedium', 'GravelHard')
 TARMAC = ('TarmacSoft', 'TarmacMedium', 'TarmacHard', 'TarmacWet')
 WINTER = TARMAC + ('TarmacWinter', 'TarmacSnow')
@@ -213,9 +227,9 @@ def _tyre_for(stages):
     return 'TarmacWet' if any(float(s['road'].get('wet') or 0) >= .5 for s in stages) else 'TarmacSoft'
 
 
-def loops(ev, surface=None):
+def loops(ev, surface=None, start=None):
     """A winter rally's loops, from one service park to the next, each with the compound its roads ask for: [(first SS, last SS, row)].
-    [] elsewhere, or where the roads aren't known."""
+    [] elsewhere, or where the roads aren't known. start: only what is left from that stage on."""
     from . import leagues
     k = _one(ev, surface=surface)
     base, n = _base(k)
@@ -223,19 +237,21 @@ def loops(ev, surface=None):
         return []
     ls, parts = leagues.legs(ev), _winter_parts(ev)
     a, b = ls[parts[n - 1]] if n and parts else (leagues.shakedown_of(ev), len(ev['stages']))
+    a = start if start is not None and a < start < b else a
     if not _roads(ev, a, b) or any(_KEY_OF.get(tuple(_surface(s.get('track')))) != 'winter' for s in ev['stages'][a:b]):
         return []
     at = [i for i in range(a, b) if i == a or ev['stages'][i].get('service')] + [b]
     return [(leagues.ss_no(ev, x), leagues.ss_no(ev, y - 1), _tyre_for(ev['stages'][x:y])) for x, y in zip(at, at[1:])]
 
 
-def suggested(ev, surface=None):
+def suggested(ev, surface=None, start=None):
     """A winter rally's tyres by its weather ({row: n}): a set of four for each loop, the spare sets to the longest loops. None elsewhere:
-    the game's own. What AUTO takes there (the game's own allocation isn't known to look at the weather)."""
-    ls = loops(ev, surface)
+    the game's own (its automatic took no Winter tyre for Monte Carlo, 1 Jan 2027). What AUTO takes there. start: the rally set up again
+    from that stage on (leagues.recover): a set for each loop left, out of that shorter rally's total."""
+    ls, k = loops(ev, surface, start), _one(ev, surface=surface)
     if not ls:
         return None
-    total, want = tyres_total(ev, surface=_one(ev, surface=surface)), {}
+    total, want = tyres_total(ev, surface=k) if start is None else _from_total(ev, start), {}
     for _a, _b, r in ls:
         want[r] = want.get(r, 0) + 4
     spare = sorted(ls, key=lambda x: x[0] - x[1])      # (the most stages first)
@@ -244,6 +260,13 @@ def suggested(ev, surface=None):
         want[spare[i % len(spare)][2]] += 4
         i += 1
     return scaled(want, total)
+
+
+def _from_total(ev, start):
+    """The tyres of the rally set up again from stage `start` to the end of its leg (leagues.recover)."""
+    from . import leagues
+    a, b = leagues.legs(ev)[leagues.leg_of(ev, start)]
+    return _part_total(ev, start, b, start == a and not leagues.carried(ev, a))
 
 
 def start_counts(ev, surface=None):
@@ -415,15 +438,16 @@ def _sd_leg(ev):
     return bool(leagues.shakedown_of(ev)) and len(leagues.legs(ev)) > 1
 
 
-def for_setup(s, ev, car_id, leg=None):
+def for_setup(s, ev, car_id, leg=None, start=None):
     """What an event's in-game DRIVE adds to its set-up: {'tyres': ..., 'livery': ...}, only what was picked. leg: the
-    leg being set up (an event in several places: the tyres picked only where their surface is)."""
+    leg being set up (an event in several places: the tyres picked only where their surface is). start: from that stage of the leg
+    on (leagues.recover): AUTO's tyres for the stages left (the whole leg's mix left 2 Soft of 16 for the last stage alone, 1 Jan 2027)."""
     out = {}
     if ev.get('kind') != 'live':                        # (a ranked session: everyone alike)
         t = tyres_of(s, ev, leg)
         if not t:                                      # (AUTO in the winter: by the weather, never all slicks in the snow)
             k = _one(ev, leg)
-            t = suggested(ev, k) if k and not (leg == 0 and _sd_leg(ev)) else None
+            t = suggested(ev, k, start) if k and not (leg == 0 and _sd_leg(ev)) else None
         if t:
             out['tyres'] = t
     lv = livery_of(s, car_id)

@@ -281,7 +281,7 @@ local function chosen_tyres(wanted)
     if total <= 0 then return "no tyres of this rally" .. (#missing > 0 and (": " .. table.concat(missing, ", ")) or "") end
     if #missing > 0 then log("tyres: not in this rally, left out: %s", table.concat(missing, ", ")) end
     wanted = use
-    -- (the app counts out of the rally's own total, 16 / 24 / 36 by its days; any other total gets the same shares,
+    -- (the app counts out of the rally's own total, gear.py game_total; any other total gets the same shares,
     -- the largest remainders rounded up)
     local scaled, given, rest = {}, 0, {}
     for row, n in pairs(wanted) do

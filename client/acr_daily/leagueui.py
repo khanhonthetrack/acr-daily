@@ -1247,7 +1247,7 @@ class LeaguesUI:
         try:
             setup = ingamedrive.setup_of(leagues.calendar(ev, rec['leg'], start=rec['start']), car['id'], ev.get('rules'),
                                          tail=True)
-            setup.update(gear.for_setup(self.s, ev, car['id'], rec['leg']))   # (the tyres and livery picked: gear.py)
+            setup.update(gear.for_setup(self.s, ev, car['id'], rec['leg'], rec['start']))   # (the tyres and livery picked: gear.py)
             setup['damage'] = rec['damage']
             if rec.get('whole'):                   # (the whole car at that line, kept on this PC: body, tyres and all)
                 setup['whole'], own = leagues.carried_car(ev, rec['start'], rec['whole'], car['id'])
@@ -2128,6 +2128,8 @@ class LeaguesUI:
             w['ingameChanged'] = ingamedrive.setup_changed(ig['setup']['stages'][i], live)
             waiting.note('%s: set up in the game; the stage as the game runs it: %r; changed: %s' % (
                 w['id'], live, ', '.join(w['ingameChanged']) or 'nothing'))
+        elif not ig and self._league_as_set_up(run):
+            w['asSetUp'] = True
         pen = self._live_penalty() if hasattr(self, '_live_penalty') else None
         if pen is not None:                        # the game's penalties at the finish line (app._await_official)
             w['live'] = {'penaltyMs': pen[0], 'dq': pen[1], 'at': time.time()}
@@ -2138,7 +2140,7 @@ class LeaguesUI:
                          'carId': run['car']['id'], 'result': r, 'until': w['until'],
                          # (the time at the finish line, for a result the game never saves: lost with the app till 0.2.36,
                          # a finished SS2 a DNF after the app had crashed meanwhile, issue #219)
-                         **{x: w[x] for x in ('live', 'track', 'ingameChanged') if x in w},
+                         **{x: w[x] for x in ('live', 'track', 'ingameChanged', 'asSetUp') if x in w},
                          'known': leagues.known_to_json(run['known']) if run['known'] is not None else None,
                          'event': {'name': ev['name'], 'rules': ev.get('rules'),
                                    'stages': [{x: s.get(x) for x in ('stageId', 'weatherGame', 'startSeconds', 'day', 'service',
@@ -2149,6 +2151,28 @@ class LeaguesUI:
             pass
         self._league_say(_('SS%d finished. %s') % (leagues.ss_no(ev, k), waiting.HINT))
         self.root.after(OFFICIAL_CHECK_MS, self._league_check_official)
+
+    def _league_as_set_up(self, run):
+        """A stage just finished whose rally DRIVE set up through the game's save (the game closed then): was it the event's, as the game
+        ran it? Judged so at its start on the save (_league_judge_start), and its weather, time and road now on the stage itself (the
+        mod's: ingamedrive.live_setup). Its time at the finish line can then stand in for a result the game never saves, as one set up
+        in the running game does (the same freeze was a DNF until a replay took it back, tried in the game 1 Jan 2027, issue #101)."""
+        d, ev, k = run.get('ignore_diag') or {}, run['ev'], run['no']
+        if not (d.get('ok') and d.get('read')) or d.get('changed'):
+            return False
+        live = ingamedrive.live_setup()
+        if live is None:
+            return False
+        try:
+            leg = leagues.leg_of(ev, k)
+            st = ingamedrive.setup_of(leagues.calendar(ev, leg, start=k), run['car']['id'], ev.get('rules'), tail=True)['stages'][0]
+        except (saveslot.SaveError, KeyError, ValueError, IndexError, TypeError):
+            return False
+        # (its place in the game's rally: that leg's, set up from its start or from a later stage)
+        changed = ingamedrive.setup_changed(st, live) if 0 <= live['index'] <= k - leagues.legs(ev)[leg][0] else ['stages']
+        waiting.note('league:%d:%d: set up through the save; the stage as the game runs it: %r; changed: %s' % (
+            ev['id'], k, live, ', '.join(changed) or 'nothing'))
+        return not changed
 
     def _league_wait_step(self, b, w, ev, stage_id, car_id, known):
         """One look at the game's save (b) for a league stage waiting for its official result. w: {'result', 'until',
@@ -2202,7 +2226,7 @@ class LeaguesUI:
         """A finished stage the game hasn't saved yet, the game still open: said over the results screen and in the app
         before the driver closes it (issue #219: closed ten minutes after the finish, nothing saved, a DNF). Not when the
         time at the finish line can stand in for it (app._live_result)."""
-        if w.get('live') is not None and w.get('ingameChanged') == []:
+        if w.get('live') is not None and (w.get('ingameChanged') == [] or w.get('asSetUp')):
             return
         r = w.get('result') or {}
         done = (r.get('startedAt') or 0) + (r.get('clockMs') or 0) / 1000.0
