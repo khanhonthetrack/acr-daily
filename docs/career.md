@@ -502,6 +502,13 @@ at half the estimate's low end.
 - `GET /api/career/auctions` (anyone: the lots, and a signed-in driver's bids and lots), `POST
   /api/career/auction/list`, `/auction/bid`, `/auction/withdraw`; `POST /api/career/car/sell` (to the house).
 - Bidding works in the app and on the website (`/career#auction/<lot>`, `careerpage.js` `bidBox`: the same `/auction/bid`; an open lot is read again every 30 s).
+- **The website's GARAGE** (`/career#garage`, the user, 1 Jan 2027: "There should be a garage page so u can see what cars u have and what cards
+  u have"): the first tab, from YOUR CAREER's button and the CAREER menu too (the page itself still opens on the season). Each car with its
+  photo, condition, value and history, and RACE THIS CAR, REPAIR (each part's price, or all), SELL (an auction, or the house's price at once:
+  asked for a second press), TAKE IT BACK, RETURN; under them the cards in hand (`careerpage.js` `gdraw`, `gcar`, `hcard`; the app's own calls).
+- **Everything but the driving is on the website** (the user, 1 Jan 2027: "I WANT FULL FUNCTIONALITY"; `src/careermine.js`): SEASON my rallies, side
+  events (the historic car to BORROW), news and past seasons; SPONSOR the offers to SIGN, the target, the rival and the interviews; MONEY what came in
+  and went out; DEALER and PACKS to buy, a pack opened as in the app (`openPack`: torn, its cards turned one by one). YOUR CAREER lists what waits.
   Listing, withdrawing and the dealer are the app's.
 
 ### The sponsor: a target and a rival each rally
