@@ -392,6 +392,42 @@ test('CHECK MY DNFs: the server asked further back than its own 3 days', async (
   assert.deepEqual((await call(env, '/api/replays/wanted?days=999', BEN, null, NOW + 40 * 86400000)).body.wanted, []);
 });
 
+test('20 open runs are looked at in two calls, each by its own answers', async () => {
+  const { env, db, count } = world();
+  const t0 = NOW - 20 * 86400000, hour = (i) => t0 + i * 3600000, fin = 100000;
+  const open = (i, kind, ref) => db.prepare(`INSERT INTO replay_runs (rid, nonce, steam_id, kind, ref, track, car, key, begin_ms, begin_clock, fin_ms)
+    VALUES (?, 'n', ?, ?, ?, 'Test Road', 'Car', 'k', ?, 0, ?)`).run('r' + i, BEN, kind, ref, hour(i), fin);
+  const result = (i, ref, status, reason, clock = fin) => db.prepare(`INSERT INTO runs (date, slot, steam_id, track, car, status, reason, clock_ms, resets, created)
+    VALUES (?, ?, ?, 'Test Road', 'Car', ?, ?, ?, 0, ?)`).run(...ref.split('/'), BEN, status, reason, clock, hour(i) + 200000);
+  const lost = 'the game closed before saving its official result';
+  const cols = 'league_id, name, rally, car, rules, stages, opens, closes, created, hide', ev = rally({ db });
+  for (const id of [11, 12]) db.prepare(`INSERT INTO league_events (id, ${cols}) SELECT ?, ${cols} FROM league_events WHERE id = ?`).run(id, ev);
+  open(0, 'daily', '2026-11-06/1'); result(0, '2026-11-06/1', 'dnf', lost);
+  open(1, 'daily', '2026-11-06/2');                                            // (no result ever came)
+  open(2, 'daily', '2026-11-07/1'); result(2, '2026-11-07/1', 'dnf', 'retired');
+  open(3, 'daily', '2026-11-07/1'); result(3, '2026-11-07/1', 'dnf', lost, fin + 9000);   // (a later attempt's)
+  open(4, 'daily', 'no such day');
+  open(5, 'event', 'event:11:0'); entry(db, 11, 'dnf', lost);
+  open(6, 'event', 'event:12:1'); entry(db, 12, 'running', null, 1, 1);
+  open(7, 'event', 'event:13:0');
+  for (let i = 8; i < 20; i++) {
+    const ref = `2026-11-${String(i).padStart(2, '0')}/2`;
+    open(i, 'daily', ref);
+    result(i, ref, ...(i % 2 ? ['dnf', lost] : ['finished', null]));
+  }
+  db.prepare("INSERT INTO replay_requests (event_id, stage_no, steam_id, by, reason, created) VALUES (11, 1, ?, ?, 'a look', 0)").run(BEN, ANN);
+  count.queries = 0;
+  const list = await wanted(env, BEN, NOW, 30);
+  assert.ok(count.queries <= 2, `${count.queries} calls`);
+  assert.deepEqual(list, [{ rid: 'r0', ref: '2026-11-06/1', why: 'dnf' }, { rid: 'r1', ref: '2026-11-06/2', why: 'missing' },
+    { rid: 'r5', ref: 'event:11:0', why: 'dnf' }, { rid: 'r6', ref: 'event:12:1', why: 'missing' },
+    ...[9, 11, 13, 15, 17, 19].map((i) => ({ rid: 'r' + i, ref: `2026-11-${String(i).padStart(2, '0')}/2`, why: 'dnf' })),
+    { rid: null, ref: 'event:11:1', why: 'steward', requestId: 1 }]);
+  count.queries = 0;
+  assert.deepEqual(await wanted(env, ANN, NOW, 30), []);
+  assert.equal(count.queries, 1, 'nothing open: nothing more to ask');
+});
+
 test('the game frozen at the finish line before the app saw its finish: the road says it, taken back', async () => {
   const { env, db } = world();
   const key = await keyPair();

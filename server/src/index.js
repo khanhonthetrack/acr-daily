@@ -1161,6 +1161,16 @@ const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 
 // ------------------------------------------------------------------ handlers
 
+const SAME_RUN_MS = 2 * 3600000;
+/** The rows that are this very run, as a WHERE. An app sends a run again when its first answer was an error or never came: it is stored once, and
+ *  the steps its first time never got to are done then (1 Jan 2027, the database refusing: 134 rows too many, the counted run without its trace
+ *  and its 50 credits). The same start, clock and time; no start time it could use (startedAt null): the same clock and time within SAME_RUN_MS.
+ *  (the slot, and + before what isn't the driver's own: for the index runs_driver_day, not every driver's DNFs of the day) -> {sql, args} */
+const sameRun = ({ steamId, date, slot, status, clockMs, totalMs, startedAt }, now) => ({
+  sql: `steam_id = ? AND date = ? AND slot = ? AND +status = ? AND +total_ms IS ? AND clock_ms IS ? AND ${
+    startedAt == null ? 'clock_ms > 0 AND created > ?' : 'started_at = ?'}`,
+  args: [steamId, date, slot, status, totalMs, clockMs, startedAt ?? now - SAME_RUN_MS] });
+
 async function submitRun(req, env) {
   const player = await playerFrom(req, env);
   if (!player) return err('sign in with Steam first', 401);
@@ -1210,7 +1220,6 @@ async function submitRun(req, env) {
   }
   const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM runs WHERE steam_id = ? AND date = ?')
     .bind(player.steam_id, date).first();
-  if (count.n >= MAX_RUNS_PER_DAY) return err('too many runs today', 429);
 
   const v = validateRun(sub, routeInfo(ch.route), ch.penaltyMs, ch.mode === 'weekend');
   const status = v.ok ? v.status : 'invalid';
@@ -1222,25 +1231,32 @@ async function submitRun(req, env) {
     secs = sections(v.trace, { points: ch.route });
     temps = tempProfile(v.trace, { points: ch.route });
   }
+  const clockMs = v.ok ? v.clockMs : sub.clockMs | 0, totalMs = v.ok ? v.totalMs : null;
   let startedAt = startedMs(sub.startedAt, now);
+  const same = sameRun({ steamId: player.steam_id, date, slot, status, clockMs, totalMs, startedAt: startedAt === now ? null : startedAt }, now);
+  // (of several the oldest: the one countedRuns counts)
+  const before = () => env.DB.prepare(`SELECT id, profile IS NOT NULL AS kept FROM runs WHERE ${same.sql} ORDER BY created, id LIMIT 1`)
+    .bind(...same.args).first();
+  if (count.n >= MAX_RUNS_PER_DAY && !(await before())) return err('too many runs today', 429);
   if (startedAt === now) {   // (no start time it could use: the server's record of the start, when it is this run's)
     startedAt = (await attemptStart(env, player.steam_id, date, slot, v.ok ? v.clockMs : sub.clockMs, now)) ?? now;
   }
   const res = await env.DB.prepare(
     `INSERT INTO runs (date, slot, steam_id, track, car, status, reason, clock_ms, resets, total_ms, flags, app_version, created,
                        started_at, sections, checks, splits, temps, jumps, assists)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(date, slot, player.steam_id, ch.track, ch.car, status, reason, v.ok ? v.clockMs : sub.clockMs | 0,
-      v.ok ? v.resets : sub.resets | 0, v.ok ? v.totalMs : null, JSON.stringify(flags),
+     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM runs WHERE ${same.sql})`)
+    .bind(date, slot, player.steam_id, ch.track, ch.car, status, reason, clockMs,
+      v.ok ? v.resets : sub.resets | 0, totalMs, JSON.stringify(flags),
       String(sub.appVersion || '').slice(0, 20), now, startedAt,
       secs ? JSON.stringify(secs) : null, v.checks ? JSON.stringify(v.checks) : null,
       splits ? JSON.stringify(splits) : null, temps ? JSON.stringify(temps) : null,
       status === 'finished' ? JSON.stringify(cleanJumps(sub.jumps, v.clockMs, routeInfo(ch.route).length)) : null,
-      packAssists(sub.assists))   // (ABS / TC / cockpit as the app read them: src/assists.js)
+      packAssists(sub.assists),   // (ABS / TC / cockpit as the app read them: src/assists.js)
+      ...same.args)
     .run();
-  const id = res.meta.last_row_id;
-  if (status === 'finished') await keepRunFiles(env, { kind: 'daily', id, steamId: player.steam_id }, sub.modFiles, now);   // (a community track's: which files it was)
-  if (!player.seat) await setCountry(env, player.steam_id, sub.country);
+  // (nothing written: it is in already. Every step from here on may run twice, what the driver is owed first)
+  const had = res.meta.changes ? null : await before();
+  const id = res.meta.changes ? res.meta.last_row_id : had.id;
   await dropDaily(env, date, slot);     // a first run goes on the board; any run changes its run count
   const mine = (await countedRuns(env, date, slot)).counted.get(player.steam_id);
   const counted = !!(mine && mine.run && mine.run.id === id);
@@ -1248,18 +1264,24 @@ async function submitRun(req, env) {
   const appTime = v.ok && v.appTime ? { counted } : null;
   // only a counted run keeps its trace and its profile for the stats page: practice runs are on no board, and the
   // database has 500 MB on the free plan (a trace is ~100 KB)
-  if (counted && status === 'finished') {
+  if (counted && status === 'finished' && !(had && had.kept)) {
     await storeTrace(env, id, JSON.stringify(v.trace), { profile: JSON.stringify(runProfile(v.trace, ch.route)) });
-  }
-  if (!v.ok) return err('invalid: ' + v.reason + (counted ? '' : ' (practice run)'), 422);
-  let rank = null;
-  if (counted && status === 'finished') {
-    const me = (await leaderboard(env, date, slot)).entries.find((e) => e.runId === id);
-    rank = me ? me.rank : null;
   }
   // the free daily finished (credits on): its bonus now
   const bonus = counted && status === 'finished' && slot !== WAGER.slot && creditsOn(env, date)
     ? await payFinish(env, player.steam_id, date, slot, now) : 0;
+  if (status === 'finished') await keepRunFiles(env, { kind: 'daily', id, steamId: player.steam_id }, sub.modFiles, now);   // (a community track's: which files it was)
+  if (!player.seat) await setCountry(env, player.steam_id, sub.country);
+  if (!v.ok) return err('invalid: ' + v.reason + (counted ? '' : ' (practice run)'), 422);
+  let rank = null;
+  if (counted && status === 'finished') {
+    try {
+      const me = (await leaderboard(env, date, slot)).entries.find((e) => e.runId === id);
+      rank = me ? me.rank : null;
+    } catch (e) {
+      console.error('rank of run', id, e);             // (the run is in: no error for the one thing it can do without)
+    }
+  }
   return json({ ok: true, id, status, totalMs: status === 'finished' ? v.totalMs : null, rank, counted,
     ...(status !== 'finished' && reason ? { reason } : {}),   // (a DNF's, for the app to say: src/apptime.js)
     ...(bonus ? { credits: bonus } : {}), ...(appTime ? { appTime } : {}) });
@@ -2249,7 +2271,7 @@ async function route(req, env, ctx, L) {
     if ((path === '/download/ACR-Daily.exe' || path === '/download/ACR-Daily.exe.sha256') && /^https:/.test(downloadUrl(env))) {
       return Response.redirect(downloadUrl(env) + (path.endsWith('.sha256') ? '.sha256' : ''), 302);
     }
-    if (path === '/api/runs' && req.method === 'POST') return submitRun(req, env);
+    if (path === '/api/runs' && req.method === 'POST') return await submitRun(req, env);   // (await: its errors are for the catch below)
     if (path.startsWith('/api/reports') || path.startsWith('/api/admin/reports')) {   // bug reports (src/reports.js)
       const res = await reportsApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
         { json, err, admin: isAdmin(req, env) || isReportsKey(req, env) });

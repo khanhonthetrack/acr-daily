@@ -73,6 +73,7 @@ export const TT = {
 const DAY = 86400000, WEEK = 7 * DAY;
 const MAX_BODY = 2_000_000;
 const ENTRY_SLACK_MS = 2 * 60000;   // the PC's clock against the server's, for a start just after entering
+const SAME_RUN_MS = 2 * 3600000;    // a run sent again without a start time it could use (index.js sameRun)
 const SETTLE_WEEKS_BACK = 4;        // the weeks the cron looks at (a cron that was down)
 const LIVE_STALE_MS = 30000;        // as the dailies' (index.js): a driver leaves the map 30 s after their last update,
 const LIVE_KEEP_DONE_MS = 60000;    // a finish or a DNF stays on it for a minute
@@ -653,22 +654,33 @@ async function submit(req, env, me, now, deps) {
   if (sub.status !== 'finished') return err('invalid: only finished runs go on the time trial board', 422);
   const mine = await env.DB.prepare(`SELECT COUNT(*) AS n, MIN(total_ms) AS best FROM tt_runs
     WHERE week = ? AND slot = ? AND steam_id = ? AND status = 'finished'`).bind(week, slot, me.steam_id).first();
-  if (mine.n >= TT.maxRuns) return err('too many runs on this stage this week', 429);
   const v = validateRun(sub, routeInfo(ch.route), 0, true);
+  // (a run sent again, its first answer an error or lost, is stored once: as the dailies', index.js sameRun. started === now: no start it could use)
+  const stage = [week, slot, me.steam_id];
+  const same = `week = ? AND slot = ? AND steam_id = ? AND total_ms = ? AND ${started === now ? 'clock_ms = ? AND created > ?' : 'started_at = ?'}`;
+  const sameArgs = [...stage, v.totalMs, ...(started === now ? [v.clockMs, now - SAME_RUN_MS] : [started])];
+  // (top: the driver's run on the board; was: their best without this one. +: by the driver's index, not the whole board's)
+  const before = () => env.DB.prepare(`SELECT r.id,
+      (SELECT id FROM tt_runs WHERE week = ? AND slot = ? AND steam_id = ? AND +status = 'finished' ORDER BY total_ms, created, id LIMIT 1) AS top,
+      (SELECT MIN(total_ms) FROM tt_runs WHERE week = ? AND slot = ? AND steam_id = ? AND +status = 'finished' AND id != r.id) AS was
+    FROM tt_runs r WHERE ${same} ORDER BY created, id LIMIT 1`).bind(...stage, ...stage, ...sameArgs).first();
+  if (mine.n >= TT.maxRuns && !(v.ok && v.status === 'finished' && await before())) return err('too many runs on this stage this week', 429);
   if (!v.ok) return err('invalid: ' + v.reason, 422);
   if (v.status !== 'finished') return err('invalid: ' + v.reason, 422);   // a lost result with respawns (src/apptime.js)
-  const best = mine.best == null || v.totalMs < mine.best;
+  let best = mine.best == null || v.totalMs < mine.best, was = mine.best;
   // the app's time for a result the game lost (src/apptime.js): taken as it is, marked
-  const note = v.appTime ? APP_FLAG : null, appTime = v.appTime ? { counted: best } : null;
+  const note = v.appTime ? APP_FLAG : null;
   const splits = v.trace.length ? timesAt(v.trace, { points: ch.route }, deps.splits, 0) : null;
   const trace = best && v.trace.length ? await packTrace(JSON.stringify(v.trace)) : null;
   const res = await env.DB.prepare(`INSERT INTO tt_runs (week, slot, steam_id, track, car, status, reason, clock_ms, resets,
       total_ms, splits, app_version, started_at, created, trace, assists)
-      VALUES (?, ?, ?, ?, ?, 'finished', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      SELECT ?, ?, ?, ?, ?, 'finished', ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM tt_runs WHERE ${same})`)
     .bind(week, slot, me.steam_id, ch.track, ch.car, note, v.clockMs, v.resets, v.totalMs,
       splits ? JSON.stringify(splits) : null, String(sub.appVersion || '').slice(0, 20), started, now, trace,
-      packAssists(sub.assists)).run();
-  const rid = res.meta.last_row_id;
+      packAssists(sub.assists), ...sameArgs).run();
+  const had = res.meta.changes ? null : await before();
+  const rid = res.meta.changes ? res.meta.last_row_id : had.id;
+  if (had) { best = had.top === rid; was = had.was; }
   await keepRunFiles(env, { kind: 'tt', id: rid, steamId: me.steam_id }, sub.modFiles, now);      // (a mod's stage or car: which files they were)
   // only the best run keeps its trace (the leader's is the app's ghost)
   if (best) {
@@ -678,12 +690,13 @@ async function submit(req, env, me, now, deps) {
   await dropCached(env, [boardKey(week, slot)]);
   // a participation prize: the stage finished this week (once per driver and stage), any time trial, community ones too
   const credits = await payOnce(env, me.steam_id, CREDITS.ttFinish, 'tt-finish', `tt:${week}/${slot}`, now);
-  const board = await ttBoard(env, week, slot, now);
-  const me2 = board.entries.find((e) => e.steamId === me.steam_id);
+  // (the run is in: its place on the board is the one thing the answer can do without)
+  const board = await ttBoard(env, week, slot, now).catch((e) => { console.error('rank of time trial run', rid, e); return null; });
+  const me2 = board ? board.entries.find((e) => e.steamId === me.steam_id) : { totalMs: best ? v.totalMs : was, rank: null, prize: null };
   return json({ ok: true, id: rid, status: 'finished', counted: true, totalMs: v.totalMs, best, credits,
-    improvedMs: best && mine.best != null ? mine.best - v.totalMs : null, bestMs: me2 ? me2.totalMs : null,
-    rank: me2 ? me2.rank : null, drivers: board.entries.length, prize: me2 ? me2.prize : null, runs: mine.n + 1,
-    ...(appTime ? { appTime } : {}) });
+    improvedMs: best && was != null ? was - v.totalMs : null, bestMs: me2 ? me2.totalMs : null,
+    rank: me2 ? me2.rank : null, drivers: board ? board.entries.length : null, prize: me2 ? me2.prize : null, runs: mine.n + (had ? 0 : 1),
+    ...(v.appTime ? { appTime: { counted: best } } : {}) });
 }
 
 // ------------------------------------------------------------------ live positions

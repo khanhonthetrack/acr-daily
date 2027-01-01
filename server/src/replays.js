@@ -563,14 +563,31 @@ export async function replaysApi(req, env, path, url, me, now, deps) {
  *  Only the driver's first start of that stage / daily (the one that counts): a later attempt's replay never stands
  *  in for it. */
 async function situation(env, run, sid, now) {
-  const first = await env.DB.prepare('SELECT rid FROM replay_runs WHERE ref = ? AND steam_id = ? ORDER BY begin_ms LIMIT 1').bind(run.ref, sid).first();
+  const stmts = situationStmts(env, run, sid);
+  return stmts.length ? situationOf(run, await env.DB.batch(stmts), now) : null;
+}
+
+/** What situation asks (the first start of that ref; the daily's runs or the event's entry), for one batch with other runs': [] for a ref that is none. */
+function situationStmts(env, run, sid) {
+  const d = run.kind === 'daily' ? parseDaily(run.ref) : null, e = run.kind === 'event' ? parseEvent(run.ref) : null;
+  if (!d && !e) return [];
+  return [
+    env.DB.prepare('SELECT rid FROM replay_runs WHERE ref = ? AND steam_id = ? ORDER BY begin_ms LIMIT 1').bind(run.ref, sid),
+    d ? env.DB.prepare(`SELECT id, status, reason, clock_ms, flags FROM runs WHERE steam_id = ? AND date = ? AND slot = ?
+        AND created >= ? ORDER BY created LIMIT 10`).bind(sid, d.date, d.slot, run.begin_ms)
+      : env.DB.prepare(`SELECT e.status, e.reason, e.done, e.on_stage, e.dsq, v.closes FROM league_entries e
+        JOIN league_events v ON v.id = e.event_id WHERE e.event_id = ? AND e.steam_id = ?`).bind(e.id, sid),
+  ];
+}
+
+/** ... and what the answers (results: situationStmts') make of it. */
+function situationOf(run, results, now) {
+  if (!results.length) return null;
+  const [first, rows] = [results[0].results[0], results[1].results];
   if (!first || first.rid !== run.rid) return null;
   const late = now - run.begin_ms >= REPLAY.missingAfterMs;
   if (run.kind === 'daily') {
     const d = parseDaily(run.ref);
-    if (!d) return null;
-    const { results: rows } = await env.DB.prepare(`SELECT id, status, reason, clock_ms, flags FROM runs WHERE steam_id = ? AND date = ? AND slot = ?
-        AND created >= ? ORDER BY created LIMIT 10`).bind(sid, d.date, d.slot, run.begin_ms).all();
     const dnf = rows.find((r) => r.status === 'dnf' && takesBack(r.reason) && !String(r.flags || '').includes('reviewed: kept as a DNF')
       && (run.fin_ms != null ? Math.abs((r.clock_ms || 0) - run.fin_ms) <= 1500 : FROZE.test(r.reason || '')));
     if (dnf) return { why: 'dnf', lost: dnf.reason, target: dnf };
@@ -578,9 +595,7 @@ async function situation(env, run, sid, now) {
     return null;
   }
   if (run.kind === 'event') {
-    const e = parseEvent(run.ref);
-    const en = e && await env.DB.prepare(`SELECT e.status, e.reason, e.done, e.on_stage, e.dsq, v.closes FROM league_entries e
-        JOIN league_events v ON v.id = e.event_id WHERE e.event_id = ? AND e.steam_id = ?`).bind(e.id, sid).first();
+    const e = parseEvent(run.ref), en = rows[0];
     if (!en || en.dsq || en.done !== e.no || run.begin_ms > en.closes) return null;
     if (en.status === 'dnf' && takesBack(en.reason) && (run.fin_ms != null || FROZE.test(en.reason || ''))) {
       return { why: 'dnf', lost: en.reason, target: e };
@@ -605,11 +620,12 @@ export async function wanted(env, sid, now, days = REPLAY.wantedDays) {
     env.DB.prepare(`SELECT * FROM replay_runs WHERE steam_id = ? AND begin_ms > ? AND uploaded IS NULL ORDER BY begin_ms LIMIT 20`).bind(sid, since),
     env.DB.prepare(`SELECT id, event_id, stage_no FROM replay_requests WHERE steam_id = ? AND state = 'open' ORDER BY id`).bind(sid),
   ]);
-  const out = [];
-  for (const r of runs.results) {
-    const s = await situation(env, r, sid, now);
+  const out = [], asks = runs.results.map((r) => situationStmts(env, r, sid)), all = asks.flat();
+  const said = all.length ? await env.DB.batch(all) : [];   // (one call for all of them: two each were up to 40)
+  runs.results.forEach((r, i) => {
+    const s = situationOf(r, said.splice(0, asks[i].length), now);
     if (s) out.push({ rid: r.rid, ref: r.ref, why: s.why });
-  }
+  });
   for (const q of reqs.results) out.push({ rid: null, ref: `event:${q.event_id}:${q.stage_no}`, why: 'steward', requestId: q.id });
   return out;
 }
