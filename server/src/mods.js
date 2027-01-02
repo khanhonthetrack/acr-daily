@@ -70,7 +70,7 @@ import { itemOfTrack, MOD_CLASS, modCar, modOfStage, modsAt, MODS_APP, MODS_KEY,
 import { cleanFiles, learn } from './modprints.js';
 import { adminClaims, claim, dropUploads, filePath, filesHere, hosted, hostedFile, NOT_YET, startUpload, UPLOAD_RE, uploadRefused, uploadStep } from './modhost.js';
 import { poolItems, poolRows } from './poolmods.js';
-import { ratings } from './ratings.js';
+import { missing, ratings, votesStmt } from './ratings.js';
 import { roundOf } from './modrounds.js';
 
 export const MOD = {
@@ -360,16 +360,18 @@ export async function freshMods(env, ctx = null, now = Date.now()) {
 
 /** The runs done with these mods' files: {mod id: [{sha256, stage, track, car, car_id, length, clock_ms, created}]}. */
 async function runsOf(env, ids) {
-  const { results } = await env.DB.prepare(`SELECT mod_id, sha256, stage, track, car, car_id, line, length, clock_ms, created FROM mod_runs
-    WHERE mod_id IN (SELECT value FROM json_each(?)) ORDER BY created`).bind(JSON.stringify(ids)).all();
+  const [{ results }, { results: open }, { results: known }] = await env.DB.batch([
+    env.DB.prepare(`SELECT mod_id, sha256, stage, track, car, car_id, line, length, clock_ms, created FROM mod_runs
+      WHERE mod_id IN (SELECT value FROM json_each(?)) ORDER BY created`).bind(JSON.stringify(ids)),
+    // (of the ones that were up: the stages that are open, their road known ('': a car, its id known), and their file; toDrive)
+    env.DB.prepare(`SELECT m.id, m.sha256, lower(r.stage_id) AS stage FROM mods m, json_each(m.stages) s
+        JOIN routes r ON lower(r.stage_id) = lower(json_extract(s.value, '$.stageId'))
+      WHERE m.id IN (SELECT value FROM json_each(?)) AND m.kind = 'track' AND m.published IS NOT NULL`).bind(JSON.stringify(ids)),
+    env.DB.prepare(`SELECT id, sha256, '' AS stage FROM mods WHERE id IN (SELECT value FROM json_each(?))
+      AND kind = 'car' AND published IS NOT NULL AND json_extract(car, '$.id') IS NOT NULL`).bind(JSON.stringify(ids)),
+  ]);
   const out = {};
   for (const x of results) (out[x.mod_id] = out[x.mod_id] || []).push(x);
-  // (of the ones that were up: the stages that are open, their road known ('': a car, its id known), and their file; toDrive)
-  const { results: open } = await env.DB.prepare(`SELECT m.id, m.sha256, lower(r.stage_id) AS stage FROM mods m, json_each(m.stages) s
-      JOIN routes r ON lower(r.stage_id) = lower(json_extract(s.value, '$.stageId'))
-    WHERE m.id IN (SELECT value FROM json_each(?)) AND m.kind = 'track' AND m.published IS NOT NULL`).bind(JSON.stringify(ids)).all();
-  const { results: known } = await env.DB.prepare(`SELECT id, sha256, '' AS stage FROM mods WHERE id IN (SELECT value FROM json_each(?))
-    AND kind = 'car' AND published IS NOT NULL AND json_extract(car, '$.id') IS NOT NULL`).bind(JSON.stringify(ids)).all();
   for (const x of [...open, ...known]) {
     const l = out[x.id] = out[x.id] || [];
     l.open = l.open || { sha256: x.sha256, stages: new Set() };
@@ -404,12 +406,20 @@ function asDriven(v, runs, car = null) {
   return v;
 }
 
-/** The mods a driver has sent that aren't up yet, or have a version that isn't: the catalogue's items (itemOf) for their own
+const testStmt = (env, me) => env.DB.prepare(`SELECT ${COLS} FROM mods m LEFT JOIN players p ON p.steam_id = m.steam_id
+  WHERE m.steam_id = ? AND (m.status IN ('testing', 'pending') OR (m.next IS NOT NULL AND m.status <> 'removed')) ORDER BY m.id`).bind(me.steam_id);
+/** A driver's own part of GET /api/community, in one question (DOWNLOADS open asks every 30 s): {mine: testItems, votes: their stars' rows}. */
+export async function ownDownloads(env, me) {
+  const [sent, votes] = (await env.DB.batch([testStmt(env, me), votesStmt(env, me)]).catch(async (e) => {
+    if (!missing(e)) throw e;                            // (a database without the stars' tables yet: as ratings)
+    return [await testStmt(env, me).all(), { results: [] }];
+  })).map((r) => r.results);
+  return { mine: await testItems(env, sent), votes };
+}
+/** The mods a driver has sent that aren't up yet, or have a version that isn't (testStmt's rows): the catalogue's items (itemOf) for their own
  *  app and nobody else's, to install from their own link and drive. mod.test: what is left to drive (toDrive), and `ready`
  *  once it is with the admin. In place of the version that is up, until the admin has decided. */
-export async function testItems(env, me) {
-  const { results } = await env.DB.prepare(`SELECT ${COLS} FROM mods m LEFT JOIN players p ON p.steam_id = m.steam_id
-    WHERE m.steam_id = ? AND (m.status IN ('testing', 'pending') OR (m.next IS NOT NULL AND m.status <> 'removed')) ORDER BY m.id`).bind(me.steam_id).all();
+async function testItems(env, results) {
   if (!results.length) return [];
   const runs = await runsOf(env, results.map((r) => r.id));
   return results.map((r) => {

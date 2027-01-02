@@ -101,14 +101,13 @@ export function maskRows(rows, me) {
 
 /** The events of `ids` whose set-up `sid` sees, and those whose results too: -> {knows: Set, staff: Set} (one query). */
 export async function viewerOf(env, sid, ids) {
-  const knows = new Set(), staff = new Set();
-  if (!sid || !ids.length) return { knows, staff };
-  const { results } = await env.DB.prepare(`SELECT e.id, (l.kind IN ('league', 'event') AND (l.owner = ?2 OR EXISTS (SELECT 1 FROM league_members m
+  return viewersIn(sid && ids.length ? (await viewerStmt(env, sid, ids).all()).results : []);
+}
+export const viewersIn = (rows) => ({ knows: new Set(rows.map((r) => r.id)), staff: new Set(rows.filter((r) => r.staff).map((r) => r.id)) });
+/** Its question, its rows read by viewersIn: for who asks it with others (GET /api/me/events). */
+export const viewerStmt = (env, sid, ids) => env.DB.prepare(`SELECT e.id, (l.kind IN ('league', 'event') AND (l.owner = ?2 OR EXISTS (SELECT 1 FROM league_members m
       WHERE m.league_id = l.id AND m.steam_id = ?2 AND m.role = 'admin'))) AS staff FROM league_events e JOIN leagues l ON l.id = e.league_id
     WHERE e.id IN (SELECT value FROM json_each(?1)) AND (l.owner = ?2
       OR (l.kind = 'league' AND EXISTS (SELECT 1 FROM league_members m WHERE m.league_id = l.id AND m.steam_id = ?2 AND m.role = 'admin'))
       OR EXISTS (SELECT 1 FROM league_entries x WHERE x.event_id = e.id AND x.steam_id = ?2)
-      OR EXISTS (SELECT 1 FROM event_reveals r WHERE r.event_id = e.id AND r.steam_id = ?2))`).bind(JSON.stringify(ids), sid).all();
-  for (const r of results) { knows.add(r.id); if (r.staff) staff.add(r.id); }
-  return { knows, staff };
-}
+      OR EXISTS (SELECT 1 FROM event_reveals r WHERE r.event_id = e.id AND r.steam_id = ?2))`).bind(JSON.stringify(ids), sid);

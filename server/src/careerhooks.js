@@ -13,7 +13,8 @@ import { CARD_WORTH, CAREER, carTier, champOf, ECON, isFinale, patchUp, PRESEASO
 import { beforeStart } from './careersponsor.js';
 import { lendStmts, preseasonCarOf } from './careerpreseason.js';
 import { shakedownOf, ssName } from './leagues.js';
-import { leftOf, onceStmt, perksOf, useStmts, withCards } from './careerperks.js';
+import { leftOf, onceStmt, perksOf, perksStmt, useStmts, withCards } from './careerperks.js';
+import { askAll } from './dbmeter.js';
 
 export const epochOf = (env) => (env && Number(env.CAREER_EPOCH)) || CAREER.epoch;
 export const seasonNow = (env, now) => seasonAt(now, epochOf(env));
@@ -22,7 +23,8 @@ const parse = (s, d = null) => { try { return s ? JSON.parse(s) : d; } catch { r
 export const eur = (n) => `€${Math.round(n).toLocaleString('en')}`;
 export const carName = (id) => (CARS.find((c) => c.id === id) || {}).name || id;
 
-export const driverOf = (env, sid) => env.DB.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').bind(sid).first();
+const driverStmt = (env, sid) => env.DB.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').bind(sid);
+export const driverOf = (env, sid) => driverStmt(env, sid).first();
 export const carOf = (env, id) => (id ? env.DB.prepare('SELECT * FROM career_cars WHERE id = ? AND gone IS NULL').bind(id).first() : null);
 /** A driver's active car, if it is still theirs and not up for auction. */
 export const raceCarOf = async (env, d) => { const c = await carOf(env, d.car_id); return c && c.steam_id === d.steam_id && !c.listed ? c : null; };
@@ -40,9 +42,10 @@ export const noCarWhy = (round, ev) => (round && round.kind === 'side'
   : 'you need a car for your championship first (CAREER > GARAGE)');
 
 /** {money, held (by their top bids at the auction house: src/careerauction.js), spendable (money - held)} */
-export async function moneyOf(env, sid) {
-  const r = await env.DB.prepare(`SELECT (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ?1) AS m,
-    (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ?1 AND state = 'open') AS h`).bind(sid).first();
+export const moneyOf = async (env, sid) => moneyIn(await moneyStmt(env, sid).first());
+const moneyStmt = (env, sid) => env.DB.prepare(`SELECT (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ?1) AS m,
+    (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ?1 AND state = 'open') AS h`).bind(sid);
+function moneyIn(r) {
   const money = r ? r.m : 0, held = r ? r.h : 0;
   return { money, held, spendable: Math.max(0, money - held) };
 }
@@ -276,25 +279,35 @@ export async function careerRepairs(env, ev, entry, b, nStages, now) {
  *  in €; career: {carId, car, careerCarId, condition: {part: life} (the damage the car starts with: patched up when its
  *  driver can't pay), side, champ, no, finale}. evs: rows of league_events; entries: the driver's league_entries of them. */
 export async function careerForEvents(env, sid, evs, entries, now) {
+  const { careerRounds, ...rest } = careerAsks(env, sid, evs.map((e) => e.id));
+  const rounds = evs.length ? (await careerRounds.all()).results : [];          // (few events are the career's: no more asked of the others)
+  return rounds.length ? careerIn({ careerRounds: rounds, ...await askAll(env, rest) }, sid, evs, entries) : new Map();
+}
+/** Its questions (dbmeter.js askAll), none of them needing another's answer, and the answers read: for who asks them with others (GET /api/me/events:
+ *  one after the other they were half of its calls, 1 Jan 2027). Each career event's car is picked as raceCarOf and eventCarOf do. */
+export const careerAsks = (env, sid, ids) => ({
+  careerRounds: env.DB.prepare('SELECT * FROM career_rounds WHERE event_id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(ids)),
+  careerDriver: driverStmt(env, sid),
+  careerCars: env.DB.prepare(`SELECT * FROM career_cars WHERE steam_id = ? AND gone IS NULL ORDER BY source = 'rent', bought DESC, id DESC`).bind(sid),
+  careerMoney: moneyStmt(env, sid),
+  careerPerks: perksStmt(env, sid),
+  // (the events under way, each with the car lent for the preseason's)
+  careerResults: env.DB.prepare(`SELECT r.event_id, c.* FROM career_results r LEFT JOIN career_cars c ON c.id = r.car_id AND c.source = 'preseason'
+    WHERE r.steam_id = ? AND r.event_id IN (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(ids)),
+});
+export function careerIn({ careerRounds: rounds, careerDriver: [d], careerCars: cars, careerMoney, careerPerks: perks, careerResults }, sid, evs, entries) {
   const out = new Map();
-  if (!evs.length) return out;
-  const { results: rounds } = await env.DB.prepare('SELECT * FROM career_rounds WHERE event_id IN (SELECT value FROM json_each(?))')
-    .bind(JSON.stringify(evs.map((e) => e.id))).all();
-  if (!rounds.length) return out;
-  const d = await driverOf(env, sid);
   if (!d) return out;
-  const race = await raceCarOf(env, d);
-  const m = await moneyOf(env, sid), perks = await perksOf(env, sid);
+  const race = cars.find((c) => c.id === d.car_id && !c.listed) || null;
+  const m = moneyIn(careerMoney[0]);
   const cardMin = leftOf(perks, 'service') / 60, garage = (x) => withCards(perks, 'garage', x).pay;
-  const { results: mine } = await env.DB.prepare(`SELECT event_id FROM career_results WHERE steam_id = ? AND event_id IN
-    (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(rounds.map((r) => r.event_id))).all();
-  const inCareer = new Set(mine.map((r) => r.event_id));
+  const inCareer = new Map(careerResults.map((r) => [r.event_id, r]));
   for (const round of rounds) {
     const started = inCareer.has(round.event_id);
     const ev = evs.find((e) => e.id === round.event_id);
     const entry = entries.find((e) => e && e.event_id === round.event_id) || null;
     if (round.kind === 'preseason') {                  // (everyone's, in the car lent for it; repairs free: perMin 0)
-      const car = await preseasonCarOf(env, sid, round.event_id);
+      const car = preseasonCarOf(inCareer.get(round.event_id), sid);
       out.set(round.event_id, {
         budget: { kind: 'career', team: null, balance: m.spendable, money: m.money, fee: 0, perMin: 0, freeMin: 0,
           minutes: ECON.serviceMaxMin, paid: started, canEnter: true, why: null, free: true },
@@ -304,7 +317,8 @@ export async function careerForEvents(env, sid, evs, entries, now) {
       continue;
     }
     if (round.champ !== d.champ && !started) continue;
-    const car = round.kind === 'side' ? await eventCarOf(env, d, round, ev) : race;
+    const drawn = round.kind === 'side' ? (carByName(ev && ev.car) || {}).id : null;
+    const car = round.kind === 'side' ? cars.find((c) => c.car === drawn && c.listed == null) || null : race;
     const condition = car ? parse(car.condition, {}) : {};
     const fits = car && ev && (ev.car ? carName(car.car) === ev.car : (ev.car_classes ? JSON.parse(ev.car_classes) : [ev.car_class]).includes((carByName(car.car) || {}).cls));
     // (an entry with only the shakedown behind it: the rally starts at SS1, in the car they have then)

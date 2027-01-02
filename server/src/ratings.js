@@ -19,20 +19,20 @@ export const average = (votes, sum) => (votes ? Math.round((10 * sum) / votes) /
  *  same: src/modcard.js weight, client liveries.weight). In SQL, for a table with votes and stars_sum. */
 export const WEIGHT_SQL = (t) => `(${t}.stars_sum + 10.5) / (${t}.votes + 3)`;
 
-const missing = (e) => /no such table/i.test(String(e && e.message));
+export const missing = (e) => /no such table/i.test(String(e && e.message));
 
 /** Can it be rated here? (A driver's mod: at /api/mods/:id/vote.) */
 export const rateable = (id) => ELSE.includes(id) || COMMUNITY.some((c) => c.items.some((it) => it.id === id && !it.off))
   || liveMods().some((it) => it.id === id && it.install === 'launcher');
 
 /** Every item's stars, and me's own: {id: {votes, stars, mine?}}. The sums are the same for everybody: a minute's copy (src/cache.js nearby), which
- *  whoever just rated lets go of. me's own are asked each time, and never kept. */
-export async function ratings(env, me = null) {
+ *  whoever just rated lets go of. me's own are asked each time, and never kept (votes: their rows, votesStmt's, read already). */
+export async function ratings(env, me = null, votes = null) {
   const out = {};
   try {
     const [all, mine] = await Promise.all([
       nearby('stars', 60, async () => (await env.DB.prepare("SELECT item, votes, stars_sum FROM item_stars WHERE votes > 0 UNION ALL SELECT 'mod-' || id, votes, stars_sum FROM mods WHERE votes > 0 AND status = 'published'").all()).results, { lastGood: 600 }),
-      me ? env.DB.prepare("SELECT item, stars FROM item_votes WHERE steam_id = ?1 UNION ALL SELECT 'mod-' || mod_id, stars FROM mod_votes WHERE steam_id = ?1").bind(me.steam_id).all() : { results: [] },
+      votes ? { results: votes } : me ? votesStmt(env, me).all() : { results: [] },
     ]);
     for (const r of all) out[r.item] = { votes: r.votes, stars: average(r.votes, r.stars_sum) };
     for (const r of mine.results) (out[r.item] = out[r.item] || { votes: 0, stars: 0 }).mine = r.stars;
@@ -41,6 +41,8 @@ export async function ratings(env, me = null) {
   }
   return out;
 }
+
+export const votesStmt = (env, me) => env.DB.prepare("SELECT item, stars FROM item_votes WHERE steam_id = ?1 UNION ALL SELECT 'mod-' || mod_id, stars FROM mod_votes WHERE steam_id = ?1").bind(me.steam_id);
 
 export async function rateApi(req, env, me, sameOrigin, now, { json, err }) {
   if (req.method !== 'POST') return err('not found', 404);

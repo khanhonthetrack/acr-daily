@@ -60,6 +60,7 @@ import { boardComments, commentsAt } from './commentboard.js';
 import { packAssists, unpackAssists } from './assists.js';
 import { isRemixed } from './remixstages.js';
 import { LIVE_COPY_S } from './glide.js';
+import { askAll } from './dbmeter.js';
 
 export const TT = {
   stages: 2,                    // TT1 and TT2
@@ -140,14 +141,14 @@ export async function privateListed(env, week) {
   return !!(r && r.listed);
 }
 
-/** The listed private pages open now, for the main time trial page: [{page, title, startsAt, endsAt, minApp, stages:
- *  [{slot, rally, name}]}]. */
-async function listedOpen(env, now) {
-  const { results } = await env.DB.prepare(`SELECT p.slot, p.page, p.title, p.starts_at, p.ends_at, p.min_app, s.track,
+/** The listed private pages open now, for the main time trial page (its question, and its rows read): [{page, title, startsAt, endsAt,
+ *  minApp, stages: [{slot, rally, name}]}]. */
+const listedStmt = (env, now) => env.DB.prepare(`SELECT p.slot, p.page, p.title, p.starts_at, p.ends_at, p.min_app, s.track,
       r.stage_id FROM tt_private p JOIN tt_schedule s ON s.week = p.page AND s.slot = p.slot LEFT JOIN routes r ON r.track = s.track
-    WHERE p.listed = 1 AND p.starts_at <= ? AND p.ends_at > ? ORDER BY p.slot`).bind(now, now).all();
+    WHERE p.listed = 1 AND p.starts_at <= ? AND p.ends_at > ? ORDER BY p.slot`).bind(now, now);
+function listedOut(rows) {
   const pages = new Map();
-  for (const r of results) {
+  for (const r of rows) {
     if (!pages.has(r.page)) {
       pages.set(r.page, { page: privatePage(r.page), title: r.title || null, startsAt: r.starts_at, endsAt: r.ends_at,
         minApp: r.min_app || null, stages: [] });
@@ -174,16 +175,13 @@ async function listedAround(env, startsAt, endsAt, now) {
     commNextOpen: !!(next && next.ends_at > now) };
 }
 
-/** The private stages open now (or closed less than TT.lateMs ago: the app's last runs still come in) that an app of
- *  this version sees: the ones without a min_app, or with one it is not older than (deps.olderThan). No version (not
- *  the app: a browser): none. */
-async function privateOpenFor(env, version, now, deps) {
-  if (!version) return [];
-  const { results } = await env.DB.prepare(`SELECT p.slot, p.page, p.title, p.starts_at, p.ends_at, p.min_app, s.track, s.car,
-      s.weather, s.time FROM tt_private p JOIN tt_schedule s ON s.week = p.page AND s.slot = p.slot
-    WHERE p.starts_at <= ? AND p.ends_at > ? ORDER BY p.slot`).bind(now, now - TT.lateMs).all();
-  return results.filter((r) => privateSeen(version, r.min_app, deps));
-}
+/** The private stages open now (or closed less than TT.lateMs ago: the app's last runs still come in), each with its road (ROAD): an app of some
+ *  version sees the ones without a min_app, or with one it is not older than (privateSeen). */
+const privateOpenStmt = (env, now, lite) => env.DB.prepare(`SELECT p.slot, p.page, p.title, p.starts_at, p.ends_at, p.min_app, s.track, s.car,
+      s.weather, s.time, ${ROAD(lite)} FROM tt_private p JOIN tt_schedule s ON s.week = p.page AND s.slot = p.slot LEFT JOIN routes r ON r.track = s.track
+    WHERE p.starts_at <= ? AND p.ends_at > ? ORDER BY p.slot`).bind(now, now - TT.lateMs);
+/** A stage's road with its row (routes r, joined): what stageOut takes, or null. */
+const ROAD = (lite) => `r.track AS road, ${lite ? '' : 'r.points, '}r.length, r.stage_id`, roadOf = (p) => (p.road ? p : null);
 
 /** Does an app of this version see a private stage with this min_app? From min_app on; a test build's min_app (four
  *  parts, 0.1.5.42: the testers' stages, as community stages only they have) never for a release (0.1.6: the user,
@@ -781,9 +779,12 @@ async function privateStagesOut(env, rows, me, lite, deps) {
       .bind(me ? me.steam_id : '', JSON.stringify([...new Set(rows.map((r) => r.page))])),
   ]);
   const byTrack = new Map(routes.results.map((r) => [r.track, r]));
-  const meOf = new Map(mine.results.map((m) => [`${m.week}/${m.slot}`, m]));
+  return stagesWithMine(env, rows, (p) => byTrack.get(p.track) || null, mine.results, me, deps);
+}
+function stagesWithMine(env, rows, road, mine, me, deps) {
+  const meOf = new Map(mine.map((m) => [`${m.week}/${m.slot}`, m]));
   return rows.map((p) => {
-    const s = stageOut(env, p.page, p, byTrack.get(p.track) || null, deps), m = meOf.get(`${p.page}/${p.slot}`);
+    const s = stageOut(env, p.page, p, road(p), deps), m = meOf.get(`${p.page}/${p.slot}`);
     return { ...s, entrants: 0, pot: 0, ...(me ? { me: { entered: true, bestMs: m ? m.best : null, runs: m ? m.runs : 0 } } : {}) };
   });
 }
@@ -828,36 +829,40 @@ export async function ttApi(req, env, path, url, me, sameOrigin, now, deps) {
     const nav = { first: firstWeek(env), current: cur, prev: ttOn(env, shiftWeek(week, -1)) ? shiftWeek(week, -1) : null,
       next: week < cur ? shiftWeek(week, 1) : null };
     if (!ttOn(env, week)) return json({ on: false, week, ...nav, startsAt: weekStart(nav.first) });
-    const rows = await ttPicks(env, week, deps, now);
-    const lite = url.searchParams.get('lite') === '1';
-    const tracks = rows.map((r) => r.track);
-    const [routes, pots, mine] = await env.DB.batch([
-      env.DB.prepare(`SELECT track, ${lite ? '' : 'points, '}length, stage_id FROM routes WHERE track IN (SELECT value FROM json_each(?))`)
-        .bind(JSON.stringify(tracks)),
-      env.DB.prepare('SELECT slot, COUNT(*) AS entrants, COALESCE(SUM(fee), 0) AS pot FROM tt_entries WHERE week = ? GROUP BY slot').bind(week),
-      env.DB.prepare(`SELECT s.slot, (SELECT 1 FROM tt_entries e WHERE e.week = ?1 AND e.slot = s.slot AND e.steam_id = ?2) AS entered,
+    const lite = url.searchParams.get('lite') === '1', version = deps.appVersion(req, null), here = week === cur, sid = me ? me.steam_id : '';
+    // (one question for all of it: one after the other they were 7 calls a look, 1 Jan 2027)
+    const look = () => askAll(env, {
+      rows: env.DB.prepare(`SELECT s.slot, s.track, s.car, s.weather, s.time, ${ROAD(lite)} FROM tt_schedule s LEFT JOIN routes r ON r.track = s.track
+        WHERE s.week = ? ORDER BY s.slot`).bind(week),
+      pots: env.DB.prepare('SELECT slot, COUNT(*) AS entrants, COALESCE(SUM(fee), 0) AS pot FROM tt_entries WHERE week = ? GROUP BY slot').bind(week),
+      mine: me && env.DB.prepare(`SELECT s.slot, (SELECT 1 FROM tt_entries e WHERE e.week = ?1 AND e.slot = s.slot AND e.steam_id = ?2) AS entered,
           (SELECT MIN(total_ms) FROM tt_runs r WHERE r.week = ?1 AND r.slot = s.slot AND r.steam_id = ?2 AND r.status = 'finished') AS best,
           (SELECT COUNT(*) FROM tt_runs r WHERE r.week = ?1 AND r.slot = s.slot AND r.steam_id = ?2 AND r.status = 'finished') AS runs
-        FROM tt_schedule s WHERE s.week = ?1`).bind(week, me ? me.steam_id : ''),
-    ]);
-    const byTrack = new Map(routes.results.map((r) => [r.track, r]));
-    const potOf = new Map(pots.results.map((p) => [p.slot, p]));
-    const meOf = new Map(mine.results.map((m) => [m.slot, m]));
-    const stages = rows.map((p) => {
-      const s = stageOut(env, week, p, byTrack.get(p.track) || null, deps), pt = potOf.get(p.slot), m = meOf.get(p.slot);
+        FROM tt_schedule s WHERE s.week = ?1`).bind(week, sid),
+      // the private stages open now, to an app from their version on (on the website their page is their own: the listed
+      // ones open now are pointed to, `also`)
+      priv: here && version && privateOpenStmt(env, now, lite),
+      privMine: here && version && me && env.DB.prepare(`SELECT week, slot, MIN(total_ms) AS best, COUNT(*) AS runs FROM tt_runs WHERE steam_id = ? AND status = 'finished'
+        AND week IN (SELECT page FROM tt_private WHERE starts_at <= ? AND ends_at > ?) GROUP BY week, slot`).bind(sid, now, now - TT.lateMs),
+      also: here && listedStmt(env, now),
+      ended: here && env.DB.prepare('SELECT page, ends_at FROM tt_private WHERE listed = 1 AND ends_at <= ? ORDER BY ends_at DESC').bind(now),
+    });
+    let got = await look();
+    if (here && got.rows.length < TT.stages) { await ttPicks(env, week, deps, now); got = await look(); }   // (the week's first look: picked now)
+    const potOf = new Map(got.pots.map((p) => [p.slot, p]));
+    const meOf = new Map(got.mine.map((m) => [m.slot, m]));
+    const stages = got.rows.map((p) => {
+      const s = stageOut(env, week, p, roadOf(p), deps), pt = potOf.get(p.slot), m = meOf.get(p.slot);
       return { ...s, entrants: pt ? pt.entrants : 0, pot: pt ? pt.pot : 0,
         ...(me ? { me: { entered: !s.fee || !!(m && m.entered), bestMs: m ? m.best : null, runs: m ? m.runs : 0 } } : {}) };
     });
-    // the private stages open now, to an app from their version on (on the website their page is their own: the listed
-    // ones open now are pointed to, `also`)
-    const priv = week === cur ? await privateStagesOut(env, await privateOpenFor(env, deps.appVersion(req, null), now, deps), me, lite, deps) : [];
-    const also = week === cur ? await listedOpen(env, now) : [];
+    const priv = stagesWithMine(env, got.priv.filter((r) => privateSeen(version, r.min_app, deps)), roadOf, got.privMine, me, deps);
+    const also = listedOut(got.also);
     // (the COMMUNITY tab: the community one before the open ones, as the official week before; none open: the last one)
-    const around = week !== cur ? {} : also.length ? await listedAround(env, Math.min(...also.map((a) => a.startsAt)), now, now)
-      : await listedAround(env, now, now, now);
+    const from = Math.min(now, ...also.map((a) => a.startsAt)), before = got.ended.find((p) => p.ends_at <= from);
     return json({ on: true, week, isoWeek: isoWeek(week), startsAt: weekStart(week), endsAt: weekStart(week) + WEEK, ...nav,
       credits: creditsOn(env, week), signedIn: !!me, stages, ...(priv.length ? { private: priv } : {}),
-      ...(also.length ? { also } : {}), ...(around.commPrev ? { commPrev: around.commPrev } : {}) });
+      ...(also.length ? { also } : {}), ...(before ? { commPrev: privatePage(before.page) } : {}) });
   }
   if (path === '/api/tt/board' && !post) {
     const week = url.searchParams.get('week') || cur, slot = +(url.searchParams.get('slot') || 1);

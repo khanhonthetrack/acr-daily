@@ -81,11 +81,10 @@ export async function makePreseason(env, now, leagues) {
   return 1;
 }
 
-/** The car lent for the preseason: the driver's row of it (made as SS1 starts), else one to show and start with (no id yet). */
-export async function preseasonCarOf(env, sid, eventId) {
-  const row = await env.DB.prepare(`SELECT c.* FROM career_results r JOIN career_cars c ON c.id = r.car_id
-    WHERE r.event_id = ? AND r.steam_id = ? AND c.source = 'preseason'`).bind(eventId, sid).first();
-  return row || { id: null, steam_id: sid, car: PRESEASON.car, source: 'preseason', condition: '{}', km: 0, rounds: 0 };
+/** The car lent for the preseason: the driver's row of it (made as SS1 starts; careerhooks.js careerAsks reads it), else one to show and start
+ *  with (no id yet). */
+export function preseasonCarOf(row, sid) {
+  return row && row.id ? row : { id: null, steam_id: sid, car: PRESEASON.car, source: 'preseason', condition: '{}', km: 0, rounds: 0 };
 }
 
 /** The statement that lends it (SS1 starting), and the one that makes the result row with it: the row's car_id is the

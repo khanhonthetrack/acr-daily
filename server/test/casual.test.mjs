@@ -181,7 +181,8 @@ test('ready, start (host only, alone too), the stage and notes for every member,
   assert.equal(s.data.lobby.state, 'started');
   assert.equal(s.data.lobby.started, T0 + 5000);
   for (const who of [1, 2, 3]) {
-    const m = (await w.call('GET', `/api/casual/lobbies/${id}`, { who, now: T0 + 6000 })).data.lobby;
+    const q = w.count.queries, m = (await w.call('GET', `/api/casual/lobbies/${id}`, { who, now: T0 + 6000 })).data.lobby;
+    assert.equal(w.count.queries - q, 1, 'the lobby, its drivers, the road and the signals: one call (asked every few seconds)');
     assert.equal(m.ch.id, `cx:${id}`);
     assert.equal(m.ch.kind, 'casual');
     assert.equal(m.ch.mode, 'weekend');

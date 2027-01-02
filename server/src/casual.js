@@ -121,25 +121,30 @@ export function lobbyOut(l, me) {
 
 /** Lobby rows (casual_lobbies.*) -> lobbyOut for each, with members, routes, and the signals to me: one batch. */
 async function hydrate(env, rows, me) {
-  if (!rows.length) return [];
-  const ids = JSON.stringify(rows.map((r) => r.id));
-  const tracks = JSON.stringify([...new Set(rows.map((r) => r.track))]);
+  return rows.length ? lobbiesOut(rows, await env.DB.batch(lobbyStmts(env, rows.map((r) => r.id), me)), me) : [];
+}
+/** Its questions, by the lobbies' ids alone. points: the whole road too, of a lobby that has started (addStage). */
+function lobbyStmts(env, list, me, points = false) {
+  const ids = JSON.stringify(list);
   const stmts = [
     env.DB.prepare(`SELECT m.lobby_id, m.steam_id, m.seat, m.ready, m.phone, p.name, p.avatar, p.country FROM casual_members m
       JOIN players p ON p.steam_id = m.steam_id WHERE m.lobby_id IN (SELECT value FROM json_each(?))`).bind(ids),
-    env.DB.prepare(`SELECT track, length, stage_id FROM routes WHERE track IN (SELECT value FROM json_each(?))`).bind(tracks),
+    env.DB.prepare(`SELECT r.track, r.length, r.stage_id${points ? ", CASE WHEN l.state = 'started' THEN r.points END AS points" : ''} FROM casual_lobbies l JOIN routes r ON r.track = l.track
+      WHERE l.id IN (SELECT value FROM json_each(?))`).bind(ids),
   ];
   if (me) stmts.push(env.DB.prepare(`SELECT lobby_id, from_id, data FROM casual_signals WHERE to_id = ? AND lobby_id IN (SELECT value FROM json_each(?))`).bind(me, ids));
-  const [ms, rs, ss] = await env.DB.batch(stmts);
+  return stmts;
+}
+function lobbiesOut(rows, [ms, rs, ss], me) {
   const route = new Map(rs.results.map((r) => [r.track, r]));
   return rows.map((r) => lobbyOut({ ...r, route: route.get(r.track) || null,
     members: ms.results.filter((m) => m.lobby_id === r.id), signals: ss ? ss.results.filter((s) => s.lobby_id === r.id) : [] }, me));
 }
 
-/** What a started lobby gives its members: the stage as the app takes it (ch) and the stage's notes. */
-async function addStage(env, out, row, deps) {
+/** What a started lobby gives its members: the stage as the app takes it (ch) and the stage's notes. route: its road, when it is read already. */
+async function addStage(env, out, row, deps, route) {
   if (!out.me || out.state !== 'started') return out;
-  const route = await env.DB.prepare('SELECT points, length, stage_id FROM routes WHERE track = ?').bind(row.track).first();
+  if (route === undefined) route = await env.DB.prepare('SELECT points, length, stage_id FROM routes WHERE track = ?').bind(row.track).first();
   const day = new Date(row.started || row.created).toISOString().slice(0, 10);
   out.ch = {
     ...stageOut(day, row.id, { track: row.track, car: row.car, weather: row.weather, time: row.time }, route, deps),
@@ -152,10 +157,10 @@ async function addStage(env, out, row, deps) {
 }
 
 async function lobbyFor(env, id, me, deps) {
-  const row = await env.DB.prepare('SELECT * FROM casual_lobbies WHERE id = ?').bind(id).first();
-  if (!row) return null;
-  const [out] = await hydrate(env, [row], me.steam_id);
-  return addStage(env, out, row, deps);
+  // (one question: the app asks every few seconds while in a lobby, with the voice link's signals in the answer)
+  const [l, ...rest] = await env.DB.batch([env.DB.prepare('SELECT * FROM casual_lobbies WHERE id = ?').bind(id), ...lobbyStmts(env, [id], me.steam_id, true)]);
+  const row = l.results[0];
+  return row ? addStage(env, lobbiesOut([row], rest, me.steam_id)[0], row, deps, rest[1].results[0] || null) : null;
 }
 
 /** Lobbies left open too long are closed, started ones finished, old ended ones' rows dropped (lazy, and the cron). */

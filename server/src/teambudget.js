@@ -150,9 +150,38 @@ export async function budgetForApp(env, l, ev, entry, sid, eb = null) {
   const balance = teamId != null ? await teamBalance(env, season, budget, teamId) : 0;
   const paid = !!entry && !!(await env.DB.prepare(`SELECT 1 AS x FROM league_budget WHERE event_id = ? AND steam_id = ? AND kind = 'entry'`)
     .bind(ev.id, sid).first());
+  return shown(eb, entry, { teamId, team, balance, paid });
+}
+function shown({ season, budget }, entry, { teamId, team, balance, paid }) {
   const why = entry ? null : refusal(teamId, balance, budget);
   return { seasonId: season.id, teamId, team: team ? { id: team.id, name: team.name, tag: team.tag || null } : null, balance,
     fee: budget.fee, perMin: budget.perMin, minutes: serviceMinutes(balance, budget.perMin), paid, canEnter: !why, why };
+}
+/** The same for all of a driver's events in seasons with a budget (evs: their rows, league_teams their league's teams), whose questions (askAll's:
+ *  dbmeter.js) are four however many events there are. budgetIn: one event's, from the answer. */
+export const budgetAsks = (env, sid, evs) => {
+  if (!evs.length) return {};
+  const of = (k) => JSON.stringify([...new Set(evs.map((ev) => ev[k]))]);
+  return {
+    budgetMine: env.DB.prepare(`SELECT league_id, team_id, 'league' AS source FROM league_members WHERE steam_id = ?1 AND league_id IN (SELECT value FROM json_each(?2))
+      UNION ALL SELECT lt.league_id, lt.id, 'site' FROM league_teams lt JOIN team_members m ON m.team_id = lt.site_team
+        WHERE m.steam_id = ?1 AND lt.league_id IN (SELECT value FROM json_each(?2))`).bind(sid, of('league_id')),
+    budgetTeams: env.DB.prepare(`SELECT lt.id, COALESCE(t.name, lt.name) AS name, COALESCE(t.tag, lt.tag) AS tag FROM league_teams lt LEFT JOIN teams t ON t.id = lt.site_team
+      WHERE lt.league_id IN (SELECT value FROM json_each(?))`).bind(of('league_id')),
+    budgetSpent: env.DB.prepare(`SELECT season_id, team_id, SUM(credits) AS s FROM league_budget WHERE season_id IN (SELECT value FROM json_each(?))
+      GROUP BY season_id, team_id`).bind(of('season_id')),
+    // (both words on its kind: the index league_budget_once is used only when asked for in its own)
+    budgetPaid: env.DB.prepare(`SELECT event_id FROM league_budget WHERE steam_id = ? AND kind = 'entry' AND kind IN ('entry', 'repair')
+      AND event_id IN (SELECT value FROM json_each(?))`).bind(sid, of('id')),
+  };
+};
+export function budgetIn({ budgetMine, budgetTeams, budgetSpent, budgetPaid }, ev, entry, eb) {
+  const s = ev.league_teams ? JSON.parse(ev.league_teams) : null;
+  const mine = s && budgetMine.find((r) => r.league_id === ev.league_id && (r.source === 'site') === (s.source === 'site'));
+  const teamId = entry && entry.team_id != null ? entry.team_id : mine ? mine.team_id : null;
+  const spent = budgetSpent.find((r) => r.season_id === eb.season.id && r.team_id === teamId);
+  return shown(eb, entry, { teamId, team: budgetTeams.find((t) => t.id === teamId) || null,
+    balance: teamId != null ? eb.budget.start + (spent ? spent.s : 0) : 0, paid: !!entry && budgetPaid.some((r) => r.event_id === ev.id) });
 }
 
 /** POST /api/events/:id/repairs {no, seconds}: the repairs at the service park before stage `no` (0 = SS1), as the

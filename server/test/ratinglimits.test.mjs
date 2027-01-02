@@ -158,7 +158,7 @@ test('the migration gives what the schema has; before it a season still opens', 
 
 test('the question stays on indexes: a driver\'s entries by event, never a scan of all', () => {
   const { db } = setup(), src = readFileSync(new URL('../src/classlock.js', import.meta.url), 'utf8');
-  const sql = src.match(/const \{ results \} = await env\.DB\.prepare\(`(SELECT s\.id AS season_id[\s\S]*?)`\)/)[1];
+  const sql = src.match(/rulesStmt = .*env\.DB\.prepare\(`(SELECT s\.id AS season_id[\s\S]*?)`\)/)[1];
   const plan = db.prepare('EXPLAIN QUERY PLAN ' + sql).all().map((r) => r.detail);
   assert.ok(!plan.some((p) => /^SCAN (x|e|d|s)\b/.test(p)), plan.join('\n'));
 });

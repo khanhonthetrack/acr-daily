@@ -55,6 +55,14 @@ export async function whenBusy(go, { tries = 5, waitMs = 3000, sleep = (ms) => n
   }
 }
 
+/** Several questions in one call: {name: its statement, or null for none} -> {name: its rows, [] for none}. (D1 refuses by the number of calls, and
+ *  a batch is one: 1 Jan 2027.) None at all: no call. */
+export async function askAll(env, asks) {
+  const names = Object.keys(asks).filter((k) => asks[k]), out = Object.fromEntries(Object.keys(asks).map((k) => [k, []]));
+  if (names.length) (await env.DB.batch(names.map((k) => asks[k]))).forEach((r, i) => { out[names[i]] = r.results; });
+  return out;
+}
+
 // ---- a question D1 refused as overloaded, asked again for what a driver does (1 Jan 2027: one call in thirteen was refused, and a start, a finish
 // or a sign-up asks several). Such a call never ran (Cloudflare: it fails before any SQL begins), so it may be asked again, a write too. Any
 // other error (a timeout, a connection lost) may come after the write was done: never asked again.

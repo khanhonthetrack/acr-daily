@@ -127,7 +127,7 @@ import { commentsAt } from './commentboard.js';
 import { reportPage } from './reportpage.js';
 import { liveriesApi } from './liveries.js';
 import { rateApi, ratings } from './ratings.js';
-import { freshMods, modsApi, modsChanged, openStage, testItems } from './mods.js';
+import { freshMods, modsApi, modsChanged, openStage, ownDownloads } from './mods.js';
 import { adminFiles, keepRunFiles } from './modprints.js';
 import { hostCleanup } from './modhost.js';
 import { modCarNames, newRoad, poolAdmin, poolCleanup, poolRun, poolStageId, roadAsked, syncLibrary } from './poolmods.js';
@@ -367,14 +367,15 @@ export async function scheduleAhead(env, now) {
   return out;
 }
 
-async function challengeFor(env, date, slot = 1) {
+/** row: its schedule row with its road (challengesFor's), when it is read already. */
+async function challengeFor(env, date, slot = 1, row = null) {
   // only real days from the first one on: a day before it had no dailies, and a past day's picks are kept (written)
   // when it is first asked for, so a made-up or ancient date must not write anything
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) || date < FIRST_DAY || dayOf(Date.parse(date + 'T00:00:00Z') || 0) !== date) return null;
   // (set_by: a daily bought in the shop, src/shop.js DAILY_SET: its driver is named with it)
   const q = `SELECT s.track, s.car, s.weather, s.time, s.set_by, p.name AS set_by_name FROM schedule s
     LEFT JOIN players p ON p.steam_id = s.set_by WHERE s.date = ? AND s.slot = ?`;
-  let pick = await env.DB.prepare(q).bind(date, slot).first();
+  let pick = row || await env.DB.prepare(q).bind(date, slot).first();
   if (!pick) {
     const picks = await pickDay(env, date);
     pick = picks.find((p) => p.slot === slot);
@@ -387,7 +388,7 @@ async function challengeFor(env, date, slot = 1) {
       pick = await env.DB.prepare(q).bind(date, slot).first();
     }
   }
-  const route = await env.DB.prepare('SELECT points, length, stage_id FROM routes WHERE track = ?').bind(pick.track).first();
+  const route = row ? (row.road ? row : null) : await env.DB.prepare('SELECT points, length, stage_id FROM routes WHERE track = ?').bind(pick.track).first();
   const start = dayStart(date);
   const car = carByName(pick.car);
   const parts = stageParts(pick.track);
@@ -426,8 +427,10 @@ async function challengeFor(env, date, slot = 1) {
 
 async function challengesFor(env, date) {
   const out = [];
+  const { results } = await env.DB.prepare(`SELECT s.slot, s.track, s.car, s.weather, s.time, s.set_by, p.name AS set_by_name, r.track AS road, r.points, r.length, r.stage_id
+    FROM schedule s LEFT JOIN players p ON p.steam_id = s.set_by LEFT JOIN routes r ON r.track = s.track WHERE s.date = ?`).bind(date).all();
   for (let slot = 1; slot <= DAILIES; slot++) {
-    const c = await challengeFor(env, date, slot);
+    const c = await challengeFor(env, date, slot, results.find((r) => r.slot === slot));   // (not picked yet: it picks them)
     if (c) out.push(c);
   }
   return out;
@@ -1752,6 +1755,7 @@ async function adminCall(req, env, path) {
         ON CONFLICT(date, slot) DO UPDATE SET track = excluded.track, car = excluded.car, weather = excluded.weather, time = excluded.time`)
         .bind(body.date, slot, body.track, car.name, body.weather || auto.weather, body.time || auto.time).run();
     }
+    await dropNearby(['challenges:' + body.date]);
     return json({ ok: true });
   }
   if (path === '/api/admin/discord') {   // run the Discord bot's tick now (the cron runs it every 5 minutes anyway)
@@ -2139,7 +2143,8 @@ async function route(req, env, ctx, L) {
       const date = path.endsWith('today') ? dayOf(Date.now()) : qDate;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return err('bad date');
       if (date > dayOf(Date.now())) return err('no peeking', 403);
-      return json({ date, challenges: await challengesFor(env, date) });
+      // (the same for everybody, with two whole roads in it: a minute's copy, the last good one while the database refuses)
+      return json({ date, challenges: await nearby('challenges:' + date, 60, () => challengesFor(env, date), { lastGood: 3600 }) });
     }
     if (path === '/api/challenge/today' || path === '/api/challenge') {   // one daily (default daily 1)
       const date = path.endsWith('today') ? dayOf(Date.now()) : qDate;
@@ -2202,8 +2207,8 @@ async function route(req, env, ctx, L) {
     if (path === '/api/community') {
       const app = appVersionOf(req);
       // (signed in: the mods I sent that aren't up yet, for me alone: I drive them first, src/mods.js)
-      const me = bearerToken(req) ? await playerFrom(req, env) : null;
-      return json({ ...catalog(env.SITE_URL || '', { test: testBuild(app), app, mine: me ? await testItems(env, me) : [] }), ratings: await ratings(env, me) });
+      const me = bearerToken(req) ? await playerFrom(req, env) : null, own = me ? await ownDownloads(env, me) : { mine: [], votes: [] };
+      return json({ ...catalog(env.SITE_URL || '', { test: testBuild(app), app, mine: own.mine }), ratings: await ratings(env, me, own.votes) });
     }
     if (path === '/api/stats') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(qDate) || ![1, 2].includes(qSlot) || qDate > dayOf(Date.now())) return err('bad date or slot');

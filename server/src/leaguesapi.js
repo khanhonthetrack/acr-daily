@@ -67,10 +67,10 @@ import { menuName } from './stages.js';
 import { impossiblyFast } from './validate.js';
 import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
 import { balanceOf, creditsOn } from './credits.js';
-import { whenBusy } from './dbmeter.js';
+import { askAll, whenBusy } from './dbmeter.js';
 import { withTeams } from './drivers.js';
 import { apiMessage, pickLang } from './i18n.js';
-import { activeHide, hideOf, maskEvent, maskRows, placesUpTo, upTo, viewerOf, viewHide } from './hidden.js';
+import { activeHide, hideOf, maskEvent, maskRows, placesUpTo, upTo, viewerOf, viewersIn, viewerStmt, viewHide } from './hidden.js';
 import { COMMENT_MODES, commentMode, eventComments } from './comments.js';
 import { liveTiming } from './glide.js';
 import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStart, queueStmt } from './liverallies.js';
@@ -82,10 +82,10 @@ import { champOf, entryTeamStmts, eventTeamAction, eventTeams, leagueTeamAction,
 import { noticesStmt, noticeStmt } from './social.js';
 import { badWord } from './wordfilter.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
-import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
+import { budgetAsks, budgetForApp, budgetIn, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
-import { barredBudget, classBar, classesBar, classLocks, narrowCars, ratingBar, ratingField, seasonDriver, seasonRules, staffView } from './classlock.js';
-import { careerDnf, careerForEvents, careerRepairs, careerShakedown, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
+import { barredBudget, classBar, classesBar, classLocks, narrowCars, ratingBar, ratingField, rulesIn, rulesStmt, seasonDriver, seasonRules, staffView } from './classlock.js';
+import { careerAsks, careerDnf, careerForEvents, careerIn, careerRepairs, careerShakedown, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
 
 const json = (data, status = 200) => new Response(jsonText(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
@@ -786,7 +786,8 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // to an app that says it can (X-ACR-Locked), the private rallies too: locked until it sends their code (0043)
     const { results: evs } = await env.DB.prepare(`SELECT e.*, l.name AS league_name, l.kind AS league_kind, l.banner AS league_banner, l.teams AS league_teams,
         l.public AS league_public, l.comments AS league_comments, p.name AS owner_name, (SELECT COUNT(*) FROM league_entries x WHERE x.event_id = e.id) AS drivers,
-        EXISTS (SELECT 1 FROM league_members m WHERE m.league_id = e.league_id AND m.steam_id = ?1) AS member
+        EXISTS (SELECT 1 FROM league_members m WHERE m.league_id = e.league_id AND m.steam_id = ?1) AS member,
+        (SELECT budget FROM league_seasons WHERE id = e.season_id) AS season_budget, EXISTS (SELECT 1 FROM career_rounds WHERE event_id = e.id) AS career
       FROM league_events e JOIN leagues l ON l.id = e.league_id LEFT JOIN players p ON p.steam_id = l.owner
       WHERE e.closes > ?2 AND e.opens < ?3 AND (e.only_ids IS NULL OR EXISTS (SELECT 1 FROM json_each(e.only_ids) WHERE value = ?1))
         AND (EXISTS (SELECT 1 FROM league_members m WHERE m.league_id = e.league_id AND m.steam_id = ?1)
@@ -794,55 +795,59 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
             AND NOT EXISTS (SELECT 1 FROM league_bans b WHERE b.league_id = l.id AND b.steam_id = ?1)))
       ORDER BY e.closes`).bind(me.steam_id, now - 86400000, now + 14 * 86400000, knowsLocks(req) ? 1 : 0).all();
     const routes = await routesRows(env);
+    // All else these events need is asked in one go, each question only when one of them needs it (1 Jan 2027: one after the other they were 12 calls a look,
+    // every 5 minutes from every open app)
+    const idsOf = (of) => JSON.stringify(evs.filter(of).map((ev) => ev.id)), asks = {};
     // (the whole car only of the entries that can still need it: carState below)
-    const { results: mine } = await env.DB.prepare(`SELECT ${ENTRY_COLS}, e.damage, CASE WHEN e.status IN ('running', 'dnf') THEN e.car_state END AS car_state
+    asks.mine = evs.length && env.DB.prepare(`SELECT ${ENTRY_COLS}, e.damage, CASE WHEN e.status IN ('running', 'dnf') THEN e.car_state END AS car_state
       FROM league_entries e WHERE e.steam_id = ? AND e.event_id IN
-      (SELECT value FROM json_each(?))`).bind(me.steam_id, JSON.stringify(evs.map((ev) => ev.id))).all();
+      (SELECT value FROM json_each(?))`).bind(me.steam_id, idsOf(() => true));
     // a match's other driver, by their name now (the app says "VS <name>")
     // (a live rally's session names all its drivers: no "VS" for it)
     const other = (ev) => (ev.only_ids && !isLiveEvent(ev, ev.league_kind) ? JSON.parse(ev.only_ids).find((sid) => sid !== me.steam_id) || null : null);
     const others = [...new Set(evs.map(other).filter(Boolean))];
-    const names = new Map(others.length ? (await env.DB.prepare(`SELECT steam_id, name FROM players WHERE steam_id IN
-      (${others.map(() => '?').join(',')})`).bind(...others).all()).results.map((p) => [p.steam_id, p.name]) : []);
-    const out = [];
+    // (with their team's tag, as drivers.js withTeams gives it: no other driver is named in this answer)
+    asks.others = others.length && env.DB.prepare(`SELECT j.value AS steam_id, p.name, t.id AS team, t.tag, t.color, t.tag_fmt FROM json_each(?) j LEFT JOIN players p ON p.steam_id = j.value
+      LEFT JOIN team_members m ON m.steam_id = j.value LEFT JOIN teams t ON t.id = m.team_id`).bind(JSON.stringify(others));
     // nations cups' matches (more than two drivers in a cup's match): my country and the other (one query)
-    const nms = evs.filter((ev) => ev.league_kind === 'cup' && ev.only_ids && JSON.parse(ev.only_ids).length > 2).map((ev) => ev.id);
-    const nationSides = new Map();
-    if (nms.length) {
-      const { results: nr } = await env.DB.prepare(`SELECT m.event_id, m.a, m.b, ce.nation FROM cup_matches m
-          JOIN cup_entries ce ON ce.cup_id = m.cup_id AND ce.steam_id = ?2
-        WHERE m.event_id IN (SELECT value FROM json_each(?1)) AND ce.nation IS NOT NULL`).bind(JSON.stringify(nms), me.steam_id).all();
-      const nationName = (code) => countryName(code) || String(code || '').toUpperCase();
-      for (const r of nr) {
-        nationSides.set(r.event_id, { mine: nationName(r.nation), other: nationName(r.nation === r.a ? r.b : r.a),
-          mineCode: r.nation, otherCode: r.nation === r.a ? r.b : r.a });
-      }
-    }
+    const nations = (ev) => ev.league_kind === 'cup' && ev.only_ids && JSON.parse(ev.only_ids).length > 2;
+    asks.nations = evs.some(nations) && env.DB.prepare(`SELECT m.event_id, m.a, m.b, ce.nation FROM cup_matches m
+        JOIN cup_entries ce ON ce.cup_id = m.cup_id AND ce.steam_id = ?2
+      WHERE m.event_id IN (SELECT value FROM json_each(?1)) AND ce.nation IS NOT NULL`).bind(idsOf(nations), me.steam_id);
     // hidden events (src/hidden.js): their set-up comes once the driver presses DRIVE (reveal) or has started them; an app
     // too old to ask for it doesn't list them
-    const who = await viewerOf(env, me.steam_id, evs.filter((ev) => activeHide(ev, ev.league_kind, now)).map((ev) => ev.id));
+    const hid = evs.filter((ev) => activeHide(ev, ev.league_kind, now)).map((ev) => ev.id);
+    asks.who = hid.length && viewerStmt(env, me.steam_id, hid);
     const oldApp = !appVersion(req) || older(appVersion(req), hiddenMinApp(env));
     const oldRallies = !appVersion(req) || older(appVersion(req), RALLIES_APP);
     // team matches (src/teammatch.js): my team and the other in each
-    const tms = evs.filter((ev) => TEAM_KINDS.includes(ev.league_kind)).map((ev) => ev.id);
-    const sides = new Map();
-    if (tms.length) {
-      const { results: tr } = await env.DB.prepare(`SELECT DISTINCT l.event_id, l.team_id, t.name, t.tag, t.color,
-          EXISTS (SELECT 1 FROM team_lineups x WHERE x.event_id = l.event_id AND x.team_id = l.team_id AND x.steam_id = ?2) AS mine
-        FROM team_lineups l LEFT JOIN teams t ON t.id = l.team_id WHERE l.event_id IN (SELECT value FROM json_each(?1))`)
-        .bind(JSON.stringify(tms), me.steam_id).all();
-      for (const r of tr) {
-        if (!sides.has(r.event_id)) sides.set(r.event_id, {});
-        sides.get(r.event_id)[r.mine ? 'mine' : 'other'] = { id: r.team_id, name: r.name || 'a team', tag: r.tag || null, color: r.color || null };
-      }
-    }
+    const teamMatch = (ev) => TEAM_KINDS.includes(ev.league_kind);
+    asks.sides = evs.some(teamMatch) && env.DB.prepare(`SELECT DISTINCT l.event_id, l.team_id, t.name, t.tag, t.color,
+        EXISTS (SELECT 1 FROM team_lineups x WHERE x.event_id = l.event_id AND x.team_id = l.team_id AND x.steam_id = ?2) AS mine
+      FROM team_lineups l LEFT JOIN teams t ON t.id = l.team_id WHERE l.event_id IN (SELECT value FROM json_each(?1))`).bind(idsOf(teamMatch), me.steam_id);
     // seasons with a team budget (src/teambudget.js): my team's credits, the entry fee, the repair minutes they buy
-    const sids = [...new Set(evs.filter((ev) => ev.season_id && ev.league_kind === 'league').map((ev) => ev.season_id))];
-    const budgeted = new Map(sids.length ? (await env.DB.prepare(`SELECT * FROM league_seasons WHERE budget IS NOT NULL AND id IN
-      (SELECT value FROM json_each(?))`).bind(JSON.stringify(sids)).all()).results.map((s) => [s.id, { season: s, budget: budgetOf(s) }]) : []);
-    const { locks, bars } = await seasonRules(env, me.steam_id, sids);   // (seasons with a class lock: my class there; those whose rating limits keep me out)
+    const inSeason = evs.filter((ev) => ev.season_id && ev.league_kind === 'league'), sids = [...new Set(inSeason.map((ev) => ev.season_id))];
+    const budgeted = new Map(inSeason.filter((ev) => ev.season_budget).map((ev) => [ev.season_id, { season: { id: ev.season_id }, budget: budgetOf({ budget: ev.season_budget }) }]));
+    Object.assign(asks, budgetAsks(env, me.steam_id, inSeason.filter((ev) => budgeted.has(ev.season_id))));
+    asks.rules = sids.length && rulesStmt(env, me.steam_id, sids);   // (seasons with a class lock: my class there; those whose rating limits keep me out)
     // CAREER's rounds and side events (src/careerhooks.js): the money to spend, the career car and its damage
-    const careerOf = await careerForEvents(env, me.steam_id, evs, mine, now);
+    const career = evs.filter((ev) => ev.career);
+    if (career.length) Object.assign(asks, careerAsks(env, me.steam_id, career.map((ev) => ev.id)));
+
+    // (a server deployed before its migrations, 0127 and 0134: the app's list of events must not be down for it)
+    const got = await askAll(env, asks).catch((e) => { if (asks.rules && /no such (column|table)/.test(String(e && e.message))) return askAll(env, { ...asks, rules: null }); throw e; });
+    const mine = got.mine, who = viewersIn(got.who), { locks, bars } = rulesIn(got.rules), out = [];
+    const names = new Map(got.others.map((p) => [p.steam_id, p])), nationSides = new Map(), sides = new Map();
+    const nationName = (code) => countryName(code) || String(code || '').toUpperCase();
+    for (const r of got.nations) {
+      nationSides.set(r.event_id, { mine: nationName(r.nation), other: nationName(r.nation === r.a ? r.b : r.a),
+        mineCode: r.nation, otherCode: r.nation === r.a ? r.b : r.a });
+    }
+    for (const r of got.sides) {
+      if (!sides.has(r.event_id)) sides.set(r.event_id, {});
+      sides.get(r.event_id)[r.mine ? 'mine' : 'other'] = { id: r.team_id, name: r.name || 'a team', tag: r.tag || null, color: r.color || null };
+    }
+    const careerOf = career.length ? careerIn(got, me.steam_id, career, mine) : new Map();
     for (const ev of evs) {
       const entry = mine.find((x) => x.event_id === ev.id);
       const h = activeHide(ev, ev.league_kind, now);
@@ -873,7 +878,10 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         const ns = nationSides.get(ev.id);
         o.opponent = { steamId: null, name: ns.other };
         o.nationMatch = ns;
-      } else if (other(ev)) o.opponent = { steamId: other(ev), name: names.get(other(ev)) || null };
+      } else if (other(ev)) {
+        const p = names.get(other(ev)) || {};
+        o.opponent = { steamId: other(ev), name: p.name || null, ...(p.team ? { team: { tag: p.tag, color: p.color, ...(p.tag_fmt ? { tagFmt: p.tag_fmt } : {}) } } : {}) };
+      }
       o.entry = entry ? { car: entry.car, ...entryState(entry, ev, now), done: entry.done, totalMs: entry.total_ms, started: entry.started,
         damage: entry.damage ? safeJson(entry.damage) : null,
         // (the whole car, only while it can still be needed: the entry running, or out and its stewards able to take it back)
@@ -884,10 +892,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         ...(entry.status === 'running' && entry.on_stage != null ? { onStage: entry.on_stage } : {}),
         ...(superOffer(ev, entry, now) ? { superrallyOffer: superOffer(ev, entry, now) } : {}) } : null;
       if (!entry) narrowCars(o, locks.get(ev.season_id));
-      if (budgeted.has(ev.season_id)) {
-        o.budget = await budgetForApp(env, { id: ev.league_id, kind: ev.league_kind, teams: ev.league_teams }, ev, entry || null,
-          me.steam_id, budgeted.get(ev.season_id));
-      }
+      if (budgeted.has(ev.season_id)) o.budget = budgetIn(got, ev, entry || null, budgeted.get(ev.season_id));
       // (not a live round's: they registered in range, and a rating that moved since doesn't keep them out)
       if (!entry && bars.has(ev.season_id) && !isLiveEvent(ev, ev.league_kind)) o.budget = barredBudget(o.budget, apiMessage(pickLang(req), bars.get(ev.season_id).error));
       if (careerOf.has(ev.id)) {
@@ -897,7 +902,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       }
       out.push(o);
     }
-    return json(await withTeams(env, { now, events: out }));
+    return json({ now, events: out });
   }
 
   // WATCH (the app 0.2: everyone on a stage now): the drivers on the stages of rallies, championships, 1V1s and cups

@@ -33,18 +33,23 @@ const countsFor = (x) => {
  *  bars: Map season id -> {error}, those whose rating limits keep them out}. One question to the database. */
 export async function seasonRules(env, sid, seasonIds) {
   const ids = [...new Set((seasonIds || []).filter((x) => x != null))];
-  const locks = new Map(), bars = new Map();
-  if (!sid || !ids.length) return { locks, bars };
-  const { results } = await env.DB.prepare(`SELECT s.id AS season_id, s.class_lock, s.rating_min, s.rating_max, d.allow, d.cls AS put,
+  if (!sid || !ids.length) return rulesIn([]);
+  const { results } = await rulesStmt(env, sid, ids).all()
+    // (a server deployed before its migrations, 0127 and 0134: no season has any yet)
+    .catch((e) => { if (/no such (column|table)/.test(String(e && e.message))) return { results: [] }; throw e; });
+  return rulesIn(results);
+}
+/** Its question, and its rows read (rulesIn): for who asks it with others (GET /api/me/events). */
+export const rulesStmt = (env, sid, ids) => env.DB.prepare(`SELECT s.id AS season_id, s.class_lock, s.rating_min, s.rating_max, d.allow, d.cls AS put,
       (SELECT rating FROM ratings WHERE steam_id = ?1) AS rating, x.event_id AS id, x.car AS drove, x.done, x.on_stage, x.status, x.app_version,
       CASE WHEN x.event_id IS NOT NULL THEN e.name END AS name, e.car, e.car_class, e.car_classes, CASE WHEN x.event_id IS NOT NULL THEN e.cars END AS cars,
       CASE WHEN x.event_id IS NOT NULL THEN e.stages END AS stages
     FROM league_seasons s LEFT JOIN league_season_drivers d ON d.season_id = s.id AND d.steam_id = ?1
       LEFT JOIN league_events e ON e.season_id = s.id LEFT JOIN league_entries x ON x.event_id = e.id AND x.steam_id = ?1
     WHERE (s.class_lock = 1 OR s.rating_min IS NOT NULL OR s.rating_max IS NOT NULL) AND s.id IN (SELECT value FROM json_each(?2))
-    ORDER BY x.started, x.event_id`).bind(sid, JSON.stringify(ids)).all()
-    // (a server deployed before its migrations, 0127 and 0134: the app's list of events must not be down for it)
-    .catch((e) => { if (/no such (column|table)/.test(String(e && e.message))) return { results: [] }; throw e; });
+    ORDER BY x.started, x.event_id`).bind(sid, JSON.stringify(ids));
+export function rulesIn(results) {
+  const locks = new Map(), bars = new Map();
   const started = new Set();
   for (const x of results) {
     if (x.class_lock && x.put && !locks.has(x.season_id)) locks.set(x.season_id, { cls: x.put, eventId: null, event: null });
