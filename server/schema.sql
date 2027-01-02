@@ -1177,6 +1177,7 @@ CREATE TABLE IF NOT EXISTS live_slots (
   created    INTEGER NOT NULL,
   turn_at    INTEGER,                     -- ms: when its turn opened (null: not yet, or missed and back in the queue)
   told_at    INTEGER,                     -- ms: when its driver's own app was last told of it: the first answer of a turn, every 30 s before (0135)
+  missed_at  INTEGER,                     -- ms: their first missed turn there ended: nobody is out of a later stage within 5 minutes of it (0139)
   PRIMARY KEY (event_id, stage_no, steam_id)
 );
 CREATE INDEX IF NOT EXISTS live_slots_queue ON live_slots (event_id, stage_no, slot_at);

@@ -417,10 +417,10 @@ test('no answer for anybody for 85 s: no driver is out for the turns gone by, th
   const go = rowOf(f, 1, CAT).slot_at;
   v = (await live(f, S, CAT, go + 85000)).body;
   assert.deepEqual([v.me.next.state, v.me.next.turnAt, entryOf(f, CAT).status], ['turn', go + 80000, 'running']);
-  // looked at from now on: two turns more, and out
-  await looks(f, CAT, go + 90000, go + 115000);
+  // looked at from now on: out five minutes after the first turn gone by
+  await looks(f, CAT, go + 90000, go + 315000);
   assert.deepEqual([rowOf(f, 1, CAT).moved, entryOf(f, CAT).status], [3, 'running']);
-  await looks(f, CAT, go + 120000, go + 125000);
+  await looks(f, CAT, go + 320000, go + 325000);
   assert.deepEqual([rowOf(f, 1, CAT).out, entryOf(f, CAT).status, entryOf(f, CAT).reason], ['dnf', 'dnf', 'did not start SS2']);
   assert.deepEqual(penalties(f), []);
 });
@@ -542,7 +542,7 @@ test('a start made in its turn, arriving after one that did not count: still in 
 test('"did not start SS2" written with SS1\'s result still on its way: the result taken, and a place in SS2\'s queue again', async () => {
   const f = world(), id = await published(f, [CAT]);
   await start(f, id, CAT, T0 + 1000, T0);
-  const fin = T0 + 5 * MIN, go = fin + LIVE.breakMs, out = go + 4 * LIVE.turnMs;
+  const fin = T0 + 5 * MIN, go = fin + LIVE.breakMs, out = go + LIVE.turnMs + LIVE.graceMs;
   await live(f, `${S}/queue`, CAT, fin + 300, { no: 1, finishedAt: fin });                  // (this got through, the result didn't)
   await looks(f, CAT, go + 1000, out + 1000);
   assert.deepEqual([entryOf(f, CAT).status, entryOf(f, CAT).reason, rowOf(f, 1, CAT).out], ['dnf', 'did not start SS2', 'dnf']);
@@ -585,4 +585,31 @@ test('nobody looked until the session was over: it is, and nobody is on turn', a
   await published(f, [CAT, BEN]);
   const v = (await live(f, S, CAT, H + LIVE.openMs + 1000)).body;
   assert.deepEqual([v.phase, v.me.next, v.queues[0].map((q) => q.state)], ['over', null, ['dns', 'dns']]);
+});
+
+test('a game that hung between stages: out five minutes after the first missed turn, not after one (#266)', () => {
+  const cat = (more = {}) => [{ steam_id: CAT, rid: 1, slot_at: T0, created: T0 - LIVE.breakMs, turn_at: null, started: null, moved: 0, moved_at: null, out: null, told_at: null, missed_at: null, ...more }];
+  // (alone in the queue, looked at every 5 s as the app does: what each look wrote is the next one's row)
+  const outAt = (stage, more) => {
+    let rows = cat(more);
+    for (let t = T0; t < T0 + 20 * MIN; t += 5000) {
+      rows = turnsOf(rows, null, t, stage).rows.map(({ state, turnAt, deadline, estAt, ahead, ...r }) => r);
+      if (rows[0].out) return [rows[0].out, (rows[0].moved_at - T0) / 1000, rows[0].moved];
+    }
+    return null;
+  };
+  assert.deepEqual(outAt(1), ['dnf', 320, 3]);                       // (the first missed at 20 s, and five minutes)
+  assert.deepEqual(outAt(0), ['dns', 80, 3], 'the first stage: as before');
+  assert.deepEqual(outAt(1, { missed_at: undefined }), ['dnf', 80, 3], 'a database without the column: as before');
+  assert.deepEqual(outAt(1, { missed_at: T0 - 20 * MIN }), ['dnf', 320, 3], 'one from before they came back in does not count');
+});
+test('the first missed turn is kept on the row, and the driver who comes back in time starts', async () => {
+  const f = world(), id = await published(f);
+  for (const [w, t] of [[CAT, T0 + 1000], [BEN, T0 + 3000]]) { await live(f, S, w, t - 500); await start(f, id, w, t, t); }
+  await finish(f, id, CAT, 0, T0 + 301000); await finish(f, id, BEN, 0, T0 + 303000);
+  const ready = rowOf(f, 1, CAT).slot_at;
+  for (let t = ready; t < ready + 4 * MIN; t += 5000) await live(f, S, DAN, t);    // (neither app is heard of: looked at by somebody else)
+  const row = rowOf(f, 1, CAT);
+  assert.equal(row.missed_at, ready + 20000);
+  assert.deepEqual([row.out, row.moved, entryOf(f, CAT).status], [null, 3, 'running']);
 });

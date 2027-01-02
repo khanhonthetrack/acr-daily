@@ -92,6 +92,9 @@ export const LIVE = {
   // a DNF for turns no app had shown), unless they are away: their app silent for awayMs before it, or never heard of in this
   // queue. live_slots.told_at has when, from their own looks: once a turn, and every noteMs while they wait
   awayMs: 3 * MIN, noteMs: 30000,
+  // after the first stage nobody is out sooner than this after their first missed turn: with hardly anyone left in the queue
+  // three turns go by in a minute, and a game that hung needs longer to start again (#266, 1 Jan 2027). live_slots.missed_at
+  graceMs: 5 * MIN,
   writes: 30,                  // the turns written at most this many statements a look (D1's free plan: 50 queries a request)
   openMs: 105 * MIN,           // the session closes this long after the hour (unfinished: DNF)
   stages: 3,
@@ -604,7 +607,8 @@ function endsOf(r, earlyMs = LIVE.earlyMs) {
  *  and its driver a DNF for turns no app was shown) goes by as any other, so a start made in it is judged as ever, but it
  *  takes nobody out: two of a driver's turns missed at most come from those (two: then liveStart knows it may have been any).
  *  One its driver's app was not told of in time, though heard of shortly before it (told_at, LIVE.awayMs), goes by too and is
- *  none of their missed ones: back in the queue from its end, `moved` as it was. No told_at (an app that never asks, a database
+ *  none of their missed ones: back in the queue from its end, `moved` as it was. After the first stage one missed within
+ *  LIVE.graceMs of their first missed one (missed_at) takes nobody out either. No told_at (an app that never asks, a database
  *  without the column): every turn counts.
  *  -> {rows, each with state ('turn', 'waiting', 'break' (not ready yet), 'started', its out), turnAt, deadline, estAt
  *  (the latest its turn should open), ahead (turns before it); ops: what changed, in order, for settle: {op: 'retire',
@@ -642,12 +646,15 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
       const untold = !T.over && cur.told_at != null && cur.told_at >= cur.turn_at - LIVE.awayMs
         && !(cur.told_at >= cur.turn_at && cur.told_at <= cur.turn_at + turnMs / 2);
       shown = null;
-      if (cur.moved >= T.maxMoves && !unseen && !untold) {   // missed once too often: out
+      if (cur.missed_at != null && cur.missed_at < cur.created) cur.missed_at = null;   // (from before they came back in: rejoin)
+      const grace = !!stage && !T.over && cur.missed_at != null && deadline < cur.missed_at + LIVE.graceMs;
+      if (cur.moved >= T.maxMoves && !unseen && !untold && !grace) {   // missed once too often: out
         const out = stage ? 'dnf' : 'dns';
         ops.push({ op: 'out', row: cur, out, turnAt: cur.turn_at, at: deadline });
         Object.assign(cur, { out, prev_at: cur.slot_at, moved_at: deadline });
       } else {                                         // missed: to the end, ready again from its turn's end
-        const moved = untold || (unseen && cur.moved >= 2) ? cur.moved : cur.moved + 1;
+        const moved = untold || cur.moved >= (unseen ? 2 : T.maxMoves) ? cur.moved : cur.moved + 1;
+        if (cur.missed_at === null && !untold) cur.missed_at = deadline;
         ops.push({ op: 'miss', row: cur, turnAt: cur.turn_at, from: cur.slot_at, at: deadline, moved });
         Object.assign(cur, { prev_at: cur.slot_at, slot_at: deadline, moved, moved_at: deadline, turn_at: null });
       }
@@ -724,9 +731,10 @@ export function settle(env, ev, all, now) {
           WHERE event_id = ?2 AND stage_no = ?3 AND steam_id = ?4 AND turn_at IS NULL AND out IS NULL AND slot_at = ?5`)
           .bind(o.at, ...key(o.row), o.row.slot_at));
       } else if (o.op === 'miss') {
-        add.push(env.DB.prepare(`UPDATE live_slots SET slot_at = ?1, moved = ?7, moved_at = ?1, prev_at = ?2, turn_at = NULL
+        add.push(env.DB.prepare(`UPDATE live_slots SET slot_at = ?1, moved = ?7, moved_at = ?1, prev_at = ?2, turn_at = NULL${o.row.missed_at == null ? '' : ', missed_at = CASE WHEN missed_at >= created THEN missed_at ELSE ?8 END'}
           WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL AND out IS NULL AND slot_at = ?2
-            AND COALESCE(turn_at, ?6) = ?6`).bind(o.at, o.from, ...key(o.row), o.turnAt, o.moved));
+            AND COALESCE(turn_at, ?6) = ?6`).bind(o.at, o.from, ...key(o.row), o.turnAt, o.moved,
+            ...(o.row.missed_at == null ? [] : [o.row.missed_at])));
       } else if (o.op === 'out') {
         add.push(env.DB.prepare(`UPDATE live_slots SET out = ?1, moved_at = ?2, prev_at = slot_at, turn_at = ?3 WHERE event_id = ?4
           AND stage_no = ?5 AND steam_id = ?6 AND started IS NULL AND out IS NULL AND COALESCE(turn_at, ?3) = ?3`)

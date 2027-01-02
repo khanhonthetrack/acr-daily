@@ -279,8 +279,8 @@ test('a later stage: a begin on its way when the queue made the entry a DNF undo
   const slot = (await live(f, `${S()}/queue`, CAT, fin + 300, { no: 1, finishedAt: fin })).body.slot;
   assert.equal(slot.readyAt, fin + LIVE.breakMs);
   await league(f, `/api/events/${id}/stage`, CAT, fin + 40000, { no: 0, timeMs: 360000, penaltyMs: 0 });
-  // SS2 never seen starting: her 4 turns go by, then out, a DNF
-  const t = slot.readyAt + 4 * LIVE.turnMs;
+  // SS2 never seen starting: her turns go by, and five minutes after the first one missed she is out, a DNF (#266)
+  const t = slot.readyAt + LIVE.turnMs + LIVE.graceMs;
   await looks(f, CAT, slot.readyAt + 1000, t + 1000);
   assert.deepEqual([rowOf(f, id, CAT, 1).out, rowOf(f, id, CAT, 1).moved_at], ['dnf', t]);
   assert.equal(f.db.prepare('SELECT status FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, CAT).status, 'dnf');
@@ -371,8 +371,8 @@ test('the later stages: ready 3 minutes after the finish, whoever is ready first
   assert.ok(f.count.queries - q0 <= 3, `a session's view: ${f.count.queries - q0} queries`);   // (the free plan: 50 a request)
   assert.deepEqual(v.queues[1].map((q) => [q.name, q.state, q.turnAt - T]), [['Ben', 'driving', 0], ['Cat', 'turn', 5000]]);
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.timeMs]), [['Cat', 'done', 370000], ['Ben', 'done', 370000]]);
-  // Cat never starts SS2: her 4 turns, then a DNF
-  await looks(f, CAT, T + 16000, T + 5000 + 4 * LIVE.turnMs + 1000);
+  // Cat never starts SS2: five minutes after her first missed turn, a DNF
+  await looks(f, CAT, T + 16000, T + 5000 + LIVE.turnMs + LIVE.graceMs + 1000);
   const entry = f.db.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, CAT);
   assert.deepEqual([entry.status, entry.reason], ['dnf', 'did not start SS2']);
 });
