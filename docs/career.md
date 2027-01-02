@@ -208,7 +208,9 @@ finishers, so it has numbers of its own:
 - prize money (`prizePlace`): the place out of 30 a place stands for, so the best half is paid whatever the field, as in a group; the
   rally's first three get `ECON.podium` on top. The season's prizes go the same way;
 - the sponsor's target (`expectedIn`): among the drivers who came to a rally this season or the last, not every ranked driver;
-- standings: who drove no rally is left out (but me); long ones show the top (app 50, website 200) and five on either side of me (`aroundMe`);
+- standings: a page of 30 at a time with ALL / ME / MY TEAM / STARRED (`standingsPage`; STARRED on the website only), every driver, before the first
+  rally too: who drove none after the others, the daily ranking's best first, without a place. Kept a minute near the asker (`groupTable`). Apps up
+  to 0.3.2 ask without `page`: who drove no rally is left out there (but me), the top 200 and five on either side of me (`aroundMe`);
 - its top 80 go up, and the free seats above are filled from it, as before.
 
 **Groups** (Club and up): each tier's drivers are dealt into its groups at each season's start by driver rating (`ratings`), the

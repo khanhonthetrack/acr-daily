@@ -831,9 +831,10 @@ class Api:
         news, history, legends} (server career.js careerOverview)."""
         return self._req('GET', '/api/career', auth=True, timeout=10)
 
-    def career_standings(self, champ, grp=1):
-        """A championship group's standings: {champ, name, season, group, grp, groups, rounds, standings}."""
-        return self._req('GET', '/api/career/standings?champ=%s&group=%d' % (champ, int(grp or 1)), auth=True, timeout=10)
+    def career_standings(self, champ, grp=1, page=1, who='all'):
+        """A page of 30 of a championship group's standings: {champ, name, season, group, grp, groups, rounds, standings, page, pages, per,
+        found, total, me: {pos, page}}. page: a number or 'me' (the one I'm on); who: 'all' or 'team' (my team's drivers)."""
+        return self._req('GET', '/api/career/standings?champ=%s&group=%d&page=%s&who=%s' % (champ, int(grp or 1), page, who), auth=True, timeout=10)
 
     def career_lot(self, lot_id):
         """A lot's own page: {id, car, bids: [{amount, at, me, who}] (newest first; others' names masked), sold: [{price,

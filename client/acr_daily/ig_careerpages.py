@@ -817,13 +817,13 @@ def _standings_rows(rows, n, sid):
         zone = r.get('zone')
         fg = WHITE if r.get('me') else SOFT
         line = row(size(box(None, bg=GOOD if zone == 'up' else BAD if zone == 'down' else '-'), w=4, h=24), sp(8),
-                   size(txt('%d' % r['pos'], 17, 'bold', ACC_TEXT if r['pos'] == 1 else MUTED, j=2), w=34), sp(12),
+                   size(txt('%d' % r['pos'] if r.get('pos') and r.get('rounds') else '–', 17, 'bold', ACC_TEXT if r.get('pos') == 1 and r.get('rounds') else MUTED, j=2), w=46), sp(12),   # (no place before a first rally)
                    txt(r.get('name') or '', 17, 'bold' if r.get('me') else 'semi', fg, fill=1),
                    size(txt(_('%d W') % r.get('wins', 0) if r.get('wins') else '', 15, 'bold', MUTED, j=2), w=50),
-                   size(txt(_n(r.get('rounds', 0), _('%d rally'), _('%d rallies')), 15, 'semi', MUTED, j=2), w=90),
+                   size(txt(_n(r.get('rounds', 0), _('%d rally'), _('%d rallies')) if r.get('rounds') else '', 15, 'semi', MUTED, j=2), w=90),
                    size(txt('%d' % r.get('points', 0), 18, 'bold', fg, j=2), w=60), va='c')
-        lines.append(line_row(line, r.get('me'), fid='%s:%d' % (sid, r['pos'])))
-        if r.get('me') and r['pos'] > n:
+        lines.append(line_row(line, r.get('me'), fid='%s:%s' % (sid, r.get('steamId') or r.get('pos'))))
+        if r.get('me') and len(lines) > n:
             pinned = line_row(line, True, fid='%s:me' % sid)
     if not lines:
         return empty(_('Nobody has driven a rally yet.'))
@@ -877,6 +877,11 @@ def _side_cards(ig, d, cr, now):
 
 
 # ---------------------------------------------------------------------- STANDINGS
+def _who_look(on):
+    """ALL / ME / MY TEAM: a tab's look (ingamekit.tabs)."""
+    return dict(bg=WHITE if on else '-', hov=WHITE if on else PANEL2, foc=ingamekit.FOCUS, fg=BG if on else FG2, hfg=BG if on else WHITE, sz=16, f='bold', sp=80, p=[14, 6, 14, 6])
+
+
 def standings(ig, d, cr, m):
     rules = d.get('rules') or {}
     mine = (d.get('me') or {}).get('champ')
@@ -893,13 +898,27 @@ def standings(ig, d, cr, m):
     # (a championship of more than 30: its groups, a tab each; mine opens on my group)
     me = d.get('me') or {}
     grp = m.get('stgrp') or (me.get('grp') if pick == mine else 1) or 1
-    if pick == mine and grp == (me.get('grp') or 1):
-        rows = d.get('standings') or []
-        groups = d.get('groups') or []
+    # (30 a page with ALL / ME / MY TEAM, as the dailies' on the website; every driver of the group, before the first rally too: the user,
+    # 2 Jan 2027. STARRED is the website's alone: the stars are kept in the browser)
+    page, who = m.get('stpage') or 1, m.get('stwho') or 'all'
+    data = cr.standings_of(pick, grp, page, who)
+    at_mine = pick == mine and grp == (me.get('grp') or 1)
+    if data is None and at_mine and page == 1 and who == 'all':       # (mine is here already, the page comes)
+        rows, groups = d.get('standings') or [], d.get('groups') or []
     else:
-        data = cr.standings_of(pick, grp) or {}
-        rows = [dict(r, me=r.get('steamId') == me.get('steamId')) for r in data.get('standings') or []]
-        groups = data.get('groups') or []
+        rows = [dict(r, me=r.get('steamId') == me.get('steamId')) for r in (data or {}).get('standings') or []]
+        groups = (data or {}).get('groups') or (d.get('groups') if pick == mine else None) or []
+    data = data or {}
+    here = data.get('me') or {}
+    who_tabs = row(btn(tab_id(TAB, 'stwho', 'all'), _('ALL'), **_who_look(who == 'all')),
+                   btn(tab_id(TAB, 'stwho', 'me'), _('ME') + ('  ·  P%d' % here['pos'] if here.get('pos') else ''), pad=[6, 0, 0, 0], **_who_look(False)) if mine else None,
+                   btn(tab_id(TAB, 'stwho', 'team'), _('MY TEAM'), pad=[6, 0, 0, 0], **_who_look(who == 'team')), pad=[0, 0, 0, 10])
+    no, last, per = data.get('page') or 1, data.get('pages') or 1, data.get('per') or 30
+    turn = row(quiet(tab_id(TAB, 'stpage', str(no - 1)), '‹', p=[16, 6, 16, 6]) if no > 1 else sp(46),
+               size(txt('%d–%d  /  %d' % ((no - 1) * per + 1, min(data.get('found') or 0, no * per), data.get('found') or 0), 16, 'bold', FG2, j=1, va='c'), w=220, va='c'),
+               quiet(tab_id(TAB, 'stpage', str(no + 1)), '›', p=[16, 6, 16, 6]) if no < last else None, pad=[0, 10, 0, 0]) if last > 1 else None
+    table = _standings_rows(rows, 15 if turn else 16, 'st:%s:%s:%s:%s' % (pick, grp, who, no)) if rows else \
+        empty(_('Loading…') if not data else _('No drivers from your team in this group.') if who == 'team' else _('Nobody has driven a rally yet.'))
     gtabs = tabs(tab_id(TAB, 'stgrp'), [(str(g['grp']), _('GROUP %s') % g['name'], g['n']) for g in groups], str(grp), count_bg=LINE2,
                  pad=[0, 0, 0, 12]) if len(groups) > 1 else None
     z = d.get('zones') or {}
@@ -929,7 +948,7 @@ def standings(ig, d, cr, m):
                  txt((t.get('name') or '').upper(), 16, 'bold', TIER_C.get(c.get('tier'), ACC), sp=100),
                  txt(_('%d stages a rally  ·  cars: %s') % (t.get('stages') or 0, ', '.join(x['name'] for x in c.get('cars') or []) or '-'),
                      15, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]))
-    return col(*grid, sp(h=14), row(_panel(_head(_('the standings')), gtabs, _standings_rows(rows, 16, 'st:%s:%s' % (pick, grp)), w=LEFT_W),
+    return col(*grid, sp(h=14), row(_panel(_head(_('the standings')), gtabs, who_tabs, table, turn, w=LEFT_W),
                                      sp(GAP), _panel(legend, w=RIGHT_W), va='t'))
 
 
@@ -2015,9 +2034,16 @@ def click(ig, action, arg):
     elif action == 'gcar':
         m['gcar'] = arg
     elif action == 'stchamp':
-        m['stchamp'], m['stgrp'] = arg, None
+        m['stchamp'], m['stgrp'], m['stpage'] = arg, None, 1
     elif action == 'stgrp':
-        m['stgrp'] = int(arg) if str(arg).isdigit() else None
+        m['stgrp'], m['stpage'] = int(arg) if str(arg).isdigit() else None, 1
+    elif action == 'stpage':
+        m['stpage'] = int(arg) if str(arg).isdigit() else 1
+    elif action == 'stwho':
+        if arg == 'me':                          # (my championship and group, turned to the page I'm on)
+            m['stchamp'], m['stgrp'], m['stwho'], m['stpage'] = None, None, 'all', 'me'
+        else:
+            m['stwho'], m['stpage'] = 'team' if arg == 'team' else 'all', 1
     elif action == 'cal':                        # (the calendar in Google, Outlook, Apple's or a file: the browser)
         url = (d.get('calendarLinks') or {}).get(arg)
         if url:

@@ -107,9 +107,9 @@ class Career:
     def _take(self, d):
         self.data = d
 
-    def standings_of(self, champ, grp=1):
-        """A championship group's standings (fetched in a thread; None until in)."""
-        k = '%s:%d' % (champ, int(grp or 1))
+    def standings_of(self, champ, grp=1, page=1, who='all'):
+        """A page of a championship group's standings (api.career_standings; fetched in a thread; None until in)."""
+        k = '%s:%d:%s:%s' % (champ, int(grp or 1), page, who)
         s = self.standings.get(k)
         if s is not None and time.monotonic() - s.get('_at', 0) < REFRESH_S:
             return s
@@ -118,7 +118,7 @@ class Career:
 
             def go():
                 try:
-                    r = self.app.api.career_standings(champ, grp)
+                    r = self.app.api.career_standings(champ, grp, page, who)
                     r['_at'] = time.monotonic()
                     self.standings[k] = r
                 except Exception:

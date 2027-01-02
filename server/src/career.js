@@ -10,6 +10,8 @@
 import { CARS, carByName } from './cars.js';
 import { drawStages, sameRoad } from './cups.js';
 import { SURFACE } from './conditions.js';
+import { nearby } from './cache.js';
+import { withTeams } from './drivers.js';
 import { siteCatalog, checkEvent, eventStatus, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, seasonStandings, shakedownOf, text } from './leagues.js';
 import { eventsStandings, routesRows } from './leaguesapi.js';
 import { LICENCES, MEDALS, testId, medalOf, medalTimes } from './licences.js';
@@ -1077,6 +1079,46 @@ export async function champStandings(env, champ, now, grp = 1, mine = []) {
       cells: Object.fromEntries(Object.entries(r.cells).map(([k, v]) => [k, { pos: v.pos, pts: v.pts, dnf: !!v.dnf, dropped: !!v.dropped }])) })) };
 }
 
+const PER_PAGE = 30;                                     // (as the dailies' sheets: src/pager.js)
+/** A group's whole standings, the same for everybody, kept a minute near the asker (Rookie has 2,600 drivers): who drove a rally in their
+ *  places, then everybody else, best in the daily ranking first, without a place of their own (pos null). Before the first rally too (the user,
+ *  2 Jan 2027: "show standings already (its fine to show without having started)"). No promotion or relegation marks until somebody drove. */
+const groupTable = (env, champ, now, grp) => nearby(`career-table:${champ}:${grp}`, 60, async () => {
+  const s = seasonAt(now, epochOf(env)), leagues = await careerLeagues(env, now);
+  const { results: all } = await env.DB.prepare(`SELECT d.steam_id, p.name, p.country, r.rating FROM career_drivers d LEFT JOIN players p ON p.steam_id = d.steam_id
+    LEFT JOIN ratings r ON r.steam_id = d.steam_id WHERE d.champ = ? AND COALESCE(d.grp, 1) = ?`).bind(champ, grp).all();
+  const members = new Set(all.map((x) => x.steam_id)), cs = await champSeason(env, leagues.get(champ), s, now, members);
+  const rows = cs.standings.filter((r) => members.has(r.steamId)), drove = new Set(rows.map((r) => r.steamId));
+  const rest = all.filter((x) => !drove.has(x.steam_id)).sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || String(a.name).localeCompare(String(b.name)));
+  rows.push(...rest.map((x) => ({ steamId: x.steam_id, name: x.name || 'Driver', country: x.country || null, points: 0, wins: 0, rounds: 0, cells: {} })));
+  const p = drove.size ? await zonesOf(env, champ, grp, rows) : { up: [], down: [] };
+  return { season: s.name, leagueId: leagues.get(champ), rounds: cs.events.map((e) => ({ eventId: e.id, no: e.no, name: e.name, rally: e.rally, status: e.status })),
+    drove: drove.size, rows: rows.map((r, i) => ({ steamId: r.steamId, name: r.name, country: r.country || null, pos: r.rounds ? i + 1 : null, points: r.points, wins: r.wins,
+      rounds: r.rounds, zone: p.up.includes(r.steamId) && r.rounds ? 'up' : p.down.includes(r.steamId) ? 'down' : null,
+      cells: Object.fromEntries(Object.entries(r.cells).map(([k, v]) => [k, { pos: v.pos, pts: v.pts, dnf: !!v.dnf, dropped: !!v.dropped }])) })) };
+}, { lastGood: 600 });
+
+/** A page of 30 of a group's standings: GET /api/career/standings?champ=&group=&page= (a number, or "me": the one I'm on) &who= (all; team: my
+ *  team's drivers; starred: ids, the steam ids starred in this browser, src/stars.js). The places stay the group's. sid: who asks, or null.
+ *  -> champStandings' answer with {who, page, pages, per, found, drove, me: {pos, page} or null}. */
+export async function standingsPage(env, champ, now, grp, { page, who, ids, sid }) {
+  const groups = await groupsOf(env, champ), g = groups.some((x) => x.grp === grp) ? grp : 1;
+  const t = await groupTable(env, champ, now, g);
+  const at = sid ? t.rows.findIndex((r) => r.steamId === sid) : -1;
+  let rows = t.rows;
+  if (who === 'starred') rows = rows.filter((r) => ids.has(r.steamId));
+  else if (who === 'team') {
+    const { results } = sid ? await env.DB.prepare('SELECT steam_id FROM team_members WHERE team_id = (SELECT team_id FROM team_members WHERE steam_id = ?)').bind(sid).all() : { results: [] };
+    const ours = new Set(results.map((r) => r.steam_id));
+    rows = rows.filter((r) => ours.has(r.steamId));
+  }
+  const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE)), mine = at < 0 ? 1 : Math.floor(at / PER_PAGE) + 1;
+  const no = Math.min(pages, page === 'me' ? (rows === t.rows ? mine : 1) : Math.max(1, Math.round(+page) || 1));
+  return withTeams(env, { champ, name: champOf(champ).name, season: t.season, leagueId: t.leagueId, group: groupName(g), grp: g, groups, best: CAREER.best, rounds: t.rounds,
+    total: t.rows.length, drove: t.drove, who, found: rows.length, page: no, pages, per: PER_PAGE, me: at < 0 ? null : { pos: t.rows[at].pos, page: mine },
+    standings: rows.slice((no - 1) * PER_PAGE, no * PER_PAGE).map((r) => ({ ...r })) });
+}
+
 /** A Rally Team's drivers in CAREER (Road to Pro), for its page's pictures to post (huguis487 in #suggestions, 24 Dec 2026:
  *  "export a picture at the end of each race showing the team drivers' results relative to their respective ladders" and
  *  "at the end of each season ... the standings for each split, highlighting the team's drivers"): each championship and
@@ -1140,7 +1182,11 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
     if (path === '/api/career/standings') {
       const champ = url.searchParams.get('champ');
       if (!champOf(champ)) return err('no such championship', 404);
-      return json(await champStandings(env, champ, now, Math.max(1, Math.round(+url.searchParams.get('group')) || 1), me ? [me.steam_id] : []));
+      const grp = Math.max(1, Math.round(+url.searchParams.get('group')) || 1), page = url.searchParams.get('page');
+      if (!page) return json(await champStandings(env, champ, now, grp, me ? [me.steam_id] : []));      // (apps up to 0.3.2)
+      const who = ['team', 'starred'].includes(url.searchParams.get('who')) ? url.searchParams.get('who') : 'all';
+      const ids = new Set((url.searchParams.get('ids') || '').split(',').filter((x) => SID.test(x)).slice(0, 300));
+      return json(await standingsPage(env, champ, now, grp, { page, who, ids, sid: me ? me.steam_id : null }));
     }
     return err('not found', 404);
   }

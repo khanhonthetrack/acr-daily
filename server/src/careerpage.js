@@ -622,7 +622,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fromHash)})();   // (the tabs' widths change once the fonts are in)
   var CH=${JSON.stringify(R.champs.map((c) => ({ key: c.key, name: c.name, tier: c.tier }))).replace(/</g, '\\u003c')},TN=${JSON.stringify(tierName).replace(/</g, '\\u003c')};
   var PH=${JSON.stringify(lotPhotos).replace(/</g, '\\u003c')};
-  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,PRE=null,CASH=null,LOTID=null,ME_O=null,GO=null,READY=false;
+  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,MYCH=null,PRE=null,CASH=null,LOTID=null,ME_O=null,GO=null,READY=false;
   function eur(n){n=Math.round(n||0);return (n<0?'-':'')+'€'+Math.abs(n).toLocaleString('en-US')}
   [].forEach.call(document.querySelectorAll('[data-t]'),function(d){d.textContent=FDATE(+d.getAttribute('data-t'))});
   function logo(name,alt){var i=el('img','logo');i.src='/career/art/'+name+'.webp';i.alt=alt||'';return i}
@@ -641,29 +641,53 @@ export function careerPage(env, now = Date.now(), on = true) {
       add(el('div'),el('div','k',${tq('Place')}),el('b',row&&row.zone==='up'?'up':row&&row.zone==='down'?'bad':null,row?'P'+row.pos:'–')));b.appendChild(n);
     var rv=o.sponsor&&o.sponsor.goal&&o.sponsor.goal.rival;if(rv)add(b,el('p',null,F(${tq('Rival: {0} ({1}–{2} this season)')},rv.name,rv.score.me,rv.score.them)));
     var car=(o.cars||[]).filter(function(c){return c.active})[0];
-    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):(o.cars||[]).length?F(${tq('No car for the {0} yet')},m.champName):${tq('No car yet')}));var ga=el('a','btn small',${tq('Garage')});ga.href='#garage';add(b,add(el('p'),ga),todoList(o));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;
+    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):(o.cars||[]).length?F(${tq('No car for the {0} yet')},m.champName):${tq('No car yet')}));var ga=el('a','btn small',${tq('Garage')});ga.href='#garage';add(b,add(el('p'),ga),todoList(o));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;MYCH=m.champ;
     if(o.calendarLinks){var cl=el('div','cal');var g=el('a','btn small',${tq('My calendar: Google')});g.href=o.calendarLinks.google;g.target='_blank';var ol=el('a','btn small',${tq('Outlook')});ol.href=o.calendarLinks.outlook;ol.target='_blank';add(cl,g,ol);b.appendChild(cl)}}
   function chips(){var c=$('chips');c.innerHTML='';CH.forEach(function(x){var b=el('button',x.key===SEL?'on':'');b.title=x.name+' · '+TN[x.tier];b.appendChild(logo('champ-'+x.key,x.name));
-    b.onclick=function(){SEL=x.key;GRP=1;chips();table()};c.appendChild(b)})}
+    b.onclick=function(){SEL=x.key;GRP=x.key===MYCH?MYGRP:1;PAGE=1;chips();table()};c.appendChild(b)})}
   function grps(j){var g=$('grps');g.innerHTML='';if(!j.groups||j.groups.length<2)return;
     if(j.groups.length>8){var s=el('select');s.setAttribute('aria-label',${tq('Standings')});j.groups.forEach(function(x){var o=el('option',null,F(${tq('Group {0} · {1}')},x.name,x.n));o.value=x.grp;o.selected=x.grp===j.grp;s.appendChild(o)});
-      s.onchange=function(){GRP=+s.value;table()};g.appendChild(s);return}                 // (Rookie has 72: as buttons the page was 5,000 pixels wide)
-    j.groups.forEach(function(x){var b=el('button',x.grp===j.grp?'on':'',F(${tq('Group {0} · {1}')},x.name,x.n));b.onclick=function(){GRP=x.grp;table()};g.appendChild(b)})}
+      s.onchange=function(){GRP=+s.value;PAGE=1;table()};g.appendChild(s);return}                 // (Rookie has 72: as buttons the page was 5,000 pixels wide)
+    j.groups.forEach(function(x){var b=el('button',x.grp===j.grp?'on':'',F(${tq('Group {0} · {1}')},x.name,x.n));b.onclick=function(){GRP=x.grp;PAGE=1;table()};g.appendChild(b)})}
   function quotes(){var box=$('quotes');api('/api/career/quotes').then(function(j){box.innerHTML='';var Q=(j.quotes||[]).slice(0,9);
     if(!Q.length){add(box,el('div','note',${tq('No interviews yet.')}));return}
     Q.forEach(function(q){var c=el('div','qt');add(c,el('p',null,'\u201c'+q.t+'\u201d'));var s=el('div','s');var n=el('span');driverName(n,q);add(s,n,' · '+q.title);if(q.rival)add(s,' · ',el('b',null,${tq('Rivalry')}));c.appendChild(s);box.appendChild(c)})},function(){box.innerHTML=''})}
-  function table(){var box=$('table');box.innerHTML='';add(box,el('div','note',${tq('Loading…')}));
-    api('/api/career/standings?champ='+SEL+'&group='+GRP).then(function(j){box.innerHTML='';grps(j);
-      if(!j.standings.some(function(x){return x.rounds})){add(box,el('div','note',Date.now()<${base}?F(${tq('Nobody has points yet: the first rally opens on {0}.')},FDATE(${base})):${tq('No one has driven a rally of this season yet.')}));
-        var pb=preBtn();if(pb){var pp=el('p');pp.appendChild(pb);box.appendChild(pp)}return}
+  // ALL / ME / MY TEAM / STARRED and pages of 30, as the dailies' sheets (the user, 2 Jan 2027; src/stars.js, src/pager.js). The server cuts them:
+  // Rookie has 2,600 drivers
+  function whoBtns(j){var bar=el('div','whobar'),mode=whoMode(),box=$('table');
+    function b(k,label,on,go){var x=el('button',null,label);x.type='button';x.setAttribute('data-k',k);x.setAttribute('aria-pressed',on?'true':'false');x.onclick=go;bar.appendChild(x)}
+    function pick(k){return function(){try{localStorage.setItem(WHOKEY,k)}catch(e){}PAGE=1;table()}}
+    var team=ME&&ME.team&&ME.team.tag;if(mode==='team'&&!team)mode='all';
+    b('all',${tq('All')},mode==='all',pick('all'));
+    if(ME&&MYCH)b('me',j.me&&j.me.pos?F(${tq('You: {0}')},'P'+j.me.pos):${tq('Me')},false,function(){try{localStorage.setItem(WHOKEY,'all')}catch(e){}
+      if(SEL!==MYCH){SEL=MYCH;chips()}GRP=MYGRP;PAGE='me';table(true)});
+    if(team)b('team',${tq('My team')},mode==='team',pick('team'));
+    b('starred',${tq('Starred')},mode==='starred',pick('starred'));return bar}
+  function pagesOf(j){if(j.pages<2)return null;var nav=el('nav','pager'),last=0;
+    function b(label,p,cur){var x=el('button',null,label);x.type='button';if(cur)x.setAttribute('aria-current','page');if(p==null)x.disabled=true;else x.onclick=function(){PAGE=p;table()};nav.appendChild(x)}
+    b('\u2039',j.page>1?j.page-1:null);
+    for(var i=1;i<=j.pages;i++){if(i>2&&i<j.pages-1&&Math.abs(i-j.page)>1)continue;if(i>last+1)nav.appendChild(el('span','gap','\u2026'));
+      b(((i-1)*j.per+1)+'\u2013'+Math.min(j.found,i*j.per),i,i===j.page);last=i}
+    b('\u203a',j.page<j.pages?j.page+1:null);return nav}
+  var PAGE=1,ASKED=0;
+  function table(find){var box=$('table'),mode=whoMode(),no=++ASKED;if(mode==='team'&&!(ME&&ME.team&&ME.team.tag))mode='all';
+    if(!box.querySelector('table')){box.innerHTML='';add(box,el('div','note',${tq('Loading…')}))}
+    api('/api/career/standings?champ='+SEL+'&group='+GRP+'&page='+PAGE+(mode==='all'?'':'&who='+mode)+(mode==='starred'?'&ids='+stars().slice(-300).join(','):'')).then(function(j){
+      if(no!==ASKED)return;box.innerHTML='';PAGE=j.page;grps(j);
+      if(!j.drove){add(box,el('div','note',Date.now()<${base}?F(${tq('Nobody has points yet: the first rally opens on {0}.')},FDATE(${base})):${tq('No one has driven a rally of this season yet.')}));
+        var pb=preBtn();if(pb){var pp=el('p');pp.appendChild(pb);box.appendChild(pp)}}
+      box.appendChild(whoBtns(j));
+      if(!j.standings.length){add(box,el('div','note',mode==='team'?${tq('No drivers from your team in this group.')}:${tq('No starred drivers in this group. Use the ☆ next to a driver\'s name to add one.')}));return}
       var tb=el('table','cst'),h=el('tr');add(h,el('th',null,'#'),el('th',null,${tq('Driver')}));
       j.rounds.forEach(function(r){var th=el('th','r',r.no===${CAREER.rallies}?'F':String(r.no));th.title=r.name||'';h.appendChild(th)});add(h,el('th','r',${tq('Wins')}),el('th','r',${tq('Points')}));tb.appendChild(h);
-      var at=0;j.standings.forEach(function(x){if(x.pos>at+1){var gp=el('tr'),gd=el('td','note','…');gd.colSpan=j.rounds.length+4;gp.appendChild(gd);tb.appendChild(gp)}at=x.pos;   // (Rookie's hundreds: the first 200, and those around me)
-        var tr=el('tr',(x.zone||'')+(ME&&ME.steamId===x.steamId?' me':'')),d=el('td');driverName(d,x);
-        add(tr,el('td',null,String(x.pos)),d);j.rounds.forEach(function(r){var c=(x.cells||{})[r.eventId];add(tr,el('td','r'+(c&&c.dropped?' drop':''),c?(c.dnf?'DNF':String(c.pts)):''))});
+      j.standings.forEach(function(x){
+        var tr=el('tr',(x.zone||'')+(ME&&ME.steamId===x.steamId?' me':'')),d=el('td');d.appendChild(starBtn(x.steamId,function(){if(whoMode()==='starred')table()}));driverName(d,x);
+        add(tr,el('td',null,x.pos?String(x.pos):'\u2013'),d);   // (no place before a first rally)
+        j.rounds.forEach(function(r){var c=(x.cells||{})[r.eventId];add(tr,el('td','r'+(c&&c.dropped?' drop':''),c?(c.dnf?'DNF':String(c.pts)):''))});
         add(tr,el('td','r',String(x.wins||0)),el('td','r',String(x.points)));tb.appendChild(tr)});
-      var w=el('div');w.style.overflowX='auto';w.appendChild(tb);box.appendChild(w)},
-      function(e){box.innerHTML='';add(box,el('div','note',ON?e.message:${tq('CAREER opens soon.')}))})}
+      var w=el('div');w.style.overflowX='auto';w.appendChild(tb);box.appendChild(w);var nav=pagesOf(j);if(nav)box.appendChild(nav);
+      var my=find===true&&tb.querySelector('tr.me');if(my)my.scrollIntoView({block:'center'})},
+      function(e){if(no!==ASKED)return;box.innerHTML='';add(box,el('div','note',ON?e.message:${tq('CAREER opens soon.')}))})}
   // THE SHOPS (the user, 22 Dec 2026: a watchlist of car models; the auction house laid out like a big auction site, the
   // dealer like a big online shop): filters on the left with counts, a sort bar, a car's own view (#auction/<lot>,
   // #dealer/<car>), compare, and Watch (signed in: POST /api/career/watch; the app sends the messages). Bidding is

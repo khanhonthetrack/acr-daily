@@ -928,6 +928,41 @@ test('the opening: seeded by driver rating (30 World, 60 Continental...), the st
   assert.equal(money(db, ANN), CAREER.startMoney);
 });
 
+test('the standings a page of 30 at a time: everybody before the first rally too, mine, my team\'s, the starred ones', async () => {
+  // (the user, 2 Jan 2027: "show standings already ... for big rookie group show it in groups of 30 like dailies"; Rookie has 2,600 drivers)
+  const { env, db, count } = setup();
+  await makeSeason(env, seasonAt(NOW), NOW);
+  await careerLeagues(env, NOW);
+  const all = [...Array(75).keys()].map((i) => {
+    const s = sid(500 + i);
+    db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(s, `Q${String(i).padStart(2, '0')}`);
+    db.prepare("INSERT INTO career_drivers (steam_id, champ, started, updated, grp) VALUES (?, 'rookie-m', ?, ?, 1)").run(s, NOW, NOW);
+    if (i >= 70) db.prepare('INSERT INTO ratings (steam_id, rating, races, peak, updated) VALUES (?, ?, 5, 1700, 0)').run(s, 1500 + i);
+    return s;
+  });
+  db.prepare("INSERT INTO teams (id, name, tag, tag_key, color, captain, code, created) VALUES ('team0007', 'Team', 'TTT', 'TTT', '#FFFFFF', ?, 'CODE', 0)").run(all[3]);
+  for (const s of [all[3], all[60]]) db.prepare("INSERT INTO team_members (steam_id, team_id, joined) VALUES (?, 'team0007', 0)").run(s);
+  const look = (q, me = null) => ok(career(env, me, `/api/career/standings?champ=rookie-m&group=1${q}`, null, NOW));
+  const o = await look('&page=1');
+  assert.deepEqual([o.total, o.found, o.pages, o.per, o.page, o.drove, o.me, o.standings.length], [75, 75, 3, 30, 1, 0, null, 30]);
+  assert.deepEqual(o.standings.slice(0, 6).map((r) => r.steamId), [all[74], all[73], all[72], all[71], all[70], all[0]], 'the daily ranking\'s best first, then by name');
+  assert.ok(o.standings.every((r) => r.pos === null && r.points === 0 && r.zone === null), 'no places, no promotion marks yet');
+  assert.equal((await look('&page=3')).standings.length, 15);
+  assert.equal((await look('&page=99')).page, 3);
+  const mine = await look('&page=me', all[40]);
+  assert.deepEqual([mine.page, mine.me, mine.standings.some((r) => r.steamId === all[40])], [2, { pos: null, page: 2 }, true]);
+  const team = await look('&page=1&who=team', all[3]);
+  assert.deepEqual([team.found, team.standings.map((r) => r.steamId), team.standings[0].team.tag], [2, [all[3], all[60]], 'TTT']);
+  assert.equal((await look('&page=1&who=team')).found, 0);                       // (signed out: no team)
+  assert.deepEqual((await look(`&page=1&who=starred&ids=${all[9]},x,${all[5]}`)).standings.map((r) => r.steamId), [all[5], all[9]]);
+  const q = count.queries;
+  await look('&page=2', all[40]);
+  assert.ok(count.queries - q <= 14, `${count.queries - q} questions`);          // (the table itself is kept a minute near the asker)
+  // apps up to 0.3.2: as before, no page asked
+  const old = await look('', all[40]);
+  assert.deepEqual([old.standings.map((r) => r.steamId), 'pages' in old], [[all[40]], false]);
+});
+
 test('the season\'s end in the pyramid: the tier\'s up and down shared out by group, no rally driven at 0 and down, fewer down where seats are empty, empty seats filled from below', async () => {
   const { env, db, count } = setup();
   await makeSeason(env, seasonAt(NOW), NOW);

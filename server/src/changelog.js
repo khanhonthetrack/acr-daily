@@ -78,6 +78,7 @@ export const CHANGELOG = [
     version: '0.3.3', date: '2027-01-02', title: N_("Ranked and ghost cars stay with you"), photo: 'wales',
     changes: [
       NEW(N_("Championships: a season can now limit its drivers' rating.")),
+      NEW(N_("ROAD TO PRO: STANDINGS shows every driver before the first rally, 30 per page, with buttons for ALL, ME and MY TEAM.")),
       BETTER(N_("Ranked: with no answer from the server, the start line says WAIT. Before, it said READY, and starting could cost you minutes.")),
       BETTER(N_("REGISTER in RANKED checks whether it worked before it shows an error, so one click is enough.")),
       BETTER(N_("Ghost cars stay on the road when the connection drops for a few seconds.")),

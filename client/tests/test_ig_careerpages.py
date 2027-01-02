@@ -159,6 +159,45 @@ class Pages(unittest.TestCase):
                             ig_career.click(ig, 'stchamp', champ)
                             self.draw(ig, 'standings')
 
+    def test_the_standings_a_page_of_30_at_a_time(self):
+        """Every driver of a big group, 30 a page, with ALL / ME / MY TEAM, before the first rally too (the user, 2 Jan 2027)."""
+        d = load('started')
+        ig = Ig(d)
+        cr, champ, me = ig.app.career, d['me']['champ'], d['me'].get('steamId')
+        asked = []
+
+        def answer(c, grp, page, who):
+            asked.append((c, grp, page, who))
+            no = 3 if page == 'me' else page
+            n = 30 if who == 'all' else 2
+            return {'groups': [{'grp': 1, 'name': 'A', 'n': 2593}], 'page': no, 'pages': 87 if who == 'all' else 1, 'per': 30, 'found': 2593 if who == 'all' else 2,
+                    'me': {'pos': None, 'page': 3}, 'standings': [{'steamId': str(no * 100 + i), 'name': 'Driver %d' % (no * 100 + i), 'pos': None, 'points': 0,
+                                                                   'rounds': 0, 'wins': 0} for i in range(n)]}
+        ig.app.api.career_standings = answer
+        m = ig.m['career']
+        self.draw(ig, 'standings')
+        words = texts(self.draw(ig, 'standings'))
+        for w in ('1–30  /  2593', 'Driver 100', '–'):
+            self.assertIn(w, words)
+        self.assertNotIn('0 rallies', words)
+        node = json.dumps(self.draw(ig, 'standings'), ensure_ascii=False)
+        for w in ('"ALL"', '"ME"', '"MY TEAM"'):
+            self.assertIn(w, node)
+        ig_career.click(ig, 'stpage', '2')
+        self.draw(ig, 'standings')
+        self.assertIn('31–60  /  2593', texts(self.draw(ig, 'standings')))
+        ig_career.click(ig, 'stwho', 'me')
+        self.draw(ig, 'standings')
+        self.assertIn('61–90  /  2593', texts(self.draw(ig, 'standings')))
+        ig_career.click(ig, 'stwho', 'team')
+        self.draw(ig, 'standings')
+        words = texts(self.draw(ig, 'standings'))
+        self.assertIn('Driver 101', words)
+        self.assertNotIn('1–30  /  2593', words)
+        self.assertEqual([(p, w) for _c, _g, p, w in asked], [(1, 'all'), (2, 'all'), ('me', 'all'), (1, 'team')])
+        ig_career.click(ig, 'stchamp', 'world-m')
+        self.assertEqual((m['stpage'], m['stgrp']), (1, None))
+
     def test_the_banner_says_the_money_and_the_place(self):
         d = load('settled')
         node = self.draw(Ig(d), 'garage')
