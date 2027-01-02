@@ -49,12 +49,13 @@ import { N_ } from './i18n.js';
 import { anyCar, CARS, carByName } from './cars.js';
 import { modCar } from './modset.js';
 import { TIMES } from './conditions.js';
+import { cached, nearby } from './cache.js';
 import { drawStages } from './cups.js';
 import { whenBusy } from './dbmeter.js';
 import { TEAM_COLS, withTeams } from './drivers.js';
 import { classBar, ratingBar } from './classlock.js';
 import { carsForm, catalog, checkEvent, classInEvent, DEFAULT_RULES, eventCars, siteCatalog, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
-import { eventOut, eventsRows, holderMemberStmt, matchRead, matchStmts, routesRows } from './leaguesapi.js';
+import { eventOut, eventsRows, eventsStandings, holderMemberStmt, matchRead, matchStmts, routesRows } from './leaguesapi.js';
 import { drawWeather } from './officialleagues.js';
 import { badWord } from './wordfilter.js';
 import { clash, giveManyWhenStmts } from './credits.js';
@@ -1045,42 +1046,39 @@ const slotOut = (r) => (r ? { no: r.stage_no, state: r.state || null, at: r.turn
   turnAt: r.turnAt ?? null, deadline: r.deadline ?? null, estAt: r.estAt ?? null, ahead: r.ahead ?? 0, moved: r.moved,
   started: r.started, penaltyMs: r.penalty_ms, out: r.out } : null);
 
-/** GET /api/liverallies: the series and their sessions, from the one under way to LIVE.aheadMs on, with how many
- *  signed up and whether I did; the ones over in the last LIVE.recentMs with drivers (recent: their results). A session past its hour with sign-ups is published here too. */
-async function overview(env, me, now, rand) {
-  const from = Math.max(now - LIVE.openMs, liveFrom(env)), to = now + LIVE.aheadMs;
-  // the hourly sessions, and the special events listed now (signed up for days ahead: SPECIALS)
-  const specials = specialsAt(now);
-  const list = [...sessionsBetween(from, to, liveFrom(env)), ...specials.map((s) => ({ series: s, starts: s.starts }))];
-  const spKeys = JSON.stringify(specials.map((s) => s.key));
-  const sid = me ? me.steam_id : '';
-  const [{ results: counts }, { results: rows }] = await Promise.all([
-    env.DB.prepare(`SELECT series, starts, SUM(${DRIVER_ROW}) AS n, MAX(steam_id = ?1 AND ${DRIVER_ROW}) AS mine,
-        MAX(CASE WHEN steam_id = ?1 THEN car END) AS car
-      FROM live_signups u WHERE (starts >= ?2 AND starts <= ?3) OR series IN (SELECT value FROM json_each(?4))
-      GROUP BY series, starts`).bind(sid, from, to, spKeys).all(),
-    env.DB.prepare(`SELECT * FROM live_sessions WHERE (starts >= ? AND starts <= ?) OR series IN (SELECT value FROM json_each(?))`)
-      .bind(from, to, spKeys).all(),
-  ]);
-  const key = (k, t) => `${k}:${t}`;
-  const count = new Map(counts.map((c) => [key(c.series, c.starts), c]));
-  const pub = new Map(rows.map((r) => [key(r.series, r.starts), r]));
-  for (const x of list) {                              // (an hour gone by with sign-ups and nobody asked yet)
-    const k = key(x.series.key, x.starts);
-    if (now >= x.starts && now < timesOf(x.starts, x.series).closes && count.has(k) && !pub.has(k)) {
-      await publish(env, x.series, x.starts, now, rand);
-      pub.set(k, await sessionRow(env, x.series.key, x.starts));
-    }
-  }
-  const evIds = [...pub.values()].map((r) => r.event_id).filter(Boolean);
-  const mine = sid && evIds.length ? new Map((await env.DB.prepare(`SELECT event_id, status, done, reason, dsq FROM league_entries WHERE steam_id = ?
-    AND event_id IN (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(evIds)).all()).results.map((e) => [e.event_id, e])) : new Map();
-  // a session under way whose drivers are all done (finished, DNF, DSQ, or out before their first start: the session's
-  // own resultsOut) is over, not under way to its close 1:45 after the hour: its results go to RESULTS at once (the
-  // user, 24 Nov 2026: one driver, a DNS at 17:34, "UNDER WAY · closes in 30:56" at 18:44)
-  const doneEarly = new Set();
-  if (evIds.length) {
-    const { results: left } = await env.DB.prepare(`SELECT e.id, json_array_length(e.only_ids) AS n,
+// The list is asked for by every open app once a minute and by the website, 15 calls to the database a look, and on 1 Jan 2027 it failed 49 times
+// in 69 (#257): what is the same for everybody is built once in LIST_S seconds, and each driver's own part is one question.
+const LIST_S = 20;
+const LIST_KEPT_S = 120;       // ...and its last copy, up to this old, goes on while the database refuses the next
+const PAST_S = 600;            // the results of a driver's own sessions from before everybody's last RECENT_N: kept this long
+const PAST = 'SELECT s.series, s.starts, s.event_id FROM live_sessions s JOIN league_events e ON e.id = s.event_id WHERE s.event_id > 0 AND s.starts >= ?1 AND s.starts < ?2';
+const sessionKey = (series, starts) => `${series}:${starts}`;
+
+/** Something to do beside an answer (publishing, paying, a DNF written): refused, it is in the log and a later look does it; the answer goes on. */
+const beside = (what, go) => go().catch((e) => { console.error('ranked list:', what, e); return null; });
+/** May a look publish it: nobody has begun to, or whoever did is not coming back (as in sessionView). */
+const unpublished = (r, now) => !r || (r.event_id == null && !(r.created >= now - CLAIM_MS));
+
+/** The sessions the list is about at `now`: the hourly ones from the one under way to LIVE.aheadMs on, and the special events listed (signed up for
+ *  days ahead: SPECIALS); since: how far back its results go. */
+function sessionsNow(env, now) {
+  const from = Math.max(now - LIVE.openMs, liveFrom(env)), to = now + LIVE.aheadMs, specials = specialsAt(now);
+  return { from, to, since: Math.max(now - LIVE.recentMs, liveFrom(env)), specials,
+    list: [...sessionsBetween(from, to, liveFrom(env)), ...specials.map((s) => ({ series: s, starts: s.starts }))] };
+}
+
+/** The list's part that is the same for everybody: {sessions: [[series, starts, signed up, event id or null]] (those with either), done: [event ids
+ *  under way with every driver done], past: pastOut's, watch: [{series, session}]}. Kept (sharedList), so nothing in it is anybody's own, nor a
+ *  CUSTOM event's code. A session past its hour with sign-ups is published here. */
+async function listForAll(env, now, rand) {
+  const { from, to, since, specials, list } = sessionsNow(env, now);
+  const due = [...SPECIALS, ...wrsDue(now)].filter((s) => (s.prize || s.award) && now >= s.starts && now < timesOf(s.starts, s).closes + 24 * HOUR);
+  const HERE = '((starts >= ?1 AND starts <= ?2) OR series IN (SELECT value FROM json_each(?3)))';
+  const here = [from, to, JSON.stringify(specials.map((s) => s.key))];
+  const [counts, rows, last, watch, prizes] = (await env.DB.batch([
+    env.DB.prepare(`SELECT series, starts, SUM(${DRIVER_ROW}) AS n FROM live_signups u WHERE ${HERE} GROUP BY series, starts`).bind(...here),
+    // (left_n: its drivers not done yet; absent: has it drivers who never started and are not down as a DNF yet, as dnsEntries has it)
+    env.DB.prepare(`SELECT s.*, json_array_length(e.only_ids) AS n,
         (SELECT COUNT(*) FROM json_each(e.only_ids) j
           WHERE NOT EXISTS (SELECT 1 FROM league_entries le WHERE le.event_id = e.id AND le.steam_id = j.value
                               AND le.status IN ('finished', 'dnf', 'dsq')
@@ -1089,69 +1087,141 @@ async function overview(env, me, now, rand) {
                                 AND (le.done < json_extract(e.rules, '$.rejoin') OR (le.done = json_extract(e.rules, '$.rejoin')
                                   AND le.reason = 'did not start SS' || (le.done + 1))) AND NOT (le.done = 0 AND le.reason LIKE 'did not start%')))
             AND NOT EXISTS (SELECT 1 FROM live_slots ls WHERE ls.event_id = e.id AND ls.steam_id = j.value
-                              AND ls.stage_no = 0 AND ls.out IS NOT NULL)) AS left_n
-      FROM league_events e WHERE e.id IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(evIds)).all();
-    for (const r of left) if (r.n > 0 && r.left_n === 0) doneEarly.add(r.id);
+                              AND ls.stage_no = 0 AND ls.out IS NOT NULL)) AS left_n,
+        EXISTS (SELECT 1 FROM json_each(e.only_ids) j
+          WHERE NOT EXISTS (SELECT 1 FROM league_entries le WHERE le.event_id = e.id AND le.steam_id = j.value)
+            AND (e.closes <= ?4 OR EXISTS (SELECT 1 FROM live_slots sl WHERE sl.event_id = e.id AND sl.steam_id = j.value AND sl.stage_no = 0
+              AND sl.out = 'dns' AND sl.moved_at < ?4 - 120000))) AS absent
+      FROM live_sessions s LEFT JOIN league_events e ON e.id = s.event_id WHERE ${HERE}`).bind(...here, now),
+    env.DB.prepare(`${PAST} ORDER BY s.starts DESC LIMIT ${RECENT_N}`).bind(since, from),
+    watchCustomsStmt(env, now),
+    env.DB.prepare(`SELECT series, starts, event_id,
+        EXISTS (SELECT 1 FROM credit_ledger WHERE kind = 'special-prize' AND ref = 'special:' || series || ':' || event_id) AS paid,
+        EXISTS (SELECT 1 FROM marks WHERE key = 'award:' || series || ':' || event_id) AS given
+      FROM live_sessions WHERE event_id > 0 AND series IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(due.map((s) => s.key))),
+  ])).map((r) => r.results);
+  const count = new Map(counts.map((c) => [sessionKey(c.series, c.starts), c.n]));
+  const pub = new Map(rows.map((r) => [sessionKey(r.series, r.starts), r]));
+  for (const { series: s, starts } of list) {          // (an hour gone by with sign-ups and nobody asked yet)
+    const k = sessionKey(s.key, starts);
+    if (now < starts || now >= timesOf(starts, s).closes || !count.has(k) || !unpublished(pub.get(k), now)) continue;
+    pub.set(k, { event_id: await beside(`${k} not published yet`, () => publish(env, s, starts, now, rand)) });
+  }
+  // a session under way whose drivers are all done (finished, DNF, DSQ, or out before their first start: the session's
+  // own resultsOut) is over, not under way to its close 1:45 after the hour: its results go to RESULTS at once (the
+  // user, 24 Nov 2026: one driver, a DNS at 17:34, "UNDER WAY · closes in 30:56" at 18:44)
+  const over = rows.filter((r) => r.n > 0 && r.left_n === 0), done = new Set(over.map((r) => r.event_id));
+  // (the ones who never started: DNFs. An insert on every look once, 46,000 in two hours, nearly always of nobody)
+  const absent = rows.filter((r) => r.absent).map((r) => r.event_id);
+  if (absent.length) await beside('no DNF written', () => dnsEntries(env, absent, now));
+  // the special events' prizes and awards, paid once the results are out (their drivers all done, or the session over)
+  for (const s of due) {
+    const p = prizes.find((r) => r.series === s.key && r.starts === s.starts);
+    if (!p || !(now >= timesOf(s.starts, s).closes || done.has(p.event_id))) continue;
+    if (s.prize && !p.paid) await beside(`${s.key} not paid yet`, () => payPrize(env, s, { id: p.event_id }, now));
+    if (s.award && !p.given) await beside(`${s.key} not given yet`, () => giveAward(env, s, { id: p.event_id }, now));
+  }
+  return { done: [...done],
+    sessions: list.map(({ series: s, starts }) => [s.key, starts, count.get(sessionKey(s.key, starts)) || 0, (pub.get(sessionKey(s.key, starts)) || {}).event_id ?? null])
+      .filter((x) => x[2] || x[3] != null),
+    // the last RECENT_N sessions over that had drivers, and the ones under way with every driver done
+    past: await pastOut(env, [...new Map([...over, ...last].map((r) => [r.event_id, r])).values()], now),
+    watch: watchCustoms(watch).map((c) => ({ series: seriesOut(c.s, now), session: c.session })) };
+}
+const sharedList = (env, now, rand) => (typeof caches !== 'undefined' && caches.default
+  ? cached(env, 'ranked-list', LIST_S * 1000, () => listForAll(env, now, rand), LIST_S, LIST_KEPT_S) : listForAll(env, now, rand));
+
+/** Sessions over ([{series, starts, event_id}]) with their standings in one look: [{series, starts, eventId, only: [its drivers], winner, rows:
+ *  {steam id: [rank, status, total ms]}}]: for everybody's list, each finds themselves in it. */
+async function pastOut(env, sessions, now) {
+  const table = await eventsStandings(env, sessions.map((r) => r.event_id), now);
+  const only = new Map([...table].map(([id, x]) => [id, JSON.parse(x.ev.only_ids || '[]')]));
+  // (the ones who never started: DNFs, written as the session is seen closed the first time, and the standings with them)
+  const absent = [...table].filter(([id, x]) => x.ev.closes <= now && only.get(id).some((d) => !x.rows.some((r) => r.steamId === d))).map(([id]) => id);
+  if (absent.length) {
+    await beside('no DNF written', () => dnsEntries(env, absent, now));
+    for (const [id, x] of await eventsStandings(env, absent, now)) table.set(id, x);
+  }
+  return withTeams(env, sessions.filter((r) => seriesOf(r.series) && table.has(r.event_id)).map((r) => {
+    const { ev, rows: all } = table.get(r.event_id), rows = isWrs(seriesOf(r.series)) ? countedStandings(all, stagesOf(ev)) : all;
+    const won = rows.find((x) => x.rank === 1);
+    return { series: r.series, starts: r.starts, eventId: r.event_id, only: only.get(r.event_id),
+      winner: won ? { steamId: won.steamId, name: won.name, country: won.country || null, totalMs: won.totalMs } : null,
+      rows: Object.fromEntries(rows.map((x) => [x.steamId, [x.rank || null, x.status, x.totalMs ?? null]])) };
+  }));
+}
+
+/** The list's part that is one driver's own, asked at every look: {ups: key -> my sign-up with its session's event and my entry, past: my sessions
+ *  over, customs: myCustoms'}. The app follows a session from when the list gives its event id, and REGISTER goes by signedUp. Refused, it throws
+ *  ("busy"): never "not signed up" to a driver who is. */
+async function listForMe(env, sid, { list, since, from }, now) {
+  const [ups, past, customs] = (await env.DB.batch([
+    env.DB.prepare(`SELECT u.series, u.starts, u.car, ${DRIVER_ROW} AS drives, ls.event_id, ls.created, le.status, le.done, le.reason, le.dsq
+      FROM json_each(?1) k CROSS JOIN live_signups u ON u.series = json_extract(k.value, '$[0]') AND u.starts = json_extract(k.value, '$[1]') AND u.steam_id = ?2
+        LEFT JOIN live_sessions ls ON ls.series = u.series AND ls.starts = u.starts
+        LEFT JOIN league_entries le ON le.event_id = ls.event_id AND le.steam_id = u.steam_id`)
+      .bind(JSON.stringify(list.map((x) => [x.series.key, x.starts])), sid),
+    // (mine of the week besides everybody's last: MY RESULTS whole, however many others drove since)
+    env.DB.prepare(`${PAST}
+        AND EXISTS (SELECT 1 FROM live_signups u WHERE u.series = s.series AND u.starts = s.starts AND u.steam_id = ?3)
+        AND EXISTS (SELECT 1 FROM json_each(e.only_ids) WHERE value = ?3) ORDER BY s.starts DESC LIMIT ${RECENT_N}`).bind(since, from, sid),
+    myCustomsStmt(env, sid, now),
+  ])).map((r) => r.results);
+  return { ups: new Map(ups.map((r) => [sessionKey(r.series, r.starts), r])), past: past.filter((r) => seriesOf(r.series)), customs: myCustoms(customs, now) };
+}
+
+/** GET /api/liverallies: the series and their sessions, from the one under way to LIVE.aheadMs on, with how many
+ *  signed up and whether I did; the ones over in the last LIVE.recentMs with drivers (recent: their results). Put together at every look from
+ *  everybody's part (listForAll: others' sign-ups and results up to 40 s old) and mine, with the phases and the times of now. */
+async function overview(env, me, now, rand) {
+  const at = sessionsNow(env, now), { from, specials, list } = at;
+  const sid = me ? me.steam_id : '';
+  const [all, my] = await Promise.all([sharedList(env, now, rand), sid ? listForMe(env, sid, at, now) : { ups: new Map(), past: [], customs: [] }]);
+  const shared = new Map(all.sessions.map(([series, starts, n, id]) => [sessionKey(series, starts), { n, id }]));
+  const done = new Set(all.done);
+  // (a DNF of mine taken back since everybody's part was built: under way again at once, or the app would stop following it)
+  const back = new Set([...my.ups.values()].filter((u) => u.status === 'running' && !u.dsq).map((u) => u.event_id));
+  for (const r of all.past) if (back.has(r.eventId) && (r.rows[sid] || [])[1] === 'dnf') done.delete(r.eventId);
+  // each session as it is for me: {n (signed up), event_id, up (my sign-up)}
+  const known = new Map();
+  for (const { series: s, starts } of list) {
+    const k = sessionKey(s.key, starts), x = shared.get(k) || { n: 0, id: null }, up = my.ups.get(k) || null;
+    if (up && up.event_id == null) up.event_id = x.id;
+    // (mine, past its hour and not out: everybody's part may be from before it)
+    if (up && up.event_id == null && now >= starts && now < timesOf(starts, s).closes && unpublished(up, now)) {
+      up.event_id = await beside(`${k} not published yet`, () => publish(env, s, starts, now, rand));
+    }
+    known.set(k, { n: Math.max(x.n, up && up.drives ? 1 : 0), event_id: up ? up.event_id : x.id, up });
   }
   // (a session past its hour that nobody registered for is over then, not under way: left out, so a series shows its
   // next one and the list starts at the sessions to come; one with drivers stays under way until they are all done)
   const sessions = list.map(({ series: s, starts }) => {
-    const c = count.get(key(s.key, starts)) || {}, p = pub.get(key(s.key, starts)) || null;
+    const c = known.get(sessionKey(s.key, starts)), e = c.event_id && c.up && c.up.status ? c.up : null;
     let phase = phaseOf(starts, now, s);
-    if (phase === 'running' && ((p && p.event_id === 0) || (!c.n && !(p && p.event_id)))) phase = 'empty';
-    if (phase === 'running' && p && doneEarly.has(p.event_id)) phase = 'empty';      // (in RESULTS, below)
-    const e = p && p.event_id ? mine.get(p.event_id) : null;
-    return { series: s.key, starts, ...timesOf(starts, s), phase, rally: rallyOfWeek(s, starts), signups: c.n || 0,
-      signedUp: !!c.mine, car: c.car || null, eventId: (p && p.event_id) || null,
+    if (phase === 'running' && (c.event_id === 0 || (!c.n && !c.event_id))) phase = 'empty';
+    if (phase === 'running' && done.has(c.event_id)) phase = 'empty';      // (in RESULTS, below)
+    return { series: s.key, starts, ...timesOf(starts, s), phase, rally: rallyOfWeek(s, starts), signups: c.n,
+      signedUp: !!(c.up && c.up.drives), car: (c.up && c.up.car) || null, eventId: c.event_id || null,
       entry: e ? { status: e.status, done: e.done,
         // (retired, may come back for the World Rally Series' SS6: the app keeps following the session, rejoin)
         ...(isWrs(s) && e.status === 'dnf' && !e.dsq && (e.done < WRS.rejoin || missedStart(e, WRS.rejoin)) && !(!(e.done > 0) && /^did not start/.test(e.reason || '')) && now < timesOf(starts, s).closes
           ? { rejoin: WRS.rejoin + 1 } : {}) } : null, ...(isSpecial(s) ? { special: true } : {}) };
   }).filter((x) => x.phase !== 'empty');
-  // the special events: their own card on RANKED (and the website's), from their listing to their results; a prize
-  // paid once the results are out (their drivers all done, or the session over)
+  // the special events: their own card on RANKED (and the website's), from their listing to their results
   const specialCards = specials.map((s) => {
-    const c = count.get(key(s.key, s.starts)), p = pub.get(key(s.key, s.starts)) || null;
-    const e = p && p.event_id ? mine.get(p.event_id) : null;
-    return specialOut(s, now, c, p, e ? { status: e.status, done: e.done } : null, doneEarly);
+    const c = known.get(sessionKey(s.key, s.starts)), e = c.event_id && c.up && c.up.status ? c.up : null;
+    return specialOut(s, now, { n: c.n, mine: !!(c.up && c.up.drives) }, c, e ? { status: e.status, done: e.done } : null, done);
   });
-  for (const s of [...SPECIALS, ...wrsDue(now)]) {
-    const closes = timesOf(s.starts, s).closes;
-    if (!(s.prize || s.award) || now < s.starts || now >= closes + 24 * HOUR) continue;
-    const p = pub.get(key(s.key, s.starts)) || (now >= closes ? await sessionRow(env, s.key, s.starts) : null);
-    if (p && p.event_id && (now >= closes || doneEarly.has(p.event_id))) {
-      await payPrize(env, s, { id: p.event_id }, now);
-      await giveAward(env, s, { id: p.event_id }, now);
-    }
-  }
   // the sessions over in the last LIVE.recentMs that had drivers: their results (newest first, whether I drove), each
-  // with its winner and where I came (the RESULTS list), from their standings in one look: the last RECENT_N, and mine
-  // of the week besides (MY RESULTS whole, however many others drove since)
-  const since = Math.max(now - LIVE.recentMs, liveFrom(env));
-  const PAST = `SELECT s.series, s.starts, s.event_id, e.only_ids, e.stages FROM live_sessions s JOIN league_events e ON e.id = s.event_id
-    WHERE s.event_id > 0 AND s.starts >= ? AND s.starts < ?`;
-  const [{ results: last }, { results: minePast }] = await Promise.all([
-    env.DB.prepare(`${PAST} ORDER BY s.starts DESC LIMIT ${RECENT_N}`).bind(since, from).all(),
-    sid ? env.DB.prepare(`${PAST} AND EXISTS (SELECT 1 FROM json_each(e.only_ids) WHERE value = ?) ORDER BY s.starts DESC LIMIT ${RECENT_N}`)
-      .bind(since, from, sid).all() : { results: [] },
-  ]);
-  // (and the ones under way with every driver done)
-  const early = doneEarly.size ? (await env.DB.prepare(`SELECT s.series, s.starts, s.event_id, e.only_ids, e.stages FROM live_sessions s
-      JOIN league_events e ON e.id = s.event_id WHERE s.event_id IN (SELECT value FROM json_each(?))`)
-    .bind(JSON.stringify([...doneEarly])).all()).results : [];
-  const past = [...new Map([...early, ...last, ...minePast].map((r) => [r.event_id, r])).values()].sort((a, b) => b.starts - a.starts);
-  await dnsEntries(env, [...new Set([...evIds, ...past.map((r) => r.event_id)])], now);       // (the ones who never started: DNFs)
-  const table = await eventsRows(env, past.map((r) => r.event_id), now);
-  const recent = past.map((r) => {
-    const s = seriesOf(r.series), only = JSON.parse(r.only_ids || '[]');
-    const rows = isWrs(s) ? countedStandings(table.get(r.event_id) || [], stagesOf(r)) : table.get(r.event_id) || [];
-    const won = rows.find((x) => x.rank === 1), me = sid ? rows.find((x) => x.steamId === sid) : null;
-    return s ? { series: s.key, starts: r.starts, rally: rallyOfWeek(s, r.starts), eventId: r.event_id, drivers: only.length,
-      mine: !!sid && only.includes(sid),
-      winner: won ? { steamId: won.steamId, name: won.name, country: won.country || null, totalMs: won.totalMs } : null,
-      me: me ? { rank: me.rank || null, status: me.status, totalMs: me.totalMs ?? null } : null,
-      ...(isSpecial(s) ? { special: true, name: s.name } : {}) } : null;
-  }).filter(Boolean);
+  // with its winner and where I came (the RESULTS list): everybody's, and mine from before them (the same for as long as they are the same)
+  const had = new Set(all.past.map((r) => r.eventId)), more = my.past.filter((r) => !had.has(r.event_id));
+  const mine = more.length ? await nearby(`ranked-past:${more.map((r) => r.event_id)}`, PAST_S, () => pastOut(env, more, now), { lastGood: 6 * PAST_S }) : [];
+  const recent = [...all.past, ...mine].filter((r) => r.starts < from || done.has(r.eventId)).sort((a, b) => b.starts - a.starts).map((r) => {
+    const s = seriesOf(r.series), me = r.rows[sid] || null;
+    return { series: s.key, starts: r.starts, rally: rallyOfWeek(s, r.starts), eventId: r.eventId, drivers: r.only.length,
+      mine: !!sid && r.only.includes(sid), winner: r.winner, me: me ? { rank: me[0], status: me[1], totalMs: me[2] } : null,
+      ...(isSpecial(s) ? { special: true, name: s.name } : {}) };
+  });
   // the series in the order of their next session (the app's series rows, top to bottom by time): the one under way
   // if I'm in it, else the next to register for (one under way without me after them)
   const nextAt = (k) => {
@@ -1165,33 +1235,32 @@ async function overview(env, me, now, rand) {
     ...SERIES.map((s) => seriesOut(s, now)).sort((a, b) => nextAt(a.key) - nextAt(b.key))];
   // the CUSTOM events I'm in, to come or under way (the app follows them as it follows my ranked session: CUSTOM's page
   // lists them all, /api/custom); a co-driver's too, never signed up as a driver
-  for (const c of await myCustoms(env, sid, now)) {
+  for (const c of my.customs) {
     series.push(seriesOut(c.s, now));
     sessions.push(c.session);
   }
   // the public CUSTOM events under way that I'm not in: WATCH LIVE's, for RANKED TV (the user, 6 Dec 2026: "build an
   // option for a tv mode also for each custom event"); a private one is watched from CUSTOM, by its code
-  const listed = new Set(sessions.map((x) => key(x.series, x.starts)));
-  for (const c of await watchCustoms(env, now)) {
-    if (listed.has(key(c.s.key, c.s.starts))) continue;
-    series.push(seriesOut(c.s, now));
+  const listed = new Set(sessions.map((x) => sessionKey(x.series, x.starts)));
+  for (const c of all.watch) {
+    if (listed.has(sessionKey(c.session.series, c.session.starts)) || now >= c.session.closes) continue;
+    series.push(c.series);
     sessions.push(c.session);
   }
   return { now, on: true, series, sessions, specials: specialCards, recent, live: LIVE_RULES, pollS: LIVE.pollS.idle };
 }
 
 /** The CUSTOM events a driver is in (a driver or a co-driver), not cancelled, to come or under way: [{s (its series),
- *  session (as overview lists one)}]. */
-export async function myCustoms(env, sid, now) {
-  if (!sid) return [];
-  const { results } = await env.DB.prepare(`SELECT c.*, ls.event_id, m.role AS my_role, m.car AS my_car,
+ *  session (as overview lists one)}], from myCustomsStmt's rows. */
+const myCustomsStmt = (env, sid, now) => env.DB.prepare(`SELECT c.*, ls.event_id, m.role AS my_role, m.car AS my_car,
       (SELECT COUNT(*) FROM live_signups u WHERE u.series = m.series AND u.starts = m.starts AND ${DRIVER_ROW}) AS n,
       (SELECT status FROM league_entries le WHERE le.event_id = ls.event_id AND le.steam_id = m.steam_id) AS e_status,
       (SELECT done FROM league_entries le WHERE le.event_id = ls.event_id AND le.steam_id = m.steam_id) AS e_done
     FROM live_signups m JOIN custom_events c ON m.series = 'cu' || c.id AND m.starts = c.starts
       LEFT JOIN live_sessions ls ON ls.series = m.series AND ls.starts = m.starts
-    WHERE m.steam_id = ? AND c.cancelled = 0 AND c.starts + c.open_ms > ? ORDER BY c.starts LIMIT 20`).bind(sid, now).all();
-  return results.map((r) => {
+    WHERE m.steam_id = ? AND c.cancelled = 0 AND c.starts + c.open_ms > ? ORDER BY c.starts LIMIT 20`).bind(sid, now);
+function myCustoms(rows, now) {
+  return rows.map((r) => {
     const s = customSeries(r);
     if (!s) return null;
     const driver = (r.my_role || 'driver') === 'driver';
@@ -1203,10 +1272,9 @@ export async function myCustoms(env, sid, now) {
 }
 
 /** The public CUSTOM events under way with a driver still to finish (or to start), not called off: [{s, session (as
- *  overview lists one, signed up: no)}], at most WATCH_CUSTOMS_N. */
+ *  overview lists one, signed up: no)}], at most WATCH_CUSTOMS_N, from watchCustomsStmt's rows. */
 const WATCH_CUSTOMS_N = 10;
-export async function watchCustoms(env, now) {
-  const { results } = await env.DB.prepare(`SELECT c.*, ls.event_id,
+const watchCustomsStmt = (env, now) => env.DB.prepare(`SELECT c.*, ls.event_id,
       (SELECT COUNT(*) FROM live_signups u WHERE u.series = ls.series AND u.starts = ls.starts AND ${DRIVER_ROW}) AS n
     FROM custom_events c JOIN live_sessions ls ON ls.series = 'cu' || c.id AND ls.starts = c.starts
     WHERE c.public = 1 AND c.cancelled = 0 AND c.starts <= ?1 AND c.starts + c.open_ms > ?1 AND ls.event_id > 0
@@ -1215,8 +1283,9 @@ export async function watchCustoms(env, now) {
                           AND le.status IN ('finished', 'dnf', 'dsq'))
         AND NOT EXISTS (SELECT 1 FROM live_slots sl WHERE sl.event_id = e.id AND sl.steam_id = j.value
                           AND sl.stage_no = 0 AND sl.out IS NOT NULL))
-    ORDER BY c.starts LIMIT ${WATCH_CUSTOMS_N}`).bind(now).all();
-  return results.map((r) => {
+    ORDER BY c.starts LIMIT ${WATCH_CUSTOMS_N}`).bind(now);
+function watchCustoms(rows) {
+  return rows.map((r) => {
     const s = customSeries(r);
     return s ? { s, session: { series: s.key, starts: s.starts, ...timesOf(s.starts, s), phase: 'running', rally: s.rally,
       signups: r.n || 0, signedUp: false, car: null, eventId: r.event_id, entry: null, special: true, custom: true } } : null;
@@ -1592,7 +1661,7 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
   if (testersOnly(env, req)) return path === '/api/liverallies' && !post ? json({ now, on: false, series: [], sessions: [] })
     : err('not found', 404);                          // (as if there were none: nothing said to anyone else)
   if (from === null || now < from - LIVE.aheadMs) return json({ now, on: false, series: [], sessions: [] });
-  if (path === '/api/liverallies') return post ? err('not found', 404) : json(await withTeams(env, await overview(env, me, now, rand)));
+  if (path === '/api/liverallies') return post ? err('not found', 404) : json(await overview(env, me, now, rand));
   const m = path.match(/^\/api\/liverallies\/([a-z0-9]+)\/(\d{13})(?:\/([a-z]+))?$/);
   // (a CUSTOM event's key: its own row, src/customevents.js)
   const s = m && (seriesOf(m[1]) || await customOf(env, m[1]));
