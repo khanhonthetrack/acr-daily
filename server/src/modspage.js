@@ -16,8 +16,7 @@ import { placeHtml, placeJs } from './modmap.js';
 import { cardJs, HERO, MODS_CSS } from './modcard.js';
 import { CLAIM, hosting } from './modhost.js';
 
-const CSS = `<style>${MODS_CSS}
-.ckd{display:flex;align-items:center;gap:8px;margin:0;color:var(--fg);cursor:pointer}.ckd input{width:18px;height:18px;margin:0;accent-color:#30D158}.ckd span{margin:0;font:600 14px/1 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--fg)}</style>`;
+const CSS = `<style>${MODS_CSS}</style>`;
 
 // The boards along a rally stage, in their colours: the clock of the time control, the start's flag, STOP, the chequered
 // flag of the finish, and the end of the control
@@ -43,8 +42,7 @@ export function modsPage(env) {
   <h2>${t('Stages and cars')}</h2>
   <div class="mt"><div class="tabs" id="kinds"></div>
     <input type="search" id="q" maxlength="60" placeholder="${t('Search by location, author or car')}" aria-label="${t('Search')}">
-    <select id="sort" aria-label="${t('Sort by')}"><option value="top">${t('Top rated')}</option><option value="new">${t('Newest')}</option><option value="clicks">${t('Most downloaded')}</option></select>
-    <label class="ckd"><input type="checkbox" id="ckd"><span>${t('Checked only')}</span></label></div>
+    <select id="sort" aria-label="${t('Sort by')}"><option value="top">${t('Top rated')}</option><option value="new">${t('Newest')}</option><option value="clicks">${t('Most downloaded')}</option></select></div>
   <div id="list"><div class="empty">${t('Loading…')}</div></div>
 
   <h2 id="how">${t('How it works')}</h2>
@@ -70,7 +68,7 @@ export function modsPage(env) {
   <div class="zoom" id="zoom" hidden><img id="zoomimg" alt=""></div>`, `
   ${earthJs()}
   ${placeJs()}
-  var LIST={all:[],shelf:[],kind:'',sort:'top',q:'',mine:[],checked:false};
+  var LIST={all:[],shelf:[],kind:'',sort:'top',q:'',mine:[]};
   function remember(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function recall(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
   var params=new URLSearchParams(location.search);
@@ -90,10 +88,10 @@ export function modsPage(env) {
   function render(){var box=$('list');box.innerHTML='';var q=LIST.q.trim().toLowerCase(),fits=function(l){return (!LIST.kind||l.kind===LIST.kind)&&(!q||
       [l.title,l.author,l.location,l.description,l.by&&l.by.name].concat(l.stages.map(function(s){return s.name})).join(' ').toLowerCase().indexOf(q)>=0)};
     // (best rated: all of them; else the drivers' own in the order picked, then the ones the app has had all along)
-    var all=LIST.all.filter(function(l){return fits(l)&&(!LIST.checked||l.checked)}),shelf=LIST.shelf.filter(fits),list=LIST.sort==='top'?sorted(all.concat(shelf)):sorted(all).concat(shelf);
+    var all=LIST.all.filter(fits),shelf=LIST.shelf.filter(fits),list=LIST.sort==='top'?sorted(all.concat(shelf)):sorted(all).concat(shelf);
     if(!list.length){box.appendChild(el('div','empty',${tq('No mods found.')}));return}
     var g=el('div','mg');list.forEach(function(l){g.appendChild(card(l))});box.appendChild(g);
-    paginate(g,'md|'+LIST.kind+'|'+LIST.sort+'|'+(LIST.checked?1:0)+'|'+q,g,12,clamp)}
+    paginate(g,'md|'+LIST.kind+'|'+LIST.sort+'|'+q,g,12,clamp)}
   function clamp(){[].forEach.call(document.querySelectorAll('.mg .desc'),function(p){if(p.offsetParent&&!p.classList.contains('open'))p.nextSibling.hidden=p.scrollHeight<=p.clientHeight+1})}
   // /mods#m12: that one in front of the others, whatever is picked at the top
   function open(){var m=/^#m(\\d+)$/.exec(location.hash);if(!m)return;var l=LIST.all.filter(function(x){return x.id===+m[1]})[0];if(!l)return;
@@ -104,7 +102,6 @@ export function modsPage(env) {
   $('zoom').onclick=function(){$('zoom').hidden=true};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$('zoom').hidden=true});
   $('sort').onchange=function(){LIST.sort=this.value;remember('acr-mod-sort',LIST.sort);render()};
-  $('ckd').onchange=function(){LIST.checked=this.checked;render()};
   $('q').oninput=function(){LIST.q=this.value;render()};
 
   // ---- my own: where each stands; change or take back one

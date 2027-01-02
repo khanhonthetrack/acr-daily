@@ -1,5 +1,5 @@
 // Submitting a mod, as to a conference (src/modcallpage.js, 31 Dec 2026): the weekly rounds, the template of the zip and what the form reads of it, its
-// maker's list, the "Checked" mark and what takes it away (issue #242).
+// maker's list, the warning on a card two drivers report the same of (issue #242).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -105,29 +105,26 @@ test('its maker\'s list: every line, for each new file; only what can be looked 
   assert.equal((await call('/api/admin/mods', { admin: true })).data.mods.find((m) => m.id === old.data.id).answers, null);
 });
 
-test('"Checked": driven cleanly to the finish by somebody; two drivers with the same trouble take it away and its maker is told', async () => {
+test('two drivers with the same trouble: the card warns of it and its maker is told', async () => {
   const { call, site, app, inbox, env } = world(), id = (await call('/api/mods', { me: 1, body: TRACK })).data.id;
   assert.equal((await publish(call, id)).data.status, 'published');
-  assert.deepEqual([(await site(id)).checked, (await app(id)).mod.checked], [false, false], 'new: nobody has driven it');
-  const run = await call('/api/routes/contribute', { me: 2, body: { track: 'GB Hill Road', stageId: ID, points: road, clockMs: 260000 } });
-  assert.deepEqual([run.status, run.data.added], [200, true], JSON.stringify(run.data));
-  assert.deepEqual([(await site(id)).checked, (await app(id)).mod.checked], [true, true]);
+  assert.deepEqual([(await site(id)).trouble, 'checked' in (await site(id)), 'checked' in (await app(id)).mod], [null, false, false]);
   const flag = (me, reason, text) => call(`/api/mods/${id}/flag`, { me, body: { reason, text } });
   await flag(2, 'hit', 'The marshal at the stop.');
-  assert.equal((await site(id)).checked, true, 'one driver alone');
+  assert.equal((await site(id)).trouble, null, 'one driver alone');
   await flag(3, 'notes');
   await flag(3, 'hit');
-  assert.equal((await site(id)).checked, true, 'two drivers, two different things; a driver says one thing');
+  assert.equal((await site(id)).trouble, null, 'two drivers, two different things; a driver says one thing');
   const before = inbox(1).length;
   await flag(4, 'hit');
-  assert.deepEqual([(await site(id)).checked, (await app(id)).mod.checked], [false, false]);
+  assert.equal((await site(id)).trouble, 'hit');
   assert.deepEqual([inbox(1).length - before, /2 drivers say it has somebody or something in the way/.test(inbox(1).at(-1))], [1, true]);
   await flag(5, 'hit');
   assert.equal(inbox(1).length - before, 1, 'told once');
-  // looked at by the admin: the reports go, the mark is back
+  // looked at by the admin: the reports go, and the warning
   await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'clear' } });
   await modsChanged(env);
-  assert.equal((await site(id)).checked, true);
+  assert.equal((await site(id)).trouble, null);
 });
 
 test('the page says when the round closes, and leads to the form and the templates', async () => {

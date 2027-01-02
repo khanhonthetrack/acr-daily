@@ -88,7 +88,7 @@ export function modCallPage(env, now) {
     [t('Installation'), t('The submitted file is installed with the ACR Daily app.')],
     [t('Loading'), t('The mod must appear in the game under its name and load without errors.')],
     [t('Test drive'), t('A reviewer drives the stage or car and returns to the main menu.')],
-    [t('Verification'), t('A published mod is marked "New" until a player has completed all of its stages without a respawn. It is then marked "Checked". The mark is removed if two players report the same problem.')],
+    [t('Problem reports'), t('After publication, drivers can report problems. If two drivers report the same problem, the mod shows a warning and its author is informed.')],
   ].map(li).join('')}</ol>
 
   <h2>${t('Decisions')}</h2>

@@ -100,7 +100,7 @@ path.r0{stroke:#000;stroke-opacity:.6;stroke-width:5}path.r1{stroke:#fff;stroke-
 .road b{display:block;margin-bottom:6px;font:800 21px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--fg)}
 @media(max-width:940px){.road{grid-template-columns:minmax(0,1fr);gap:24px}.road:before{left:31px;right:auto;top:0;bottom:0;width:3px;height:auto;background:repeating-linear-gradient(180deg,#3A3A42 0 22px,transparent 22px 36px)}
   .road>div{padding-left:86px;min-height:64px}.road svg{position:absolute;left:0;top:0;margin:0}}
-.tg .chk{background:#30D158!important;color:#06210D!important}.tg .new{background:#2A2A30!important;color:#D5D5DC!important}
+.warn{margin:10px 0 0;border-left:3px solid #FFB020;background:rgba(255,176,32,.1);padding:8px 11px;font-size:14px;line-height:1.4;color:#FFD48A}
 /* my own */
 .st{display:inline-block;border:1px solid var(--line2);padding:4px 8px;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--fg2)}
 .st.published{border-color:var(--good);color:var(--good)}
@@ -202,8 +202,6 @@ export const cardJs = () => `
     else if(sample)pic.appendChild(el('div','none',${tq('Picture')}));
     if(l.kind==='car')tg.appendChild(el('span',null,KIND.car));
     else{var sf=el('span',null,SURF[l.surface]||KIND.track);if(SFC[l.surface])sf.style.setProperty('--sf',SFC[l.surface]);add(tg,sf,total?el('span',null,km(total)):null,many?el('span',null,P(${tqp('{0} stage', '{0} stages')},l.stages.length,l.stages.length)):null)}
-    // (somebody has driven all of it cleanly to the finish: src/mods.js modOut)
-    if(!sample&&!l.shelf){var ok=el('span',l.checked?'chk':'new',l.checked?${tq('Checked')}:${tq('New')});ok.title=l.checked?${tq('All stages have been completed without a respawn.')}:${tq('Not all stages have been completed yet.')};tg.appendChild(ok)}
     if(l.members){var sup=el('span',null,${tq('Supporters only')});sup.style.cssText='background:#F96854;color:#0A0A0B';tg.appendChild(sup)}
     add(nm,el('h3',null,l.title||${tq('Name')}),l.location?el('div',null,l.location):null);add(pic,tg,nm);c.appendChild(pic);
 
@@ -222,6 +220,9 @@ export const cardJs = () => `
     var shut=!sample&&l.kind==='track'?l.stages.filter(function(s){return !s.track}).length:0;
     if(shut)right.appendChild(el('div','by',shut===l.stages.length&&shut===1?${tq("Available for rallies after one clean run (no resets).")}:${tq("Some of its stages are not available for rallies yet. Each needs one clean run (no resets).")}));
     var ask=el('div'),rv=el('div'),sl=el('div'),again=function(){if(rv.firstChild)reviews(l,rv)};right.appendChild(by);
+    // (what two drivers or more report: src/mods.js modOut)
+    var bad={broken:${tq('At least two drivers report that this mod crashes or breaks the game.')},hit:${tq('At least two drivers report an obstacle on the road that cannot be avoided.')},road:${tq('At least two drivers report objects left on the road.')},notes:${tq('At least two drivers report wrong or missing pace notes.')}}[l.trouble];
+    if(!sample&&bad)right.appendChild(el('div','warn',bad));
     if(!sample)right.appendChild(stars(l,l.shelf?null:function(){words(l,ask,again)}));
     if(l.description){var p=el('p','desc',l.description),more=el('button','lk more',${tq('Show all')});more.type='button';more.hidden=true;
       more.onclick=function(){var o=p.classList.toggle('open');more.textContent=o?${tq('Show less')}:${tq('Show all')}};add(right,p,more)}

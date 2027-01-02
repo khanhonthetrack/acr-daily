@@ -91,7 +91,7 @@ export const STATUSES = ['testing', 'pending', 'published', 'rejected', 'hidden'
 /** Why a driver reports one: the link is dead, the file isn't the approved one, it breaks the game, it is someone else's; and what spoils a stage
  *  (issue #242): somebody or something you can't avoid hitting, something left on the road, pace notes that are wrong or stop. */
 export const REASONS = ['link', 'changed', 'broken', 'stolen', 'hit', 'road', 'notes'];
-/** SPOILS of them take the "Checked" mark away once ENOUGH drivers say the same, and its maker is told. */
+/** Once ENOUGH drivers say the same of SPOILS, its card warns of it and its maker is told. */
 const SPOILS = ['broken', 'hit', 'road', 'notes'], ENOUGH = 2;
 const SPOILT = { broken: 'crashes or breaks the game', hit: 'has somebody or something in the way that can\'t be avoided', road: 'has something left on the road', notes: 'has wrong or missing pace notes' };
 /** What its maker says of it before it is sent (/mods/new's last step, words there: src/modsendpage.js): all of these for its kind. */
@@ -228,7 +228,8 @@ export const placeOf = (location) => (EVENT_RALLIES.some((r) => r.toLowerCase() 
 const FIELDS = ['kind', 'title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'file_name', 'file_size', 'sha256', 'stages', 'car', 'access', 'upload', 'answers'];
 const COLS = `m.id, m.steam_id, ${FIELDS.map((f) => 'm.' + f).join(', ')}, m.events, m.earth, m.status, m.note, m.next, m.next_ready, m.clicks, m.votes, m.stars_sum, m.flags,
   m.shot_v, m.created, m.updated, m.published, p.name AS sender,
-  (SELECT COUNT(*) FROM mod_flags f WHERE f.mod_id = m.id AND f.reason IN (${SPOILS.map((s) => `'${s}'`).join(', ')}) GROUP BY f.reason ORDER BY 1 DESC LIMIT 1) AS spoilt`;
+  (SELECT f.reason FROM mod_flags f WHERE f.mod_id = m.id AND f.reason IN (${SPOILS.map((s) => `'${s}'`).join(', ')}) GROUP BY f.reason
+    HAVING COUNT(*) >= ${ENOUGH} ORDER BY COUNT(*) DESC, f.reason LIMIT 1) AS trouble`;
 const low = (s) => String(s == null ? '' : s).toLowerCase();
 /** Where its stages are on Earth: {stage id in small letters: [lat, lon, rotDeg, scale]} (src/modmap.js). */
 const placed = (r) => parse(r.earth, {}) || {};
@@ -245,8 +246,8 @@ export function modOut(r, origin = '', mine = null, roads = null) {
       return { ...s, ...(x ? { track: x.track, lengthM: Math.round(x.length), line: parse(x.line, []) } : {}), ...(at ? { earth: at } : {}) }; }) : f.stages, car: f.car,
     // (in the pool now, for community time trials and organizers' events: a stage once it is up and somebody has driven it; a car unless the admin has taken it out)
     rally: r.status === 'published' && (f.kind === 'track' ? !roads || roads.length > 0 : !!r.events),
-    // (issue #242: a mark, not a ban. Somebody has driven all of it cleanly to the finish, and no two drivers say the same is wrong with it)
-    checked: r.status === 'published' && !(r.spoilt >= ENOUGH) && (f.kind === 'track' ? !!roads && f.stages.length > 0 && f.stages.every((s) => roads.some((y) => low(y.stage) === low(s.stageId) && y.by !== 'game-files')) : !!(f.car && f.car.id)),
+    // (issue #242: a warning, not a ban: what two drivers or more say is wrong with it)
+    trouble: r.status === 'published' ? r.trouble || null : null,
     by: { steamId: r.steam_id, name: r.sender || null }, direct: !!(f.upload || (f.link && fileUrl(f.link))),
     shot: r.shot_v ? `${origin}/api/mods/${r.id}/shot?v=${r.shot_v}` : null, go: f.link || f.upload ? `${origin}/api/mods/${r.id}/go` : null,
     clicks: r.clicks, votes: r.votes, stars: avg(r), mine: (mine && mine.stars) || 0, mineText: (mine && mine.body) || '',
@@ -290,8 +291,6 @@ async function buildMods(env) {
   // (what the game calls them, once driven: the app's own entry for a stage whose package brings none says the same, client stageentry.py)
   const known = new Map(tracks.filter((x) => !x[2]).map(([track, id]) => [low(id), track]));
   for (const it of own) it.stages = it.stages.map((s) => (known.has(low(s.stageId)) ? { ...s, track: known.get(low(s.stageId)) } : s));
-  // ("Checked", as modOut says it on the site)
-  own.forEach((it, i) => { it.mod.checked = it.mod.live && !(results[i].spoilt >= ENOUGH) && (it.kind === 'track' ? it.stages.length > 0 && it.stages.every((s) => known.has(low(s.stageId))) : !!it.mod.car); });
   return { items, tracks };
 }
 /** Every road of the mods that are up, thinned, for the page's cards: their senders' runs, and the stages somebody else opened once they were up. The

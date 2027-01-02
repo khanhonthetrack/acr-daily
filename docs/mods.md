@@ -29,9 +29,9 @@ page before the form: the dates, what a mod needs, a template of the zip, how it
   the file (`ANSWERS` in `mods.js`, kept in `mods.answers`). It's their word, not a proof: the Mods tab shows it beside the check.
 - **Only a .zip or a .tcacr**, for each new file. In a .7z or .rar nobody can see that the stage list is missing, which was the most common fault. A file whose
   stage list isn't in it is refused by the form and by the server.
-- **"Checked"** is a mark on the card, not a condition: every stage has been driven cleanly to the finish by somebody (a car: once, anywhere). The others say
-  "New". *Checked only* on `/mods` leaves those out. Once two drivers report the same fault (it crashes, something can't be avoided, something is left
-  on the road, the pace notes are wrong), the mark goes and the maker gets a message. *Clear* on the Mods tab, or a new version, takes the reports away.
+- **Problem reports.** Once two drivers report the same fault (it crashes, something can't be avoided, something is left on the road, the pace notes are
+  wrong), the card on `/mods` shows a warning that names it and the maker gets a message. *Clear* on the Mods tab, or a new version, takes the reports away.
+  (Until 2 January 2027 cards said "Checked" or "New": nearly all were Checked, the maker's own run being enough, so it told nobody anything.)
 
 ## End to end
 
