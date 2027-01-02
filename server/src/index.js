@@ -113,6 +113,7 @@ import { adminTwitch, alertsCleanupStmt, connectStart, eventSubHook, linkStart, 
 import { alertsPage } from './twitchalerts.js';
 import { startingSoonPage } from './startingsoon.js';
 import { syncStream } from './twitchdiscord.js';
+import { alarmTick, answered } from './loadalarm.js';
 import { adminSupporterAdd, adminSupporterRemove, adminSupporters, bmcWebhook, currentSupporters } from './supporters.js';
 import { SERIES_IMAGES } from './seriesimages.js';
 import { balanceOf, creditsApi, creditsOn, CREDITS, payFinish, settleDay, settleDays, takeBackFinish, WAGER, wagerGate } from './credits.js';
@@ -2735,14 +2736,17 @@ export default {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
     if (shed(env, req.method, path)) return localized(busy(503, 30), L, req);   // (SHED, wrangler.toml: before anything asks the database)
     const meter = metered(env, `${req.method} ${new URL(req.url).pathname}`);   // (what it asks of the database, for a few: src/dbmeter.js)
+    let status = 500;                                    // (nothing answered: an error of ours)
     try {
       await freshMods(meter.env, ctx);   // the drivers' mods, known to what follows as the catalogue's own are (src/modset.js)
       const res = await route(req, patient(meter.env, patienceFor(env, req.method, path)), ctx, L)
         .catch((e) => failed(e, req, path));             // (what route gives back without waiting for it, a run, a position, presence: past its own catch)
       const token = req.method === 'POST' && !tells(req.method, path) && (bearerToken(req) || cookieToken(req));
       if (token) await forgetMe(await sha256(token));   // (something done, a sign-out too: who they are is read again. After it, as the app asks all the time)
-      return await localized(res, L, req);
-    } finally { meter.done(); }
+      const out = await localized(res, L, req);
+      status = out.status;
+      return out;
+    } finally { meter.done(); answered(env, ctx, status); }   // (how many failed: src/loadalarm.js)
   },
 
   // cron (wrangler.toml [triggers]): every 5 minutes, the Discord bot, and live positions not updated for 2 minutes go
@@ -2753,6 +2757,9 @@ export default {
     const t = event.scheduledTime, at = new Date(t);
     ctx.waitUntil(countOnline(env, t).run().catch((e) => console.error('online count', e)));   // (every run: the admin's Online)
     ctx.waitUntil(countSteam(env, t).catch((e) => console.error('steam count', e)));
+    // too many requests failed: the staff's channel (src/loadalarm.js, ALARM_CHANNEL)
+    ctx.waitUntil(alarmTick(env, t, faqApi(botToken(env), env.DISCORD_GUILD_ID)).then((r) => { if (r.wrong) console.error('load alarm', r.wrong); })
+      .catch((e) => console.error('load alarm', e)));
     await freshMods(env, ctx);
     // (the career's opening and its weeks' turns: a run of its own, the rest with the next one)
     if (careerOn(env, t) && careerAlone(env, t)) {

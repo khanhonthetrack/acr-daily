@@ -99,6 +99,8 @@ export function faqApi(token, guildId, fetchFn = fetch) {
     me: () => call('GET', '/users/@me'),
     channels: () => call('GET', `/guilds/${guildId}/channels`),
     createChannel: (body) => call('POST', `/guilds/${guildId}/channels`, body),
+    channel: (channelId) => call('GET', `/channels/${channelId}`),
+    messages: (channelId) => call('GET', `/channels/${channelId}/messages?limit=100`),   // (the newest first: src/loadalarm.js)
     post: (channelId, msg) => call('POST', `/channels/${channelId}/messages`, msg),
     edit: (channelId, messageId, msg) => call('PATCH', `/channels/${channelId}/messages/${messageId}`, msg),
     publish: (channelId, messageId) => call('POST', `/channels/${channelId}/messages/${messageId}/crosspost`),   // (src/discordpublish.js)
