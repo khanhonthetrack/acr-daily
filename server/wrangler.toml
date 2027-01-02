@@ -186,7 +186,7 @@ TWITCH_CLIENT_ID = "iwkgfzezx259vj13rg2c1oxn8dk7nu"
 # The Discord post when the channel goes live (src/twitchdiscord.js, by the bot): the channel it goes in (found by
 # name, never made) and who it pings: "" nobody, "everyone", "here", or a role's id.
 TWITCH_DISCORD_CHANNEL = "stream"
-TWITCH_DISCORD_PING = ""
+TWITCH_DISCORD_PING = "everyone"
 # The Discord server's id: with its widget on (Server Settings > Widget, invite channel set), /discord hands out the
 # widget's invite, which names nobody; DISCORD_URL is the fallback.
 DISCORD_GUILD_ID = "1556808894205141145"
