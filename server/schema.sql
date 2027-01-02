@@ -293,7 +293,19 @@ CREATE TABLE IF NOT EXISTS league_seasons (
   created    INTEGER NOT NULL,
   team_champ TEXT,                      -- JSON: its team championship (src/teamscore.js checkTeamChamp), NULL: none (0042)
   budget     TEXT,                      -- JSON {start, fee, perMin}: its team budget (src/teambudget.js), NULL: none (0071)
-  class_lock INTEGER NOT NULL DEFAULT 0 -- 1: a driver keeps the class of their first round (src/classlock.js; 0127)
+  class_lock INTEGER NOT NULL DEFAULT 0, -- 1: a driver keeps the class of their first round (src/classlock.js; 0127)
+  rating_min INTEGER,                   -- the daily rating a driver needs as they start their first round (src/classlock.js; 0134), NULL: no limit
+  rating_max INTEGER
+);
+-- What a season's staff decided for one driver (src/classlock.js; 0134)
+CREATE TABLE IF NOT EXISTS league_season_drivers (
+  season_id INTEGER NOT NULL,
+  steam_id  TEXT NOT NULL,
+  allow     INTEGER NOT NULL DEFAULT 0,   -- 1: may enter outside the season's rating limits
+  cls       TEXT,                         -- their class in a season with the class lock, NULL: that of their first round
+  by        TEXT NOT NULL,
+  updated   INTEGER NOT NULL,
+  PRIMARY KEY (season_id, steam_id)
 );
 CREATE INDEX IF NOT EXISTS league_seasons_league ON league_seasons (league_id);
 
@@ -2145,4 +2157,15 @@ CREATE TABLE IF NOT EXISTS mod_claims (
   status  TEXT NOT NULL,                 -- new / done
   created INTEGER NOT NULL,
   updated INTEGER NOT NULL
+);
+-- The teams somebody follows on Discord (src/discordteams.js): a member's, for /results, and a channel's, for its daily post (/results-channel)
+CREATE TABLE IF NOT EXISTS discord_teams (
+  scope      TEXT NOT NULL,               -- user / channel
+  id         TEXT NOT NULL,               -- the member's or the channel's Discord id
+  guild_id   TEXT NOT NULL DEFAULT '',    -- a channel's server
+  teams      TEXT NOT NULL,               -- the teams' ids, a JSON list
+  posted     TEXT,                        -- a channel's: the last day done (2027-01-01)
+  created_by TEXT NOT NULL DEFAULT '',    -- a channel's: who set it up (Discord id)
+  updated    INTEGER NOT NULL,
+  PRIMARY KEY (scope, id)
 );

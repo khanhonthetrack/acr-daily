@@ -35,7 +35,8 @@ export const FAQ = [
     'before the hour; one car starts at a time. Anyone can also set up a live event of their own on the website ' +
     '(**CUSTOM**).'],
   ['Where are the results?',
-    'On the website, and in **#live-timing** here (updated every 5 minutes).'],
+    'On the website, and in **#live-timing** here (updated every 5 minutes). For certain teams only, type **/results** with ' +
+    'their tags, for example `EXR VBR`.'],
   ['My time is missing.',
     'Most lost finishes come back by themselves through your replay. If yours doesn\'t, open **SETTINGS › Game save › ' +
     'Send diagnostics** in the game and quote the report number it gives you.'],

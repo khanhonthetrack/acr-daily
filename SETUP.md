@@ -85,7 +85,8 @@ dashboard (*R2 Object Storage*), then `npx wrangler r2 bucket create acr-daily-t
 
 The bot needs Send Messages and Embed Links in the channels it posts in. `DISCORD_DAILY_EVENTS = "1"` also creates
 the two dailies as server Events every day. Who may use `/event` is set in Server Settings › Integrations (Manage
-Events by default). For the bug bot, see [tools/bugbot/README.md](tools/bugbot/README.md).
+Events by default). `/results` and `/results-channel` (the daily results of chosen teams) work in every server the bot is
+in: for other servers to add it with `SITE_URL/discord/bot`, switch on *Bot › Public Bot* in the Developer Portal. For the bug bot, see [tools/bugbot/README.md](tools/bugbot/README.md).
 
 **Signing in by email.** Besides Steam, drivers can sign in with an email address and a code. Cloudflare sends the emails,
 which needs the Workers Paid plan (3,000 emails a month are included) and your domain on Cloudflare:

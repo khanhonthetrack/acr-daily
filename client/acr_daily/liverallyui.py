@@ -460,11 +460,11 @@ class LiveRallyUI:
         if e is not None:
             # (refused for good: not in it, the session over: 403, 410. A busy server's 5xx is only "later": taken for a
             # no, 138 of 410 places in the queue were lost on 1 Jan 2027, and their drivers started blind)
-            if e.code is not None and e.code not in (401, 409) and not is_busy(e):
+            if e.code is not None and e.code not in (401, 408, 409, 429) and not is_busy(e):
                 self._lr_queue_want.pop((key, no), None)
                 self._lr_queue_no.add((key, no))
                 self.sub_l.configure(text=_('Ranked: %s') % e)
-            return                                         # (offline, or SS(no) not in yet: again shortly)
+            return                                         # (offline, the server busy (500 and above, #258), or SS(no) not in yet: again shortly)
         self._lr_queue_want.pop((key, no), None)
         slot = (r or {}).get('slot') or {}
         v = self.lr_data.get(key)

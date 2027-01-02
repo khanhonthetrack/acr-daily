@@ -26,14 +26,14 @@ export const BY_ID = ['live', 'attempts', 'league_members', 'league_bans', 'leag
   'league_entries', 'league_decisions', 'league_stage_times', 'league_penalties', 'run_files', 'shop_owned', 'looks', 'blocks', 'cup_entries',
   'player_avatars', 'team_members', 'daily_results', 'ratings', 'rating_history', 'rank_ratings', 'rank_history', 'achievements', 'event_live', 'tt_runs', 'tt_entries', 'tt_live',
   'bug_reports', 'comments', 'comment_voice', 'liveries', 'livery_votes', 'livery_flags', 'mods', 'mod_votes', 'mod_flags', 'mod_uploads', 'pool_runs', 'voided_runs', 'live_signups', 'live_slots',
-  'live_chat', 'league_nominations', 'league_budget', 'team_lineups', 'team_cup_roster', 'copilot_tries', 'casual_members', 'replay_keys',
+  'live_chat', 'league_nominations', 'league_season_drivers', 'league_budget', 'team_lineups', 'team_cup_roster', 'copilot_tries', 'casual_members', 'replay_keys',
   'replay_runs', 'replay_files', 'replay_requests', 'setups', 'setup_votes', 'item_votes', 'hc_runs', 'twitch_links', 'stage_votes', 'lc_runs',
   'career_drivers', 'career_ledger', 'career_cars', 'career_bids', 'career_contracts', 'career_results', 'career_seasons', 'career_news',
   'career_goals', 'career_packs', 'career_perks', 'career_press', 'career_watch', 'career_alerts', 'calendar_feeds', 'wrs_awards', 'emails', 'sessions', 'wagers', 'party_seats', 'roam_scores'];
 /** Handled on their own below (runs: a day's first run counts; credits never move to an account that has some). */
 export const APART = ['players', 'runs', 'credits', 'credit_ledger', 'logins', 'qr_logins'];
 /** The other columns that hold a driver's id. */
-export const COLUMNS = [['reports', 'who'], ['leagues', 'owner'], ['league_bans', 'by'], ['league_applications', 'by'], ['league_entries', 'dsq_by'],
+export const COLUMNS = [['reports', 'who'], ['leagues', 'owner'], ['league_bans', 'by'], ['league_season_drivers', 'by'], ['league_applications', 'by'], ['league_entries', 'dsq_by'],
   ['league_decisions', 'by'], ['league_penalties', 'by'], ['messages', 'to_id'], ['messages', 'from_id'], ['blocks', 'blocked'],
   ['message_reports', 'by'], ['h2h', 'challenger'], ['h2h', 'opponent'], ['h2h', 'winner'], ['cups', 'owner'], ['cup_matches', 'a'],
   ['cup_matches', 'b'], ['cup_matches', 'winner'], ['teams', 'captain'], ['live_signups', 'partner'], ['custom_events', 'owner'],

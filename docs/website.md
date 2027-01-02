@@ -82,6 +82,8 @@ webhook can't do. Set-up is in [../SETUP.md](../SETUP.md).
 | #faq | One message the bot keeps up to date from the text in `discordfaq.js`, edited in place whenever it changes. |
 | #changelog | Each app version's release notes, posted once when the server hands that version out (`changelog.js`). |
 | `/event` | Anyone with Manage Events types `/event`, fills in a form, and the bot posts a card with Attending / Maybe / Not attending buttons and creates the matching server Event (`discordrsvp.js`). |
+| `/results` | The daily results of up to ten teams (`teams:EXR VBR GFX`), today's or yesterday's, with the places of the whole field. The teams are kept for the member; without any, every driver is shown (`discordteams.js`). |
+| `/results-channel` | Anyone with Manage Channels has each day's final results of chosen teams posted in the channel; `stop:True` ends it. Both commands work in every Discord server the bot is in: `/discord/bot` adds it. |
 | #stream | A post when ACR Daily goes live on Twitch (`twitchdiscord.js`). |
 | Daily events | Optionally, the two dailies as Discord server Events every day (`DISCORD_DAILY_EVENTS`, `discordevents.js`). |
 

@@ -504,6 +504,10 @@ export function checkSeason(b) {
   return { value: { name, points: { table, finisher, retired }, power, drop } };
 }
 
+/** A season's rating limits in words (src/classlock.js), '' without any. */
+const ratingWords = (min, max) => (min == null && max == null ? '' : ` For drivers with a daily rating of ${min == null ? `${max} or lower` : max == null ? `${min} or higher`
+  : `${min} to ${max}`} when they start their first round.`);
+
 /** How a season scores, in words (the website and the Discord posts). */
 export function describeSeason(s) {
   const t = s.points.table;
@@ -515,7 +519,7 @@ export function describeSeason(s) {
   if (s.drop) out += `; each driver's ${s.drop === 1 ? 'worst round is' : `${s.drop} worst rounds are`} dropped${s.power && s.power.length ? ', Power Stage points included' : ''}`;
   return out + (s.points.retired === false ? '. A DNF or DSQ scores nothing.'
     : '. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.')
-    + (s.classLock ? ' Drivers keep the class of their first round for the whole season.' : '');
+    + (s.classLock ? ' Drivers keep the class of their first round for the whole season.' : '') + ratingWords(s.ratingMin, s.ratingMax);
 }
 
 // ------------------------------------------------------------------ penalties

@@ -30,7 +30,7 @@ NFORMS = {'pl': 3, 'ja': 1, 'zh': 1, 'hu': 1}
 
 # the API's messages only admins (or a broken client) ever see: left in English
 API_SKIP = re.compile(r'^(bad |that upload is finished$|no such part$|part \{0\} is |the action is |no such claim$|which\? |need |missing |not found$|server error$|no peeking$|unknown |admin|invalid json|'
-                      r'posting |the route|route |stage id|a route|no route|pool|schedule|rejected|ban |unban|'
+                      r'posting |/event registered|the route|route |stage id|a route|no route|pool|schedule|rejected|ban |unban|'
                       r'what every match races|move|trace|dry|fix|discord|webhook|no Discord|the webhook|'
                       r'reports key|.*\bADMIN_KEY\b|.*\bstageId\b|.*\btrack\b.*\bpoints\b|refused: |\{0\} \(or split|'
                       r'send a picture, or|editing the live board|resets: |at: |no finished run|this daily counts the game|'
@@ -184,7 +184,7 @@ def api_messages():
     """The API's messages as patterns ({0}: a value put in), in order, without the admins' own."""
     out = {}
     for p in sorted(glob.glob(os.path.join(WEB, '*.js'))):
-        if os.path.basename(p) in ('i18n.js', 'adminpage.js', 'discord.js', 'discordevents.js', 'discordfaq.js',
+        if os.path.basename(p) in ('i18n.js', 'adminpage.js', 'discord.js', 'discordevents.js', 'discordfaq.js', 'discordteams.js',
                                    'cupdiscord.js', 'leaguediscord.js') or '/locales/' in p:
             continue
         src = open(p, encoding='utf-8').read()

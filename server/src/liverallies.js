@@ -51,7 +51,7 @@ import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
 import { whenBusy } from './dbmeter.js';
 import { withTeams } from './drivers.js';
-import { classBar } from './classlock.js';
+import { classBar, ratingBar } from './classlock.js';
 import { carsForm, catalog, checkEvent, classInEvent, DEFAULT_RULES, eventCars, siteCatalog, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
 import { eventOut, eventsRows, holderMemberStmt, matchRows, routesRows } from './leaguesapi.js';
 import { drawWeather } from './officialleagues.js';
@@ -1469,6 +1469,8 @@ async function customAction(env, s, starts, me, action, b, now) {
       car = c.name;
       const why = s.champ && await classBar(env, { ...s.spec, season_id: s.champ.seasonId }, sid, car);   // (the season's class lock)
       if (why) return { error: why.error, status: 409 };
+      const rated = s.champ && was !== 'driver' && await ratingBar(env, s.champ.seasonId, sid);          // (its rating limits: as they sign up)
+      if (rated) return { error: rated.error, status: 409 };
       // (a championship's live round: its driver a member of the championship, as by driving one of its events)
       stmts.push(...(s.champ ? [] : [holderStmt(env, s, now)]), holderMemberStmt(env, s.holder, sid, now));
     }

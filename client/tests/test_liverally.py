@@ -890,6 +890,15 @@ class Following(unittest.TestCase):
         a.lr_data[key]['pollS'] = 15                                           # (mine never less often than 20 s: a turn)
         self.assertEqual(every(key), 20)
 
+    def test_a_server_error_keeps_the_place_in_the_queue_wanted(self):
+        """Issue #258: "server error" from a busy server was taken as a final no, and the driver was out for missing turns they never had."""
+        from acr_daily.api import ApiError
+        for code, kept in ((500, True), (503, True), (429, True), (409, True), (None, True), (403, False), (410, False)):
+            a = self.app()
+            a._lr_queue_want[(('rally2', H), 1)] = [0, 0, 0.0]
+            a._lr_queued(('rally2', H), 1, None, ApiError('no', code))
+            self.assertEqual(bool(a._lr_queue_want), kept, code)
+
     def test_out_of_the_session(self):
         """Missed my turn too often (the server took me out of the queue): the timer says so, no countdown."""
         a = self.app()
