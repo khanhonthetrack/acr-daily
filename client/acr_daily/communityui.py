@@ -2853,11 +2853,10 @@ class CommunityUI:
                         except remix.RemixError:         # (tried again below, and left out if it can't be had)
                             pass
                     job.tell('tables')
-                    if remix.refresh_tables(game, force=tables_due or relist) and made:
-                        try:
-                            stagelist.resign(game)
-                        except OSError:
-                            pass
+                    try:
+                        remix.tables_after(game, tool, force=tables_due or relist, made=made)
+                    except OSError:
+                        pass
                 if relist:                              # (still without the school's row: which container, in the log)
                     try:
                         from . import school as school_mod

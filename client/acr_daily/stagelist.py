@@ -166,12 +166,14 @@ MENU = re.compile(r'^tramosmenu_\d+_P$', re.I)
 # our list's, made from its tracks (OWN_TRACKS).
 OWN_TRACKS = 'Database/Rsg/DT_TracksRsg'
 OWN_FILTERS = ('Database/Rsg/',)
+ROWS = 'listRows'                                # settings: the rows the sets bring, as the tables' names have them (remix.rows_hidden)
 NOTES = 'listNotes'                              # settings: what notes() says
 LOCATIONS = 'listLocations'                      # settings: {stage id: its calendars' key} (rallyweekend.location_preset)
 CALENDARS = 'Database/Main/Common/DT_RallyWeekendCalendarPreset'
 TRACKS = 'Database/Main/TrackSelection/DT_Tracks'
 LEVELS = 'Database/Main/Common/DT_Levels'
 PLACES = 'Database/Main/TrackSelection/DT_TracksLocations'
+NAMED = (LEVELS, TRACKS, 'Database/Main/TrackSelection/DT_TracksVariants')      # (the tables whose rows ROWS notes)
 
 
 def _game_running():
@@ -446,14 +448,14 @@ def launcher_paks(game):
 
 
 @contextmanager
-def launcher_aside(game):
-    """ACR Launcher's merged tables out of the game while another tool reads its folder and would copy their rows into
+def launcher_aside(game, ours=False):
+    """(ours: our own list too, for ACR Remixer while its tables are under it: remix._run.) ACR Launcher's merged tables out of the game while another tool reads its folder and would copy their rows into
     its own (school.py's script, ACR Remixer over our list, Stage Exporter, Sando's manager): their index renamed as
     school.set_aside does, so one left by a crash comes back as the app starts (school.put_back)."""
     from .school import ASIDE
     away = []
     try:
-        for stem, _t in launcher_paks(game) if game else ():
+        for stem, _t in (launcher_paks(game) + ([(os.path.join(_paks(game), '~mods', NAME), ())] if ours else [])) if game else ():
             try:
                 os.replace(stem + '.utoc', stem + '.utoc' + ASIDE)
                 away.append(stem + '.utoc')
@@ -848,7 +850,8 @@ def signature(game, found=None):
     if remixer_above(found):
         # (the remixer's rows left out: its tables written again, a remixed stage come or gone, don't change our list;
         # a list made before this, with them in, is made again once)
-        parts.append('remixer:above')
+        # (rows: a list made before its rows were noted, 2 Jan 2027, is made again once: remix.rows_hidden)
+        parts += ['remixer:above', 'rows:1']
     else:
         whole = sorted(remixed_in_game(game))            # (a remixed stage come or gone: made again)
         if whole:
@@ -873,8 +876,12 @@ def resign(game):
     (remixer_rows), the same again. (Their file's new size and time made the list stale every time, and every start of
     the app with the game closed made it again, ~1 min: a game started meanwhile ran with no list, 14 Dec 2026.)"""
     if present(game):
-        s = settings.load()
-        s[SETTING] = signature(game)
+        s, new = settings.load(), signature(game)
+        # (its tables were under our list, which has their rows in, and are above it now: every licence stage would be in them twice,
+        # issue #140, so the list is stale and made again without them)
+        if 'remixer:above' in (new or '') and 'remixer:above' not in (s.get(SETTING) or ''):
+            return
+        s[SETTING] = new
         settings.save(s)
 
 
@@ -896,7 +903,7 @@ def remove(game):
             except OSError:
                 pass
     s = settings.load()
-    if [s.pop(k, None) for k in (SETTING, LOCATIONS, NOTES)] != [None] * 3:   # (its calendars gone with it)
+    if [s.pop(k, None) for k in (SETTING, LOCATIONS, NOTES, ROWS)] != [None] * 4:   # (its calendars gone with it)
         settings.save(s)
     return gone
 
@@ -1007,6 +1014,16 @@ def _union(old, new, prop):
         e['Name'] = str(i)
     out = copy.deepcopy(new)
     entries(out)['Value'] = got
+    return out
+
+
+def _added(row, other, prop):
+    """row with the entries of other's list `prop` that it hasn't."""
+    both = next((p for p in _union(row, other, prop).get('Value') or [] if p.get('Name') == prop), None)
+    out = copy.deepcopy(row)
+    for p in out.get('Value') or []:
+        if p.get('Name') == prop and both is not None:
+            p['Value'] = both['Value']
     return out
 
 
@@ -1160,8 +1177,14 @@ def remixer_rows(asset, stock, whole=None):
     """ACR Remixer's copy of a table (REMIXER) cut to its own rows: its stages' and the game's (stock: the game's
     copy), the other sets' it copied left out (each set brings its own, if still in the game). whole: the remixed
     stages in the game (remixed_in_game), None for all: a row of one not in it is left out, and a game's row that names
-    one is the game's own (its other remixed stages then wait for the remixer's tables to be right again). -> asset."""
-    game = {r['Name'] for r in _rows(stock)}
+    one is the game's own (its other remixed stages then wait for the remixer's tables to be right again). Of a location's
+    row only the remixed stages it adds are taken: the copy names every set's stages there were as it was made, and may be old
+    (issue #251); so a game's row that names no remixed stage is the game's own too. -> asset."""
+    game = {r['Name']: r for r in _rows(stock)}
+    union = UNION.get(_table_name(stock), ())
+
+    def stages_of(x):
+        return {remixed_stage(n) for n in re.findall(STAGE_NAME + r'[A-Za-z]+', json.dumps(x))} - {None}
     keep = []
     for r in _rows(asset):
         if REMIXED.match(r['Name']):
@@ -1170,8 +1193,15 @@ def remixer_rows(asset, stock, whole=None):
                 keep.append(r)
         elif r['Name'] in game:
             if whole is not None:
-                named = {remixed_stage(x) for x in re.findall(STAGE_NAME + r'[A-Za-z]+', json.dumps(r))}
-                if named - {None} - whole:
+                if union:
+                    mine = copy.deepcopy(r)
+                    for p in mine.get('Value') or []:
+                        if p.get('Name') in union and isinstance(p.get('Value'), list):
+                            p['Value'] = [e for e in p['Value'] if stages_of(e) and stages_of(e) <= whole]
+                    r = copy.deepcopy(game[r['Name']])
+                    for prop in union:
+                        r = _added(r, mine, prop)
+                elif not stages_of(r) or stages_of(r) - whole:
                     continue                             # (names a stage not in the game: the game's own row)
             keep.append(r)
     _rows(asset)[:] = keep
@@ -1615,7 +1645,7 @@ def _build(game, tool, run, tell, skip):
                 _open(opened, owner, open_sets(own, {who: [r['Name'] for r in _rows(own)]}))
             except (ListError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e:
                 left[who] = str(e)
-        wants, tracks, variants, over = {}, None, None, _launcher_tables(game)
+        wants, tracks, variants, over, named = {}, None, None, _launcher_tables(game), set()
         ph.phase(0.85, len({k for mine in copies.values() for k in mine}))
         # (the calendars last: the OPEN sets' tracks and locations, merged first, say what theirs hold)
         for k in sorted(range(len(TABLES)), key=lambda i: TABLES[i] == CALENDARS):
@@ -1633,6 +1663,8 @@ def _build(game, tool, run, tell, skip):
             merged, brought, _clash = merge(base, theirs, converted)
             for who, names in brought.items():
                 counts[who] = counts.get(who, 0) + len(names)
+                if table in NAMED:
+                    named.update(n for n in names if n not in stock and not REMIXED.match(n))
             if table == TRACKS:
                 # (what a mod nobody knows changes of the game's own places isn't its to open)
                 _open(opened, owner, open_sets(merged, {who: [n for n in names if not (_anyones(who) and n in stock)]
@@ -1679,6 +1711,7 @@ def _build(game, tool, run, tell, skip):
         else:
             s.pop(NOTES, None)
         s[SETTING] = sig
+        s[ROWS] = sorted(named)
         if keys:
             s[LOCATIONS] = keys
         else:

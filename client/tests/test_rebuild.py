@@ -9,7 +9,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from acr_daily import carlist, community, rebuild as rb, remix, settings, single, stagelist  # noqa: E402
+from acr_daily import carlist, community, rebuild as rb, remix, saveslot, settings, single, stagelist  # noqa: E402
 
 REFRESH = remix.refresh_tables
 
@@ -164,6 +164,93 @@ class Remixed(Base):
         with open(os.path.join(self.mods, remix.REMIXER_TABLES + '.ucas'), 'wb') as f:
             f.write(self.A.encode())
         self.assertFalse(remix.tables_wrong(self.game))
+
+
+class Hidden(Base):
+    """Issue #251 (and #197, #235): ACR Remixer's menu tables load over our list, and where its program couldn't write them again
+    they hid every track put in since, which DOWNLOADS called installed. In the real game, 2 Jan 2027: Rally Poland had no row."""
+    SET = 'acrxs_registry_P'
+
+    def setUp(self):
+        super().setUp()
+        self.mods = os.path.join(self.game, 'acr', 'Content', 'Paks', '~mods')
+        self.patch(remix, 'refresh_tables', REFRESH)
+        self.patch(remix, 'tables_due', lambda _g: False)
+        self.patch(stagelist, 'tools', lambda _t=None, _g=None: {'retoc': 'x'})
+        self.patch(stagelist, 'present', lambda _g: os.path.isfile(os.path.join(self.mods, stagelist.NAME + '.utoc')))
+        self.fails = False
+        self.patch(saveslot, 'game_running', lambda: False)
+        self.patch(remix, 'installer', lambda _c: None)     # (taken by an antivirus, or never downloaded)
+        self.put(remix.REMIXER_TABLES, b'Wales LousaFullForward', 1000)
+        self.put(stagelist.NAME, b'Wales LousaFullForward FafeFullForward', 2000)
+        settings.save({stagelist.ROWS: ['FafeFullForward', 'LousaFullForward']})
+
+    def put(self, name, data, at=None):
+        for x in ('utoc', 'ucas', 'pak'):
+            p = os.path.join(self.mods, name + '.' + x)
+            with open(p, 'wb') as f:
+                f.write(data)
+            if at:
+                os.utime(p, (at, at))
+
+    def build(self, _game, _tool=None, tell=None):
+        if self.fails:
+            raise stagelist.ListError('build', 'no')
+        self.built.append('list')
+        self.put(stagelist.NAME, b'Wales LousaFullForward FafeFullForward')
+        self.on.update(stale=False)
+
+    def there(self, name):
+        return os.path.isfile(os.path.join(self.mods, name + '.utoc'))
+
+    def log(self):
+        with open(os.path.join(settings.DIR, 'logs', 'stagelist.log'), encoding='utf-8') as f:
+            return f.read()
+
+    def test_tables_that_cant_be_made_again_go_under_our_list(self):
+        self.assertEqual(remix.rows_hidden(self.game), ['FafeFullForward'])
+        self.assertFalse(rb.right(self.game), 'a track hidden is not "done"')
+        self.assertEqual(rb.run(self.game), rb.DONE)
+        self.assertEqual((self.there(remix.REMIXER_TABLES), self.there(remix.UNDER_TABLES)), (False, True))
+        self.assertEqual(remix.rows_hidden(self.game), [])
+        self.assertIn("couldn't be made again", self.log())
+        self.assertIn('hid tracks', self.log())
+        self.built.clear()
+        self.assertEqual((rb.run(self.game), self.built), (rb.DONE, []), 'and it stays so')
+
+    def test_written_again_and_still_without_a_track(self):
+        """Its program skips a list it can't read and says nothing: newer than our list, and the track not in it."""
+        self.patch(remix, 'installer', lambda _c: ['remixer'])
+        self.patch(remix, '_run_now', lambda *_a: self.put(remix.REMIXER_TABLES, b'Wales LousaFullForward'))
+        self.assertEqual(rb.run(self.game), rb.DONE)
+        self.assertFalse(self.there(remix.REMIXER_TABLES))
+
+    def test_as_they_were_when_our_list_cant_be_made(self):
+        self.fails = True
+        self.assertEqual(rb.run(self.game), rb.FAILED)
+        self.assertEqual((self.there(remix.REMIXER_TABLES), self.there(remix.UNDER_TABLES)), (True, False), 'the licences stay in the game')
+
+    def test_never_under_a_running_game(self):
+        with mock.patch.object(saveslot, 'game_running', lambda: True):
+            self.assertFalse(remix.tables_under(self.game))
+        self.assertTrue(self.there(remix.REMIXER_TABLES))
+
+    def test_a_list_put_in_with_an_old_date(self):
+        """Unzipped or moved in, a file keeps its time: the remixer's own note says what it read."""
+        self.put(remix.REMIXER_TABLES, b'Wales LousaFullForward FafeFullForward', 3000)
+        found = [(os.path.join(self.mods, self.SET), [stagelist.TRACKS])]
+        self.patch(stagelist, 'carriers', lambda _g: found)
+        self.put(self.SET, b'x', 500)
+        note = os.path.join(self.mods, remix.REMIXER_TABLES + '.sources.json')
+        with open(note, 'w') as f:
+            json.dump([['zz_acrdaily_stagelist_999_p.utoc', 1, 1]], f)
+        self.assertTrue(remix.tables_behind(self.game))
+        with open(note, 'w') as f:
+            json.dump([[self.SET + '.utoc', 1, 1]], f)
+        self.assertFalse(remix.tables_behind(self.game))
+        found[0] = (found[0][0], ['UI/Datatable/DT_LoadingScreen'])       # (a table it doesn't write: not in its note)
+        os.remove(note)
+        self.assertFalse(remix.tables_behind(self.game))
 
 
 class Main(Base):

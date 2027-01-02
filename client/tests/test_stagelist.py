@@ -515,6 +515,30 @@ class Built(unittest.TestCase):
         settings.save(s)
         self.assertTrue(sl.stale(self.game))
 
+    def test_an_old_copy_of_a_location_brings_only_the_licence_stages(self):
+        """Issue #251: the remixer's tables put under our list may be weeks old. Their row of Wales names a track taken out since."""
+        def loc(*tracks):
+            return {'Name': 'Wales', 'Value': [{'Name': 'Tracks', 'Value': [{'Name': str(i), 'Value': t} for i, t in enumerate(tracks)]}]}
+
+        def table(r):
+            return {'Exports': [{'ObjectName': 'DT_TracksLocations', 'Table': {'Data': [r]}}]}
+        lic = 'SGNEBCD1D14HafrenSouth'
+        stock, old = table(loc('Hafren')), table(loc('Hafren', 'GoneTrack', lic, 'SGN0000BEEFHafrenSouth'))
+        with mock.patch.object(sl, '_rows', lambda a: a['Exports'][0]['Table']['Data']), \
+                mock.patch.object(sl, '_table_name', lambda a: 'DT_TracksLocations'):
+            got = sl.remixer_rows(old, stock, {lic})
+        self.assertEqual([e['Value'] for e in got['Exports'][0]['Table']['Data'][0]['Value'][0]['Value']], ['Hafren', lic])
+
+    def test_tables_above_again_are_not_signed_for_a_list_with_their_rows(self):
+        """Issue #140: a licence stage in the game's tables twice."""
+        with mock.patch.object(sl, 'present', lambda _g: True), mock.patch.object(sl, 'signature', lambda _g: 'a;remixer:above;rows:1'):
+            settings.save({sl.SETTING: 'a;remixed:SGNEBCD1D14HafrenSouth'})
+            sl.resign(self.game)
+            self.assertTrue(sl.stale(self.game))
+            settings.save({sl.SETTING: 'b;remixer:above;rows:1'})
+            sl.resign(self.game)
+            self.assertFalse(sl.stale(self.game))
+
     def test_a_remixed_stage_not_whole_in_the_game_is_left_out(self):
         # (a driver, 11 Dec 2026: ACR Remixer building 15 stages at once, stopped and the game closed under it; then no
         # rally would start and switching stage crashed the game, until ~mods was emptied. Its tables named stages that

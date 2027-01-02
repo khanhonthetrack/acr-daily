@@ -340,8 +340,10 @@ def _run(cmd, args, progress=None, timeout=1800, flags=0):
         # (its menu tables are written from the lists in ~mods: ours, which has ACR Launcher's rows checked, not theirs too)
         from . import stagelist
         game = os.path.dirname(os.path.dirname(os.path.dirname(args[args.index('--paks') + 1])))
-        if stagelist.present(game) and stagelist.launcher_paks(game):
-            with stagelist.launcher_aside(game):
+        # (its tables put under our list, tables_under: ours has their rows in, and it would add each licence stage a second time)
+        under = os.path.isfile(os.path.join(mods(game), UNDER_TABLES + '.utoc'))
+        if stagelist.present(game) and (under or stagelist.launcher_paks(game)):
+            with stagelist.launcher_aside(game, ours=under):
                 return _run_now(cmd, args, progress, timeout, flags)
     return _run_now(cmd, args, progress, timeout, flags)
 
@@ -802,7 +804,7 @@ def refresh_tables(game, force=False):
     try:
         cmd = installer(None)
         if not cmd:
-            return False
+            raise RemixError('backend', "the program that writes them couldn't be had")
         _run(cmd, ['tables', '--paks', paks(game)] + (['--force'] if force else []), timeout=900)
         _s, st = _state()
         _tables_written(st, True, force=force)       # (not forced, "up to date" writes nothing: as they were)
@@ -810,8 +812,103 @@ def refresh_tables(game, force=False):
             st[TABLES_LEFT] = _tables_differ(game)
         _put(st)
         return True
-    except (RemixError, OSError):
+    except (RemixError, OSError) as e:
+        from . import rebuild                        # (said: until 0.3.3 nothing was, and issue #251 came back again and again)
+        rebuild.log("the licence stages' menu tables couldn't be made again: %s" % (str(e) or type(e).__name__), 'remixer')
         return False
+
+
+UNDER_TABLES = 'pakchunk99-Tables_Stagegen_9_P'      # (its tables put under our list. Its own name for them once: it takes them out itself
+#                                                       as it writes new ones)
+
+
+def rows_hidden(game):
+    """The rows our list brings that ACR Remixer's menu tables, which load over it, don't have: the tracks that are in the game's
+    folder and not in the game. By the names in the tables' .ucas (an FName's number at its end is no part of it)."""
+    from . import stagelist
+    p = os.path.join(mods(game), REMIXER_TABLES)
+    rows = settings.load().get(stagelist.ROWS)
+    if not isinstance(rows, list) or not rows or not stagelist.present(game) or not os.path.isfile(p + '.utoc'):
+        return []
+    try:
+        with open(p + '.ucas', 'rb') as f:
+            data = f.read().lower()
+    except OSError:
+        return []
+    return [n for n in rows if str(n).isascii() and re.sub(r'_(0|[1-9]\d*)$', '', str(n)).lower().encode('ascii') not in data]
+
+
+def _not_read(game, found):
+    """One of these stage lists (stagelist.carriers') in ~mods itself wasn't there as the menu tables were written (the remixer's own note of what it
+    read): a file's time doesn't say it, one unzipped or moved in keeps its old one."""
+    try:
+        with open(os.path.join(mods(game), REMIXER_TABLES + '.sources.json'), encoding='utf-8') as f:
+            read = {str(x[0]).lower() for x in json.load(f)}
+    except (OSError, ValueError, TypeError, IndexError, KeyError):
+        return False
+    theirs = {'DT_Levels', 'DT_Tracks', 'DT_TracksVariants', 'DT_TracksLocations', 'DT_TracksTextures'}      # (the ones it writes)
+    return any(os.path.basename(s).lower() + '.utoc' not in read for s, have in found
+               if os.path.dirname(s) == mods(game) and '_stagegen_' not in s.lower() and theirs.intersection(t.rsplit('/', 1)[-1] for t in have))
+
+
+def _tables_to(game, a, b):
+    """ACR Remixer's menu tables renamed from a to b: all of their files, or none."""
+    done = []
+    try:
+        for x in ('.utoc', '.ucas', '.pak', '.sources.json'):
+            if os.path.isfile(os.path.join(mods(game), a + x)):
+                os.replace(os.path.join(mods(game), a + x), os.path.join(mods(game), b + x))
+                done.append(x)
+        return bool(done)
+    except OSError:
+        for x in reversed(done):
+            try:
+                os.replace(os.path.join(mods(game), b + x), os.path.join(mods(game), a + x))
+            except OSError:
+                pass
+        return False
+
+
+def tables_under(game, tool=None, tell=None):
+    """ACR Remixer's menu tables load over every list and only its own program can write them again. Where that can't run (an
+    antivirus takes it, no download) or leaves a list out, they stayed as they were, and every track put in since was "Installed"
+    and not in the game (issues #197, #235, #251). Then they go under our list, which takes the licence stages' rows from them, so the
+    game takes ours with everything in it. Its next install or `tables` that works writes them above again. -> whether it did."""
+    from . import rebuild, stagelist
+    from .saveslot import game_running
+    if game_running() or not stagelist.supported(game) or not stagelist.tools(tool, game) or \
+            not _tables_to(game, REMIXER_TABLES, UNDER_TABLES):
+        return False
+    try:
+        stagelist.build(game, tool, tell=tell)
+        if stagelist.present(game):
+            rebuild.log("the licence stages' menu tables hid tracks: put under ACR Daily's list", 'remixer')
+            return True
+    except stagelist.ListError as e:
+        rebuild.log("the list over the licence stages' menu tables couldn't be made: %s" % e, 'remixer')
+    _tables_to(game, UNDER_TABLES, REMIXER_TABLES)       # (as they were: the licence stages stay in the game)
+    try:
+        stagelist.build(game, tool)
+    except stagelist.ListError:
+        pass
+    return False
+
+
+def tables_after(game, tool=None, force=False, made=False, tell=None):
+    """The menu tables made right once our list is: made again (refresh_tables), and put under it when that didn't bring every
+    track into the game (tables_under). made: our list was just made from the sets there now. -> whether nothing is hidden now."""
+    from . import stagelist
+    was_under = os.path.isfile(os.path.join(mods(game), UNDER_TABLES + '.utoc'))
+    ran = refresh_tables(game, force=force)
+    if ran and made:
+        stagelist.resign(game)
+    if ran and was_under and stagelist.present(game) and stagelist.stale(game):
+        try:                                         # (above again: our list without their rows, then theirs from it)
+            stagelist.build(game, tool)
+            refresh_tables(game, force=True)
+        except stagelist.ListError:
+            pass
+    return not tables_behind(game) or tables_under(game, tool, tell)
 
 
 # Remixed stages (a REMIX day's, the licences') switched off or on by another program: ACR Launcher moves a mod's files out
@@ -840,15 +937,16 @@ def _tables_differ(game):
         if m and n[:-len('.utoc')].lower() + '.stagegen.json' in here:
             want.add(m.group(1).lower())
     told = set()
-    if (REMIXER_TABLES + '.utoc').lower() in here:
+    above = (REMIXER_TABLES + '.utoc').lower() in here
+    if above or (UNDER_TABLES + '.utoc').lower() in here:
         try:
-            with open(os.path.join(d, REMIXER_TABLES + '.ucas'), 'rb') as f:
+            with open(os.path.join(d, (REMIXER_TABLES if above else UNDER_TABLES) + '.ucas'), 'rb') as f:
                 data = f.read()
         except OSError:
             return []
         shorts = '|'.join(sorted(LEVELS, key=len, reverse=True))
         told = {x.decode('ascii').lower() for x in re.findall(('(?i)' + STAGE_NAME + '(?:' + shorts + ')').encode('ascii'), data)}
-    return sorted(want ^ told)
+    return sorted(want ^ told if above else want - told)   # (under our list: it leaves out the stages gone since)
 
 
 def tables_wrong(game):
@@ -918,9 +1016,12 @@ def tables_behind(game):
         return False
     from . import stagelist
     try:
-        stems = [s for s, _have in stagelist.carriers(game) if os.path.basename(s).lower() != REMIXER_TABLES.lower()]
+        found = stagelist.carriers(game)
+        stems = [s for s, _have in found if os.path.basename(s).lower() != REMIXER_TABLES.lower()]
         if stagelist.present(game):
             stems.append(os.path.join(mods(game), stagelist.NAME))
+        if rows_hidden(game) or _not_read(game, found):
+            return True
         return any(os.path.getmtime(s + '.utoc') > t + 2 for s in stems if os.path.isfile(s + '.utoc'))
     except OSError:
         return False
@@ -946,7 +1047,7 @@ def relist(game, tell=None):
     except OSError:
         return
     tell('tables')
-    refresh_tables(game, force=True)             # (our list made again, or taken out: the remixer's from it)
+    tables_after(game, force=True)               # (our list made again, or taken out: the remixer's from it)
 
 
 TRACKS_TABLE = 'Database/Main/TrackSelection/DT_TracksVariants'   # (the game's stage table: stagelist.TABLES)

@@ -57,12 +57,12 @@ def _drop(name):
         pass
 
 
-def log(text):
+def log(text, who='rebuild'):
     """A line in logs\\stagelist.log, as the app's own."""
     try:
         os.makedirs(_path('logs'), exist_ok=True)
         with open(os.path.join(_path('logs'), 'stagelist.log'), 'a', encoding='utf-8') as f:
-            f.write('%s rebuild: %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), text))
+            f.write('%s %s: %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), who, text))
     except OSError:
         pass
 
@@ -84,7 +84,7 @@ def right(game):
     """The lists in the game (and ACR Remixer's menu tables over them) are the ones for the mods there now, none where one is wanted being wrong too (a build of the
     game they can't be made for)."""
     from . import carlist, remix, stagelist
-    return not remix.tables_wrong(game) and stagelist.wanted(game) == stagelist.present(game) and not stagelist.stale(game) and \
+    return not remix.tables_behind(game) and stagelist.wanted(game) == stagelist.present(game) and not stagelist.stale(game) and \
         carlist.wanted(game) == carlist.present(game) and not carlist.stale(game)
 
 
@@ -117,9 +117,7 @@ def run(game):
             log('stages: %s' % e)
             break
     if tables and not community.game_running():
-        ours = made and not stagelist.stale(game)
-        if remix.refresh_tables(game, force=True) and ours:
-            stagelist.resign(game)
+        remix.tables_after(game, tool, force=True, made=made and not stagelist.stale(game))
     if remix.tables_wrong(game):
         log("ACR Remixer's menu tables couldn't be made again for the remixed stages there now")
     if community.game_running() and not right(game):
