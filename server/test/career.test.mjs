@@ -851,6 +851,8 @@ test('the auction house: a reserve not met, a lot withdrawn, a car sold to the h
   let c = db.prepare('SELECT * FROM career_cars WHERE id = ?').get(car.id);
   assert.deepEqual([c.steam_id, c.listed], [ANN, null]);
   assert.match((await ok(career(env, ANN, '/api/career', null, NOW + DAY + H))).news[0].text, /Not sold.*reserve/);
+  // (the highest bidder is told why they have no car)
+  assert.match((await ok(career(env, BEN, '/api/career', null, NOW + DAY + H))).news[0].text, /was not sold\. Your highest bid of .* below the seller's reserve/);
   // withdrawn while nobody has bid
   o = await ok(career(env, ANN, '/api/career/auction/list', { id: car.id }, NOW + 2 * DAY));
   await ok(career(env, ANN, '/api/career/auction/withdraw', { id: o.auction.mine[0].id }, NOW + 2 * DAY));

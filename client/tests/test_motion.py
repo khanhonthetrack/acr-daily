@@ -102,14 +102,29 @@ class MotionMaths(unittest.TestCase):
         self.assertEqual(frames[-1][0], 'on')
         self.assertAlmostEqual(x[7], 30.0, delta=0.2)                 # speed, m/s
         self.assertAlmostEqual(x[16 - 1], math.sin(0.1), delta=0.01)  # forward's y: nose up
-        self.assertAlmostEqual(x[34], 30.0 ** 2 / 90.0 / motion.G, delta=0.06)
+        self.assertAlmostEqual(x[34], -30.0 ** 2 / 90.0 / motion.G, delta=0.06)   # (+ to the left, as its own)
         self.assertAlmostEqual(math.sqrt(x[11] ** 2 + x[12] ** 2 + x[13] ** 2), 1.0, delta=1e-3)
-        # forward and right at right angles, and right x up = forward in its left-handed world
+        # forward and right at right angles, and up x right = forward, as in the recording of the game's own (issue #220)
         f, r = x[14:17], x[11:14]
         self.assertAlmostEqual(sum(a * b for a, b in zip(f, r)), 0.0, delta=1e-3)
         up = (0.0, 1.0, 0.0)
         cross = (r[1] * up[2] - r[2] * up[1], r[2] * up[0] - r[0] * up[2], r[0] * up[1] - r[1] * up[0])
-        self.assertGreater(sum(a * b for a, b in zip(cross, f)), 0.95)
+        self.assertLess(sum(a * b for a, b in zip(cross, f)), -0.95)
+
+    def test_a_stage_under_way_as_dirt_rally_2_says_it(self):
+        # (each was wrong until 0.3.5, and NLR's Platform Manager said "Paused": issue #220)
+        d = driver(straight(speed=25.0, x0=40.0))
+        x = floats(FakeRig().run(d, 6000.0, 0.0, 3.0)[-1][1])
+        self.assertGreater(x[2], 50.0)
+        self.assertAlmostEqual(x[3], x[2] / x[61], delta=1e-4)        # how far of the stage: 0 to 1, never metres
+        self.assertEqual((x[38], x[39], x[60]), (1.0, 1.0, 1.0))
+        self.assertTrue(all(-60.0 < v < -50.0 for v in x[17:21]), x[17:21])
+        self.assertTrue(all(v > 0 for v in x[51:55]))
+        self.assertAlmostEqual(x[4], 40.0, delta=0.01)                # the world as it is, not mirrored
+        rig = FakeRig()
+        rig.dist = 30000.0
+        x = floats(rig.run(d, 6000.0, 0.0, 3.0)[-1][1])
+        self.assertLess(x[3], 1.0)
 
     def test_strength_and_flips(self):
         d = driver(turning_right(pitch=0.1))

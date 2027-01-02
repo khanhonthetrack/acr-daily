@@ -52,7 +52,8 @@ MAX_YAW_RAD_S = 6.0                  # the heading sent turns at most this fast 
 CLOCK_SKIP_MS = 250.0                # the car's clock this far from where it should be: a jump (a seek, a new run)
 TAU_PULL_S, TAU_HEAVE_S = 0.05, 0.03 # (eased: the pull of braking and cornering, the bumps)
 BUMP_LEAK_S = 0.3                    # (the bumps' rises and falls, let go of over this: the seat never drifts)
-SUSP_MM_PER_G = 25.0
+SUSP_MM_PER_G, SUSP_REST_MM = 25.0, -58.0   # (the more a wheel is pressed in, the higher; DiRT Rally 2.0's at rest: -52 to -60)
+STAGE_M = 10000.0                    # the stage's length sent (at least; longer when the car has come further)
 TEST_S, TEST_TILT, TEST_G, TEST_MPS = 4.0, math.radians(6), 0.25, 12.0   # (TEST: how long it tilts, how far, the pull, the speed)
 # ... a stage begun before it and ended after it, this long each: NLR's Platform Manager kept the seat parked, "Paused", while the revs and the
 # gear were 0 and the car all but stood (issue #220, 1 Jan 2027, the data itself arriving)
@@ -345,7 +346,7 @@ class Rig:
         if self.t0 is None:
             self.t0 = now
         self.dist += speed * dt
-        susp = 50.0 - vert * SUSP_MM_PER_G
+        susp = SUSP_REST_MM + vert * SUSP_MM_PER_G
         susp_v = (susp - self.susp) / dt if self.susp is not None and dt > 0 else 0.0
         self.susp = susp
         dash = getattr(self, 'dash', None) or {}
@@ -354,13 +355,16 @@ class Rig:
         x = [0.0] * FLOATS
         x[0] = now - self.t0
         x[1] = max(0.0, r.get('ms', 0.0) / 1000.0)
-        x[2] = x[3] = self.dist
-        # DiRT Rally 2.0's world is left-handed (x right, y up, z forward), the game's right-handed: x mirrored
-        x[4], x[5], x[6] = -pos[0], pos[1], pos[2]
+        # (how far of the stage, 0 to 1: metres were sent here, and 1 is a stage that is over)
+        length = max(STAGE_M, self.dist * 1.25)
+        x[2], x[3] = self.dist, self.dist / length
+        # Its world and its signs as recorded from the game itself beside a seat that moves (issue #220, 2 Jan 2027; 28 s, 1,697 packets): the same
+        # right-handed world as ours, and the sideways g-force + to the left. Both were the other way round here before 0.3.5.
+        x[4], x[5], x[6] = pos
         x[7] = speed
-        x[8], x[9], x[10] = -vel[0], vel[1] + self.bump_v * k, vel[2]
-        x[11], x[12], x[13] = -right[0], right[1], right[2]
-        x[14], x[15], x[16] = -f[0], f[1], f[2]
+        x[8], x[9], x[10] = vel[0], vel[1] + self.bump_v * k, vel[2]
+        x[11], x[12], x[13] = right
+        x[14], x[15], x[16] = f
         x[17:21] = [susp] * 4                            # (rear left, rear right, front left, front right; mm)
         x[21:25] = [susp_v] * 4
         x[25:29] = [speed] * 4
@@ -368,10 +372,11 @@ class Rig:
         x[30] = float(dash.get('steer') or 0.0)
         x[31] = float(dash.get('brake') or 0.0)
         x[33] = float(int(gear) - 1) if isinstance(gear, (int, float)) else 0.0   # (dash: 0 R, 1 N, 2 first...)
-        x[34], x[35] = lat, lon
+        x[34], x[35] = -lat, lon
         x[37] = float(rpm) / 10.0                        # (DiRT Rally 2.0 sends revs / 10)
-        x[39] = 1.0
-        x[60], x[61] = 1.0, 10000.0                      # (one lap, the stage's length: 0 says no stage is on)
+        x[38] = x[39] = 1.0                              # (1 from the start line on, 0 with no stage on)
+        x[51:55] = [20.0] * 4                            # (the brakes' temperature: never 0 on a stage)
+        x[60], x[61] = 1.0, length                       # (one lap, the stage's length: 0 says no stage is on)
         x[63], x[64], x[65] = 800.0, 90.0, 6.0
         x = [v if math.isfinite(v) else 0.0 for v in x]
         return struct.pack('<%df' % FLOATS, *x)
