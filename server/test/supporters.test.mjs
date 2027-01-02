@@ -95,3 +95,15 @@ test('no limit on how many are listed (the user, 22 Dec 2026)', async () => {
   assert.equal((await names(env)).length, 230);
   assert.equal((await adminSupporters(env, NOW)).supporters.length, 230);
 });
+
+test('an anonymous supporter is left out, and one who hides their name later goes (the user, 2 Jan 2027)', async () => {
+  const { env } = fakeD1({ BMC_WEBHOOK_SECRET: SECRET });
+  const at = NOW / 1000, member = (type, name) => hook(env, { type, data: { id: 904, supporter_name: name, started_at: at } });
+  assert.equal((await hook(env, coffee(901, 'Someone', at))).status, 200);   // (answered as any other: not sent again)
+  await hook(env, coffee(902, null, at));
+  await hook(env, coffee(903, 'Named', at));
+  await member('membership.started', 'Member');
+  assert.deepEqual(await names(env), ['Member', 'Named']);
+  await member('membership.updated', 'Someone');
+  assert.deepEqual(await names(env), ['Named']);
+});

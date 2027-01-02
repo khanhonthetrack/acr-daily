@@ -3,7 +3,8 @@
 // current supporters for the app's thank-you bar (client/acr_daily/supporters.py).
 // Current = members and monthly supporters while their support is on (cancelled or paused: off the list), and one-time
 // coffees / shop buys for 30 days. A refund takes the row away. Only the name the supporter shows on Buy Me a Coffee is
-// kept (never their e-mail or note); a name the word filter catches, or none, shows as "Someone".
+// kept (never their e-mail or note). One with no name to show (hidden, or caught by the word filter) is left out (the
+// user, 2 Jan 2027: no "Someone" in the list); the admin can still put a "Someone" in by hand.
 import { badWord } from './wordfilter.js';
 
 export const BMC_URL = 'https://buymeacoffee.com/acrdaily';
@@ -44,6 +45,8 @@ export function change(ev) {
   if (!kind) return null;
   const id = `${obj}:${d.id}`;
   if (what === 'refunded') return { drop: id };
+  // (nobody to name: not kept, and a row from before the name was hidden goes)
+  if (shownName(d.supporter_name) === 'Someone') return { drop: id };
   const row = { id, kind, name: shownName(d.supporter_name), coffees: Math.max(0, Math.floor(+d.coffee_count || 0)) || null,
     level: kind === 'member' ? String(d.membership_level_name || '').slice(0, 40) || null : null,
     at: secs(d.created_at) || secs(d.started_at) || secs(ev.created) || Math.floor(Date.now() / 1000), active: 1 };
