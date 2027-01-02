@@ -208,7 +208,7 @@ test('/career before the first rally: everybody in the list without a place, and
   // "show standings already ... like dailies": everybody, the daily ranking's best first, a dash for the place)
   const html = careerPage({}, Date.UTC(2026, 11, 27, 20), true);
   assert.ok(html.includes(`Date.now()<${CAREER.epoch}?`), 'until the first rally opens, not the career');
-  for (const w of ['Nobody has points yet: the first rally opens on {0}.', 'Warm-Up results', "'/e/'+PRE.eventId", 'if(!j.drove)', "x.pos?String(x.pos):'\\u2013'", 'whoBtns(j)', 'return r.me&&r.rounds']) assert.ok(html.includes(w), w);
+  for (const w of ['Nobody has points yet: the first rally opens on {0}.', 'Warm-Up results', "'/e/'+PRE.eventId", 'if(!j.drove)', "x.pos?String(x.pos):'–'", 'whoBtns(j)', 'return r.me&&r.rounds']) assert.ok(html.includes(w), w);
 });
 
 test('a phone: nothing of it wider than the screen by design, my career first, 72 groups in a list and not in a row', () => {
