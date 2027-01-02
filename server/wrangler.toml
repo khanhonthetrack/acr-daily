@@ -98,12 +98,14 @@ LATEST_VERSION = "0.3.3"
 # apps look for the live server at its old address, so they have no ghost cars and no WATCH (#248).
 # 0.3.2 from the 2027-01-02 dailies (the user, 1 Jan 2027: "From tomorrow"): the tyres of career rallies, which Season 1 needs on 5 January, and PLAY
 # no longer closes the app (#850).
-MIN_APP_VERSION = "0.3.2"
-MIN_APP_FROM = "2027-01-02"
+# 0.3.3 from the 2027-01-03 dailies (the user, 2 Jan 2027: "Yes, from tomorrow"): an older app loses every ghost car to a name with an accent from
+# an old relay, and its ranked start line says READY while the server is silent (#258).
+MIN_APP_VERSION = "0.3.3"
+MIN_APP_FROM = "2027-01-03"
 # The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
 # lift today's. Raising the minimum: the two above move down here.
-MIN_APP_BEFORE = "0.3.1"
-MIN_APP_BEFORE_FROM = "2027-01-01"
+MIN_APP_BEFORE = "0.3.2"
+MIN_APP_BEFORE_FROM = "2027-01-02"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
