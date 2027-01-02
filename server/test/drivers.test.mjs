@@ -406,16 +406,16 @@ test('a driver\'s page and the world ranking, in one look each', async () => {
   db.prepare("INSERT INTO runs (date, slot, steam_id, track, car, status, created) VALUES ('2026-10-01', 1, ?, 'wal_1', 'Ford Fiesta Rally2', 'finished', 0)").run(sid(0));
   count.queries = 0;
   const p = (await call(env, 'GET', '/api/drivers/' + sid(0))).data;
-  assert.ok(count.queries <= 4, count.queries);         // (the achievements' rarity: counted once an hour, kept)
+  assert.ok(count.queries <= 7, count.queries);         // (the rankings' places, and the achievements' rarity: counted once an hour, kept)
   count.queries = 0;
   await call(env, 'GET', '/api/drivers/' + sid(0));
-  assert.ok(count.queries <= 2, count.queries);
+  assert.ok(count.queries <= 3, count.queries);
   assert.equal(p.achievements.length, ACHIEVEMENTS.length);
   assert.ok(p.achievements.every((a) => a.at === null), 'nothing unlocked before a check');
   // the app's driver strip: the light answer (the name, the team's tag, the ratings), one look
   count.queries = 0;
   const lite = (await call(env, 'GET', '/api/drivers/' + sid(0), null, undefined, { 'User-Agent': 'ACR-Daily/0.0.11 public' })).data;
-  assert.equal(count.queries, 1);
+  assert.equal(count.queries, 2);                       // (and the places' copy: none where it is near)
   assert.deepEqual([lite.lite, lite.name, lite.team.tag, lite.rating.rank, lite.stats, lite.achievements], [true, 'Driver 0', 'GFX', 1, undefined, undefined]);
   // the app's driver page (?full=1): the whole page, each achievement with what it is (the app draws them from it)
   const full = (await call(env, 'GET', '/api/drivers/' + sid(0) + '?full=1', null, undefined, { 'User-Agent': 'ACR-Daily/0.0.25 public' })).data;

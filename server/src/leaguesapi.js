@@ -51,7 +51,7 @@
 
 import { jsonText } from './nopicture.js';
 import { anyCar, CARS, carByName } from './cars.js';
-import { nearby } from './cache.js';
+import { cached, dropCached, nearby } from './cache.js';
 import { modCar, modOfStage, MODS_APP } from './modset.js';
 import { dropEventFiles, eventFiles, keepRunFiles } from './modprints.js';
 import { stageParts, SURFACE, ROADS, WEATHER } from './conditions.js';
@@ -337,6 +337,22 @@ const listSql = (more = '') => `SELECT l.id, l.name, l.about, l.public, l.owner,
     (SELECT COUNT(*) FROM league_events e WHERE e.league_id = l.id AND e.opens <= ?1 AND e.closes > ?1) AS open_events,
     (SELECT MIN(e.opens) FROM league_events e WHERE e.league_id = l.id AND e.opens > ?1) AS next_opens${more}
   FROM leagues l LEFT JOIN players p ON p.steam_id = l.owner`;
+/** Every championship with its numbers (hidden ones too) and every rally open or coming: what the lists show everybody, two minutes old at most.
+ *  Each look counted members and events anew for all of them: a fifth of all the rows the database read (1 Jan 2027). Who changes one sees it at once
+ *  (LISTED, leaguesApi). */
+const LISTS = 'league-lists';
+const leagueLists = (env, now) => cached(env, LISTS, 120000, async () => {
+  const [ch, ra] = await env.DB.batch([
+    env.DB.prepare(`${listSql(', l.unlisted')} WHERE l.kind = 'league' ORDER BY l.official DESC, members DESC, l.created DESC LIMIT 400`).bind(now),
+    env.DB.prepare(`${RALLY_SQL} WHERE l.kind = '${RALLY}' AND l.unlisted = 0 AND e.closes > ?1
+      AND COALESCE(p.banned, 0) = 0 ORDER BY e.closes LIMIT 200`).bind(now)]);
+  return { leagues: ch.results, rallies: ra.results };
+});
+/** How many drivers have started each event open or coming: {event id: n}. */
+const startersOf = (env, now) => cached(env, 'event-starters', 60000, async () => Object.fromEntries((await env.DB.prepare(`SELECT e.id, COUNT(*) AS n
+  FROM league_events e JOIN league_entries x ON x.event_id = e.id WHERE e.closes > ? AND e.opens < ? GROUP BY e.id`)
+  .bind(now - 86400000, now + 14 * 86400000).all()).results.map((r) => [r.id, r.n])), 30);
+const LISTED = /^\/api\/(leagues|rallies|seasons)(\/|$)|^\/api\/events\/[^/]+(\/(edit|delete|cancel|reopen))?$/;
 const leagueListItem = (r) => ({ id: r.id, name: r.name, about: r.about, public: !!r.public, official: !!r.official,
   owner: r.official ? OFFICIAL_OWNER.name : r.owner_name,
   banner: bannerUrl(r.id, r.banner), members: r.members, events: r.events, openEvents: r.open_events, nextOpens: r.next_opens });
@@ -514,7 +530,12 @@ export async function removeBanner(env, id) {
 
 /** -> a Response, or null when the path is not one of the leagues'. me: the signed-in player (or null); sameOrigin:
  *  false for a signed-in browser request from another site (refused for anything that changes data). */
-export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now = Date.now(), fetchFn = fetch) {
+export async function leaguesApi(req, env, path, ...rest) {
+  const r = await route(req, env, path, ...rest);
+  if (r && r.ok && req.method === 'POST' && LISTED.test(path)) await dropCached(env, [LISTS]).catch((e) => console.error('lists', e));
+  return r;
+}
+async function route(req, env, path, url, me, sameOrigin = true, now = Date.now(), fetchFn = fetch) {
   if (!path.startsWith('/api/leagues') && !path.startsWith('/api/events') && !path.startsWith('/api/seasons') && path !== '/api/rallies' &&
       path !== '/api/catalog' && path !== '/api/me' && path !== '/api/me/events' && path !== '/api/places') return null;
   const post = req.method === 'POST';
@@ -627,18 +648,15 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // to join: 0043); every rally open or coming, public or private (a private one with a lock: its code lets a driver
     // in), soonest to close first (a banned maker's: listed to nobody)
     // (a hidden one, unlisted: on no list but its members' own, below: 0058)
-    const [ch, ra] = await env.DB.batch([
-      env.DB.prepare(`${listSql()} WHERE l.kind = 'league' AND l.unlisted = 0 ORDER BY l.official DESC, members DESC, l.created DESC LIMIT 400`).bind(now),
-      env.DB.prepare(`${RALLY_SQL} WHERE l.kind = '${RALLY}' AND l.unlisted = 0 AND e.closes > ?1
-        AND COALESCE(p.banned, 0) = 0 ORDER BY e.closes LIMIT 200`).bind(now)]);
-    const champs = ch.results.map(leagueListItem);
+    const all = await leagueLists(env, now);
+    const champs = all.leagues.filter((r) => !r.unlisted).map(leagueListItem);
     let mine = [], myRallies = [], myApps = [], toAnswer = [];
     if (me) {
       // mine: my championships (my role in each; the applications waiting in the ones I run) and the rallies I made or
       // am in (a week after they close); my applications; the ones waiting for my answer
       const [mi, mr, ma, ta] = await env.DB.batch([
-        env.DB.prepare(`${listSql(', m.role AS my_role')} JOIN league_members m ON m.league_id = l.id AND m.steam_id = ?2
-          WHERE l.kind = 'league' ORDER BY l.created DESC`).bind(now, me.steam_id),
+        env.DB.prepare(`SELECT l.id, l.name, l.about, l.public, l.owner, l.banner, l.official, p.name AS owner_name, m.role AS my_role FROM league_members m
+          JOIN leagues l ON l.id = m.league_id LEFT JOIN players p ON p.steam_id = l.owner WHERE m.steam_id = ? AND l.kind = 'league' ORDER BY l.created DESC`).bind(me.steam_id),
         env.DB.prepare(`${RALLY_SQL} JOIN league_members m ON m.league_id = l.id AND m.steam_id = ?2
           WHERE l.kind = '${RALLY}' AND e.closes > ?1 - 7 * 86400000 ORDER BY e.closes`).bind(now, me.steam_id),
         env.DB.prepare('SELECT league_id, status, created, decided FROM league_applications WHERE steam_id = ?').bind(me.steam_id),
@@ -649,7 +667,10 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
           ORDER BY a.created LIMIT 200`).bind(me.steam_id)]);
       toAnswer = ta.results.map((a) => ({ leagueId: a.league_id, league: a.league_name, steamId: a.steam_id, name: a.name || 'Driver',
         country: a.country || null, avatar: a.avatar || null, message: a.message || '', at: a.created }));
-      mine = mi.results.map((r) => {
+      const numbers = new Map(all.leagues.map((r) => [r.id, r]));
+      mine = mi.results.map((x) => {
+        const { members = 1, events = 0, open_events = 0, next_opens = null } = numbers.get(x.id) || {};
+        const r = { ...x, members, events, open_events, next_opens };
         const role = r.owner === me.steam_id ? 'owner' : r.my_role === 'admin' ? 'admin' : 'member';
         return { ...leagueListItem(r), role, ...(isStaff(role) ? { applications: toAnswer.filter((a) => a.leagueId === r.id).length } : {}) };
       });
@@ -658,7 +679,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         again: a.status === 'declined' ? (a.decided || 0) + LIMITS.reapplyDays * DAY : null }));
     }
     return json({ public: champs.filter((x) => x.public), private: champs.filter((x) => !x.public), mine,
-      rallies: ra.results.map((r) => rallyListItem(r, now)), myRallies: myRallies.map((r) => rallyListItem(r, now)),
+      rallies: all.rallies.filter((r) => r.closes > now).map((r) => rallyListItem(r, now)), myRallies: myRallies.map((r) => rallyListItem(r, now)),
       applied: myApps, applications: me ? toAnswer : [], organizer: !!(me && me.organizer) });
   }
   if (path === '/api/leagues' && post) {                 // a championship: Community organizers only (the admin's rank)
@@ -788,7 +809,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // ...and every public rally, for everyone (0033: a driver joins one by starting it), but whom its maker turned away;
     // to an app that says it can (X-ACR-Locked), the private rallies too: locked until it sends their code (0043)
     const { results: evs } = await env.DB.prepare(`SELECT e.*, l.name AS league_name, l.kind AS league_kind, l.banner AS league_banner, l.teams AS league_teams,
-        l.public AS league_public, l.comments AS league_comments, p.name AS owner_name, (SELECT COUNT(*) FROM league_entries x WHERE x.event_id = e.id) AS drivers,
+        l.public AS league_public, l.comments AS league_comments, p.name AS owner_name,
         EXISTS (SELECT 1 FROM league_members m WHERE m.league_id = e.league_id AND m.steam_id = ?1) AS member,
         (SELECT budget FROM league_seasons WHERE id = e.season_id) AS season_budget, EXISTS (SELECT 1 FROM career_rounds WHERE event_id = e.id) AS career
       FROM league_events e JOIN leagues l ON l.id = e.league_id LEFT JOIN players p ON p.steam_id = l.owner
@@ -797,7 +818,8 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
           OR (l.kind = '${RALLY}' AND (l.public = 1 OR ?4 = 1) AND l.unlisted = 0 AND COALESCE(p.banned, 0) = 0
             AND NOT EXISTS (SELECT 1 FROM league_bans b WHERE b.league_id = l.id AND b.steam_id = ?1)))
       ORDER BY e.closes`).bind(me.steam_id, now - 86400000, now + 14 * 86400000, knowsLocks(req) ? 1 : 0).all();
-    const routes = await routesRows(env);
+    // (how many have started each: counted once for everybody's list, a minute old at most)
+    const [routes, starters] = await Promise.all([routesRows(env), evs.length ? startersOf(env, now) : {}]);
     // All else these events need is asked in one go, each question only when one of them needs it (1 Jan 2027: one after the other they were 12 calls a look,
     // every 5 minutes from every open app)
     const idsOf = (of) => JSON.stringify(evs.filter(of).map((ev) => ev.id)), asks = {};
@@ -863,7 +885,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       // (a championship's live round: a live session for the app, its turns followed as a CUSTOM event's, the
       // championship named on it)
       if (isLiveEvent(ev, ev.league_kind)) { o.kind = LIVE_KIND; Object.assign(o, liveSessionOf(ev)); }
-      o.drivers = ev.drivers;                            // how many have started it (the app's list)
+      o.drivers = starters[ev.id] || 0;                            // how many have started it (the app's list)
       o.commentsMode = commentMode({ comments: ev.league_comments });   // (who reads a stage's comment once it closes)
       if (ev.league_kind === RALLY) {                    // a rally: who made it; an app before 0.1.6 lists it as a league's
         o.organizer = ev.owner_name || 'Driver';

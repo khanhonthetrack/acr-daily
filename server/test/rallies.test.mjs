@@ -63,6 +63,7 @@ test('a public rally: on the Rallies page and in every app, joined by driving it
   const start = await call(f, `/api/events/${id}/start`, CAT, { car: 'Skoda Fabia RS Rally2', at: NOW });
   assert.equal(start.status, 200, JSON.stringify(start.body));
   assert.ok(f.db.prepare('SELECT 1 FROM league_members WHERE league_id = (SELECT league_id FROM league_events WHERE id = ?) AND steam_id = ?').get(id, CAT));
+  f.db.exec("DELETE FROM cache WHERE key = 'event-starters'");               // (a minute later: one count for everybody)
   assert.equal((await myEvents(f, ANN)).find((e) => e.id === id).drivers, 1);
 });
 

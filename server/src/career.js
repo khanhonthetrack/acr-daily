@@ -10,7 +10,7 @@
 import { CARS, carByName } from './cars.js';
 import { drawStages, sameRoad } from './cups.js';
 import { SURFACE } from './conditions.js';
-import { nearby } from './cache.js';
+import { cached, nearby } from './cache.js';
 import { withTeams } from './drivers.js';
 import { siteCatalog, checkEvent, eventStatus, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, seasonStandings, shakedownOf, text } from './leagues.js';
 import { eventsStandings, routesRows } from './leaguesapi.js';
@@ -265,6 +265,8 @@ export async function groupsOf(env, champ) {
     .bind(champ).all();
   return results.map((r) => ({ grp: r.g, name: groupName(r.g), n: r.n }));
 }
+/** ...for the pages, a few minutes old at most: it counts every driver of the championship, and Rookie holds thousands. */
+const groupsSeen = (env, champ) => cached(env, 'career-groups:' + champ, 5 * 60000, () => groupsOf(env, champ));
 /** The group a driver joining a championship goes into: the smallest there is. Never a new one mid-season (a group
  *  of one would race alone and be promoted for it): a group may grow past GROUPS.max until the next season's start
  *  deals them all again (dealSeasonGroups). */
@@ -1053,7 +1055,7 @@ export async function loanFor(env, d, cars, spendable, s, now) {
 /** A group's promotion and relegation places as they stand (its share of the tier's: champEndStmts). */
 async function zonesOf(env, champ, grp, rows) {
   const c = champOf(champ);
-  const gs = await groupsOf(env, champ);
+  const gs = await groupsSeen(env, champ);
   const i = Math.max(0, gs.findIndex((x) => x.grp === grp));
   const total = gs.reduce((a, x) => a + x.n, 0);
   const empty = Math.max(0, placesOf(c.tier) - total);
@@ -1064,7 +1066,7 @@ async function zonesOf(env, champ, grp, rows) {
 export async function champStandings(env, champ, now, grp = 1, mine = []) {
   const s = seasonAt(now, epochOf(env));
   const leagues = await careerLeagues(env, now);
-  const groups = await groupsOf(env, champ);
+  const groups = await groupsSeen(env, champ);
   const g = groups.some((x) => x.grp === grp) ? grp : 1;
   const here = await groupSids(env, champ, g);
   const cs = await champSeason(env, leagues.get(champ), s, now, here);
@@ -1102,7 +1104,7 @@ const groupTable = (env, champ, now, grp) => nearby(`career-table:${champ}:${grp
  *  team's drivers; starred: ids, the steam ids starred in this browser, src/stars.js). The places stay the group's. sid: who asks, or null.
  *  -> champStandings' answer with {who, page, pages, per, found, drove, me: {pos, page} or null}. */
 export async function standingsPage(env, champ, now, grp, { page, who, ids, sid }) {
-  const groups = await groupsOf(env, champ), g = groups.some((x) => x.grp === grp) ? grp : 1;
+  const groups = await groupsSeen(env, champ), g = groups.some((x) => x.grp === grp) ? grp : 1;
   const t = await groupTable(env, champ, now, g);
   const at = sid ? t.rows.findIndex((r) => r.steamId === sid) : -1;
   let rows = t.rows;

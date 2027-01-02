@@ -20,7 +20,7 @@ test('the prize check and a driver\'s licence runs go by an index, and the migra
   assert.match(plan('SELECT test, total_ms, runs FROM lc_runs WHERE steam_id = ?'), /lc_runs_driver/);
 });
 
-test('the sign-up list\'s world ranking places: the same as counted in SQL for each driver, from one list read once a minute', async () => {
+test('the sign-up list\'s world ranking places: the same as counted in SQL for each driver, from one list read once every five minutes', async () => {
   const { env, db, count } = fakeD1({ LIVE_FROM: '2026-11-18', LIVE_PUBLIC: '1' });
   let s = 7;
   const rand = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };

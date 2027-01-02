@@ -69,3 +69,21 @@ for that.
 
 What doesn't help: memory in the Worker (some 900 instances, each with six requests a minute: nearly every one finds its memory empty), and asking polls or
 positions again after a refusal, as the next one comes anyway. Smaller answers help a little: at 300 calls a second 4 % failed instead of 8.
+
+## What it costs: rows read
+
+D1 is paid by the row read ($0.001 a million after 25 billion a month), and nothing else on the bill grows as fast: a question that counts through a whole
+list costs twice as much with twice the drivers, and is asked twice as often. On 2 January 2027 seven of them were 70 % of all rows. Now each is asked once
+for everybody and kept (`cached`, `server/src/cache.js`):
+
+| | at most every | where |
+| --- | --- | --- |
+| a driver's place in the ranking, both kinds | 5 min | `rating.js` `worldPlaces`, `bothPlaces` |
+| the countries on the ranking page | 10 min | `drivers.js` |
+| leagues and rallies with their numbers | 2 min, at once for whoever changes one | `leaguesapi.js` `leagueLists` |
+| how many have started each event | 1 min | `leaguesapi.js` `startersOf` |
+| how many passed each licence test | 10 min | `licences.js` |
+| the career's groups | 5 min | `career.js` `groupsSeen` |
+
+Together at most 15 million rows a day, however many drivers there are; they read several hundred million before. A driver's own rating, times, leagues and
+entries are never kept this way. Before adding a `COUNT(*)` to an answer: does it read a list that grows with the drivers? Then keep it too.

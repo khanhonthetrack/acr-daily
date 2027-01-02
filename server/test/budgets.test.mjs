@@ -19,7 +19,7 @@ const LOOKS = [
   ['the ranked session under way',        5,   3, (w) => w.S],
   ['its chat',                            4,   3, (w) => `${w.S}/chat?after=0`],
   ['/api/liverallies',                    4,   2],
-  ['/api/me/events',                      5,   3],
+  ['/api/me/events',                      6,   3],     // (first: with how many started each, in one copy for all)
   ['/api/events/<id>, ranked',           13,  11, (w) => `/api/events/${w.ev}`],
   ['/api/events/<id>/live',               7,   6, (w) => `/api/events/${w.ev}/live`],
   ['/api/events/live',                    3,   2],
@@ -41,7 +41,7 @@ const LOOKS = [
   ['/api/credits',                        6,   5],
   ['/api/licences',                       5,   4],
   ['/api/me',                             4,   3],
-  ["a driver's page",                     3,   2, () => '/api/drivers/76561198000000001'],
+  ["a driver's page",                     4,   2, () => '/api/drivers/76561198000000001'],
   ['a session open for sign-up',          3,   2, (w) => `/api/liverallies/${w.soon.series.key}/${w.soon.starts}`, (w) => w.soon.starts - EVENING - 20 * MIN],
 ];
 /** What an app on the stage sends; here one number, the second driver's. */

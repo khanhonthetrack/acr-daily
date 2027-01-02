@@ -51,6 +51,7 @@
 //       POST /api/licences/runs        my run ('lc:<test>'): finished, with the game's official result
 // Pages: /licences (src/licencespage.js; /career/licences goes there).
 
+import { cached } from './cache.js';
 import { carByName } from './cars.js';
 import { SURFACE, describe } from './conditions.js';
 import { validateRun } from './validate.js';
@@ -594,8 +595,9 @@ async function overview(env, me, version = LC.remixer, soonNow = LC.soon) {
   const stages = await stagesOf(env);
   const mine = me ? new Map(((await env.DB.prepare('SELECT test, total_ms, runs FROM lc_runs WHERE steam_id = ?')
     .bind(me.steam_id).all()).results || []).map((r) => [r.test, r])) : new Map();
-  const counts = new Map(((await env.DB.prepare('SELECT test, COUNT(*) AS n FROM lc_runs GROUP BY test').all()).results || [])
-    .map((r) => [r.test, r.n]));
+  // (how many passed each test: of everyone's runs, so one count for all, ten minutes)
+  const counts = new Map(await cached(env, 'lc-counts', 10 * 60000, async () => ((await env.DB.prepare('SELECT test, COUNT(*) AS n FROM lc_runs GROUP BY test').all()).results || [])
+    .map((r) => [r.test, r.n])));
   // (an app that can fetch neither LC.build nor LC.older sees what it saw before 12 Dec 2026: Rookie only, the rest coming
   // soon; with the old remixer the tests on Bollene, Elatia, Vargasen... don't start or finish)
   // (and an app that can't make them timed start to finish: all coming soon, soonFor)

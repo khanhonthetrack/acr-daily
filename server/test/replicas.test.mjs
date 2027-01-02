@@ -179,15 +179,17 @@ test('a look at a driver: asked of the copy; who the asker is, of the primary', 
   edge(t);
   const f = world(ON), token = 'a'.repeat(64);
   f.driver(1, 'Old');
+  await f.ask(get(LITE(1)));                            // (the rankings' places, kept: made anew they move the request to the primary)
   f.sync();
   f.driver(1, 'New');
   f.driver(2, 'Just signed in', token);
+  f.asked.length = 0;
   const r = await f.ask(get(LITE(1), token));
   assert.deepEqual([r.status, r.body.name], [200, 'Old']);
   assert.deepEqual([f.by(/FROM sessions/), f.by(/WHERE p\.steam_id/)], [['primary'], ['copy']]);
   f.asked.length = 0;
   assert.equal((await f.ask(get('/api/me', token))).body.steamId, sid(2));
-  assert.deepEqual([f.by(/./), f.state.sessions.length], [['primary'], 1], 'one\'s own: no session');
+  assert.deepEqual([f.by(/./), f.state.sessions.length], [['primary'], 2], 'one\'s own: no session of its own (the two: the looks above)');
 });
 
 test('whoever has just done something sees it: half a minute on the primary, and nobody else with them', async (t) => {

@@ -253,23 +253,33 @@ export async function rankingPage(env, { country = null, page = 1, size = 100, b
 
 /** The world ranking's places for many drivers at once: -> (rating) => its place, as placeSql counts it (1 + the drivers rated higher, the
  *  banned left out), null for none. From one list of every rating, a copy kept for WORLD_MS: counted in SQL for each driver of a
- *  list, on every look at it, it read a billion rows a day (28 Dec 2026). A race just rated shows in the places a minute or two later. */
-const WORLD_MS = 60000;
-export async function worldPlaces(env) {
-  const all = await cached(env, 'world-ratings', WORLD_MS, async () => (await env.DB.prepare(`SELECT r.rating FROM ratings r
-      JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0 ORDER BY r.rating DESC`).all()).results.map((r) => r.rating), 60);
-  return (rating) => {
+ *  list, on every look at it, it read a billion rows a day (28 Dec 2026), and for one driver's own place still one row in six (1 Jan 2027: twice the
+ *  drivers, four times the rows). A race just rated shows in the places some minutes later. book: the dailies' ranking or RANK's. */
+const WORLD_MS = 5 * 60000, WORLD_NEAR_S = 120;
+const short = (x) => Math.round(x * 1e6) / 1e6;        // (kept and compared so: half the size)
+// (both rankings in one copy: a driver's page asks for both)
+const ratingsKept = (env) => cached(env, 'world-places', WORLD_MS, async () => {
+    const books = [DAILY_BOOK, RANK_BOOK], rs = await env.DB.batch(books.map((b) => env.DB.prepare(`SELECT r.rating FROM ${b.ratings} r
+      JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0 ORDER BY r.rating DESC`)));
+    return Object.fromEntries(books.map((b, i) => [b.ratings, rs[i].results.map((r) => short(r.rating))]));
+  }, WORLD_NEAR_S);
+function placesIn(all) {
+  const place = (rating) => {
     if (rating == null) return null;
+    const mine = short(rating);
     let lo = 0, hi = all.length;                       // (highest first: how many are above it)
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (all[mid] > rating) lo = mid + 1; else hi = mid; }
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (all[mid] > mine) lo = mid + 1; else hi = mid; }
     return lo + 1;
   };
+  place.of = all.length;                               // (how many are in the ranking)
+  return place;
 }
+export const worldPlaces = async (env, book = DAILY_BOOK) => placesIn((await ratingsKept(env))[book.ratings]);
+/** ...in the dailies' ranking and in RANK's: [place, place]. */
+export const bothPlaces = async (env) => { const kept = await ratingsKept(env); return [DAILY_BOOK, RANK_BOOK].map((b) => placesIn(kept[b.ratings])); };
 
-/** A driver's place in the world ranking: {rating, races, peak, rank, of} or null (not rated yet). */
-export const placeSql = (book) => `SELECT x.rating, x.races, x.peak,
-    (SELECT COUNT(*) FROM ${book.ratings} r JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0 AND r.rating > x.rating) + 1 AS rank,
-    (SELECT COUNT(*) FROM ${book.ratings} r JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0) AS total
-  FROM ${book.ratings} x WHERE x.steam_id = ?`;
-export const RANK_SQL = placeSql(DAILY_BOOK);
-export const rankOut = (r) => (r ? { rating: Math.round(r.rating), races: r.races, peak: Math.round(r.peak), rank: r.rank, of: r.total } : null);
+/** A driver's line in a ranking, without the place (rankOut puts it in, from worldPlaces). */
+export const ratingSql = (book) => `SELECT rating, races, peak FROM ${book.ratings} WHERE steam_id = ?`;
+/** ...as the pages show it: {rating, races, peak, rank, of}, or null (not rated yet). place: worldPlaces' of the same book. */
+export const rankOut = (r, place) => (r ? { rating: Math.round(r.rating), races: r.races, peak: Math.round(r.peak), rank: place(r.rating),
+  of: Math.max(place.of, place(r.rating)) } : null);

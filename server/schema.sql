@@ -334,6 +334,7 @@ CREATE TABLE IF NOT EXISTS league_events (
 );
 CREATE INDEX IF NOT EXISTS league_events_league ON league_events (league_id, opens);
 CREATE INDEX IF NOT EXISTS league_events_season ON league_events (season_id);
+CREATE INDEX IF NOT EXISTS league_events_closes ON league_events (closes);                         -- (0136)
 
 -- A hidden event's details given to a driver: when they press DRIVE in the app (0029). From then on the app gets them.
 CREATE TABLE IF NOT EXISTS event_reveals (
@@ -1367,6 +1368,7 @@ CREATE TABLE IF NOT EXISTS copilot_lobbies (
   guest_phone  INTEGER NOT NULL DEFAULT 0         -- 1: the guest is a co-driver on a phone, without the game (0089)
 );
 CREATE INDEX IF NOT EXISTS copilot_lobbies_open ON copilot_lobbies (date, state);
+CREATE INDEX IF NOT EXISTS copilot_lobbies_state ON copilot_lobbies (state);                       -- (0136)
 CREATE INDEX IF NOT EXISTS copilot_lobbies_code ON copilot_lobbies (code);
 CREATE UNIQUE INDEX IF NOT EXISTS copilot_lobbies_notes ON copilot_lobbies (notes_token);
 -- Once a day in each role: a row as a lobby starts.
