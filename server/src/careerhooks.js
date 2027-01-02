@@ -217,7 +217,7 @@ export async function careerWreck(env, ev, sid, wreck) {
     .bind(JSON.stringify(w), ev.id, sid).run();
 }
 
-/** A career event retired from (in the game, stuck with no respawn, a restart, the game closed, its settings
+/** A career event retired from (in the game, stuck for good, a restart, the game closed, its settings
  *  changed...): the car keeps the damage it ended with, and the truck that fetches it is paid. Which damage: the app's
  *  reading with the DNF (the worst on the stage: a part's life only drops on a stage, and a restart puts the car back
  *  in the game, so the reading before it counts), else its last live one, else the result's (the finish line of a

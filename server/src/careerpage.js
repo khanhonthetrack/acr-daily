@@ -498,7 +498,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     ...(pre ? [[t('Warm-Up'), t('A rally before the first season, in a car lent to you. Repairs are free and it pays money.')]] : []),
     [t('Your tier'), t('Everyone\'s in. On 1 January 2027 the daily ranking decided your tier: the top 30 went to World, the next 60 to Continental, then 120 to National and 240 to Club. Everyone else starts in Rookie, and so do new drivers.')],
     [t('A season'), t('Four rallies, two weeks each, then the Finale in week 12 with double prize money and 1.5x points. Your best 4 of 5 count.')],
-    [t('A rally'), t('8 stages in Rookie, 12 in Club, 16 in National, 18 in Continental and 20 in World. Start whenever you want while it\'s live, take a break and carry on later. It\'s Hardcore Mode, no respawn.')],
+    [t('A rally'), t('8 stages in Rookie, 12 in Club, 16 in National, 18 in Continental and 20 in World. Start whenever you want while it\'s live, take a break and carry on later. It\'s Hardcore Mode, respawn allowed.')],
     [t('Points and promotion'), t('From Club up, a win is 60 points, P10 gets 22 and P30 gets 1. The ten fastest on the Power Stage get 10 to 1 more. You race in a group of 30: the top 5 go up, the bottom 10 go down. If you don\'t drive all season, you go down too.')],
     [t('Rookie'), t('Everyone in one big group. A win is 500 points, P11 gets 400, then it\'s one less per place. The top half of the finishers win money. After the season the top 80 go up to Club, and nobody goes down.')],
     [t('Your sponsor and your rival'), t('Pick one for the season. They pay for every finish, for hitting your target and for beating your rival. If you miss, it costs you nothing.')],
@@ -586,7 +586,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec" id="s-rules"><h2>${esc(t('Route'))}</h2>
     <p class="lead">${esc(t('A rally has up to three days. You drive most stages twice, with Service Parks in between. The higher your tier, the more stages you drive.'))}</p>
     <p class="lead">${esc(t('Every rally starts with a shakedown: one short stage to get a feel for the road. Nothing counts there, not even damage. You can skip it.'))}</p>
-    <p class="lead"><b>${esc(t('Hardcore Mode, no respawn. If your car is done, you\'re out, and the damage stays.'))}</b></p>
+    <p class="lead"><b>${esc(t('Hardcore Mode, respawn allowed. If your car is done, you\'re out, and the damage stays.'))}</b></p>
     <p class="lead">${esc(t('You can come back once, at the next Service Park or at the Power Stage. Every stage you miss costs {0} minutes.', R.tiers[0].rules.superrally))}</p>
     <div class="route"><div class="g" style="--n:${n}"><div></div>${days}<div></div>${hdr}${tierRows}</div>
       <div class="note">${esc(t('SD: shakedown. PS: your Power Stage. Red edge: Service Park before the stage.'))} ${esc(t('Some rallies have a route of their own, with shorter and longer Service Parks.'))}</div></div></section>

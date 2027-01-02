@@ -315,10 +315,10 @@ test('a season\'s rallies: five championships, five rallies, one route (each tie
   const winter = db.prepare(`SELECT e.rally FROM league_events e JOIN career_rounds r ON r.event_id = e.id WHERE r.champ = 'rookie-m' ORDER BY r.no`).all();
   assert.deepEqual(winter.map((r) => r.rally), ROTATIONS[0]);
   assert.deepEqual(JSON.parse(roundOf(db, 'rookie-m', 1).rules).damage, true);
-  // Hardcore Mode, no respawn, in every championship's rallies
+  // Hardcore Mode, manual respawn on, in every championship's rallies
   for (const e of db.prepare(`SELECT e.rules FROM league_events e JOIN career_rounds r ON r.event_id = e.id`).all()) {
     const r = JSON.parse(e.rules);
-    assert.ok(r.hardcore === true && r.respawn === false && r.damage === true && r.damageIntensity === 'realistic', e.rules);
+    assert.ok(r.hardcore === true && r.respawn === true && r.damage === true && r.damageIntensity === 'realistic', e.rules);
   }
   // Monte Carlo (14 ways through its roads): ten different stages, each in one loop (driven twice); Wales (8 ways, 6
   // that don't overlap one way): a few in a second loop
@@ -1109,7 +1109,7 @@ test('a car\'s last state: the finish line, a DNF (the app\'s worst on the stage
     await ok(league(env, s, `/api/events/${ev.event_id}/begin`, { no: 1, at: NOW + 1 }));
     await ok(league(env, s, `/api/events/${ev.event_id}/live`, { no: 1, progress: 0.3, state: 'live', wreck: { Engine: 70, Radiator: 55, 'bad key!': 3, Gear: 250 } }));
   }
-  // ANN retires on SS2 (stuck, no respawn): the app's worst on the stage, sent with the DNF; the truck paid
+  // ANN retires on SS2 (stuck for good): the app's worst on the stage, sent with the DNF; the truck paid
   const m0 = money(db, ANN);
   await ok(league(env, ANN, `/api/events/${ev.event_id}/dnf`, { no: 1, reason: 'retired', wreck: { Engine: 62, Radiator: 40 } }));
   assert.deepEqual(cond(ANN), { Engine: 62, Radiator: 40 });
@@ -1207,7 +1207,7 @@ test('a side event: made a week ahead in every championship, driven in the histo
     assert.equal(ev.no, x.week);
     assert.equal(JSON.parse(ev.stages).length, sideStageCount(x));
     const rules = JSON.parse(ev.rules);
-    assert.deepEqual([rules.hardcore, rules.respawn, rules.damage], [true, false, true]);
+    assert.deepEqual([rules.hardcore, rules.respawn, rules.damage], [true, true, true]);
     if (x.kind === 'sponsor') assert.equal(ev.by, sideCalendar(s, 0).find((y) => y.kind === 'sponsor').sponsor);
     // the overview: its card, open in its week
     const open = x.opens + H;

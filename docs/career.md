@@ -111,7 +111,7 @@ mode". One rally before the first season (`PRESEASON` in `server/src/careerdata.
 |---|---|
 | Route | 8 stages, a country a day, set by hand (`PRESEASON.days[].roads`, by the game's stage id; the user: "one sweden should be (ss1 and ss3) the same, but different conditions", then the same in Alsace): **Sweden** SS1 Vargåsvägen South (clear, 09:30), SS2 Ransbysätter West (light clouds, 11:00), SS3 Vargåsvägen South again (light snow, 14:00), SS4 Yxtjärnshöjden East (clouds, 15:30); **Alsace** SS5 Sommet (clear, 09:00), SS6 Descente (clouds, 12:30), SS7 Sommet again (rain, 18:00); **Greece** SS8 Zeli - Elatia (11.7 km, Greece's longest, clear, 14:00), the **Power Stage**. Live event 943's stages were replaced by hand to this (no entries yet). |
 | Service Parks | After Sweden **60 min**, after Alsace (before the Power Stage) **90 min** (the user: "60 then 90"); before SS1 the short one, 30 min (a new car; the game makes a park each day). The game's own parks (`zone`: Short 30, Default 60, Long 90). |
-| Rules | Hardcore Mode, no respawn, one superrally (30 minutes a stage missed): `CAREER_RULES`. |
+| Rules | Hardcore Mode, no respawn, one superrally (30 minutes a stage missed): `CAREER_RULES` with respawn off. |
 | Open | **Monday 21 December 2026** (the user: "open from tomorrow 00:00 utc", then "Switch the rally to today actually"; made by the cron's first run with `CAREER_FROM` set, open from then; live event 943 moved by hand to 21 Dec 00:00 UTC) until **Friday 1 January 2027, 00:00 UTC**; settled by the cron after it closes. |
 | Who | Every career driver, one field (no tiers yet: the seeding is on 1 January, 01:00 UTC). In the Rookie league with no season: no points, no standings. |
 | Car | A **Peugeot 208 Rally4 lent for it** ("only loaned until the end of the event. Its not given"): a `career_cars` row of source `preseason`, made as SS1 starts, gone when the rally is settled. Not to be sold, listed, repaired in the garage or raced elsewhere. Its repairs at the parks and its truck are free. |
@@ -250,7 +250,7 @@ Park before each pass; Rookie drives the first loop (4), Club 6, National and up
 points ×1.5 (90 for the win, 33 for P10, 2 for P30; the Power Stage 15-14-12-11-9-8-6-5-3-2).
 
 Every career event (the championships' rallies, the side events) is in the game's **Hardcore Mode
-with no respawn** (`CAREER_RULES`; the user, 7 Dec 2026): damage, wear, failures and penalties locked at Realistic, and
+with manual respawn on** (`CAREER_RULES`; the user, 2 Jan 2027; off before Season 1): damage, wear, failures and penalties locked at Realistic, and
 a car that can't go on is retired (a DNF, below). Each tier's last stage is its **Power Stage**. The stages and their weather
 are hidden until a driver's DRIVE; the results show as they come in, from Season 1's first rally on up to a driver's own last stage while they
 are in the middle of it (not in the Warm-Up) ([competitions.md](competitions.md), "Results up to your own stage").
@@ -584,7 +584,7 @@ next; one of the three weeks (drawn too) also has the **Weekend Double**, open i
 championship, driven in **a historic car drawn at random** for each event and tier (the user, 22 Dec 2026: "it should be
 different historic cars randomly - dont make it all the same. Its boring"; `sideCars`, `eventCarOf`), any historic car of the game,
 no car twice running for a tier: one of the driver's own (bought, won or borrowed; the championship car stays the active
-one), Hardcore Mode with no respawn, the car's damage in and out, the Service Park by the minute, a DNF's truck paid.
+one), Hardcore Mode with manual respawn on, the car's damage in and out, the Service Park by the minute, a DNF's truck paid.
 Nothing is paid to enter; a borrowed historic car costs **10 % of its price** an event, at most €1,400 × M
 (`rentPrice`; the user: "you can borrow a car (expensive) or you can use
 your own (encourages to buy more cars)"): in Rookie €1,400 at most, most of what the event pays. None counts in the standings (the
@@ -645,7 +645,7 @@ line (or a retirement) the car's damage is what the car keeps for the next rally
 | What happened | What the car keeps |
 |---|---|
 | A stage finished | Its damage at the finish line (the mod keeps the car as it crossed it: `ACRDAILY_FINISH`). |
-| Retired on a stage: in the game, stuck (no respawn), the game closed or crashed, its settings changed | Each part's **lowest life the app read on that stage** (`leagueui._league_track_wreck`, once a second from the mod's `ingame-damage.txt`, a last look as it stops), sent with the DNF. The first look is the car as the Service Park left it, so the park's repairs count. The recovery truck is paid. |
+| Retired on a stage: in the game, stuck for good, the game closed or crashed, its settings changed | Each part's **lowest life the app read on that stage** (`leagueui._league_track_wreck`, once a second from the mod's `ingame-damage.txt`, a last look as it stops), sent with the DNF. The first look is the car as the Service Park left it, so the park's repairs count. The recovery truck is paid. |
 | A stage restarted (a DNF) | The same: a part's life only drops on a stage and the game puts the car back on a restart, so the reading from before it stands. After a finish (the stage started again from its results screen): the car as the line had it. |
 | The app or the PC gone on a stage | The app sends its reading with its live position (`POST /api/events/:id/live {wreck}`, when it changes; `career_results.wreck`, cleared at each finish). At the close the entry is a DNF: that reading, and the truck. |
 | A DNF with no reading at all (an older app, a DNF between stages) | The car as its last finish line left it. |

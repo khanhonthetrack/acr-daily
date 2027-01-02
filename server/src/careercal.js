@@ -35,7 +35,7 @@ export function calendarEvents(k, champ, epoch = CAREER.epoch, site = 'https://a
       out.push({ uid: `rally-${i}-${no}`, start: w.opens, end: w.closes, alarm: true,
         title: `${rallyName(no, rally)} · Road to Pro${c ? ` · ${c.name}` : ''}`,
         about: `${s.name}, ${fin ? 'the Season Finale (one week; prize money x2, points x1.5)' : `rally ${no} of ${CAREER.rallies} (open two weeks)`}`
-          + `${stages ? `; ${stages} stages for the ${tierOf(tier).name} tier` : ''}. Hardcore Mode, no respawn. DRIVE it in ACR Daily: ${site}/career` });
+          + `${stages ? `; ${stages} stages for the ${tierOf(tier).name} tier` : ''}. Hardcore Mode, respawn allowed. DRIVE it in ACR Daily: ${site}/career` });
     });
     for (const x of sideCalendar(s, tier ? tierIndex(tier) : null)) {
       out.push({ uid: `side-${i}-${x.week}-${x.kind}`, start: x.opens, end: x.closes,

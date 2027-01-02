@@ -59,7 +59,7 @@ export async function makePreseason(env, now, leagues) {
   const cat = siteCatalog(await routesRows(env));
   const stages = preseasonStages(cat);
   if (!stages) { console.error('career preseason: no roads'); return 0; }
-  const k = checkEvent({ name: PRESEASON.name, rally: PRESEASON.rallies[0], car: carName(PRESEASON.car), rules: CAREER_RULES,
+  const k = checkEvent({ name: PRESEASON.name, rally: PRESEASON.rallies[0], car: carName(PRESEASON.car), rules: { ...CAREER_RULES, respawn: false },
     hide: CAREER_HIDE_PRE, stages, opens: Math.max(now, PRESEASON.opens || now), closes: PRESEASON.closes }, cat, now, { maxStages: PRESEASON_STAGES });
   if (k.error) { console.error('career preseason', k.error); return 0; }
   const v = k.value;

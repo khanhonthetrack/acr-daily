@@ -111,7 +111,7 @@ export const rallyAt = (s, t) => {
 // get money"). Each off week (3, 6 and 9: no rally open) has one of the three single-player events, open all week, in
 // an order drawn for the season; one of them has Weekend Warriors too: open from its Friday to its Sunday, single player
 // as the others (it was a live Weekend Friendly at two set times until 15 Dec 2026).
-// Every one is a career event: a historic car drawn for it (sideCars), Hardcore Mode with no respawn, its damage in and out, a DNF's truck paid;
+// Every one is a career event: a historic car drawn for it (sideCars), Hardcore Mode with manual respawn on, its damage in and out, a DNF's truck paid;
 // none counts in the standings (no season). pay: € × the tier's M.
 // Each across countries, as the World Rally Series' Gravel Shakedown (the user, 21 Dec 2026: "i expected events similar to
 // gravel shakedown, where you could have rallies with 4 stages, 2 here, 2 there, more experimental"; then, asked, all four
@@ -306,12 +306,12 @@ export function preseasonPay(f) {
 export const preseasonOpen = (t) => t < PRESEASON.closes;
 // ------------------------------------------------------------------ the ladder
 
-// Hardcore Mode everywhere, no respawn (the user, 7 Dec 2026: "for career mode throughout its hardcore mode and no
-// respawns"): the game locks damage, wear, failures and penalties at Realistic (docs/hardcore-and-assists.md); a car that
+// Hardcore Mode everywhere, manual respawn on (the user, 2 Jan 2027: "change manual respawn to on", before Season 1; no
+// respawns until then, the preseason's rally: careerpreseason.js): the game locks damage, wear, failures and penalties at Realistic (docs/hardcore-and-assists.md); a car that
 // can't go on is retired (a DNF). The same for every tier: the tiers differ by their share of the route.
 // superrally: a retirement may rejoin once, at the next Service Park or else at the Power Stage (a park of its own
 // there), each stage missed counted as these minutes (the user, 14 Dec 2026; leagues.js eventStandings, superrallyAt)
-export const CAREER_RULES = { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
+export const CAREER_RULES = { penalty: 'realistic', respawn: true, damage: true, damageIntensity: 'realistic', wear: 'realistic',
   failures: 'realistic', hardcore: true, assists: 'any', superrally: 30 };
 // stages: how much of the rally's route a tier drives (from SS1: Rookie day 1, Club and day 2's morning loop, National
 // days 1 and 2, Continental and day 3's first loop, World all of it); licence: the tier's licence, whose medals pay

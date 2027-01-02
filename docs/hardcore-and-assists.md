@@ -18,7 +18,7 @@ How ACR Daily makes sure a run is driven with the settings its event asks for. T
 
 The fixed modes use: dailies and time trials light penalties, respawn on, light damage and wear, no failures; the
 CODRIVER daily Hardcore with respawn allowed; career events
-Hardcore with no respawn. Server side: `DEFAULT_RULES` and `checkEvent` in `server/src/leagues.js`, `WEEKEND_RULES`
+Hardcore with respawn allowed. Server side: `DEFAULT_RULES` and `checkEvent` in `server/src/leagues.js`, `WEEKEND_RULES`
 in `weekend.js`, `COPILOT_RULES` in `copilot.js`, `CAREER_RULES` in `careerdata.js`.
 
 ## How it's applied
