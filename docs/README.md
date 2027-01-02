@@ -36,6 +36,7 @@ and the second half is for anyone working on the code or running a server.
 - [releasing.md](releasing.md): releases, test builds and the other things published on GitHub
 - [installer.md](installer.md): the installer, signing and antivirus false alarms
 - [admin.md](admin.md): the admin page, `admin.py` and bug reports
+- [database-load.md](database-load.md): "D1 DB is overloaded": the limit, the alarm, how to measure, and what to do when
 - [../CATALOG.md](../CATALOG.md): the game's stages, cars, weather and times
 - [../mod/README.md](../mod/README.md): the game mod
 - [../live/README.md](../live/README.md): the live relay
