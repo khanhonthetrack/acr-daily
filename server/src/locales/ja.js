@@ -5637,5 +5637,6 @@ export default {
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: キャリアにライセンスが必要というメッセージは誤りでした。ライセンスは必要ありません。",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: 約 95 km/h を超えると車内カメラが 1 秒間に何度も前に飛ぶ問題を修正しました。",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: イベント、選手権、RANKED のドライバーが、フィニッシュラインを通過するまで表示されるようになりました。",
- "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH: RANKED と World Rally Series のセッションで、フィニッシュ時のタイムにペナルティが含まれるようになりました。"
+ "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH: RANKED と World Rally Series のセッションで、フィニッシュ時のタイムにペナルティが含まれるようになりました。",
+ "WATCH: RANKED and World Rally Series sessions now show the live gap to the stage's leader, estimated between the splits.": "WATCH: RANKED と World Rally Series のセッションで、ステージ首位とのライブのタイム差が表示されるようになりました。スプリット間は推定値です。"
 };

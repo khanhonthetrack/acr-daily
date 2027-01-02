@@ -5637,5 +5637,6 @@ export default {
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro：曾有消息称生涯模式需要执照，这是错误的：不需要任何执照。",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH：车速超过约 95 km/h 时，车内镜头不再每秒多次向前跳动。",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH：赛事、锦标赛和 RANKED 中的车手现在会一直显示到冲过终点线。",
- "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH：在 RANKED 和 World Rally Series 场次中，终点成绩现在包含罚时。"
+ "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH：在 RANKED 和 World Rally Series 场次中，终点成绩现在包含罚时。",
+ "WATCH: RANKED and World Rally Series sessions now show the live gap to the stage's leader, estimated between the splits.": "WATCH：RANKED 和 World Rally Series 场次现在显示与赛段领先者的实时差距，分段点之间为估算值。"
 };

@@ -404,6 +404,9 @@ class Watch:
         # stopped (LiveDriver.fin_ms); an older app doesn't: held where they reach the end of the route)
         if getattr(d, 'fin_ms', None) is None and idx >= len(j.route.cum) - 1:
             d.fin_ms = ms
+        paces = self.held().get('paces') if self.kind == 'event' else None
+        if paces is not None and hasattr(d, '__dict__'):
+            paces.see(d, idx, ms, d.fin_ms if hasattr(d, 'fin_ms') else None)  # (an event's stage: the leader's time between the splits, eventgap.py)
         if hasattr(d, 'shown_clock'):
             ms = d.shown_clock(ms)
         gap = None
@@ -411,6 +414,8 @@ class Watch:
             best = j.ghost.total_at(idx)
             if best is not None and idx > 3:
                 gap = ms - best
+            elif best is None and paces is not None:
+                gap = self._gap_at_split(d, j, idx, paces.ends[1:])
         fin = getattr(d, 'fin_ms', None)
         if fin is not None and ms is not None and ms >= fin:
             # (at the finish: once the run is on the board, its official time, the game's penalties in it; their clock
@@ -798,6 +803,30 @@ class Watch:
         return out
 
     # ---- the splits
+    def _passed(self, d, j, idx):
+        """Driver d's clock as they passed route index idx (kept once found), or None."""
+        got = d.__dict__.setdefault('_split_ms', {})
+        ms = got.get(idx)
+        if ms is None and len(d.trace.s) > 1:
+            x, z = j.route.points[idx]
+            passed = d.trace.passed(x, z)
+            if passed is not None:
+                p = d.trace.at(passed)
+                if abs(p[0] - x) + abs(p[2] - z) < 80:
+                    ms = got[idx] = passed           # (once found: kept, their trace not searched again)
+        return ms
+
+    def _gap_at_split(self, d, j, idx, marks):
+        """An event's stage, the leader's time not known where d is: the gap they had at the last split, or None."""
+        at = max((i for i in marks if j.route.cum[i] + 15 <= j.route.cum[idx]), default=None)
+        if at is None:
+            return None
+        held = d.__dict__.setdefault('_split_held', {})
+        if at not in held:                           # (looked for once: a split from before WATCH saw them never comes)
+            held[at] = self._passed(d, j, at)
+        best = j.ghost.total_at(at)
+        return held[at] - best if held[at] is not None and best is not None else None
+
     def split_marks(self):
         """Where the stage's splits are: [(route index, km)], the last at the finish (3 to 7 of them, about every
         3 km); [] when the route isn't known."""
@@ -805,6 +834,9 @@ class Watch:
         if j is None or not getattr(j, 'route', None) or not j.route.length:
             return []
         r = j.route
+        paces = self.held().get('paces') if self.kind == 'event' else None
+        if paces is not None:                        # (an event's: where its leader's times are known, eventgap.py)
+            return [(i, r.cum[i] / 1000.0) for i in paces.ends[1:]]
         n = max(3, min(7, round(r.length / 3000.0)))
         out = []
         for k in range(1, n + 1):
@@ -824,15 +856,9 @@ class Watch:
             d = at = None                                # (not started: no split passed, the #1's times alone)
         for idx, km in self.split_marks():
             best = j.ghost.total_at(idx) if j is not None and j.ghost is not None else None
-            got = d.__dict__.setdefault('_split_ms', {}) if d is not None else {}
-            ms = got.get(idx)
-            if ms is None and at and at['progress'] * j.route.length >= j.route.cum[idx] + 15 and len(d.trace.s) > 1:
-                x, z = j.route.points[idx]
-                passed = d.trace.passed(x, z)
-                if passed is not None:
-                    p = d.trace.at(passed)
-                    if abs(p[0] - x) + abs(p[2] - z) < 80:
-                        ms = got[idx] = passed           # (once found: kept, their trace not searched again)
+            ms = (d.__dict__.get('_split_ms') or {}).get(idx) if d is not None else None
+            if ms is None and at and at['progress'] * j.route.length >= j.route.cum[idx] + 15:
+                ms = self._passed(d, j, idx)
             out.append({'km': km, 'ms': ms, 'best': best,
                         'gap': ms - best if ms is not None and best is not None else None})
         return out

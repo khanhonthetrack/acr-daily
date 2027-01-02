@@ -5637,5 +5637,6 @@ export default {
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: egy üzenet szerint a karrierhez licencek kellenek. Ez téves volt: nincs szükség licencre.",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: a belső kamerák kb. 95 km/h felett már nem ugranak előre másodpercenként többször.",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: az események, bajnokságok és a RANKED versenyzői most már a célvonal átlépéséig láthatók.",
- "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH: a RANKED és World Rally Series futamokon a célban mutatott idő már tartalmazza a büntetéseket."
+ "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH: a RANKED és World Rally Series futamokon a célban mutatott idő már tartalmazza a büntetéseket.",
+ "WATCH: RANKED and World Rally Series sessions now show the live gap to the stage's leader, estimated between the splits.": "WATCH: a RANKED és World Rally Series futamok már élőben mutatják a szakasz vezetőjéhez mért különbséget, a részidők között becsülve."
 };

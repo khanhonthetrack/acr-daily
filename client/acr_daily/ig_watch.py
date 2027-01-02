@@ -1691,6 +1691,9 @@ def ranked_board(a, held, no):
                      'look': {'tag': {'text': team.get('tag'), 'color': team.get('color')}} if team and team.get('tag') else {}})
     rows.sort(key=lambda e: e['totalMs'])
     held['board'] = {'entries': rows}
+    if v:
+        from . import eventgap
+        eventgap.update(held, v.get('standings'), no)      # (the live gap to the stage's leader)
 
 
 def _ranked_x(a, key, no):

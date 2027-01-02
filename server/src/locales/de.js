@@ -5674,5 +5674,6 @@ export default {
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: Eine Meldung sagte, für die Karriere seien Lizenzen nötig. Das war falsch: Es ist keine Lizenz nötig.",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: Die Innenkameras springen über etwa 95 km/h nicht mehr mehrmals pro Sekunde nach vorn.",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: Fahrer in Events, Meisterschaften und RANKED sind jetzt zu sehen, bis sie die Ziellinie überquert haben.",
- "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH: In RANKED- und World-Rally-Series-Sessions enthält die Zeit im Ziel jetzt die Strafen."
+ "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH: In RANKED- und World-Rally-Series-Sessions enthält die Zeit im Ziel jetzt die Strafen.",
+ "WATCH: RANKED and World Rally Series sessions now show the live gap to the stage's leader, estimated between the splits.": "WATCH: RANKED- und World-Rally-Series-Sessions zeigen jetzt den Live-Abstand zum Führenden der Prüfung, zwischen den Zwischenzeiten geschätzt."
 };
