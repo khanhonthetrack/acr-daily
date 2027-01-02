@@ -75,7 +75,7 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    version: '0.3.4', date: '2027-01-03', title: N_("More cars and stages, installed by the app"), photo: 'wales',
+    version: '0.3.4', date: '2027-01-02', title: N_("More cars and stages, installed by the app"), photo: 'wales',
     changes: [
       NEW(N_("Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.")),
       NEW(N_("Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.")),
