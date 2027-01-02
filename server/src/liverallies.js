@@ -657,6 +657,8 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
     const open = Math.max(lastEnd(), head.slot_at, lastOpen() + gapMs);
     if (now < open) break;                             // (the next turn not open yet: a break)
     head.turn_at = open;                               // (one already started: its turn goes by at once)
+    // (told "waiting" since then, by a look before the start that ended the last turn came in: not told of this one)
+    if (head.told_at >= open) head.told_at = open - 1;
     ops.push({ op: 'turn', row: head, at: open });
   }
   for (const r of rows) {                              // the starts before their turns, now they came
@@ -717,8 +719,9 @@ export function settle(env, ev, all, now) {
       if (full) break;
       const add = [];
       if (o.op === 'turn') {
-        add.push(env.DB.prepare(`UPDATE live_slots SET turn_at = ? WHERE event_id = ? AND stage_no = ? AND steam_id = ?
-          AND turn_at IS NULL AND out IS NULL AND slot_at = ?`).bind(o.at, ...key(o.row), o.row.slot_at));
+        add.push(env.DB.prepare(`UPDATE live_slots SET turn_at = ?1${o.row.told_at === undefined ? '' : ', told_at = MIN(told_at, ?1 - 1)'}
+          WHERE event_id = ?2 AND stage_no = ?3 AND steam_id = ?4 AND turn_at IS NULL AND out IS NULL AND slot_at = ?5`)
+          .bind(o.at, ...key(o.row), o.row.slot_at));
       } else if (o.op === 'miss') {
         add.push(env.DB.prepare(`UPDATE live_slots SET slot_at = ?1, moved = ?7, moved_at = ?1, prev_at = ?2, turn_at = NULL
           WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL AND out IS NULL AND slot_at = ?2
@@ -759,8 +762,9 @@ function toldStmts(env, ev, turns, steamId, now) {
   const no = turns.findIndex((rows) => rows.some((r) => r.steam_id === steamId && ['turn', 'waiting', 'break'].includes(r.state)));
   const r = no < 0 || now >= ev.closes ? null : turns[no].find((x) => x.steam_id === steamId);
   if (!r || r.told_at === undefined || (r.state === 'turn' ? r.told_at >= r.turn_at : r.told_at > now - LIVE.noteMs)) return [];
-  return [env.DB.prepare('UPDATE live_slots SET told_at = ? WHERE event_id = ? AND stage_no = ? AND steam_id = ? AND started IS NULL')
-    .bind(now, ev.id, no, steamId)];
+  // (turn_at as this answer has it: another look may have opened their turn since the rows were read, and this one says "waiting")
+  return [env.DB.prepare('UPDATE live_slots SET told_at = ? WHERE event_id = ? AND stage_no = ? AND steam_id = ? AND started IS NULL AND turn_at IS ?')
+    .bind(now, ev.id, no, steamId, r.turn_at)];
 }
 
 /** When a stage's start was, in server time: the app's (its PC clock set by the server's, b.serverAt) when it is

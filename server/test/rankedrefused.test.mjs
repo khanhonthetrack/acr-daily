@@ -457,6 +457,29 @@ test('a turn its driver\'s own app was not told of: gone by, not missed; told of
   assert.deepEqual([rowOf(f, 0, CAT).out, rowOf(f, 0, CAT).moved_at], ['dns', T0 + 182000]);
 });
 
+test('told "waiting" when the turn had opened already (the start before it still on its way): not told of the turn', async () => {
+  const went = async (...told) => {
+    const f = world(), id = await published(f, [BEN, CAT]);
+    for (const t of [-20000, 11000]) await live(f, S, CAT, T0 + t);   // (the second: "waiting", Ben on his turn)
+    await start(f, id, BEN, T0 + 12000, T0 + 8000);              // (so hers is from :08 to :28)
+    for (const t of told) await live(f, S, t[0], T0 + t[1]);
+    await live(f, S, BEN, T0 + 29000);
+    return [rowOf(f, 0, CAT).moved, rowOf(f, 0, CAT).slot_at - T0];
+  };
+  assert.deepEqual(await went([BEN, 13000]), [0, 28000]);        // (her looks refused from then on)
+  assert.deepEqual(await went(), [0, 28000]);                    // (nobody's got through)
+  assert.deepEqual(await went([CAT, 20000]), [0, 28000]);        // (shown with 8 s left)
+  assert.deepEqual(await went([BEN, 13000], [CAT, 14000]), [1, 28000]);
+  assert.deepEqual(await went([CAT, 14000]), [1, 28000]);
+  // (opened by another look between her own one's two questions)
+  const f = world(), opened = () => f.db.prepare('UPDATE live_slots SET turn_at = ? WHERE steam_id = ?').run(T0 + 8000, CAT);
+  await published(f, [BEN, CAT]);
+  await live(f, S, CAT, T0 - 20000);
+  from(f, (n, sql) => { if (/SET told_at/.test(sql)) opened(); return false; });
+  assert.equal((await live(f, S, CAT, T0 + 11000)).body.me.next.state, 'waiting');
+  assert.deepEqual([rowOf(f, 0, CAT).turn_at, rowOf(f, 0, CAT).told_at], [T0 + 8000, T0 - 20000]);
+});
+
 test('away: never heard of, out at the fourth turn as ever; the app closed, three minutes and four turns later; no told_at, as ever', async () => {
   const gone = async (f, looks0) => {                            // -> when Cat was out, Ben's app looking on, his start made
     const id = await published(f, [BEN, CAT]);
