@@ -453,6 +453,8 @@ const NEYTE_ITEMS = [
 // from TOUQUET_APP on read its stage list as they did (its containers of the new stage carry none).
 // v0.5.2 (26 Dec 2026): wet roads and lighting. The six centre lines are v0.5's to the point, its stage list and houses are the
 // same files: only the stages' own containers are new, so nothing else changes here.
+// v0.8 (2 Jan 2027): two more stages, Bimont - Embry and Aix-en-Issart - Sempy (their routes: migration 0137). The six centre lines
+// are v0.5.2's to the point, so their routes, events and times stay.
 const TOUQUET_SLUG = 'rallye-du-touquet-6-stages-pas-de-calais-france.90026/';
 const TOUQUET = {
   id: 'neyte-rallye-du-touquet',
@@ -461,10 +463,10 @@ const TOUQUET = {
   minApp: TOUQUET_APP,
   eventsApp: TOUQUET_APP,
   name: 'Rallye du Touquet',
-  subtitle: 'Neyte · 6 stages, 7.9 to 12.3 km · tarmac · France',
-  description: 'Six stages on the narrow, bumpy back roads of the Pas-de-Calais: Frencq - Widehem, Camiers - Longvilliers, '
-    + 'Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny and Lebiez - Créquy. It takes the place of Neyte\'s three single '
-    + 'stages: INSTALL takes those out. In the game it is under Rallye du Touquet, in Free Practice and Rally Weekend. INSTALL '
+  subtitle: 'Neyte · 8 stages, 7.9 to 13.5 km · tarmac · France',
+  description: 'Eight stages on the narrow, bumpy back roads of the Pas-de-Calais: Frencq - Widehem, Camiers - Longvilliers, '
+    + 'Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny, Lebiez - Créquy, Bimont - Embry and '
+    + 'Aix-en-Issart - Sempy. It needs about 14 GB. It takes the place of Neyte\'s three single stages: INSTALL takes those out. In the game it is under Rallye du Touquet, in Free Practice and Rally Weekend. INSTALL '
     + 'opens its overtake.gg page: download it there (a free account), and the app finds it in your downloads and puts it in '
     + 'your game, beside the other stages.',
   author: 'Neyte',
@@ -477,6 +479,8 @@ const TOUQUET = {
     { stageId: 'VerlincthunHalinghenV2Nord', name: 'Verlincthun - Halinghen' },
     { stageId: 'VerchocqErgnyV2Nord', name: 'Verchocq - Ergny' },
     { stageId: 'LebiezCrequyNord', name: 'Lebiez - Créquy' },
+    { stageId: 'BimontEmbryNord', name: 'Bimont - Embry' },
+    { stageId: 'AixEnIssartSempyNord', name: 'Aix-en-Issart - Sempy' },
   ],
   photo: 'neyte-rallye-du-touquet',
   image: `${PHOTOS_URL}/neyte-rallye-du-touquet.jpg`,
@@ -487,43 +491,55 @@ const TOUQUET = {
   support: { name: 'Ko-fi', url: 'https://ko-fi.com/neyte' },
   page: OVERTAKE + TOUQUET_SLUG,
   package: {
-    version: '0.5.2', acrBuild: '26756580',
-    zip: { name: 'Rallye-du-Touquet_v0.5.2_Neyte.zip', size: 2699502165,
-      sha256: '491744b4c340de26d70b8befec1c0481d2dcc89f448c54377f8c1d0cdec10779', page: OVERTAKE + TOUQUET_SLUG },
+    version: '0.8', acrBuild: '26756580',
+    zip: { name: 'Rallye-du-Touquet_v0.8_Neyte.zip', size: 5102343499,
+      sha256: '8a0762c07246689b8e53862f752072fa0875aa4a2d7082e381c164d1be1ceb3a', page: OVERTAKE + TOUQUET_SLUG },
     files: [
+      ['aixenissartsempy_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['aixenissartsempy_P.ucas', 2150765284, 'c4f117555ee514489ed6476129473d537a12e95fa2525a53e5da235ea890ca92'],
+      ['aixenissartsempy_P.utoc', 442405, 'f8ac595e683c8351e51642e2141215e5c8bce134611d7aa82e38f0c51619e72a'],
       ['bernieullesrollezv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['bernieullesrollezv2_P.ucas', 1035867439, '780bac6c08c898fa8ddd100bc9214126fd740373b720a46b27935e7c5329772b'],
-      ['bernieullesrollezv2_P.utoc', 221112, 'd5b2594d632bf3023c5c9f0b9cb86958dbce315f7bf8f62282c9f8b9319de4bd'],
+      ['bernieullesrollezv2_P.ucas', 1354813629, '64eda30c5efe905b17ef13656ffad22464d2c4df85958ca970c41223ca3ce52e'],
+      ['bernieullesrollezv2_P.utoc', 287432, '4d5ecba4bc9fb8fae5c3a5bce15a7b1956b77f01aa593ae20440bc62b7d0de67'],
+      ['bimontembry_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['bimontembry_P.ucas', 1562542633, '58a7fd879ebe35d62e19ce51748a989ad7818d28a025547e2db4688458002b2f'],
+      ['bimontembry_P.utoc', 325632, '72078e9240d62d4a364f7b9a65da7c98f80ae522e94d40c573d0070c7cf04a97'],
       ['camierslongvillierssisteron_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['camierslongvillierssisteron_P.ucas', 1403468241, '7a14fe5eb9c60d3347e42db662970b5007fff5ffb651917bcc86b538defff99d'],
-      ['camierslongvillierssisteron_P.utoc', 296006, '400610e11cd047755c275ded59897fe67945655a009dd8e94a574640e8771718'],
+      ['camierslongvillierssisteron_P.ucas', 1889458689, '1f6787b0fbc2a40aa7d71d08d0c9f81efd8f1233d3be179529c7d6d92c6ccaed'],
+      ['camierslongvillierssisteron_P.utoc', 395328, '33e5b29fe6efcdc4ba643b681eb6d95c9ae7b55bc01f54769015551578cecd4e'],
       ['CoteOpaleMaisons_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
       ['CoteOpaleMaisons_P.ucas', 266931740, '1237c827addf6a6887c2ea3a80c79c5da23a6cdb58969b6532931cd4827b0d08'],
       ['CoteOpaleMaisons_P.utoc', 237976, '51920965491a887c1e11e7c3dfeb14914b8fe32036588cc5d7d5f5382de8d7b1'],
       ['CoteOpaleMenu_31_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['CoteOpaleMenu_31_P.ucas', 104142205, '96b5bf9b435c671b6f82b942744d408d081cf48519e7ed2055ef8fd9de80aad4'],
-      ['CoteOpaleMenu_31_P.utoc', 25235, 'e884dc2f1bc1685c48056abee098aee6ae0e34cb8e2fa3d974335d25b3c10f8e'],
+      ['CoteOpaleMenu_31_P.ucas', 138191234, 'c34e45929d96b7887e24af534a0a7a90be525d6290abd13ba5bfcd3a3bad09d7'],
+      ['CoteOpaleMenu_31_P.utoc', 32892, '95cb9a1b863b1a13ad39b0111127588ced1cfab300d2034849eb9ebf29c18efc'],
       ['frencqwidehemv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['frencqwidehemv2_P.ucas', 1467767396, 'e9063bd69aba95e3d3b5dc83c64963ec17113334397f9e6a1653590bb0c84abb'],
-      ['frencqwidehemv2_P.utoc', 306365, '5e1a27a1135aeb0b5b69db1458094df9b975a65c034de959d151530b446657b4'],
+      ['frencqwidehemv2_P.ucas', 1959291164, '938d8757398a9b1d2feccc0ecc9afa7063cbf0a6be2ebb94d019fd272cf7a153'],
+      ['frencqwidehemv2_P.utoc', 405482, '633ae4171061c0d51d0e291efdf0e4f49a3a2de084a274dba0da49b042a26525'],
       ['lebiezcrequy_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['lebiezcrequy_P.ucas', 1186546307, 'a2e92ff79bc3e61cde5f9f922b9fda700a7a6caa89b3319fa3f42b43f2d24e97'],
-      ['lebiezcrequy_P.utoc', 250115, '87159dc1cfb098f0347eb476ce96ed0386d18c57ddf1ae43b6e2a8509a123aa4'],
+      ['lebiezcrequy_P.ucas', 1585302948, '18fa145e9e9396905a3516251c39f8161e4f944688dc01a19b278620c0deaf48'],
+      ['lebiezcrequy_P.utoc', 330797, '411c1cdf4dcd3b26b6c644916b6276ec3c4b5b0e63bb0dda906d9d90cd27bbe0'],
+      ['MaisonsAixSempy_44_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['MaisonsAixSempy_44_P.ucas', 57279685, '7d7cd5056b911c0cc3ea53e1ce7151d8c21f3b70a7060d502d24b09ad2e8d3dc'],
+      ['MaisonsAixSempy_44_P.utoc', 71454, 'ebfca426b68488a8e411d96dd418f25292d5a6a7aa0f0fb0cdf1cdda7f8a4603'],
+      ['MaisonsBimont_43_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['MaisonsBimont_43_P.ucas', 17724345, 'acf08d8031cb52b1bb8fa22bd87d36469902c4f97ac402dc31da064837e1eb0e'],
+      ['MaisonsBimont_43_P.utoc', 17690, 'cfead80387c62a1901a25939accfafe053b609dbd19caec7bd1b23978f9ad302'],
       ['MaisonsLebiez_41_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
       ['MaisonsLebiez_41_P.ucas', 90098446, 'fde1e176892f3a9a31d85a435d32d71cafa433d7067cb2e8dfb9d2ef6fa2a7dc'],
       ['MaisonsLebiez_41_P.utoc', 48279, '417b5280590b4ffcadf5479800baa520ee9f65f2587420c807794dd2c2d11c07'],
       ['MaisonsRelief_40_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['MaisonsRelief_40_P.ucas', 228218681, '257497190893055edf36ae5edc81c3618048930f7ae1b6e70c7190aca7f2576f'],
-      ['MaisonsRelief_40_P.utoc', 199631, '03be3b804399fdd6d857c90b3b17ccdffe3a513dfbb76a2ee1461470c047020f'],
+      ['MaisonsRelief_40_P.ucas', 228218873, 'ede62e2148dd1da928a2829e850bdf7cf07dd64fc20892d6eb7994dffc088e58'],
+      ['MaisonsRelief_40_P.utoc', 199631, 'eddd4f8a8ac552f5fe183278d0d5178b294f16d935a8c288b6aea6fe3122cd37'],
       ['RallyeDuTouquetTables_30_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['RallyeDuTouquetTables_30_P.ucas', 78970, 'f19e60be856d89d245b07164cd633c9b4699af103e06d49b81613784142870e0'],
-      ['RallyeDuTouquetTables_30_P.utoc', 969, '2ec8bd4fd51a358e5ef451f88fb89b1e579ac90afa515c4d87932028eeeee5af'],
+      ['RallyeDuTouquetTables_30_P.ucas', 81175, 'f6a49e271fd694c4d9d0ca05882911f9ec599f5b94a750eaee70842cbe70d44b'],
+      ['RallyeDuTouquetTables_30_P.utoc', 969, '1a3ef968759e968e2be2894da960b5287f3038eb5c1a046de368cd4ec975151a'],
       ['verchocqergnyv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['verchocqergnyv2_P.ucas', 1377872056, '4766d4f0771318f36dc534feb24bbc96926b4694fe80fc16510f44ce06ce00f0'],
-      ['verchocqergnyv2_P.utoc', 288767, 'eb096934d54f24d8d95dfd3bc4b7eed00707fc189ac667e1977b2017daf8e2c3'],
+      ['verchocqergnyv2_P.ucas', 1826507644, '28979f5f7c0c48b3eb36e0395fabc3ac6026ee0b26b28b599683d93e69c26958'],
+      ['verchocqergnyv2_P.utoc', 379673, 'd9c1e1955f0d907730cbf5b3aba61763b19740c169c21f663905055b05134781'],
       ['verlincthunhalinghenv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['verlincthunhalinghenv2_P.ucas', 1255859378, '097659c9b6248df1f17c31baf718ae5a9bd1e00e85e4299bfdb21aaacfc1db20'],
-      ['verlincthunhalinghenv2_P.utoc', 264761, '85b64eb8fd917406540ed2bf0f50bd80a23104f4eda47c0d2157fe53118cafae'],
+      ['verlincthunhalinghenv2_P.ucas', 1713619977, 'cabad4440b333c71c6f3b3915d27ea48f9186883daddd8413da9120a9d999414'],
+      ['verlincthunhalinghenv2_P.utoc', 357645, '858d388a15536b9dbaa173b0544726c0fc4b29c589dd23097e95d288f3affed8'],
     ].map(([name, size, sha256]) => ({ name, from: `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${name}`, size, sha256 })),
     // (the items it takes the place of, and their files, as we put them in and as their zips have them)
     replaces: {
@@ -1288,6 +1304,88 @@ const FOCUS06 = {
   },
 };
 
+// The same car without its installer (Pedro of JJ SimLab on Discord, 2 Jan 2027: "a plain Evo VIII Group N ZIP with no installer"), from the app
+// that puts a mod's own script and sounds in place (client community.py extras): its controller for UE4SS (anti-lag, shift lights) and a sound
+// bank; the script makes the exhaust's sounds as the game starts, from the player's own Polo GTI R5's. Version 1.3.4 is newer than 3.1.0.4: the
+// edition without the installer counts anew. Each version is read and tried here before it is listed: its script runs in every player's game.
+const JJSIMLAB_EVO8_APP = '0.3.4';
+JJSIMLAB_EVO8.before = JJSIMLAB_EVO8_APP;            // (older apps keep the one with the installer)
+const JJS_CAR = 'acr/Content/Paks/~mods/Cars/JJ SimLab - Lancer Evo VIII Group N/';
+const JJSIMLAB_EVO8_ZIP = {
+  id: JJSIMLAB_EVO8.id,
+  kind: 'car',
+  minApp: JJSIMLAB_EVO8_APP,
+  name: JJSIMLAB_EVO8.name,
+  subtitle: JJSIMLAB_EVO8.subtitle,
+  photo: JJSIMLAB_EVO8.photo,
+  image: JJSIMLAB_EVO8.image,
+  description: 'A free custom Evo VIII in Group N trim: its own engine, gearbox and suspension setup, anti-lag you can switch with F7, shift lights '
+    + 'and its own exhaust sound, which the car\'s script makes from your own game files when the game starts. An older version of the car is '
+    + 'replaced. Offline practice only: dailies, leagues and CAREER use the game\'s own cars.',
+  author: JJSIMLAB_EVO8.author,
+  tool: 'ACR Daily',
+  carSets: JJSIMLAB_EVO8.carSets,                    // (the versions his installer put in: UPDATE)
+  page: 'https://github.com/JJSimLab/Evo-VIII-ACR-Launcher',
+  support: JJSIMLAB_EVO8.support,
+  terms: JJSIMLAB_EVO8.terms,
+  credits: JJSIMLAB_EVO8.credits,
+  package: {
+    version: '1.3.4', acrBuild: '26756580',
+    zip: { name: 'JJ-SimLab-Evo-VIII-Group-N.zip', size: 403492579,
+      sha256: 'f28083c21a1e9289b8e9c22237ff0fdd4d6f3d79d46fdb02e05798cf7baf90c9',
+      url: 'https://github.com/JJSimLab/Evo-VIII-ACR-Launcher/releases/download/v1.3.4/JJ-SimLab-Evo-VIII-Group-N.zip' },
+    files: [
+      ['zz_JJSEvo8GroupNCluster_3215_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNCluster_3215_P.ucas', 97349927, 'f4240b1ee11586716ee2dabe8469d192b3979547866448d791fdcf1c3fd67da1'],
+      ['zz_JJSEvo8GroupNCluster_3215_P.utoc', 19206, '46ba3702e980519c237ac6c9d6f2c697a1703249bca5bd4083b1c2ceeb9c0d0d'],
+      ['zz_JJSEvo8GroupNGrille_3210_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNGrille_3210_P.ucas', 4198237, '447d4ee39f49facc82a21b560ef69a90e8141c297022f5038388ecbcfca62ec5'],
+      ['zz_JJSEvo8GroupNGrille_3210_P.utoc', 1230, 'a87238433c3ef925ba405fb1ac5a5c014c8cad2ba69c9ea2c377146106b8c1c0'],
+      ['zz_JJSEvo8GroupNHandling_3205_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNHandling_3205_P.ucas', 206518, '54e737767487d2794f96305106aa6276cec99d8dd5ff673fb9325740e41ccd4b'],
+      ['zz_JJSEvo8GroupNHandling_3205_P.utoc', 995, '22e0ca9c598a70063e9f600584120b8f15e1e05204fe7ae331b6ad19e1df6f96'],
+      ['zz_JJSEvo8GroupNHinges_3206_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNHinges_3206_P.ucas', 12584878, '1134d4abc244148f749fcdcd7cd2e0c6c224f598400ed9dec10986b8f904a605'],
+      ['zz_JJSEvo8GroupNHinges_3206_P.utoc', 3394, '12ad030f0088ba330a72a0097a2acecb96f131cd451b3c5e8a6067f87d36b237'],
+      ['zz_JJSEvo8GroupNHinges_3211_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNHinges_3211_P.ucas', 13561198, 'bded915a5371e3db8f5fec8cc72e445b26fb45775d8a5be8e3faafb0428a3494'],
+      ['zz_JJSEvo8GroupNHinges_3211_P.utoc', 3574, '6372060b24791b8f048735035f27264ced555f85b434cb893bdfa71cceb9d060'],
+      ['zz_JJSEvo8GroupNPaint_3207_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNPaint_3207_P.ucas', 537194679, '0d03868be68b8b06199b3489f200b121cbf3d6cf706a469f7a06411775c085a0'],
+      ['zz_JJSEvo8GroupNPaint_3207_P.utoc', 100846, 'ee1a7b265015e2bc7e682d551d44a5d8e10d4f715088fac1c55380723e5b3769'],
+      ['zz_JJSEvo8GroupNRims_3212_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNRims_3212_P.ucas', 1701, '0efa29df6c894197bafa1e751caedcd1747b47ceecc6499d5791c6c91bd55dd7'],
+      ['zz_JJSEvo8GroupNRims_3212_P.utoc', 476, '54e68413ebc3f4368da6b3165ab33bcd8e8f3d60357d9b6722ad154019b0d827'],
+      ['zz_JJSEvo8GroupNStart_3209_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNStart_3209_P.ucas', 2320, '0516af7314a5977e6374de083856d3608f4ccbe0f0426b8250aa17cea83f18ea'],
+      ['zz_JJSEvo8GroupNStart_3209_P.utoc', 748, 'a5177d3a68e9359802259174ce07990d616ec84f644aaab5af671ea774684ac5'],
+      ['zz_JJSEvo8GroupNVisual_3213_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNVisual_3213_P.ucas', 213411392, 'ce11f60ba24b797c52d0887f8e7a358614ab0d4eb41f0c1992604cf918ced0f9'],
+      ['zz_JJSEvo8GroupNVisual_3213_P.utoc', 40646, '215e3fb5d002086cf8e04f9c4b2de8ef6e62bdf89c7f7cbcdd21b1b4565fd436'],
+      ['zz_JJSEvo8GroupNZSteering_3214_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupNZSteering_3214_P.ucas', 9877, '9237774cdeb1802b985b2e9fe593464ba35b989d510113fb11764e951cac9b57'],
+      ['zz_JJSEvo8GroupNZSteering_3214_P.utoc', 476, '28763f649fb6cba7edae6f1ea663c45d01be57ffa8495342ffcb912d80fe9cdb'],
+      ['zz_JJSEvo8GroupN_3100_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8GroupN_3100_P.ucas', 2160827397, 'fd667c3f973835b0c325a0ec6f564e44d7e7d14c694104584b595193184bcb5f'],
+      ['zz_JJSEvo8GroupN_3100_P.utoc', 469888, '3d1fb9380312ebf1512bd51af3435573c745a09cb209891d7fb941738ca8059f'],
+      ['zz_JJSEvo8Register_3100_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['zz_JJSEvo8Register_3100_P.ucas', 459736, '81fd35cf652ca8cf3fd32e61175741010f7a077416dabfb2e3f0cd919cab7540'],
+      ['zz_JJSEvo8Register_3100_P.utoc', 2740, '8fa3ddf3d70cd1989fec834ae9375d7962d9cbd748cd9e15799cf7c66ed3e9cd'],
+    ].map(([name, size, sha256]) => ({ name, from: JJS_CAR + name, size, sha256 })),
+    extras: [
+      { to: 'ue4ss/Mods/JJSDriverInput/Scripts/main.lua', from: 'acr/Binaries/Win64/ue4ss/Mods/JJSDriverInput/Scripts/main.lua', size: 487445,
+        sha256: 'c7fa71d05f2b98f5e2ef66f4722a685c811510fc3af95b213a8dfef38a8ee1be' },
+      { to: 'ue4ss/Mods/JJSDriverInput/enabled.txt', from: 'acr/Binaries/Win64/ue4ss/Mods/JJSDriverInput/enabled.txt', size: 0,
+        sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' },
+      { to: 'FMod/Desktop/JJSEvo8/JJSEvo8_GroupNAfterfire.bank', from: 'acr/Content/FMod/Desktop/JJSEvo8/JJSEvo8_GroupNAfterfire.bank', size: 1890464,
+        sha256: 'bdca33b3adb0f7cad99ee65ea12abe57408e52eff5aa63c7b1cd2f0dfa37b825' },
+    ],
+    makes: ['FMod/Desktop/JJSEvo8/JJSEvo8_QuietExhaust73.bank'],
+    off: ['Evo8LiveALS'],                            // (2.0's own anti-lag script: two would fight over the throttle)
+    replaces: { items: [], files: JJSIMLAB_EVO8.carSets.slice(1).flatMap((c) => c.files) },
+  },
+};
+
 export const COMMUNITY = [
   {
     id: 'tracks',
@@ -1377,7 +1475,7 @@ export const COMMUNITY = [
       ...WRCG_ITEMS,
     ],
   },
-  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8, X7R1_PUMA, FOCUS06] },
+  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8, JJSIMLAB_EVO8_ZIP, X7R1_PUMA, FOCUS06] },
 ];
 
 const ITEMS = COMMUNITY.flatMap((c) => c.items);
@@ -1458,13 +1556,14 @@ export const COMMUNITY_MENU_NAMES = Object.fromEntries(ITEMS.flatMap((it) => (it
  *  unknown); `tools` (the stage makers an item's `exporter` names) go with the items that need them. An item `off`
  *  goes to no app. */
 export function catalog(siteUrl = '', { test = false, app = null, mine = [] } = {}) {
-  const newEnough = (it) => !it.minApp || test || (app != null && !olderThan(app, it.minApp));
+  const newEnough = (it) => (!it.minApp || test || (app != null && !olderThan(app, it.minApp)))
+    && !(it.before && (test || (app != null && !olderThan(app, it.before))));          // (before: the apps from that version on have another of the same id)
   const out = {
     categories: COMMUNITY.map((c) => ({
       id: c.id,
       name: c.name,
       items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it))
-        .map(({ minApp, eventsApp, off, changes, carIds, ...it }) => ({ ...it,
+        .map(({ minApp, before, eventsApp, off, changes, carIds, ...it }) => ({ ...it,
           ...(c.id === 'tracks' ? { countries: countriesOf(it) || undefined } : {}),
           image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),

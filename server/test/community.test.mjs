@@ -32,7 +32,7 @@ test('the catalog: tracks and cars; ACR DAILY London among the tracks, with its 
 });
 
 test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own GitHub release, opened in its own installer', () => {
-  const cars = catalog('https://acrdaily.com', { test: true }).categories.find((c) => c.id === 'cars').items;
+  const cars = catalog('https://acrdaily.com', { app: '0.3.3' }).categories.find((c) => c.id === 'cars').items;
   const evo = cars[0];
   assert.equal(evo.id, 'jjsimlab-evo8');
   assert.equal(evo.kind, 'car');
@@ -54,6 +54,24 @@ test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own Git
   assert.match(evo.terms, /offline practice/);
   assert.match(evo.credits, /JJ SimLab/);
   assert.match(evo.credits, /youtube\.com\/@JJ\.SimLab/);
+});
+
+test('the Evo without its installer, from the app that puts its script and sounds in place (2 Jan 2027)', () => {
+  const cars = (o) => catalog('https://acrdaily.com', o).categories[1].items.filter((x) => x.id === 'jjsimlab-evo8');
+  assert.deepEqual(cars({ app: '0.3.3' }).map((x) => x.install), ['manager']);
+  for (const o of [{ app: '0.3.4' }, { app: '0.3.3.4', test: true }]) {
+    const [evo, other] = cars(o);
+    assert.equal(other, undefined, 'one of the two');
+    assert.ok(!evo.install && !('before' in evo));
+    const p = evo.package;
+    assert.ok(p.zip.url.includes(`/v${p.version}/`), 'a fixed version, never "latest": its script runs in the player\'s game');
+    assert.equal(p.files.length, 36);
+    assert.equal(new Set(p.files.map((f) => f.name.toLowerCase())).size, 36);
+    assert.deepEqual(p.extras.map((f) => f.to).sort(), ['FMod/Desktop/JJSEvo8/JJSEvo8_GroupNAfterfire.bank', 'ue4ss/Mods/JJSDriverInput/Scripts/main.lua', 'ue4ss/Mods/JJSDriverInput/enabled.txt']);
+    assert.ok([...p.files, ...p.extras].every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && f.from.startsWith('acr/')));
+    const mine = new Set(p.files.map((f) => f.name.toLowerCase()));
+    assert.ok(p.replaces.files.length === 9 && !p.replaces.files.some((n) => mine.has(n.toLowerCase())));
+  }
 });
 
 test('X7R1\'s Ford Puma Rally1: V3, from his own Patreon, in the place of v1\'s two', () => {
@@ -246,10 +264,10 @@ test('Neyte\'s Rallye du Touquet pack (22 Dec 2026) takes the place of his three
   for (const o of [{ app: '0.2.26' }, { app: '0.2.27' }, { test: true }]) assert.ok(!ids(o).some((x) => old.includes(x)));
   const it = catalog('', { app: '0.2.27' }).categories[0].items.find((x) => x.id === 'neyte-rallye-du-touquet');
   assert.deepEqual(it.stages.map((s) => s.name), ['Frencq - Widehem', 'Camiers - Longvilliers', 'Bernieulles - Rollez',
-    'Verlincthun - Halinghen', 'Verchocq - Ergny', 'Lebiez - Créquy']);
-  assert.equal(it.package.version, '0.5.2');
+    'Verlincthun - Halinghen', 'Verchocq - Ergny', 'Lebiez - Créquy', 'Bimont - Embry', 'Aix-en-Issart - Sempy']);
+  assert.equal(it.package.version, '0.8');
   assert.ok(it.package.zip.name.includes(`_v${it.package.version}_`));
-  assert.equal(it.package.files.length, 33);
+  assert.equal(it.package.files.length, 45);
   assert.ok(it.package.files.every((f) => f.from === `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${f.name}`));
   assert.deepEqual(it.package.replaces.items, old);
   // (the old files by the names we gave them and by their zips' own; none of the pack's)

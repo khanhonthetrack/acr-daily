@@ -3464,7 +3464,6 @@
  "YOUR SEASON": "你的赛季",
  "Rally seasons with your own cars and money. Five tiers, Rookie to World.": "用你自己的车和钱跑拉力赛季。五个级别，从 Rookie 到 World。",
  "WARM-UP OPEN NOW": "热身赛开放中",
- "Coming soon: seasons, a sponsor, a rival to beat and your own cars. Earn your licences now: CAREER will ask for them.": "即将推出：赛季、赞助商、要击败的对手和你自己的车。现在就去考执照：生涯模式会要求它们。",
  "FROM A PACK": "来自卡包",
  "SPONSOR'S LOAN CAR": "赞助商借车",
  "BORROWED": "借来的",
@@ -4316,5 +4315,10 @@
  "No answer from the server. Don't start yet.": "服务器没有响应。请先不要出发。",
  "Your turn isn't known yet. Don't start yet.": "还不知道什么时候轮到你。请先不要出发。",
  "The server is busy. Try again in a moment.": "服务器繁忙。请稍后再试。",
- "You aren't registered yet: the server is busy. Try again in a moment.": "你还没有报名成功：服务器繁忙。请稍后再试。"
+ "You aren't registered yet: the server is busy. Try again in a moment.": "你还没有报名成功：服务器繁忙。请稍后再试。",
+ "Road to Pro is not open on the server.": "服务器上尚未开放 Road to Pro。",
+ "Your career has not been loaded from the server yet. Please try again in a moment.": "尚未从服务器加载你的生涯数据，请稍后重试。",
+ "No licence is needed for Road to Pro.": "Road to Pro 不需要执照。",
+ "LOADING": "加载中",
+ "The mod loader (UE4SS) this car needs could not be put in the game: %s": "无法将此车所需的 Mod 加载器（UE4SS）放入游戏：%s"
 }

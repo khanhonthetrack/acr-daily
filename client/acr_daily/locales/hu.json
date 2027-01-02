@@ -3464,7 +3464,6 @@
  "YOUR SEASON": "A SZEZONOD",
  "Rally seasons with your own cars and money. Five tiers, Rookie to World.": "Raliszezonok saját autókkal és pénzzel. Öt szint, Rookie-tól World-ig.",
  "WARM-UP OPEN NOW": "A WARM-UP MOST NYITVA",
- "Coming soon: seasons, a sponsor, a rival to beat and your own cars. Earn your licences now: CAREER will ask for them.": "Hamarosan: szezonok, szponzor, legyőzendő rivális és saját autók. Szerezd meg most a licenceidet: a KARRIER kérni fogja őket.",
  "FROM A PACK": "CSOMAGBÓL",
  "SPONSOR'S LOAN CAR": "A SZPONZOR KÖLCSÖNAUTÓJA",
  "BORROWED": "KÖLCSÖNZÖTT",
@@ -4316,5 +4315,10 @@
  "No answer from the server. Don't start yet.": "A szerver nem válaszol. Még ne rajtolj.",
  "Your turn isn't known yet. Don't start yet.": "Még nem tudni, mikor jössz. Még ne rajtolj.",
  "The server is busy. Try again in a moment.": "A szerver most túlterhelt. Próbáld újra egy kicsit később.",
- "You aren't registered yet: the server is busy. Try again in a moment.": "Még nem vagy benevezve: a szerver most túlterhelt. Próbáld újra egy kicsit később."
+ "You aren't registered yet: the server is busy. Try again in a moment.": "Még nem vagy benevezve: a szerver most túlterhelt. Próbáld újra egy kicsit később.",
+ "Road to Pro is not open on the server.": "A Road to Pro nincs megnyitva a szerveren.",
+ "Your career has not been loaded from the server yet. Please try again in a moment.": "A karriered még nem töltődött be a szerverről. Próbáld újra egy pillanat múlva.",
+ "No licence is needed for Road to Pro.": "A Road to Prohoz nem kell licenc.",
+ "LOADING": "BETÖLTÉS",
+ "The mod loader (UE4SS) this car needs could not be put in the game: %s": "Nem sikerült a játékba tenni a modbetöltőt (UE4SS), amelyre ennek az autónak szüksége van: %s"
 }

@@ -3522,7 +3522,6 @@
  "YOUR SEASON": "DEINE SAISON",
  "Rally seasons with your own cars and money. Five tiers, Rookie to World.": "Rallye-Saisons mit eigenen Autos und eigenem Geld. Fünf Stufen, Rookie bis World.",
  "WARM-UP OPEN NOW": "WARM-UP JETZT OFFEN",
- "Coming soon: seasons, a sponsor, a rival to beat and your own cars. Earn your licences now: CAREER will ask for them.": "Bald: Saisons, ein Sponsor, ein Rivale zum Schlagen und eigene Autos. Erwirb jetzt deine Lizenzen: KARRIERE wird sie verlangen.",
  "FROM A PACK": "AUS EINEM PACK",
  "SPONSOR'S LOAN CAR": "LEIHWAGEN DES SPONSORS",
  "BORROWED": "GELIEHEN",
@@ -4374,5 +4373,10 @@
  "No answer from the server. Don't start yet.": "Keine Antwort vom Server. Starte noch nicht.",
  "Your turn isn't known yet. Don't start yet.": "Es steht noch nicht fest, wann du dran bist. Starte noch nicht.",
  "The server is busy. Try again in a moment.": "Der Server ist gerade überlastet. Versuch es gleich noch einmal.",
- "You aren't registered yet: the server is busy. Try again in a moment.": "Du bist noch nicht angemeldet: Der Server ist gerade überlastet. Versuch es gleich noch einmal."
+ "You aren't registered yet: the server is busy. Try again in a moment.": "Du bist noch nicht angemeldet: Der Server ist gerade überlastet. Versuch es gleich noch einmal.",
+ "Road to Pro is not open on the server.": "Road to Pro ist auf dem Server nicht geöffnet.",
+ "Your career has not been loaded from the server yet. Please try again in a moment.": "Deine Karriere wurde noch nicht vom Server geladen. Bitte versuche es gleich noch einmal.",
+ "No licence is needed for Road to Pro.": "Für Road to Pro ist keine Lizenz nötig.",
+ "LOADING": "WIRD GELADEN",
+ "The mod loader (UE4SS) this car needs could not be put in the game: %s": "Der Mod-Loader (UE4SS), den dieses Auto braucht, konnte nicht ins Spiel gebracht werden: %s"
 }

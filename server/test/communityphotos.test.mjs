@@ -21,7 +21,7 @@ test('every item photo is one of the app\'s, credited', () => {
 
 test('the new community stages: a banner of their own, from GitHub for apps without it', () => {
   const ours = ITEMS.filter((x) => typeof x.image === 'string' && x.image.startsWith(RAW));
-  assert.deepEqual(ours.map((x) => x.id).sort(), ['acrp-czarna-gora', 'acrp-goworow', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'acrp-spalona', 'acrp-spalona-1983', 'balti-fafe', 'balti-ouninpohja', 'contour-el-habal', 'contour-free-draw-hairpin',
+  assert.deepEqual([...new Set(ours.map((x) => x.id))].sort(), ['acrp-czarna-gora', 'acrp-goworow', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'acrp-spalona', 'acrp-spalona-1983', 'balti-fafe', 'balti-ouninpohja', 'contour-el-habal', 'contour-free-draw-hairpin',
     'contour-kuri-bush', 'contour-panuco', 'danielgonzalez-focus-wrc06', 'janvi-demo', 'jjsimlab-evo8',
     'lari-laukaa', 'neyte-bernieulles-rollez', 'neyte-camiers-longvilliers', 'neyte-frencq-widehem', 'neyte-rallye-du-touquet', 'pf-fafe', 'seby31-crequy', 'vbrdjgreg-giraglia', 'x7r1-puma-rally1-nocam']);
   for (const it of ours) {

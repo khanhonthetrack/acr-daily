@@ -437,6 +437,9 @@ export const GEO_FITS = {
   "Rallye du Touquet Verchocq - Erg": {"lat": 50.5719468, "lon": 2.0078347, "rotDeg": 180.72, "mirror": "x", "medianM": 2.5, "p90M": 4.9, "ok": true},
   // ... and the sixth, from his v0.5 (26 Dec 2026)
   "Rallye du Touquet Lebiez - Créqu": {"lat": 50.4795958, "lon": 2.015197, "rotDeg": 180.78, "mirror": "x", "medianM": 2.3, "p90M": 8.0, "ok": true},
+  // ... and the two of his v0.8 (2 Jan 2027)
+  "Rallye du Touquet Bimont - Embry": {"lat": 50.5076657, "lon": 1.9386613, "rotDeg": 180.7, "mirror": "x", "medianM": 2.7, "p90M": 7.3, "ok": true},
+  "Rallye du Touquet Aix-en-Issart": {"lat": 50.4848422, "lon": 1.8927119, "rotDeg": 180.72, "mirror": "x", "medianM": 4.3, "p90M": 7.9, "ok": true},
   // ... Seby31's Créquy (the game calls it "Créquy (2025)") and Albert Palahí's Tossa de Mar - Sant Feliu, the same way
   "Rallye du Touquet Créquy (2025)": {"lat": 50.5033859, "lon": 2.0365312, "rotDeg": 45.16, "mirror": "x", "medianM": 3.4, "p90M": 9.9, "ok": true},
   "Costa Brava Rally Tram Nord": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},

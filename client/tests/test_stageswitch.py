@@ -197,7 +197,8 @@ class OwnNames(unittest.TestCase):
 
     def test_neytes_sixth_stage_is_his(self):
         # (26 Dec 2026: Rallye du Touquet v0.5, Lebiez - Créquy and its houses; Seby31's Créquy is another set)
-        for f in ('lebiezcrequy_P.ucas', 'MaisonsLebiez_41_P.utoc', 'verchocqergnyv2_P.pak', 'RallyeDuTouquetTables_30_P.utoc'):
+        for f in ('lebiezcrequy_P.ucas', 'MaisonsLebiez_41_P.utoc', 'verchocqergnyv2_P.pak', 'RallyeDuTouquetTables_30_P.utoc',
+                  'bimontembry_P.utoc', 'MaisonsBimont_43_P.utoc', 'aixenissartsempy_P.utoc', 'MaisonsAixSempy_44_P.utoc'):
             self.assertEqual(sw._group_of(f), 'neyte', f)
         self.assertEqual(sw._group_of('zzz_ACR_MapsTablesCrequy_100_P.utoc'), 'crequy')
 

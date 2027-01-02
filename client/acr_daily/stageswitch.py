@@ -44,7 +44,8 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           # Créquy, and that one's houses from v0.5)
           'neyte': (('~mods',), ('coteopalemenu_', 'frencqwidehem', 'camierslongvilliers', 'bernieullesrollez',
                                  'verlincthunhalinghen', 'verchocqergny', 'coteopalemaisons', 'maisonsrelief',
-                                 'rallyedutouquettables', 'lebiezcrequy', 'maisonslebiez')),
+                                 'rallyedutouquettables', 'lebiezcrequy', 'maisonslebiez',
+                                 'bimontembry', 'maisonsbimont', 'aixenissartsempy', 'maisonsaixsempy')),   # (v0.8, 2 Jan 2027)
           'janvi': (('~mods',), ('zz_janvi_',)),
           'crequy': (('~mods',), ('zzz_acr_maps',)),
           # (22 Dec 2026: Balti Racing's Fafe and Ouninpohja, a container and a stage list each; Lari Hoppula's Laukaa)

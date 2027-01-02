@@ -3522,7 +3522,6 @@
  "YOUR SEASON": "VOTRE SAISON",
  "Rally seasons with your own cars and money. Five tiers, Rookie to World.": "Des saisons de rallye avec vos propres voitures et votre argent. Cinq niveaux, de Rookie à World.",
  "WARM-UP OPEN NOW": "WARM-UP OUVERT",
- "Coming soon: seasons, a sponsor, a rival to beat and your own cars. Earn your licences now: CAREER will ask for them.": "Bientôt : des saisons, un sponsor, un rival à battre et vos propres voitures. Obtenez vos licences dès maintenant : la CARRIÈRE les demandera.",
  "FROM A PACK": "D'UN PACK",
  "SPONSOR'S LOAN CAR": "VOITURE DE PRÊT DU SPONSOR",
  "BORROWED": "EMPRUNTÉE",
@@ -4374,5 +4373,10 @@
  "No answer from the server. Don't start yet.": "Pas de réponse du serveur. Ne pas partir pour l'instant.",
  "Your turn isn't known yet. Don't start yet.": "Tour de départ pas encore connu. Ne pas partir pour l'instant.",
  "The server is busy. Try again in a moment.": "Le serveur est surchargé. Nouvel essai possible dans un instant.",
- "You aren't registered yet: the server is busy. Try again in a moment.": "Inscription non enregistrée : le serveur est surchargé. Nouvel essai possible dans un instant."
+ "You aren't registered yet: the server is busy. Try again in a moment.": "Inscription non enregistrée : le serveur est surchargé. Nouvel essai possible dans un instant.",
+ "Road to Pro is not open on the server.": "Road to Pro n'est pas ouvert sur le serveur.",
+ "Your career has not been loaded from the server yet. Please try again in a moment.": "Ta carrière n'a pas encore été chargée depuis le serveur. Réessaie dans un instant.",
+ "No licence is needed for Road to Pro.": "Aucune licence n'est nécessaire pour Road to Pro.",
+ "LOADING": "CHARGEMENT",
+ "The mod loader (UE4SS) this car needs could not be put in the game: %s": "Le chargeur de mods (UE4SS) dont cette voiture a besoin n'a pas pu être ajouté au jeu : %s"
 }

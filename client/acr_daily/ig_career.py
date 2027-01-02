@@ -236,6 +236,11 @@ def career_open(app):
     return bool(open_subs(app))
 
 
+def _closed(app):
+    """Has the server said that CAREER is not open there?"""
+    return bool((getattr(getattr(app, 'career', None), 'data', None) or {}).get('closed'))
+
+
 def _shown(app, sub):
     """May this page of CAREER be shown now?"""
     return sub in ('menu', 'licences') or sub in dict(open_subs(app)) or (sub in HIDDEN_SUBS and season_on(app))
@@ -251,8 +256,8 @@ def _pro_state(ig):
     if preseason_on(ig.app):
         ps = d.get('preseason') or {}
         return (_('WARM-UP OPEN NOW') if ps.get('status') == 'open' else _('PRESEASON')), GOOD if ps.get('status') == 'open' else WHITE, False
-    if not season_on(ig.app):
-        return _('COMING SOON'), LINE2, True
+    if not season_on(ig.app):                    # (no answer yet is no "coming soon": a slow server said so to drivers in Season 0)
+        return _('COMING SOON') if _closed(ig.app) else _('LOADING'), LINE2, True
     if (d.get('round') or {}).get('status') == 'open':
         return _('RALLY OPEN NOW'), GOOD, False
     return (_('YOUR SEASON') if d.get('started') else _('OPEN')), WHITE, False
@@ -563,10 +568,14 @@ def click(ig, action, arg):
         subs = open_subs(ig.app)
         if arg == 'pro' and subs:                 # (ROAD TO PRO's first tab: NEXT RALLY, or the preseason's WARM-UP)
             arg = subs[0][0]
-        elif arg == 'pro':                        # (ROAD TO PRO: locked, coming soon)
-            ig.ask(_('ROAD TO PRO'), [_('Coming soon: seasons, a sponsor, a rival to beat and your own cars. Earn your licences now: '
-                                        'CAREER will ask for them.')], _('LICENCE'),
-                   lambda: click(ig, 'sub', 'licences'), safe=True)
+        elif arg == 'pro':                        # (ROAD TO PRO: no answer of the server's yet, or not open there)
+            cr = getattr(ig.app, 'career', None)
+            if cr is not None:
+                cr.refresh(force=True)
+            ig.ask(_('ROAD TO PRO'), [_('Road to Pro is not open on the server.') if _closed(ig.app) else
+                                      _('Your career has not been loaded from the server yet. Please try again in a moment.'),
+                                      _('No licence is needed for Road to Pro.')], _('TRY AGAIN'),
+                   lambda: click(ig, 'sub', 'pro'), safe=True)
             return
         if arg == 'dealer':                       # (the tab itself: the list, not the car or the lot open before)
             m['dcar'] = None

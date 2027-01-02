@@ -289,11 +289,13 @@ def status(item, man, game, build=None, packs=None, env=None):
         return 'installed' if have else 'newer'
     fits = not man.get('acrBuild') or not build or str(man['acrBuild']) == str(build)
     if have and str(have.get('version')) == str(man.get('version')) and fits:
-        return 'installed'
+        return 'installed' if extras_there(game, man) else 'update'
     # (another version of the same car in the game, the player's choice of the two (`swap`): INSTALL changes to this one)
     old = replaced(game, man) and not (man.get('replaces') or {}).get('swap')
     if fits and not have and not old and copy_in(game, man, fresh=False):     # (the very same files, put in by another tool or by hand)
         return 'installed'
+    if fits and not have and not old and item.get('kind') == 'car' and car_sets(item):     # (an older one, by its maker's own installer)
+        old = car_in_game(item, game)
     return ('update' if have or old else 'install') if fits else 'wait'
 
 
@@ -452,6 +454,10 @@ def manifest(item, timeout=30):
             assert re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.\-]*', f['name'])
             assert m.get('kit') or len(f.get('sha256', '')) == 64
             assert 'from' not in f or (isinstance(f['from'], str) and _path_parts(f['from']))
+        for f in m.get('extras') or ():
+            assert _extra_ok(f['to']) and len(f['sha256']) == 64 and _path_parts(f['from']) and int(f['size']) >= 0
+        assert all(_extra_ok(to) for to in m.get('makes') or ())
+        assert all(_extra_ok('ue4ss/Mods/%s/enabled.txt' % n) for n in m.get('off') or ())
         if m.get('replaces'):                                # (older items and their files, taken out: names in ~mods only)
             assert all(re.fullmatch(r'[a-z0-9-]{1,60}', i) and i != m['id'] for i in m['replaces']['items'])
             assert all(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.\-]*', n) for n in m['replaces']['files'])
@@ -475,6 +481,60 @@ def manifest(item, timeout=30):
         raise CommunityError('manifest', 'not a download: %s' % zurl)
     m['zipUrl'] = zurl or page or _beside(url, m['zip']['name'])
     return m
+
+
+# A package's files outside ~mods (manifest 'extras': [{to, from, size, sha256}]; JJ SimLab's Evo VIII 1.3.4, 2 Jan 2027: its maker asked for the
+# car without his installer): a UE4SS mod of its own, switched on by its enabled.txt, and sound banks in a folder of their own. Nowhere else, and
+# never ours or the game's: our mod, UE4SS's own folders, the folders the game's sounds are in. 'makes': what its script writes there as the game
+# starts (the Evo's exhaust, from the player's own game files): taken out with it. 'off': older UE4SS mods of the same maker it takes the place
+# of: switched off (their enabled.txt goes), their files stay.
+_EXTRA = re.compile(r'ue4ss/Mods/(?P<mod>[A-Za-z0-9_-]{2,40})/(?:Scripts/[A-Za-z0-9_-]{1,40}\.lua|enabled\.txt)|FMod/Desktop/(?P<bank>[A-Za-z0-9_-]{2,40})/[A-Za-z0-9_-]{1,60}\.bank')
+_NOT_THEIRS = {'acrdailyghosts', 'shared', 'keybinds', 'bpmodloadermod', 'bpml_genericfunctions', 'consolecommandsmod', 'consoleenablermod',
+               'cheatmanagerenablermod', 'linetracemod', 'splitscreenmod'}
+_GAME_SOUNDS = {'destruction', 'dialogue', 'drivetrainai', 'drivetrainmain', 'engexh', 'environment', 'master', 'misc', 'miscai', 'musicui', 'powertrainmain'}
+
+
+def _extra_ok(to):
+    m = _EXTRA.fullmatch(to) if isinstance(to, str) else None
+    return bool(m) and (m['mod'] or '').lower() not in _NOT_THEIRS and (m['bank'] or '').lower() not in _GAME_SOUNDS
+
+
+def extra_path(game, to):
+    return os.path.join(game, 'acr', *(('Content',) if to.startswith('FMod/') else ('Binaries', 'Win64')), *to.split('/'))
+
+
+def extras_there(game, man):
+    """Whether everything of the package outside ~mods is in its place (an antivirus or Steam's check may have taken a part)."""
+    def there(f):
+        try:
+            return os.path.getsize(extra_path(game, f['to'])) == int(f['size'])
+        except OSError:
+            return False
+    return all(there(f) for f in (man or {}).get('extras') or ())
+
+
+def _drop_extras(game, rec):
+    """A package's files outside ~mods out of the game, with what its script made, and their folders once empty. -> those that stayed."""
+    left = []
+    for to in [*(rec.get('extras') or ()), *(rec.get('makes') or ())]:
+        if not _extra_ok(to):
+            continue
+        p = extra_path(game, to)
+        try:
+            os.remove(p)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            left.append(to)
+            continue
+        for d in (os.path.dirname(p), os.path.dirname(os.path.dirname(p))):
+            if os.path.basename(d).lower() in ('mods', 'desktop'):
+                break
+            try:
+                os.rmdir(d)
+            except OSError:
+                break
+    return left
 
 
 _SHELL_FOLDERS = ('{374DE290-123F-4565-9164-39C4925E467B}', 'Desktop', 'Personal')   # Downloads, Desktop, Documents
@@ -1030,7 +1090,7 @@ def clashes(game, man):
     try:
         present = os.listdir(mods_dir(game))
     except OSError:
-        return []
+        present = []                                     # (no ~mods yet: an older copy may still be in Paks itself)
     acrxs = any(n.lower().startswith('zz_acrxs_') for n in names)
     # (ours hidden by the stage switch, <name>.acrdaily-off: still ours, never in the way)
     return sorted({n for n in present if (n[:-len(OFF)] if n.endswith(OFF) else n) not in ours and n != INSTALLED and
@@ -1495,6 +1555,7 @@ def _install(game, man, zip_path, clash, say, tell):
     os.makedirs(dest, exist_ok=True)
     parts = []                                           # [(.part file, its name)]: taken out and checked
     renamed = []                                         # (the file entries put in under a name of their own)
+    extras = []                                          # [(.part file, its place, as the manifest names it)]: those outside ~mods
     seven = None
     try:
         # (a 7-Zip archive, Seby31's Créquy: its files unpacked first, all at once, on the game's drive)
@@ -1542,6 +1603,17 @@ def _install(game, man, zip_path, clash, say, tell):
                                          else '%s did not come out right' % f['name'])
                 if f.get('renamed'):
                     renamed.append(f)
+            for f in man.get('extras') or ():            # (outside ~mods: taken out and checked beside their places too)
+                if z is None or f['from'] not in paths:
+                    raise CommunityError('files', '%s is not in the package' % f['from'])
+                data = z.read(paths[f['from']])
+                if hashlib.sha256(data).hexdigest() != f['sha256'].lower():
+                    raise CommunityError('files', '%s is damaged in the package' % f['from'])
+                p = extra_path(game, f['to'])
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                extras.append((p + '.part', p, f['to']))
+                with open(p + '.part', 'wb') as out:
+                    out.write(data)
         finally:
             if z is not None:
                 z.close()
@@ -1556,7 +1628,7 @@ def _install(game, man, zip_path, clash, say, tell):
             if not (new and repack_container(game, mine, old, new)):
                 rename_container(next(tmp for tmp, n in parts if n == f['name']), f['name'])
     except (CommunityError, zipfile.BadZipFile, OSError) as e:
-        for tmp, _n in parts:                            # (nothing else was touched)
+        for tmp, *_n in parts + extras:                  # (nothing else was touched)
             _rm(tmp)
         if isinstance(e, CommunityError):
             raise
@@ -1565,8 +1637,10 @@ def _install(game, man, zip_path, clash, say, tell):
         if seven:
             shutil.rmtree(seven, ignore_errors=True)
     # every file is here and checked: the older version and what is in the way go, the new files in their place
-    written = []
+    written, out_there = [], []
     try:
+        if extras:
+            _loader(game)
         if game_running():                               # (started while the package was being unpacked)
             raise CommunityError('running', 'close the game first: it keeps its packages open')
         if man['id'] in installed(game):
@@ -1583,20 +1657,30 @@ def _install(game, man, zip_path, clash, say, tell):
         for tmp, n in parts:
             os.replace(tmp, os.path.join(dest, n))
             written.append(n)
+        for tmp, p, to in extras:
+            os.makedirs(os.path.dirname(p), exist_ok=True)    # (gone with the older version, when it was the last in it)
+            os.replace(tmp, p)
+            out_there.append(to)
+        for n in man.get('off') or ():
+            _rm(extra_path(game, 'ue4ss/Mods/%s/enabled.txt' % n))
     except (CommunityError, OSError) as e:
         for tmp, n in parts:                             # (no .part left in ~mods, taken for another mod's file later)
             if n not in written:
                 _rm(tmp)
+        for tmp, _p, _to in extras:
+            _rm(tmp)
         if written:                                      # (what did go in is ours: REMOVE takes it out)
             d = installed(game)
             d[man['id']] = {'version': str(man['version']), 'acrBuild': made_for,
-                            'files': written, 'at': int(time.time()), 'partial': True}
+                            'files': written, 'at': int(time.time()), 'partial': True, **({'extras': out_there} if out_there else {})}
             _save_installed(game, d)
         if isinstance(e, CommunityError):
             raise
         raise CommunityError('files', str(e))
     d = installed(game)
     d[man['id']] = {'version': str(man['version']), 'acrBuild': made_for, 'files': written, 'at': int(time.time())}
+    if extras:
+        d[man['id']].update(extras=out_there, makes=list(man.get('makes') or ()))
     if man.get('kit') or renamed:                        # (made or packed again on this PC: its files are like nobody else's, modprint.py)
         d[man['id']]['built'] = True
     if reg:
@@ -1609,6 +1693,16 @@ def _install(game, man, zip_path, clash, say, tell):
     if os.path.abspath(zip_path) == os.path.abspath(cache_path(man)):
         _rm(zip_path)                                    # (in the game now: the download goes, not one kept a version)
     return written
+
+
+def _loader(game):
+    """UE4SS in the game for a package with a mod of its own (the app puts it there for its own; not yet, or taken out since)."""
+    from . import modinstall
+    try:
+        if modinstall.state(game) in ('none', 'clash'):
+            modinstall.install(game)
+    except modinstall.InstallError as e:
+        raise CommunityError('files', _('The mod loader (UE4SS) this car needs could not be put in the game: %s') % e)
 
 
 @changes_mods
@@ -1696,8 +1790,10 @@ def uninstall(game, item_id):
             left.append(n)
             continue
         gone.append(n)
-    if left:
-        d[item_id] = dict(it, files=left)
+    extras = _drop_extras(game, it)
+    if left or extras:
+        d[item_id] = dict(it, files=left, extras=extras)
+        left = left + extras
     _save_installed(game, d)
     if it.get('registry') and not left:                    # (a set's stage list: now for the items of it left)
         try:

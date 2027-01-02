@@ -3464,7 +3464,6 @@
  "YOUR SEASON": "あなたのシーズン",
  "Rally seasons with your own cars and money. Five tiers, Rookie to World.": "自分の車と資金で戦うラリーシーズン。Rookie から World まで5つのティア。",
  "WARM-UP OPEN NOW": "ウォームアップ開催中",
- "Coming soon: seasons, a sponsor, a rival to beat and your own cars. Earn your licences now: CAREER will ask for them.": "近日公開：シーズン、スポンサー、倒すべきライバル、そして自分の車。今のうちにライセンスを取ろう：キャリアで必要になります。",
  "FROM A PACK": "パックから",
  "SPONSOR'S LOAN CAR": "スポンサーの貸与車",
  "BORROWED": "借用中",
@@ -4316,5 +4315,10 @@
  "No answer from the server. Don't start yet.": "サーバーから応答がありません。まだスタートしないでください。",
  "Your turn isn't known yet. Don't start yet.": "あなたの順番はまだ決まっていません。まだスタートしないでください。",
  "The server is busy. Try again in a moment.": "サーバーが混み合っています。少ししてからもう一度お試しください。",
- "You aren't registered yet: the server is busy. Try again in a moment.": "まだエントリーされていません。サーバーが混み合っています。少ししてからもう一度お試しください。"
+ "You aren't registered yet: the server is busy. Try again in a moment.": "まだエントリーされていません。サーバーが混み合っています。少ししてからもう一度お試しください。",
+ "Road to Pro is not open on the server.": "Road to Pro はサーバーで公開されていません。",
+ "Your career has not been loaded from the server yet. Please try again in a moment.": "キャリアがまだサーバーから読み込まれていません。しばらくしてからもう一度お試しください。",
+ "No licence is needed for Road to Pro.": "Road to Pro にライセンスは必要ありません。",
+ "LOADING": "読み込み中",
+ "The mod loader (UE4SS) this car needs could not be put in the game: %s": "この車に必要な Mod ローダー (UE4SS) をゲームに入れられませんでした: %s"
 }

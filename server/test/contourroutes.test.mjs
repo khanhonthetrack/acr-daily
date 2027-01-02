@@ -18,13 +18,15 @@ const WANT = [
   ['Portugal - PEC de Fafe Fafe', 11083, 'pf-fafe', 'Portugal', 'PEC de Fafe'],
   ['RALLY POLAND 24 Olecko', 18679, 'sknn-rp24-szuter', 'Poland', 'Olecko', '0.2.33'],
   ['Rallye du Touquet Lebiez - Créqu', 8843, 'neyte-rallye-du-touquet', 'Rallye du Touquet', 'Lebiez - Créqu', '0.2.27'],
+  ['Rallye du Touquet Bimont - Embry', 8602, 'neyte-rallye-du-touquet', 'Rallye du Touquet', 'Bimont - Embry', '0.2.27'],
+  ['Rallye du Touquet Aix-en-Issart', 13653, 'neyte-rallye-du-touquet', 'Rallye du Touquet', 'Aix-en-Issart', '0.2.27'],
   ['Polska Dobka - Partecznik', 5731, 'dej-dobka-partecznik', 'Poland', 'Dobka - Partecznik', '0.2.37'],
 ];
 
 test('their routes go in once, and a driven one stays', () => {
   const { db } = fakeD1();
   db.exec("INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES ('Contour Stages Free Draw Hairpin', '[[0,0],[1,1]]', 1300, 1, 'x', '76561198000000001')");
-  for (const f of ['0108_contour_stages.sql', '0109_pf_fafe.sql', '0110_giraglia.sql', '0111_olecko.sql', '0112_lebiez_crequy.sql', '0113_olecko_v5.sql', '0121_dobka.sql']) { db.exec(sql(f)); db.exec(sql(f)); }
+  for (const f of ['0108_contour_stages.sql', '0109_pf_fafe.sql', '0110_giraglia.sql', '0111_olecko.sql', '0112_lebiez_crequy.sql', '0113_olecko_v5.sql', '0121_dobka.sql', '0137_touquet_v08.sql']) { db.exec(sql(f)); db.exec(sql(f)); }
   for (const [track, length, item, rally, stageName, app = '0.2.31'] of WANT) {
     const r = db.prepare('SELECT * FROM routes WHERE track = ?').all(track);
     assert.equal(r.length, 1, track);

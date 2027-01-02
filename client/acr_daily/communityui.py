@@ -99,7 +99,7 @@ SWITCH_NAMES = {'acrdaily': 'London', 'lousa': 'Lousã', 'wrcg': 'WRC Generation
 SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPtLousa', 'AcrXsPtWeekend'), 'wrcg': ('Wrcg',), 'sando': ('Sando',),
              'palahi': ('WrcgTossa', 'WrcgCostaBrava'), 'albert': ('WrcgTossa', 'WrcgCostaBrava', 'Semetin'),
              'neyte': ('FrencqWidehem', 'CamiersLongvilliers', 'BernieullesRollez', 'VerlincthunHalinghen', 'VerchocqErgny',
-                       'LebiezCrequy', 'CoteOpale'),
+                       'LebiezCrequy', 'BimontEmbry', 'AixEnIssartSempy', 'CoteOpale'),
              'janvi': ('Fafe', 'Bassacutena', 'Bessenay', 'Ouninpohja', 'JAnVi'), 'crequy': ('Crequy', 'Touquet'),
              'balti': ('RSFafeFade', 'RSOuninpohjaFade', 'BaltiRacing'), 'laukaa': ('RsgLaukaa', 'Finland'),
              'contour': ('ContourLidar', 'ContourCommunityStages'), 'pftrack': ('AcrXsPtFafe', 'PortugalFafe'),
