@@ -82,7 +82,7 @@ export const CHANGELOG = [
       BETTER(N_("REGISTER in RANKED checks whether it worked before it shows an error, so one click is enough.")),
       BETTER(N_("Ghost cars stay on the road when the connection drops for a few seconds.")),
       FIX(N_("Ranked: a busy server no longer takes your place in the next stage's queue. The app keeps asking for it.")),
-      FIX(N_("Ghost cars no longer all disappear when a driver near you has a letter like \u00e9 or \u0142 in their name.")),
+      FIX(N_("Ghost cars no longer all disappear when a driver near you has a letter like é or ł in their name.")),
     ],
   },
   {

@@ -5659,7 +5659,7 @@ export default {
  "REGISTER in RANKED checks whether it worked before it shows an error, so one click is enough.": "ZAPISZ SIĘ w rajdach rankingowych sprawdza, czy się udało, zanim pokaże błąd. Wystarczy jedno kliknięcie.",
  "Ghost cars stay on the road when the connection drops for a few seconds.": "Samochody-duchy zostają na drodze, gdy połączenie zerwie się na kilka sekund.",
  "Ranked: a busy server no longer takes your place in the next stage's queue. The app keeps asking for it.": "Rajdy rankingowe: przeciążony serwer nie zabiera już miejsca w kolejce do następnego odcinka. Aplikacja pyta o nie dalej.",
- "Ghost cars no longer all disappear when a driver near you has a letter like \u00e9 or \u0142 in their name.": "Samochody-duchy nie znikają już wszystkie naraz, gdy kierowca obok ma w nazwie literę taką jak é albo ł.",
+ "Ghost cars no longer all disappear when a driver near you has a letter like é or ł in their name.": "Samochody-duchy nie znikają już wszystkie naraz, gdy kierowca obok ma w nazwie literę taką jak é albo ł.",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Aktualizacja zablokowana przez antywirus nie zatrzymuje się już na 100 %. Aplikacja podaje, na który plik trzeba zezwolić.",
  "The app no longer asks about a crash after you have installed a newer version.": "Aplikacja nie pyta już o awarię po zainstalowaniu nowszej wersji.",
  "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "POBRANIA: UKRYJ to teraz żółty przycisk, łatwy do znalezienia. Zdejmuje z listy trasę lub samochód, których nie chcesz widzieć.",

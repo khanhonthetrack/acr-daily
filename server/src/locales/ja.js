@@ -5587,7 +5587,7 @@ export default {
  "REGISTER in RANKED checks whether it worked before it shows an error, so one click is enough.": "ランク戦の参加登録は、エラーを出す前に登録できたかを確認します。クリックは1回で十分です。",
  "Ghost cars stay on the road when the connection drops for a few seconds.": "接続が数秒切れても、ゴーストカーはコースに残ります。",
  "Ranked: a busy server no longer takes your place in the next stage's queue. The app keeps asking for it.": "ランク戦：サーバーが混み合っても、次のステージの順番を失わなくなりました。アプリが取れるまで問い合わせます。",
- "Ghost cars no longer all disappear when a driver near you has a letter like \u00e9 or \u0142 in their name.": "近くのドライバーの名前に é や ł のような文字があっても、ゴーストカーが全部消えることはなくなりました。",
+ "Ghost cars no longer all disappear when a driver near you has a letter like é or ł in their name.": "近くのドライバーの名前に é や ł のような文字があっても、ゴーストカーが全部消えることはなくなりました。",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "ウイルス対策ソフトにブロックされた更新が 100 % で止まらなくなりました。許可が必要なファイルをアプリが表示します。",
  "The app no longer asks about a crash after you have installed a newer version.": "新しいバージョンをインストールした後に、クラッシュについて尋ねることはなくなりました。",
  "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "ダウンロード：「隠す」が見つけやすい黄色のボタンになりました。見たくないコースや車をリストから外せます。",

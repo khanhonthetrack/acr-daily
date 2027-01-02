@@ -5623,7 +5623,7 @@ export default {
  "REGISTER in RANKED checks whether it worked before it shows an error, so one click is enough.": "La inscripción en las clasificatorias comprueba si ha funcionado antes de mostrar un error. Basta un clic.",
  "Ghost cars stay on the road when the connection drops for a few seconds.": "Los coches fantasma siguen en la carretera cuando la conexión se corta unos segundos.",
  "Ranked: a busy server no longer takes your place in the next stage's queue. The app keeps asking for it.": "Clasificatorias: un servidor saturado ya no te quita el sitio para el siguiente tramo. La aplicación lo sigue pidiendo.",
- "Ghost cars no longer all disappear when a driver near you has a letter like \u00e9 or \u0142 in their name.": "Los coches fantasma ya no desaparecen todos cuando un piloto cercano tiene una letra como é o ł en el nombre.",
+ "Ghost cars no longer all disappear when a driver near you has a letter like é or ł in their name.": "Los coches fantasma ya no desaparecen todos cuando un piloto cercano tiene una letra como é o ł en el nombre.",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "Una actualización bloqueada por un antivirus ya no se queda en el 100 %. La aplicación indica qué archivo hay que permitir.",
  "The app no longer asks about a crash after you have installed a newer version.": "La aplicación ya no pregunta por un fallo después de instalar una versión más reciente.",
  "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "DESCARGAS: OCULTAR es ahora un botón amarillo, fácil de encontrar. Quita de tu lista un tramo o un coche que no quieres ver.",

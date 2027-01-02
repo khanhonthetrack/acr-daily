@@ -5587,7 +5587,7 @@ export default {
  "REGISTER in RANKED checks whether it worked before it shows an error, so one click is enough.": "A rangsorolt jelentkezés előbb megnézi, sikerült-e, és csak utána mutat hibát. Egy kattintás elég.",
  "Ghost cars stay on the road when the connection drops for a few seconds.": "A szellemautók az úton maradnak, ha a kapcsolat pár másodpercre megszakad.",
  "Ranked: a busy server no longer takes your place in the next stage's queue. The app keeps asking for it.": "Rangsorolt ralik: a túlterhelt szerver már nem veszi el a helyedet a következő szakasznál. Az app tovább kéri.",
- "Ghost cars no longer all disappear when a driver near you has a letter like \u00e9 or \u0142 in their name.": "Nem tűnik el az összes szellemautó, ha egy közeli versenyző nevében é vagy ł betű van.",
+ "Ghost cars no longer all disappear when a driver near you has a letter like é or ł in their name.": "Nem tűnik el az összes szellemautó, ha egy közeli versenyző nevében é vagy ł betű van.",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "A vírusirtó által letiltott frissítés már nem áll meg 100 %-nál. Az alkalmazás megadja, melyik fájlt kell engedélyezni.",
  "The app no longer asks about a crash after you have installed a newer version.": "Az alkalmazás már nem kérdez összeomlásról, miután újabb verziót telepítettél.",
  "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "LETÖLTÉSEK: az ELREJTÉS mostantól sárga gomb, könnyű megtalálni. Leveszi a listádról azt a pályát vagy autót, amelyet nem akarsz látni.",

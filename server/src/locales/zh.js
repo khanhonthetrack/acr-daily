@@ -5587,7 +5587,7 @@ export default {
  "REGISTER in RANKED checks whether it worked before it shows an error, so one click is enough.": "排位赛报名会先确认是否成功，再决定是否显示错误。点一次就够了。",
  "Ghost cars stay on the road when the connection drops for a few seconds.": "连接中断几秒时，幽灵车会留在赛道上。",
  "Ranked: a busy server no longer takes your place in the next stage's queue. The app keeps asking for it.": "排位赛：服务器繁忙时，不会再丢掉你在下一赛段的排队位置。应用会继续请求。",
- "Ghost cars no longer all disappear when a driver near you has a letter like \u00e9 or \u0142 in their name.": "附近车手的名字里有 é 或 ł 这类字母时，幽灵车不再全部消失。",
+ "Ghost cars no longer all disappear when a driver near you has a letter like é or ł in their name.": "附近车手的名字里有 é 或 ł 这类字母时，幽灵车不再全部消失。",
  "An update blocked by an antivirus no longer stays at 100 %. The app says which file to allow.": "被杀毒软件拦截的更新不再停在 100 %。应用会说明需要允许哪个文件。",
  "The app no longer asks about a crash after you have installed a newer version.": "安装新版本后，应用不再询问崩溃情况。",
  "DOWNLOADS: HIDE is now a yellow button, easy to find. It takes a track or car you don't want to see off your list.": "下载：“隐藏”现在是醒目的黄色按钮，可把你不想看到的赛道或车辆从列表中移除。",
