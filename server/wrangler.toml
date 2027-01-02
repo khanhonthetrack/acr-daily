@@ -60,7 +60,7 @@ MODS_ROUNDS_FROM = "2027-01-04"
 # The live relay (ghost cars, WATCH; live/cloudflare/), told to the apps with their ticket (src/livetickets.js): to move it, change it here.
 LIVE_SERVER = "wss://live.acrdaily.com/live"
 # The app version people get. Bump it only once GitHub has published that release (see SETUP.md).
-LATEST_VERSION = "0.3.3"
+LATEST_VERSION = "0.3.4"
 # The oldest app whose runs, live positions and routes the server takes (older ones get 426 and their UPDATE bar),
 # for the dailies from MIN_APP_FROM on: a day already under way keeps the apps it started with.
 # 0.1.6 from the 2026-11-21 dailies (the user, 20 Nov 2026): the game's 0.7 content (Sweden, the two Lancia Delta S4s)
@@ -100,7 +100,9 @@ LATEST_VERSION = "0.3.3"
 # no longer closes the app (#850).
 # 0.3.3 from the 2027-01-03 dailies (the user, 2 Jan 2027: "Yes, from tomorrow"): an older app loses every ghost car to a name with an accent from
 # an old relay, and its ranked start line says READY while the server is silent (#258).
-MIN_APP_VERSION = "0.3.3"
+# 0.3.4 from the same 2027-01-03 dailies (the user, 2 Jan 2027: "make it mandatory from tomorrow"), in place of 0.3.3's rule: installed tracks the
+# licence stages' tables hid are in the game again (#251).
+MIN_APP_VERSION = "0.3.4"
 MIN_APP_FROM = "2027-01-03"
 # The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
 # lift today's. Raising the minimum: the two above move down here.
