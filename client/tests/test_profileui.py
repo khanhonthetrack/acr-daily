@@ -113,7 +113,9 @@ class Words(unittest.TestCase):
                                                                   ('BEST', 'P1')])
         self.assertIn(('KM DRIVEN', '412.5'), profileui.career(page()['stats']))
         self.assertIn(('1V1', '3 – 1 – 0'), profileui.career(page()['stats']))
-        self.assertEqual(profileui.result_line(page()['recent'][0]), ('Sun 08 Nov', 'SS1 · Peïra Cava', 'P3 / 40', '+12'))
+        self.assertEqual(profileui.result_line(page()['recent'][0]), ('Sun 08 Nov', 'SS1 · Peïra Cava', 'P3 / 40 · top 8 %', '+12'))
+        self.assertEqual([profileui.place_text(*x) for x in ((1, 300), (12, 300), (300, 300), (1, 9), (3, None))],
+                         ['P1 / 300 · top 1 %', 'P12 / 300 · top 4 %', 'P300 / 300 · top 100 %', 'P1 / 9', 'P3 / 0'])
         self.assertEqual(profileui.result_line(page()['recent'][1])[2:], ('DNF', '-8'))
 
     def test_an_achievements_line(self):
@@ -156,7 +158,7 @@ class DriverPage(Harness):
         self.assertEqual(self.underlined(), {})              # (no tab: the driver page)
         said = texts(a.profile_box)
         for x in ('* MaybeIWill', 'GRAVEL FOXES', '1512', 'WORLD #3 OF 40', 'D A I L I E S', '12', 'P1', 'Wales', '3 – 1 – 0',
-                  'SS1 · Peïra Cava', 'P3 / 40', '+12', 'DNF', 'League · Sunday Gravel Club  ›'):
+                  'SS1 · Peïra Cava', 'P3 / 40 · top 8 %', '+12', 'DNF', 'League · Sunday Gravel Club  ›'):
             self.assertIn(x, said)
         a.show_tab('daily')
         self.assertEqual([w.winfo_manager() for w in (a.daily_box, a.profile_box)], ['pack', ''])

@@ -641,6 +641,7 @@ export default {
  ],
  "Dailies driven": "已驾驶的每日赛段",
  "{0} finished": "完成 {0} 个",
+ "top {0} %": "前{0}%",
  "Best place": "最佳名次",
  "{0} wins": [
   "{0} 胜"
@@ -5634,6 +5635,8 @@ export default {
  "More cars and stages, installed by the app": "更多赛车和赛段，由应用直接安装",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "Neyte 的 Rallye du Touquet 现有八个赛段，新增 Bimont - Embry 和 Aix-en-Issart - Sempy。你在其他六个赛段的成绩保留不变。",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "JJ SimLab 的三菱 Evo VIII：应用现在可直接安装此车，包含专属声音和偏时点火，无需单独的安装程序。",
+ "Installed tracks that were missing in the game: the tables of the licence stages could hide them. The app now puts this right by itself.": "已安装但游戏中缺失的赛道：驾照赛段的数据表可能会将其隐藏。应用现在会自动修复。",
+ "PROFILE: your recent results show your place as a percentage of all drivers, for example \"top 12 %\", from ten drivers on.": "个人资料：最近的成绩会显示你的名次在所有车手中的百分比，例如“前12%”，十名车手起显示。",
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro：曾有消息称生涯模式需要执照，这是错误的：不需要任何执照。",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH：车速超过约 95 km/h 时，车内镜头不再每秒多次向前跳动。",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH：赛事、锦标赛和 RANKED 中的车手现在会一直显示到冲过终点线。",

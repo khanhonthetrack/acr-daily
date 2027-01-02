@@ -308,12 +308,15 @@ export function driverPage(sid, env, meta = {}) {
     cell(${tq('Favourite rally')},TD(st.rally)||'–','');
     cell(${tq('1V1s')},F(${tq('{0} won')},st.oneVone.won),F(${tq('{0} lost')},st.oneVone.lost)+(st.oneVone.drawn?', '+F(${tq('{0} no contest')},st.oneVone.drawn):''))}
 
+  // (from ten drivers on: "top 33 %" of three says nothing, #265)
+  function top(p,n){return n>=10&&p?el('small','muted',' · '+F(${tq('top {0} %')},Math.ceil(100*p/n))):null}
   function recent(d){var t=$('recent');t.innerHTML='';var h=el('tr');
     [${tq('Day')},'',${tq('Stage')},${tq('Car')},${tq('Place')},${tq('Time')},d.ratingOn?${tq('Rating')}:''].forEach(function(x,i){h.appendChild(el('th',i>=4?'r':null,x))});t.appendChild(h);
     if(!d.recent.length){var tr=el('tr'),td=el('td','empty',${tq('No dailies yet.')});td.colSpan=7;tr.appendChild(td);t.appendChild(tr);return}
     d.recent.forEach(function(r){var tr=el('tr',r.place===1?'p1':'');
       var dl=el('a',null,day(r.date));dl.href='/?date='+r.date;add(tr,add(el('td'),dl),el('td','muted','SS'+r.slot),el('td',null,r.stage||''),el('td','muted',r.car||''));
       tr.appendChild(el('td','r'+(r.place===1?' tot':''),r.place?nth(r.place)+' / '+r.field:${tq('DNF')}));
+      var tp=top(r.place,r.field);if(tp)tr.lastChild.appendChild(tp);
       var tt=el('td','r t');if(r.totalMs!=null&&r.runId){var ta=el('a',null,ms(r.totalMs));ta.href='/run/'+r.runId;tt.appendChild(ta)}tr.appendChild(tt);
       tr.appendChild(el('td','r '+(r.delta>0?'up':r.delta<0?'down':'muted'),delta(r.delta)));t.appendChild(tr)})}
 
@@ -330,6 +333,7 @@ export function driverPage(sid, env, meta = {}) {
       var dl=el('a',null,FDATE(r.starts)+' '+new Date(r.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}));dl.href='/e/'+r.eventId;
       add(tr,add(el('td'),dl),el('td',null,r.seriesName||r.series),el('td','muted',TD(r.rally)||''));
       tr.appendChild(el('td','r'+(r.rank===1?' tot':''),r.rank?nth(r.rank)+' / '+r.drivers:${tq('DNF')}));
+      var tp=top(r.rank,r.drivers);if(tp)tr.lastChild.appendChild(tp);
       tr.appendChild(el('td','r t',r.totalMs!=null&&r.rank?ms(r.totalMs):''));
       tr.appendChild(el('td','r '+(r.rankDelta>0?'up':r.rankDelta<0?'down':'muted'),delta(r.rankDelta)));t.appendChild(tr)})}
 

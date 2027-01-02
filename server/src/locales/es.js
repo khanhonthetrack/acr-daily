@@ -642,6 +642,7 @@ export default {
  ],
  "Dailies driven": "Tramos del día corridos",
  "{0} finished": "{0} terminados",
+ "top {0} %": "mejor {0} %",
  "Best place": "Mejor puesto",
  "{0} wins": [
   "{0} victoria",
@@ -5671,6 +5672,8 @@ export default {
  "More cars and stages, installed by the app": "Más coches y tramos, instalados por la app",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "El Rallye du Touquet de Neyte tiene ahora ocho tramos. Bimont - Embry y Aix-en-Issart - Sempy son nuevos. Tus tiempos en los otros seis se mantienen.",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "Mitsubishi Evo VIII de JJ SimLab: la app instala ahora el coche por sí misma, con sus propios sonidos y anti-lag. No hace falta un instalador aparte.",
+ "Installed tracks that were missing in the game: the tables of the licence stages could hide them. The app now puts this right by itself.": "Tramos instalados que faltaban en el juego: las tablas de los tramos de licencia podían ocultarlos. La app ahora lo corrige sola.",
+ "PROFILE: your recent results show your place as a percentage of all drivers, for example \"top 12 %\", from ten drivers on.": "PERFIL: tus resultados recientes muestran tu puesto como porcentaje de todos los pilotos, por ejemplo «mejor 12 %», a partir de diez pilotos.",
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: un mensaje decía que se necesitan licencias para la carrera. Era incorrecto: no se necesita ninguna licencia.",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: las cámaras interiores ya no saltan hacia delante varias veces por segundo por encima de unos 95 km/h.",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: los pilotos de eventos, campeonatos y RANKED se muestran ahora hasta que cruzan la línea de meta.",

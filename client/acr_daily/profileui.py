@@ -123,14 +123,24 @@ def career(stats):
             ('1V1', '%d – %d – %d' % (one.get('won', 0), one.get('lost', 0), one.get('drawn', 0)))]
 
 
+TOP_FROM = 10                  # ("top 33 %" of three drivers says nothing, issue #265)
+
+
+def place_text(place, drivers):
+    """'P3 / 40 · top 8 %', from TOP_FROM drivers on; 'P3 / 9'."""
+    n = drivers or 0
+    out = 'P%d / %d' % (place, n)
+    return out + ' · ' + _('top %d %%') % -(-100 * place // n) if n >= TOP_FROM else out
+
+
 def result_line(r):
-    """A recent daily: ('Sun 08 Nov', 'SS1 · Peïra Cava', 'P3 / 40', '+12')."""
+    """A recent daily: ('Sun 08 Nov', 'SS1 · Peïra Cava', 'P3 / 40 · top 8 %', '+12')."""
     try:
         day = i18n.strftime(_('%a %d %b'), dt.date.fromisoformat(r['date']).timetuple())
     except (KeyError, ValueError):
         day = r.get('date') or ''
     where = ' · '.join(x for x in ('SS%s' % r.get('slot', ''), r.get('stage') or '') if x)
-    place = _('DNF') if r.get('status') == 'dnf' or not r.get('place') else 'P%d / %d' % (r['place'], r.get('field') or 0)
+    place = _('DNF') if r.get('status') == 'dnf' or not r.get('place') else place_text(r['place'], r.get('field'))
     d = r.get('delta')
     delta = '' if d is None else ('%+d' % round(d)) if round(d) else '±0'
     return day, where, place, delta

@@ -641,6 +641,7 @@ export default {
  ],
  "Dailies driven": "Levezetett napi szakaszok",
  "{0} finished": "{0} befejezve",
+ "top {0} %": "legjobb {0}%",
  "Best place": "Legjobb helyezés",
  "{0} wins": [
   "{0} győzelem"
@@ -5634,6 +5635,8 @@ export default {
  "More cars and stages, installed by the app": "Több autó és szakasz, az alkalmazás telepíti",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "Neyte Rallye du Touquet csomagjában már nyolc szakasz van. Új a Bimont - Embry és az Aix-en-Issart - Sempy. A másik hat szakaszon elért időid megmaradnak.",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "Mitsubishi Evo VIII a JJ SimLabtól: az autót már maga az alkalmazás telepíti, saját hangokkal és anti-laggel. Külön telepítő nem szükséges.",
+ "Installed tracks that were missing in the game: the tables of the licence stages could hide them. The app now puts this right by itself.": "Telepített pályák, amelyek hiányoztak a játékból: a licencszakaszok táblái eltakarhatták őket. Az app ezt most magától kijavítja.",
+ "PROFILE: your recent results show your place as a percentage of all drivers, for example \"top 12 %\", from ten drivers on.": "PROFIL: a legutóbbi eredményeid a helyezésedet az összes versenyző százalékában is mutatják, például „legjobb 12%”, tíz versenyzőtől.",
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: egy üzenet szerint a karrierhez licencek kellenek. Ez téves volt: nincs szükség licencre.",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: a belső kamerák kb. 95 km/h felett már nem ugranak előre másodpercenként többször.",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: az események, bajnokságok és a RANKED versenyzői most már a célvonal átlépéséig láthatók.",

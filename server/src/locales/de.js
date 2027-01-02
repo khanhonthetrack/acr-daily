@@ -642,6 +642,7 @@ export default {
  ],
  "Dailies driven": "Gefahrene Tagesprüfungen",
  "{0} finished": "{0} beendet",
+ "top {0} %": "beste {0} %",
  "Best place": "Beste Platzierung",
  "{0} wins": [
   "{0} Sieg",
@@ -5671,6 +5672,8 @@ export default {
  "More cars and stages, installed by the app": "Mehr Autos und Prüfungen, von der App installiert",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "Rallye du Touquet von Neyte hat jetzt acht Prüfungen. Neu sind Bimont - Embry und Aix-en-Issart - Sempy. Deine Zeiten auf den anderen sechs bleiben.",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "Mitsubishi Evo VIII von JJ SimLab: Die App installiert das Auto jetzt selbst, mit eigenen Sounds und Anti-Lag. Ein separater Installer ist nicht nötig.",
+ "Installed tracks that were missing in the game: the tables of the licence stages could hide them. The app now puts this right by itself.": "Installierte Strecken, die im Spiel fehlten: Die Tabellen der Lizenzprüfungen konnten sie verdecken. Die App behebt das jetzt selbst.",
+ "PROFILE: your recent results show your place as a percentage of all drivers, for example \"top 12 %\", from ten drivers on.": "PROFIL: Deine letzten Ergebnisse zeigen deinen Platz als Prozentsatz aller Fahrer, zum Beispiel „beste 12 %“, ab zehn Fahrern.",
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: Eine Meldung sagte, für die Karriere seien Lizenzen nötig. Das war falsch: Es ist keine Lizenz nötig.",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: Die Innenkameras springen über etwa 95 km/h nicht mehr mehrmals pro Sekunde nach vorn.",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: Fahrer in Events, Meisterschaften und RANKED sind jetzt zu sehen, bis sie die Ziellinie überquert haben.",

@@ -19,7 +19,7 @@ from .ingamekit import (ACC, BAD, FG2, GOOD, LINE, LINE2, MUTED, PAGE_W, PANEL, 
                         col, edit, empty, img, kicker, link, picture, primary, quiet, row, size, sp, stack, tab_id, tabs,
                         txt)
 from .profileui import (CAL_APPS, CAL_COLOUR, CAL_HOW, CAL_KINDS, CAL_PART, KINDS, LOCKED, PARTS, TIERS, cal_line,
-                        cal_status, career, result_line, unlocked_text)
+                        cal_status, career, place_text, result_line, unlocked_text)
 
 TAB = 'profile'
 GAP = 28
@@ -262,7 +262,7 @@ def ranked(d):
     out = []
     for r in rows:
         when = i18n.strftime(_('%a %d %b %H:%M'), dt.datetime.fromtimestamp((r.get('starts') or 0) / 1000).timetuple())
-        place = ('P%d / %d' % (r['rank'], r.get('drivers') or 0)) if r.get('rank') else _('DNF')
+        place = place_text(r['rank'], r.get('drivers')) if r.get('rank') else _('DNF')
         fg = BAD if not r.get('rank') else WHITE if r['rank'] == 1 else SOFT
         what = '  ·  '.join(x for x in (r.get('seriesName') or r.get('series'), r.get('rally')) if x)
         moved = r.get('rankDelta')              # (what the session moved RANK by: the server's src/rankpoints.js)
@@ -270,7 +270,7 @@ def ranked(d):
                        link(tab_id(TAB, 'ranked', r.get('eventId')), what + '  ›', sz=17, fill=1),
                        size(txt('%+.1f' % moved, 17, 'bold', GOOD if moved > 0 else BAD if moved < 0 else MUTED, j=2), w=80)
                        if moved is not None else None,
-                       size(txt(place, 17, 'bold', fg, j=2), w=110), pad=[0, 4, 0, 0]))
+                       size(txt(place, 17, 'bold', fg, j=2), w=200), pad=[0, 4, 0, 0]))
     return panel(_('Ranked'), *out, pad=[0, 16, 0, 0])
 
 
@@ -382,7 +382,7 @@ def last_dailies(d):
         fg = BAD if place == _('DNF') else WHITE if place.startswith('P1 ') else SOFT
         dfg = GOOD if delta.startswith('+') else BAD if delta.startswith('-') else MUTED
         out.append(row(size(txt(day, 17, 'medium', MUTED), w=150), txt(where, 17, 'semi', SOFT, fill=1),
-                       size(txt(place, 17, 'bold', fg, j=2), w=110), size(txt(delta, 17, 'semi', dfg, j=2), w=70),
+                       size(txt(place, 17, 'bold', fg, j=2), w=200), size(txt(delta, 17, 'semi', dfg, j=2), w=70),
                        pad=[0, 4, 0, 0]))
     return col(*out)
 

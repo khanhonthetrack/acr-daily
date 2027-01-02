@@ -641,6 +641,7 @@ export default {
  ],
  "Dailies driven": "走ったデイリー",
  "{0} finished": "{0} 回完走",
+ "top {0} %": "上位{0}%",
  "Best place": "最高順位",
  "{0} wins": [
   "{0} 勝"
@@ -5634,6 +5635,8 @@ export default {
  "More cars and stages, installed by the app": "アプリでインストールできる車とステージが増えました",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "Neyte の Rallye du Touquet は 8 ステージになりました。Bimont - Embry と Aix-en-Issart - Sempy が新しいステージです。他の 6 ステージのタイムは残ります。",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "JJ SimLab の三菱 Evo VIII: 専用サウンドとアンチラグを含め、アプリが直接インストールするようになりました。別のインストーラーは不要です。",
+ "Installed tracks that were missing in the game: the tables of the licence stages could hide them. The app now puts this right by itself.": "インストール済みなのにゲームに表示されないコース：ライセンスステージのテーブルが隠していることがありました。アプリが自動で修正するようになりました。",
+ "PROFILE: your recent results show your place as a percentage of all drivers, for example \"top 12 %\", from ten drivers on.": "プロフィール：最近の結果に、全ドライバー中の順位の割合（例：「上位12%」）が表示されます。10人以上の場合のみです。",
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: キャリアにライセンスが必要というメッセージは誤りでした。ライセンスは必要ありません。",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: 約 95 km/h を超えると車内カメラが 1 秒間に何度も前に飛ぶ問題を修正しました。",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: イベント、選手権、RANKED のドライバーが、フィニッシュラインを通過するまで表示されるようになりました。",

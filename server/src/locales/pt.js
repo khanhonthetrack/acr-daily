@@ -642,6 +642,7 @@ export default {
  ],
  "Dailies driven": "Especiais do dia pilotadas",
  "{0} finished": "{0} terminadas",
+ "top {0} %": "melhores {0}%",
  "Best place": "Melhor posição",
  "{0} wins": [
   "{0} vitória",
@@ -5671,6 +5672,8 @@ export default {
  "More cars and stages, installed by the app": "Mais carros e especiais, instalados pelo app",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "O Rallye du Touquet do Neyte agora tem oito especiais. Bimont - Embry e Aix-en-Issart - Sempy são novas. Seus tempos nas outras seis continuam.",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "Mitsubishi Evo VIII da JJ SimLab: o app agora instala o carro sozinho, com sons próprios e anti-lag. Não é preciso um instalador separado.",
+ "Installed tracks that were missing in the game: the tables of the licence stages could hide them. The app now puts this right by itself.": "Pistas instaladas que faltavam no jogo: as tabelas das especiais de licença podiam escondê-las. O app agora corrige isso sozinho.",
+ "PROFILE: your recent results show your place as a percentage of all drivers, for example \"top 12 %\", from ten drivers on.": "PERFIL: os teus resultados recentes mostram a tua posição em percentagem de todos os pilotos, por exemplo \"melhores 12%\", a partir de dez pilotos.",
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: uma mensagem dizia que a carreira exige licenças. Estava errado: nenhuma licença é necessária.",
  "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: as câmeras internas não saltam mais para a frente várias vezes por segundo acima de cerca de 95 km/h.",
  "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: os pilotos de eventos, campeonatos e RANKED agora aparecem até cruzarem a linha de chegada.",
