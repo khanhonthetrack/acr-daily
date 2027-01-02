@@ -73,7 +73,7 @@ import { apiMessage, pickLang } from './i18n.js';
 import { activeHide, hideOf, maskEvent, maskRows, placesUpTo, upTo, viewerOf, viewersIn, viewerStmt, viewHide } from './hidden.js';
 import { COMMENT_MODES, commentMode, eventComments } from './comments.js';
 import { liveTiming } from './glide.js';
-import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStart, queueStmt } from './liverallies.js';
+import { isLiveEvent, liveBack, liveRefused, liveRevived, liveSessionOf, liveStart, queueStmt } from './liverallies.js';
 import { lineupNames, lineupsOf, matchOut, TEAM_KINDS, teamMatchInfo } from './teammatch.js';
 import { describeScoring } from './teamscore.js';
 import { countryName } from './countries.js';
@@ -1894,7 +1894,10 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (entry && entry.status === 'running' && entry.done === 0 && entry.on_stage === 0) {
       return same(entry) ? sameAgain(0, { started: true, car: entry.car }) : again(0);
     }
-    if (entry) return json({ error: 'already started: the first start counts', entry: { status: entry.status, done: entry.done } }, 409);
+    // (a live rally: "did not start" written while this start, made in time, was on its way: that entry gives way to it)
+    const inTime = entry && isLiveEvent(ev, l.kind) && entry.status === 'dnf' && entry.reason === 'did not start' && entry.done === 0
+      && !(await liveRefused(env, ev, me.steam_id, b, now));
+    if (entry && !inTime) return json({ error: 'already started: the first start counts', entry: { status: entry.status, done: entry.done } }, 409);
     const car = anyCar(ev.car && modCar(ev.car) ? ev.car : b.car) || CARS.find((c) => c.id === b.car);
     if (!carFits(ev, car)) return err('not a car of this event', 422);
     const other = await classBar(env, ev, me.steam_id, car.name);   // (the season's class lock; no entry made: the app says why, as for a team budget)
@@ -1928,7 +1931,9 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     }
     // the entry, and the team its driver drives it for (a league with teams: src/leagueteams.js)
     const q = queued(0);
-    await env.DB.batch([...fee, env.DB.prepare(`INSERT OR IGNORE INTO league_entries (event_id, steam_id, car, status, done, on_stage, total_ms, started, updated,
+    await env.DB.batch([...fee, ...(inTime ? [env.DB.prepare(`DELETE FROM league_entries WHERE event_id = ? AND steam_id = ? AND status = 'dnf'
+      AND reason = 'did not start' AND done = 0`).bind(ev.id, me.steam_id)] : []),
+      env.DB.prepare(`INSERT OR IGNORE INTO league_entries (event_id, steam_id, car, status, done, on_stage, total_ms, started, updated,
       app_version, stage_at) SELECT ?, ?, ?, 'running', 0, 0, 0, ?, ?, ?, ?${paid}`).bind(ev.id, me.steam_id, car.name, now, now, v, at,
         ...(paid ? [ev.id, me.steam_id] : [])),
       ...entryTeamStmts(env, l, ev.id, me.steam_id, now), ...(q && !eb ? q.stmts : [])]);
@@ -2038,7 +2043,9 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
         return json({ done: next, status: statusAt(all, next) });
       }
     }
-    if (entry.status !== 'running') return err(`this entry is ${entry.status}`, 409);
+    // (a live rally: out for not starting the next stage while this result was on its way: src/liverallies.js)
+    const back = isLiveEvent(ev, l.kind) ? liveBack(env, ev, entry, no2, now) : null;
+    if (entry.status !== 'running' && !back) return err(`this entry is ${entry.status}`, 409);
     if (now > ev.closes + LIMITS.graceMs) return err('the event is closed', 409);
     if (no2 !== entry.done) return err(`expected ${ss(entry.done)}`, 409);
     // its start first (SS1: the entry's start; later ones: begin), as the app sends them: each stage's first start counts
@@ -2063,6 +2070,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const whole = no2 < sd ? null : carState(b.carState, no2);  // (all of it, the mod's copy: kept too, replacing the last)
     const career = await careerStage(env, ev, me.steam_id, dmg, route ? route.length : 0, status === 'finished', now);   // (a career car: its damage and km kept)
     await env.DB.batch([
+      ...(back || []),
       env.DB.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, splits, live_splits, started, created)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(ev.id, me.steam_id, no2, timeMs, penMs, splits ? JSON.stringify(splits) : null,
         live ? JSON.stringify(live) : null, Number.isFinite(+b.startedAt) ? Math.round(+b.startedAt) : null, now),

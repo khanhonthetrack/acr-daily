@@ -186,7 +186,8 @@ test('a turn missed: to the end of the queue, the next turn at once; missed too 
   const f = world();
   const id = await published(f, [CAT, BEN, ANN]);
   const t0 = H + LIVE.firstStartMs;
-  // Cat never starts: at 08:05:20 Ben's turn, Cat after Ann
+  // Cat never starts: at 08:05:20 Ben's turn, Cat after Ann (her app told of it: a turn nobody told her of isn't missed)
+  await live(f, S(), CAT, t0 + 1000);
   let v = (await live(f, S(), ANN, t0 + 21000)).body;
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.moved, q.ahead, q.estAt - t0]),
     [['Ben', 'turn', 0, 0, 20000], ['Ann', 'waiting', 0, 1, 40000], ['Cat', 'waiting', 1, 2, 60000]]);
@@ -209,6 +210,7 @@ test('a start on its way while the queue moves on: in the turn it was made in', 
   const f = world();
   const id = await published(f);                                // Cat, Ben
   const t0 = H + LIVE.firstStartMs;
+  await live(f, S(), CAT, t0 + 1000);
   await live(f, S(), BEN, t0 + 21000);                          // Cat's turn over (her start not in yet): Ben's
   assert.deepEqual([rowOf(f, id, CAT).moved, rowOf(f, id, CAT).moved_at, rowOf(f, id, BEN).turn_at], [1, t0 + 20000, t0 + 20000]);
   // ...it was made at 08:05:10, in her turn, and comes in now: on time, Ben's turn as it was
@@ -220,9 +222,10 @@ test('a start on its way while the queue moves on: in the turn it was made in', 
   // out of the queue the same way: a start made in the last turn still counts
   const g = world();
   const id2 = await published(g);
+  await live(g, S(), CAT, t0 + 1000);
   await live(g, S(), BEN, t0 + 21000);
   await start(g, id2, BEN, t0 + 21000, t0 + 21000);            // Cat's turns then: :21, :41, 08:06:01, out at :21
-  await looks(g, BEN, t0 + 22000, t0 + 82000);
+  await looks(g, CAT, t0 + 22000, t0 + 82000);
   const out = rowOf(g, id2, CAT);
   assert.deepEqual([out.out, out.moved_at], ['dns', t0 + 81000]);
   const inTime = await start(g, id2, CAT, t0 + 85000, t0 + 75000);
@@ -238,6 +241,7 @@ test('a start a few seconds after the turn ended: in that turn, no jump start (S
   const t0 = H + LIVE.firstStartMs;
   // Cat's turn 08:05:00-:20 goes by (the queue writes the miss: Cat to the end, Ben's turn), then her start comes,
   // made at :23.7 (3.7 s late): in her turn, not a jump of Ben's and Ann's turns; the 3.7 s late added, exact
+  await live(f, S(), CAT, t0 + 1000);
   await live(f, S(), BEN, t0 + 21000);
   assert.deepEqual([rowOf(f, id, CAT).moved, rowOf(f, id, CAT).moved_at], [1, t0 + 20000]);
   const r = await start(f, id, CAT, t0 + 24000, t0 + 23700);
@@ -368,7 +372,7 @@ test('the later stages: ready 3 minutes after the finish, whoever is ready first
   assert.deepEqual(v.queues[1].map((q) => [q.name, q.state, q.turnAt - T]), [['Ben', 'driving', 0], ['Cat', 'turn', 5000]]);
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.timeMs]), [['Cat', 'done', 370000], ['Ben', 'done', 370000]]);
   // Cat never starts SS2: her 4 turns, then a DNF
-  await looks(f, BEN, T + 16000, T + 5000 + 4 * LIVE.turnMs + 1000);
+  await looks(f, CAT, T + 16000, T + 5000 + 4 * LIVE.turnMs + 1000);
   const entry = f.db.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, CAT);
   assert.deepEqual([entry.status, entry.reason], ['dnf', 'did not start SS2']);
 });

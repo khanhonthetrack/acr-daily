@@ -13,7 +13,8 @@
 //
 // Turns, not slots: one driver's turn at a time. A turn opens when the turn before it ends: at its driver's start, or
 // at the end of their 20 s without one. Missed (no start in the turn): to the end of that stage's queue (ready again
-// from the turn's end; out after LIVE.maxMoves moves: SS1 did not start, a later stage DNF). Started before the turn
+// from the turn's end; out after LIVE.maxMoves moves: SS1 did not start, a later stage DNF); a turn the driver's own app was
+// not told of (the database refused it) goes by the same, without counting: LIVE.awayMs. Started before the turn
 // (on red): the run counts, with the seconds jumped (to when the turn would have opened) added to the stage, so it
 // gains nothing. A start whose time is before the turn's end, on its way to the server when the queue moved on, is
 // taken as in its turn. After a stage, a LIVE.breakMs (3 min) break, then the driver joins the next stage's queue:
@@ -86,6 +87,10 @@ export const LIVE = {
   lateMs: 10000,
   breakMs: 3 * MIN,            // between stages: a driver joins the next stage's queue this long after their finish
   maxMoves: 3,                 // a turn missed, sent to the end this many times, and missed again: out
+  // a turn its driver's own app was not told of in its first half goes by without counting (1 Jan 2027: looks refused, and drivers
+  // a DNF for turns no app had shown), unless they are away: their app silent for awayMs before it, or never heard of in this
+  // queue. live_slots.told_at has when, from their own looks: once a turn, and every noteMs while they wait
+  awayMs: 3 * MIN, noteMs: 30000,
   writes: 30,                  // the turns written at most this many statements a look (D1's free plan: 50 queries a request)
   openMs: 105 * MIN,           // the session closes this long after the hour (unfinished: DNF)
   stages: 3,
@@ -589,7 +594,7 @@ function endsOf(r, earlyMs = LIVE.earlyMs) {
 }
 
 /** One stage's queue at `now`, as its turns go (pure; see the top). rows: [{steam_id, rid (made in this order), slot_at
- *  (ready from), turn_at, started, moved, moved_at, prev_at, out, penalty_ms, entry (its league entry's status or null)}];
+ *  (ready from), turn_at, started, moved, moved_at, prev_at, out, penalty_ms, told_at, entry (its league entry's status or null)}];
  *  first: when the stage's first turn opens (SS1: the hour + 5 min; null for a later stage: each driver's when ready);
  *  stage: 0.. A turn opens when the turn before it ended (endsOf) and its driver is ready (slot_at), to the first in the
  *  queue (slot_at, rid); it ends at its driver's start or LIVE.turnMs on. A row is on its turn while its turn_at is set
@@ -597,6 +602,9 @@ function endsOf(r, earlyMs = LIVE.earlyMs) {
  *  A turn that opened and ended since the last look (nobody got an answer for 80 s, 1 Jan 2027: four turns gone in one look,
  *  and its driver a DNF for turns no app was shown) goes by as any other, so a start made in it is judged as ever, but it
  *  takes nobody out: two of a driver's turns missed at most come from those (two: then liveStart knows it may have been any).
+ *  One its driver's app was not told of in time, though heard of shortly before it (told_at, LIVE.awayMs), goes by too and is
+ *  none of their missed ones: back in the queue from its end, `moved` as it was. No told_at (an app that never asks, a database
+ *  without the column): every turn counts.
  *  -> {rows, each with state ('turn', 'waiting', 'break' (not ready yet), 'started', its out), turnAt, deadline, estAt
  *  (the latest its turn should open), ahead (turns before it); ops: what changed, in order, for settle: {op: 'retire',
  *  row, at} (an entry over: out of the queue; at: its turn ended then), {op: 'turn', row, at} (its turn opened),
@@ -614,7 +622,7 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
   const onTurn = () => rows.find((r) => r.turn_at != null && r.started == null && !r.out);
   const lastEnd = () => rows.reduce((t, r) => Math.max(t, endsOf(r, T.earlyMs) ?? -Infinity), first == null ? -Infinity : first);
   // (the last turn's opening: a turn missed has none left, its end (moved_at) less a turn instead)
-  const lastOpen = () => (gapMs ? rows.reduce((t, r) => Math.max(t, r.turn_at ?? (r.moved && r.moved_at != null ? r.moved_at - turnMs
+  const lastOpen = () => (gapMs ? rows.reduce((t, r) => Math.max(t, r.turn_at ?? (r.moved_at != null ? r.moved_at - turnMs
     : -Infinity)), -Infinity) : -Infinity);
   for (const r of rows) {                              // an entry over before this stage (a DNF before it, a DSQ)
     if (!r.out && r.started == null && r.entry && r.entry !== 'running') {
@@ -630,13 +638,15 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
       const deadline = cur.turn_at + turnMs;
       if (now < deadline) break;                       // its turn
       const unseen = cur !== shown && !T.over;         // (opened and ended since the last look; over: nobody's turn any more)
+      const untold = !T.over && cur.told_at != null && cur.told_at >= cur.turn_at - LIVE.awayMs
+        && !(cur.told_at >= cur.turn_at && cur.told_at <= cur.turn_at + turnMs / 2);
       shown = null;
-      if (cur.moved >= T.maxMoves && !unseen) {        // missed once too often: out
+      if (cur.moved >= T.maxMoves && !unseen && !untold) {   // missed once too often: out
         const out = stage ? 'dnf' : 'dns';
         ops.push({ op: 'out', row: cur, out, turnAt: cur.turn_at, at: deadline });
         Object.assign(cur, { out, prev_at: cur.slot_at, moved_at: deadline });
       } else {                                         // missed: to the end, ready again from its turn's end
-        const moved = unseen && cur.moved >= 2 ? cur.moved : cur.moved + 1;
+        const moved = untold || (unseen && cur.moved >= 2) ? cur.moved : cur.moved + 1;
         ops.push({ op: 'miss', row: cur, turnAt: cur.turn_at, from: cur.slot_at, at: deadline, moved });
         Object.assign(cur, { prev_at: cur.slot_at, slot_at: deadline, moved, moved_at: deadline, turn_at: null });
       }
@@ -743,6 +753,16 @@ export function settle(env, ev, all, now) {
   return { turns: out, stmts };
 }
 
+/** A driver's own look at a session, and their app gets this answer with the same batch: kept on the row of their next turn (told_at:
+ *  turnsOf), the first answer of a turn and every LIVE.noteMs while they wait. turns: settle's. -> statements: one, or none. */
+function toldStmts(env, ev, turns, steamId, now) {
+  const no = turns.findIndex((rows) => rows.some((r) => r.steam_id === steamId && ['turn', 'waiting', 'break'].includes(r.state)));
+  const r = no < 0 || now >= ev.closes ? null : turns[no].find((x) => x.steam_id === steamId);
+  if (!r || r.told_at === undefined || (r.state === 'turn' ? r.told_at >= r.turn_at : r.told_at > now - LIVE.noteMs)) return [];
+  return [env.DB.prepare('UPDATE live_slots SET told_at = ? WHERE event_id = ? AND stage_no = ? AND steam_id = ? AND started IS NULL')
+    .bind(now, ev.id, no, steamId)];
+}
+
 /** When a stage's start was, in server time: the app's (its PC clock set by the server's, b.serverAt) when it is
  *  plausible (from the event's opening to now: a start sent late, from the app's queue, keeps its time), else now. */
 function startTime(b, ev, now) {
@@ -760,22 +780,24 @@ const TOLD_MS = 30000;         // a place in a queue younger than this: its driv
  *  overloaded, the app's next try was told "running", and seven drivers on the stage were made a DNF, "did not start SS2"
  *  (1 Jan 2027, #258). */
 export function liveStart(env, ev, steamId, no, b, now) {
-  const at = startTime(b, ev, now);
+  const at = startTime(b, ev, now), T = timingOf(ev);
   return { slot: { startedAt: at }, stmts: [
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
       .bind(ev.id, no, steamId, at, now),
     // (made before the queue moved it on, still on its way to the server, or up to LIVE.lateMs after: in the turn it
     // missed, back in the queue if that took it out. Whatever turn it has been given since; and older than the last of several
-    // turns missed: in its own, which of them isn't kept. 37 such starts a minute late were jump starts of 56 s, 1 Jan 2027.
+    // turns gone by: in its own, which of them isn't kept. 37 such starts a minute late were jump starts of 56 s, 1 Jan 2027.
+    // (several: two missed, or a place before the last one later than a first place is, ?9 and ?10: turnsOf's that didn't count)
     // A later stage's made before its place in the queue was, or hardly after: that place came with the result of the stage
     // before, minutes late, and nobody had told its driver of a break; 3 minutes of penalty else)
     env.DB.prepare(`UPDATE live_slots SET started = ?1,
         turn_at = CASE WHEN stage_no > 0 AND ?1 < created + ?8 THEN ?1
           WHEN moved_at IS NULL OR ?1 >= moved_at + ?6 OR ?1 >= turn_at - ?7 THEN turn_at
-          WHEN moved >= 2 AND ?1 < moved_at - ?2 - ?7 THEN ?1 ELSE moved_at - ?2 END,
+          WHEN (moved >= 2 OR prev_at > MAX(?9, created + ?10)) AND ?1 < moved_at - ?2 - ?7 THEN ?1 ELSE moved_at - ?2 END,
         out = CASE WHEN out IN ('dns', 'dnf') AND moved_at IS NOT NULL AND ?1 < moved_at + ?6 THEN NULL ELSE out END
       WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL`)
-      .bind(at, timingOf(ev).turnMs, ev.id, no, steamId, LIVE.lateMs, LIVE.earlyMs, TOLD_MS),
+      .bind(at, T.turnMs, ev.id, no, steamId, LIVE.lateMs, LIVE.earlyMs, TOLD_MS,
+        no ? 0 : ev.opens + Math.max(LIVE.firstStartMs, T.firstStartMs), no ? breakBefore(T, no) : READY_MS),
   ] };
 }
 
@@ -790,6 +812,22 @@ export async function liveRevived(env, ev, entry, no, b, now) {
   const r = await env.DB.prepare(`UPDATE league_entries SET status = 'running', reason = NULL, updated = ? WHERE event_id = ?
     AND steam_id = ? AND status = 'dnf' AND reason = ?`).bind(now, ev.id, entry.steam_id, entry.reason).run();
   return r.meta.changes > 0;
+}
+
+/** A stage's result (src/leaguesapi.js 'stage') for an entry the queue made a DNF meanwhile, "did not start SS3" with SS2's result still
+ *  on its way (the app's POST /queue had got through, the result was refused time and again, 1 Jan 2027): the DNF undone and
+ *  the driver in that queue again, ready the break after now, for the batch with the result. -> its statements, or null: not that. */
+export function liveBack(env, ev, entry, no, now) {
+  const why = entry.status === 'dnf' && entry.done === no && entry.on_stage === no && /^did not start SS(\d+)/.exec(entry.reason || '');
+  const next = why ? why[1] - 1 : 0;
+  if (next <= no) return null;
+  return [
+    env.DB.prepare(`UPDATE league_entries SET status = 'running', reason = NULL WHERE event_id = ? AND steam_id = ? AND status = 'dnf'
+      AND reason = ?`).bind(ev.id, entry.steam_id, entry.reason),
+    env.DB.prepare(`UPDATE live_slots SET slot_at = ?, created = ?, moved = 0, moved_at = NULL, prev_at = NULL, turn_at = NULL, out = NULL
+      WHERE event_id = ? AND stage_no = ? AND steam_id = ? AND started IS NULL AND out = 'dnf'`)
+      .bind(now + breakBefore(timingOf(ev), next), now, ev.id, next, entry.steam_id),
+  ];
 }
 
 /** A stage of the session driven outside it (the app saw it: before the driver's start, in another mode, or with the
@@ -1292,7 +1330,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null, pre = [])
   const only = JSON.parse(ev.only_ids || '[]');
   const { turns, stmts } = settle(env, ev, look.slots, now);
   const gone = only.filter((id) => !bySid.has(id));    // (on the start list, their sign-up taken out since: their names asked for)
-  const first = [...stmts, ...(dnsDue(ev, turns, now) ? [dnsStmt(env, [ev.id], now)] : []), ...(gone.length
+  const first = [...stmts, ...toldStmts(env, ev, turns, sid, now), ...(dnsDue(ev, turns, now) ? [dnsStmt(env, [ev.id], now)] : []), ...(gone.length
     ? [env.DB.prepare('SELECT steam_id, name, country, avatar FROM players WHERE steam_id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(gone))] : [])];
   const routes = await routesRows(env);                // (before the writes: nothing after them can fail this look)
   const got = await env.DB.batch([...first, ...matchStmts(env, ev.id)]);
