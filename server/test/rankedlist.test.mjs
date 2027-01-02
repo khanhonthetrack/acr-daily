@@ -187,6 +187,18 @@ test('with a copy near: signed out a look asks nothing, a driver\'s own part is 
   });
 });
 
+test('my results from before everybody\'s last refused: the list without them, and with them at the next look', async (t) => {
+  const f = world(), now = pastSessions(f, 24, (i) => (i < 2 ? [BEN, CAT] : [ANN, BEN])), said = quiet(t);
+  await withCopies(async () => {
+    await raw(f, BEN, now);
+    count(f, (sql) => /FROM league_events WHERE id IN/.test(sql));
+    const o = await look(f, CAT, now);
+    assert.deepEqual([o.sessions.length > 0, o.recent.length, said.mock.calls.length], [true, 20, 1]);
+    count(f);
+    assert.equal((await look(f, CAT, now)).recent.length, 22);
+  });
+});
+
 test('no "did not start" is written when nobody is missing, and it is as soon as somebody is', async () => {
   const f = world(), wrote = () => f.calls.sql.filter((q) => /INSERT INTO league_entries/.test(q)).length;
   signUp(f, 'rally2', H, [ANN, BEN]);
@@ -263,6 +275,21 @@ test('a DNF of mine taken back since the copy was made: under way again for me',
   });
 });
 
+test('SS1 started just before I was out of its queue, and the copy from in between: under way for me', async () => {
+  const f = world(), at = H + 30 * MIN;
+  signUp(f, 'rally2', H, [ANN, BEN]);
+  const ev = sessionIn(await look(f, ANN, H + MIN), 'rally2', H).eventId, out = f.db.prepare('UPDATE live_slots SET out = ?, moved_at = ? WHERE event_id = ? AND steam_id = ?');
+  finished(f, ev, BEN, 200000);
+  out.run('dns', at - 1000, ev, ANN);
+  await withCopies(async () => {
+    assert.equal(sessionIn(await look(f, ANN, at), 'rally2', H), undefined);
+    out.run(null, at - 1000, ev, ANN);                     // (liveStart's, as the start comes in)
+    entry(f, ev, ANN, 'running', 0);
+    const o = await look(f, ANN, at + 2000);
+    assert.deepEqual([sessionIn(o, 'rally2', H).entry, o.recent.length], [{ status: 'running', done: 0 }, 0]);
+  });
+});
+
 // ------------------------------------------------------------------ the database refusing
 
 test('everybody\'s part refused: the last copy, up to two minutes old, with my own sign-up; then "busy"', async (t) => {
@@ -302,6 +329,14 @@ test('my own part refused: "busy" (503), never "not signed up"', async () => {
     assert.deepEqual([status, o.sessions], [503, undefined]);
     assert.equal((await ask(false))[0], 200);
   });
+});
+
+test('my own part refused at the hour: "busy" only once the publishing begun in the same look is done, never a claim left behind', async () => {
+  const f = world();
+  signUp(f, 'rally2', H, [ANN, BEN]);
+  count(f, (sql) => /u\.steam_id = \?2/.test(sql));
+  await assert.rejects(look(f, ANN, H + 1000), /overloaded/);
+  assert.ok(f.db.prepare('SELECT event_id FROM live_sessions').get().event_id > 0);
 });
 
 test('what is done beside the answer refused (publishing, a DNF, a prize, an award): the list comes all the same, and a later look does it', async (t) => {

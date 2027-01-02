@@ -1176,12 +1176,15 @@ async function listForMe(env, sid, { list, since, from }, now) {
 async function overview(env, me, now, rand) {
   const at = sessionsNow(env, now), { from, specials, list } = at;
   const sid = me ? me.steam_id : '';
-  const [all, my] = await Promise.all([sharedList(env, now, rand), sid ? listForMe(env, sid, at, now) : { ups: new Map(), past: [], customs: [] }]);
+  // (both waited for, one of them refused or not: what an answered request still asks is cut off, and a publish begun for everybody's part left its
+  // claim behind, 30 s of every driver's three minutes before the first turn)
+  const [all, my] = (await Promise.allSettled([sharedList(env, now, rand), sid ? listForMe(env, sid, at, now) : { ups: new Map(), past: [], customs: [] }]))
+    .map((x) => { if (x.status === 'rejected') throw x.reason; return x.value; });
   const shared = new Map(all.sessions.map(([series, starts, n, id]) => [sessionKey(series, starts), { n, id }]));
   const done = new Set(all.done);
-  // (a DNF of mine taken back since everybody's part was built: under way again at once, or the app would stop following it)
-  const back = new Set([...my.ups.values()].filter((u) => u.status === 'running' && !u.dsq).map((u) => u.event_id));
-  for (const r of all.past) if (back.has(r.eventId) && (r.rows[sid] || [])[1] === 'dnf') done.delete(r.eventId);
+  // (I'm driving: under way, whatever everybody's part says: a DNF of mine taken back since, or SS1 started just before I was out of its queue, the
+  // others all done. The app would stop following it)
+  for (const u of my.ups.values()) if (u.status === 'running' && !u.dsq) done.delete(u.event_id);
   // each session as it is for me: {n (signed up), event_id, up (my sign-up)}
   const known = new Map();
   for (const { series: s, starts } of list) {
@@ -1213,9 +1216,11 @@ async function overview(env, me, now, rand) {
     return specialOut(s, now, { n: c.n, mine: !!(c.up && c.up.drives) }, c, e ? { status: e.status, done: e.done } : null, done);
   });
   // the sessions over in the last LIVE.recentMs that had drivers: their results (newest first, whether I drove), each
-  // with its winner and where I came (the RESULTS list): everybody's, and mine from before them (the same for as long as they are the same)
+  // with its winner and where I came (the RESULTS list): everybody's, and mine from before them (the same for as long as they are the same; refused:
+  // without them this once, REGISTER matters more)
   const had = new Set(all.past.map((r) => r.eventId)), more = my.past.filter((r) => !had.has(r.event_id));
-  const mine = more.length ? await nearby(`ranked-past:${more.map((r) => r.event_id)}`, PAST_S, () => pastOut(env, more, now), { lastGood: 6 * PAST_S }) : [];
+  const mine = (more.length && await beside('no older results', () => nearby(`ranked-past:${more.map((r) => r.event_id)}`, PAST_S,
+    () => pastOut(env, more, now), { lastGood: 6 * PAST_S }))) || [];
   const recent = [...all.past, ...mine].filter((r) => r.starts < from || done.has(r.eventId)).sort((a, b) => b.starts - a.starts).map((r) => {
     const s = seriesOf(r.series), me = r.rows[sid] || null;
     return { series: s.key, starts: r.starts, rally: rallyOfWeek(s, r.starts), eventId: r.eventId, drivers: r.only.length,
