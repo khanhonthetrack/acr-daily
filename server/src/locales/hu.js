@@ -4426,6 +4426,7 @@ export default {
  "Enter at least {0}.": "Legalább ennyit írj be: {0}.",
  "Bid {0} for the {1}? Your money is locked until someone bids more. If you win, you get the car as it is.": "{0} licit erre: {1}? A pénzed zárolva van, amíg valaki többet nem ad. Ha nyersz, olyan állapotban kapod az autót, ahogy van.",
  "Your bid of {0} leads.": "A {0} összegű licited vezet.",
+ "Your bid of {0} leads, but it's below the seller's reserve. The car isn't sold for less.": "A {0} összegű licited vezet, de az eladó minimálára alatt van. Az autó ennél kevesebbért nem kel el.",
  "Sell a car from your garage": "Adj el egy autót a garázsodból",
  "Garage repairs": "Garázsjavítás",
  "Sign in with Steam to see your cars and cards.": "Jelentkezz be a Steammel, hogy lásd az autóidat és a kártyáidat.",

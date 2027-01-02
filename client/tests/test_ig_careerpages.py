@@ -986,6 +986,19 @@ def ids(node, action):
     return re.findall(r'"career\.%s:([^"]*)"' % action, json.dumps(node, ensure_ascii=False))
 
 
+class BidWord(unittest.TestCase):
+    def test_a_bid_under_the_reserve_says_so(self):
+        after = {'auction': {'lots': [{'id': 7, 'reserveMet': False}, {'id': 8, 'reserveMet': True}]}}
+        self.assertIn('reserve', ig_careerpages.bid_word(after, 7, 10500))
+        for data, lot in ((after, 8), (after, 9), ({}, 7), (None, 7)):
+            self.assertEqual(ig_careerpages.bid_word(data, lot, 10500), 'Done: you lead at €10,500.')
+
+    def test_the_word_can_come_from_the_answer(self):
+        cr = career.Career(NS(root=None))
+        cr._acted({'x': 1}, lambda d: 'got %d' % d['x'], None)
+        self.assertEqual((cr.msg, cr.ok), ('got 1', True))
+
+
 class Shops(unittest.TestCase):
     """The AUCTION HOUSE and the DEALER as the big shops online have them (the user, 22 Dec 2026): filters on the left with
     counts, a sort bar, a page for each lot and each car, COMPARE, and a watchlist of car models with its counts on the tabs,

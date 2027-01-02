@@ -3086,6 +3086,7 @@
  "%d H": "%d H",
  "TEAM  ·  %s": "EQUIPO  ·  %s",
  "Done: you lead at %s.": "Hecho: vas primero con %s.",
+ "Done: you lead at %s, but the seller's reserve isn't met yet. The car isn't sold for less.": "Hecho: vas primero con %s, pero aún no se ha alcanzado la reserva del vendedor. El coche no se vende por menos.",
  "The %s at auction for %d hours, as it is: estimate %s to %s.": "El %s en subasta durante %d horas, tal cual: estimación %s a %s.",
  "Reserve: %s. The house takes %d %% of the sale; it is locked until the close.": "Reserva: %s. La casa se queda el %d %% de la venta; queda bloqueado hasta el cierre.",
  "Done: it is up for auction.": "Hecho: está en subasta.",

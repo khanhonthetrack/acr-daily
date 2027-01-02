@@ -809,7 +809,8 @@ export function careerPage(env, now = Date.now(), on = true) {
     f.onsubmit=function(e){e.preventDefault();var n=/^[\\s€.,\\d]+$/.test(i.value)?Math.round(+i.value.replace(/[^\\d]/g,'')):NaN;
       if(!(n>=x.next)){toast(F(${tq('Enter at least {0}.')},eur(x.next)));i.focus();return}
       if(!sure(b,F(${tq('Bid {0} for the {1}? Your money is locked until someone bids more. If you win, you get the car as it is.')},eur(n),x.name)))return;
-      b.disabled=i.disabled=true;api('/api/career/auction/bid',{id:x.id,amount:n}).then(function(o){mine(o);shopMe(o);toast(F(${tq('Your bid of {0} leads.')},eur(n)))},
+      b.disabled=i.disabled=true;api('/api/career/auction/bid',{id:x.id,amount:n}).then(function(o){mine(o);shopMe(o);var l=((o.auction||{}).lots||[]).find(function(y){return y.id===x.id});
+        toast(F(l&&!l.reserveMet?${tq("Your bid of {0} leads, but it's below the seller's reserve. The car isn't sold for less.")}:${tq('Your bid of {0} leads.')},eur(n)))},
         function(e){if(e.status===401)toast(${tq('Sign in with Steam to bid.')},true);else toast(e.message)}).then(function(){return relots(true)}).then(function(){b.disabled=i.disabled=false})};
     return d}
 ${mineJs()}${seasonJs(seasonData(rallies, sides))}  // THE GARAGE (the user, 1 Jan 2027: "There should be a garage page so u can see what cars u have and what cards u have ... then when i see

@@ -3030,6 +3030,7 @@
  "%d H": "%d 小时",
  "TEAM  ·  %s": "车队  ·  %s",
  "Done: you lead at %s.": "完成：你以 %s 领先。",
+ "Done: you lead at %s, but the seller's reserve isn't met yet. The car isn't sold for less.": "完成：你以 %s 领先，但尚未达到卖家的底价。低于底价不会成交。",
  "The %s at auction for %d hours, as it is: estimate %s to %s.": "%s 按现状拍卖 %d 小时：估价 %s 到 %s。",
  "Reserve: %s. The house takes %d %% of the sale; it is locked until the close.": "底价：%s。拍卖行抽取成交价的 %d %%；在结束前锁定。",
  "Done: it is up for auction.": "完成：已上拍。",

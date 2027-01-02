@@ -1915,6 +1915,15 @@ def bill(car):
     return '  ·  %s' % eur(pay) if pay else ''
 
 
+def bid_word(after, lot_id, amount):
+    """What a bid of mine says once it is in (`after`: the career after it): it leads; or it leads under the seller's
+    reserve, and the car isn't sold for that (a bidder who led to the end asked where the car was: Discord, 2 Jan 2027)."""
+    lot = next((x for x in ((after or {}).get('auction') or {}).get('lots') or [] if x.get('id') == lot_id), None)
+    if lot and lot.get('reserveMet') is False:
+        return _('Done: you lead at %s, but the seller\'s reserve isn\'t met yet. The car isn\'t sold for less.') % eur(amount)
+    return _('Done: you lead at %s.') % eur(amount)
+
+
 def click(ig, action, arg):
     """CAREER's actions (ig_career.click sends them here). -> True when it was one of them."""
     cr = _cr(ig)
@@ -1958,7 +1967,7 @@ def click(ig, action, arg):
             ig.ask(_('BID'), [_('%s for the %s (%s)?') % (eur(amount), lot['name'], _chassis(lot)),
                               _('Estimate %s to %s. Repairs: %s.') % (eur(lot.get('lo')), eur(lot.get('hi')), eur(lot.get('bill') or 0)),
                               _('Your money is locked until someone bids more.')],
-                   _('BID'), lambda: cr.act('auction/bid', {'id': lot['id'], 'amount': amount}, _('Done: you lead at %s.') % eur(amount)))
+                   _('BID'), lambda: cr.act('auction/bid', {'id': lot['id'], 'amount': amount}, lambda after: bid_word(after, lot['id'], amount)))
     elif action == 'withdraw':
         ig.ask(_('WITHDRAW'), [_('Take this car out of the auction?')], _('WITHDRAW'),
                lambda: cr.act('auction/withdraw', {'id': int(arg)}, _('Done: back in your garage.')), safe=True)

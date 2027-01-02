@@ -498,7 +498,8 @@ at half the estimate's low end.
 - A bid raises the top one by at least €250 (from €10,000: €500; €50,000: €1,000; €200,000: €2,500). It is held from
   the bidder's own money until outbid or the close. A bid in the last 5 minutes moves the close on by 5 minutes.
 - At the close the top bid at or over the reserve buys the car (into the buyer's garage; their active car if they have
-  none and it races in their championship, else a collection car); the seller is paid less the house's 5 %. Under the reserve, or no bid: back to the seller's garage.
+  none and it races in their championship, else a collection car); the seller is paid less the house's 5 %. Under the reserve, or no bid: back to the seller's garage
+  (the top bidder is told why, as is one whose bid leads under the reserve; never the reserve's amount).
 - The house buys any car at once for 60 % of its guide price, and puts it up. Each week it puts up three lots of its own
   for each tier (some wrecks, some ex-works). A house lot no one buys is gone.
 - `GET /api/career/auctions` (anyone: the lots, and a signed-in driver's bids and lots), `POST

@@ -3086,6 +3086,7 @@
  "%d H": "%d H",
  "TEAM  ·  %s": "ÉQUIPE  ·  %s",
  "Done: you lead at %s.": "Fait : vous menez à %s.",
+ "Done: you lead at %s, but the seller's reserve isn't met yet. The car isn't sold for less.": "Fait : vous menez à %s, mais le prix de réserve du vendeur n'est pas encore atteint. La voiture ne part pas à moins.",
  "The %s at auction for %d hours, as it is: estimate %s to %s.": "La %s aux enchères pendant %d heures, en l'état : estimation %s à %s.",
  "Reserve: %s. The house takes %d %% of the sale; it is locked until the close.": "Réserve : %s. La maison prend %d %% de la vente ; elle est bloquée jusqu'à la clôture.",
  "Done: it is up for auction.": "Fait : elle est aux enchères.",

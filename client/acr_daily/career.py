@@ -160,7 +160,7 @@ class Career:
 
     def act(self, what, body=None, done=None, then=None):
         """POST /api/career/<what>: the career after it (or the server's no, in msg). done: the word once it is done;
-        then(): called on the UI thread after it (the events refreshed: a car changed, a round's entry...)."""
+        (or done(the career after it) -> the word); then(): called on the UI thread after it (the events refreshed: a car changed, a round's entry...)."""
         if self.busy:
             return
         self.busy, self.msg, self.ok = True, _('Please wait…'), None
@@ -177,7 +177,7 @@ class Career:
         threading.Thread(target=go, daemon=True).start()
 
     def _acted(self, d, done, then):
-        self.busy, self.data, self.msg, self.ok = False, d, done, True
+        self.busy, self.data, self.msg, self.ok = False, d, done(d) if callable(done) else done, True
         self._at = time.monotonic()
         self.lots = {k: v for k, v in self.lots.items() if k.startswith('_busy_')}   # (a bid: the lots' bids anew)
         if then:

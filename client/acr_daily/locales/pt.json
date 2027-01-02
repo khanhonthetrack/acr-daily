@@ -3086,6 +3086,7 @@
  "%d H": "%d H",
  "TEAM  ·  %s": "EQUIPE  ·  %s",
  "Done: you lead at %s.": "Pronto: você lidera com %s.",
+ "Done: you lead at %s, but the seller's reserve isn't met yet. The car isn't sold for less.": "Pronto: você lidera com %s, mas o preço mínimo do vendedor ainda não foi atingido. O carro não é vendido por menos.",
  "The %s at auction for %d hours, as it is: estimate %s to %s.": "O %s em leilão por %d horas, no estado em que está: estimativa de %s a %s.",
  "Reserve: %s. The house takes %d %% of the sale; it is locked until the close.": "Mínimo: %s. A casa fica com %d %% da venda; fica bloqueado até o fechamento.",
  "Done: it is up for auction.": "Pronto: está em leilão.",

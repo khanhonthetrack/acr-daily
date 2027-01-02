@@ -136,6 +136,8 @@ export async function closeAuctions(env, now, limit = 10) {
     } else {
       stmts.push(env.DB.prepare('UPDATE career_cars SET listed = NULL WHERE id = ?').bind(a.car_id),
         newsStmt(env, a.seller, 'garage', `Not sold: the ${name} (${a.top_sid ? `the reserve of ${eur(a.reserve)} was not met` : 'no bids'}); back in your garage`, now));
+      // (and its top bidder, who only saw the car go: Discord, 2 Jan 2027; the reserve's amount stays the seller's)
+      if (a.top_sid) stmts.push(newsStmt(env, a.top_sid, 'garage', `Not sold: your ${eur(a.top)} on the ${name} was below the seller's reserve. Your money is free again`, now));
     }
     try { await env.DB.batch(stmts); } catch (e) {
       if (/UNIQUE|constraint/i.test(String(e && e.message || e))) continue;   // (settled by another run)

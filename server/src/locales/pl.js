@@ -4498,6 +4498,7 @@ export default {
  "Enter at least {0}.": "Wpisz co najmniej {0}.",
  "Bid {0} for the {1}? Your money is locked until someone bids more. If you win, you get the car as it is.": "Zalicytować {0} za {1}? Twoje pieniądze są zablokowane, aż ktoś da więcej. Jak wygrasz, dostajesz auto w takim stanie, w jakim jest.",
  "Your bid of {0} leads.": "Twoja oferta {0} prowadzi.",
+ "Your bid of {0} leads, but it's below the seller's reserve. The car isn't sold for less.": "Twoja oferta {0} prowadzi, ale jest poniżej ceny minimalnej sprzedawcy. Za mniej auto nie zostanie sprzedane.",
  "Sell a car from your garage": "Sprzedaj auto ze swojego garażu",
  "Garage repairs": "Naprawy w garażu",
  "Sign in with Steam to see your cars and cards.": "Zaloguj się przez Steam, żeby zobaczyć swoje auta i karty.",

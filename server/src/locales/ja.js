@@ -4426,6 +4426,7 @@ export default {
  "Enter at least {0}.": "{0}以上を入力してください。",
  "Bid {0} for the {1}? Your money is locked until someone bids more. If you win, you get the car as it is.": "{1}に{0}で入札しますか？ 誰かがもっと高く入札するまでお金はロックされます。落札したら、車は今の状態のまま手に入ります。",
  "Your bid of {0} leads.": "あなたの{0}の入札がトップです。",
+ "Your bid of {0} leads, but it's below the seller's reserve. The car isn't sold for less.": "あなたの{0}の入札がトップですが、出品者の最低落札価格を下回っています。その価格未満では売却されません。",
  "Sell a car from your garage": "ガレージの車を売る",
  "Garage repairs": "ガレージ修理",
  "Sign in with Steam to see your cars and cards.": "車とカードを見るにはSteamでログインしてください。",

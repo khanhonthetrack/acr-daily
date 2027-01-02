@@ -3136,6 +3136,7 @@
  "%d H": "%d GODZ.",
  "TEAM  ·  %s": "ZESPÓŁ  ·  %s",
  "Done: you lead at %s.": "Gotowe: prowadzisz z %s.",
+ "Done: you lead at %s, but the seller's reserve isn't met yet. The car isn't sold for less.": "Gotowe: prowadzisz z %s, ale cena minimalna sprzedawcy nie jest jeszcze osiągnięta. Za mniej auto nie zostanie sprzedane.",
  "The %s at auction for %d hours, as it is: estimate %s to %s.": "%s na aukcji przez %d godzin, w stanie, w jakim jest: wycena %s do %s.",
  "Reserve: %s. The house takes %d %% of the sale; it is locked until the close.": "Cena minimalna: %s. Dom bierze %d %% ze sprzedaży; jest zablokowany do zamknięcia.",
  "Done: it is up for auction.": "Gotowe: wystawiony na aukcję.",

@@ -3086,6 +3086,7 @@
  "%d H": "%d STD",
  "TEAM  ·  %s": "TEAM  ·  %s",
  "Done: you lead at %s.": "Fertig: du führst mit %s.",
+ "Done: you lead at %s, but the seller's reserve isn't met yet. The car isn't sold for less.": "Fertig: du führst mit %s, aber der Mindestpreis des Verkäufers ist noch nicht erreicht. Darunter wird das Auto nicht verkauft.",
  "The %s at auction for %d hours, as it is: estimate %s to %s.": "Der %s für %d Stunden in der Auktion, wie er ist: Schätzung %s bis %s.",
  "Reserve: %s. The house takes %d %% of the sale; it is locked until the close.": "Mindestpreis: %s. Das Haus nimmt %d %% des Verkaufs; bis zum Ende ist er gesperrt.",
  "Done: it is up for auction.": "Fertig: er ist in der Auktion.",

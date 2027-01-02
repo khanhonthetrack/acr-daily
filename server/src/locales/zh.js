@@ -4426,6 +4426,7 @@ export default {
  "Enter at least {0}.": "请至少输入 {0}。",
  "Bid {0} for the {1}? Your money is locked until someone bids more. If you win, you get the car as it is.": "为 {1} 出价 {0}？在有人出更高价之前，你的钱会被锁定。赢了的话，车按现状归你。",
  "Your bid of {0} leads.": "你的出价 {0} 领先。",
+ "Your bid of {0} leads, but it's below the seller's reserve. The car isn't sold for less.": "你的出价 {0} 领先，但低于卖家的底价。低于底价不会成交。",
  "Sell a car from your garage": "出售车库里的车",
  "Garage repairs": "车库维修",
  "Sign in with Steam to see your cars and cards.": "请用 Steam 登录以查看你的车和卡。",
