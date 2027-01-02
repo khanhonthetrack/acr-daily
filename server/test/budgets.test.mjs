@@ -16,24 +16,24 @@ import { EVENING, evening, HOUR, MIN, setTime, site } from './sim/world.mjs';
 const TWO = [2, 20];                                   // (the drivers)
 //                                     first next
 const LOOKS = [
-  ['the ranked session under way',       13,  11, (w) => w.S],
+  ['the ranked session under way',        5,   3, (w) => w.S],
   ['its chat',                            4,   3, (w) => `${w.S}/chat?after=0`],
-  ['/api/liverallies',                   15,  14],
-  ['/api/me/events',                     16,  14],
+  ['/api/liverallies',                    4,   2],
+  ['/api/me/events',                      5,   3],
   ['/api/events/<id>, ranked',           13,  11, (w) => `/api/events/${w.ev}`],
   ['/api/events/<id>/live',               7,   6, (w) => `/api/events/${w.ev}/live`],
   ['/api/events/live',                    3,   2],
-  ['/api/community',                      5,   3],
+  ['/api/community',                      4,   2],
   ['/api/leagues',                        4,   3],
   ['/api/leaderboard',                    2,   0, () => '/api/leaderboard?slot=1'],
   ['/api/live',                           2,   0, (w) => `/api/live?date=${w.today}&slot=1`],
   ['/api/tt/live',                        3,   1, (w) => `/api/tt/live?week=${w.week}&slot=1`],
-  ['/api/tt',                             9,   8],
+  ['/api/tt',                             7,   6],
   ['/api/tt/board',                       3,   2, (w) => `/api/tt/board?week=${w.week}&slot=1`],
   ["a run's trace",                       3,   0, (w) => `/api/runs/${w.runs[3]}/trace`],
   ['a run without one',                   3,   0, (w) => `/api/runs/${w.runs[4]}/trace`, undefined, 404],
   ["a time trial run's trace",            4,   2, (w) => `/api/tt/runs/${w.ttRuns[3]}/trace`],
-  ['/api/challenges/today',               5,   4],
+  ['/api/challenges/today',               2,   0],
   ['/api/copilot',                        9,   8],
   ['/api/career',                        33,  32],
   ['/api/replays/wanted',                 3,   2],
@@ -42,7 +42,7 @@ const LOOKS = [
   ['/api/licences',                       5,   4],
   ['/api/me',                             4,   3],
   ["a driver's page",                     3,   2, () => '/api/drivers/76561198000000001'],
-  ['a session open for sign-up',          4,   3, (w) => `/api/liverallies/${w.soon.series.key}/${w.soon.starts}`, (w) => w.soon.starts - EVENING - 20 * MIN],
+  ['a session open for sign-up',          3,   2, (w) => `/api/liverallies/${w.soon.series.key}/${w.soon.starts}`, (w) => w.soon.starts - EVENING - 20 * MIN],
 ];
 /** What an app on the stage sends; here one number, the second driver's. */
 const SENDS = [
