@@ -1,7 +1,7 @@
 // /career: CAREER on the website (src/career.js, docs/career.md): the ladder from Rookie to World (each championship's
 // logo, its cars and the size of their runs), this season's five rallies, the one 20-stage route each tier drives a part
 // of, the points, any championship's standings, the sponsor (a target and a rival each rally), the garage (the dealer's
-// runs, the auction house and its lots), the store's packs and their odds, the money, the legends; the signed-in driver's own career at the top. Driven in
+// runs, the auction house and its lots), the store's packs and their odds, the money, the past seasons; the signed-in driver's own career at the top. Driven in
 // the app (the game's CAREER tab). Hidden for now, like LICENCES beside it (/licences): linked from nowhere, out
 // of search engines (src/index.js).
 //
@@ -174,7 +174,7 @@ table.mt th{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;t
 .cw.tabbed .tp{display:none}.cw.tabbed .tp.on{display:block}.tp>.sec:first-child h2{margin-top:22px}
 .pk{background:#000;border:1px solid #2b2b31}.pk .hd{background:var(--c);color:#000;padding:14px 18px;display:flex;justify-content:space-between;align-items:end;font:700 40px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .pk .hd small{font-size:15px;letter-spacing:.14em}.pk .bd{padding:12px 18px 14px}.pk .bd div{display:flex;justify-content:space-between;font-size:14px;color:#d4d4d8;padding:4px 0}.pk .bd div b{font:700 17px/1 'Barlow Condensed',sans-serif;color:var(--g,#f4f4f5)}
-.legends{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.legends[hidden]{display:none}.legends{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .leg{background:#000;border:1px solid #2b2b31;padding:12px 14px}.leg .s{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:#85858e;text-transform:uppercase}
 .leg ol{margin:8px 0 0;padding-left:22px;font-size:14px}
 .note{color:#85858e;font-size:13px}
@@ -478,7 +478,6 @@ export function careerPage(env, now = Date.now(), on = true) {
   const preseason = pre ? `<section class="sec"><h2>${esc(t('Preseason'))}</h2><div class="pre">
     <div class="phd">${art('champ-preseason', PRESEASON.name)}<div class="when">${preOpen ? esc(t('Live')) + ' · ' : ''}<span data-t="${PRESEASON.opens}"></span> – <span data-t="${PRESEASON.closes - 1}"></span></div></div>
     <p class="lead">${esc(t('One rally before Season 1, {0} stages over {1} days, open to every career driver. Hardcore Mode, no respawn, one superrally.', PRESEASON_STAGES, PRESEASON.days.length))}</p>
-    <p id="pre-res"></p>
     <div class="days">${preDays}</div>
     <div class="facts"><div class="sd"><span class="tag">${esc(t('The car'))}</span><p>${esc(t('Everyone drives a {0} lent for the rally. Repairs and the recovery truck are free.', R.champs.flatMap((c) => c.cars).find((c) => c.id === PRESEASON.car)?.name || 'Peugeot 208 Rally4'))}</p></div>
       <div class="sd"><span class="tag">${esc(t('Payouts'))}</span>
@@ -573,14 +572,13 @@ export function careerPage(env, now = Date.now(), on = true) {
       <li>${esc(t('Put yours up for {0} hours, with a minimum price if you want. The house keeps {1}.', A.hours.join(' / '), pct(A.commission)))}</li>
       <li>${esc(t('In a hurry? The house buys your car right away for {0} of its value.', pct(A.houseShare)))}</li></ul></div></section></div>
 
-  <div class="tp" id="t-standings"><div class="g2">
+  <div class="tp" id="t-standings">
   <section class="sec"><h2>${esc(t('Standings'))}</h2>
     <div class="chips" id="chips"></div><div class="grps" id="grps"></div><div id="table"><div class="note">${esc(t('Loading…'))}</div></div>
-    <div class="zl"><span><i style="background:#30d158"></i>${esc(t('Promotion'))}</span><span><i style="background:#FF4655"></i>${esc(t('Relegation'))}</span></div></section>
-  <section class="sec"><h2>${esc(t('Legends'))}</h2><div class="legends" id="legends"><div class="note">${esc(t('World podiums of each season.'))}</div></div></section></div></div>
+    <div class="zl"><span><i style="background:#30d158"></i>${esc(t('Promotion'))}</span><span><i style="background:#FF4655"></i>${esc(t('Relegation'))}</span></div></section></div>
 
   <div class="tp" id="t-about">
-  <nav class="snav"><a href="#about">${esc(t('How it works'))}</a><a href="#about/ladder">${esc(t('Ladder'))}</a><a href="#about/rules">${esc(t('Rules'))}</a><a href="#about/money">${esc(t('Money'))}</a></nav>
+  <nav class="snav"><a href="#about">${esc(t('How it works'))}</a><a href="#about/ladder">${esc(t('Ladder'))}</a><a href="#about/rules">${esc(t('Rules'))}</a><a href="#about/money">${esc(t('Money'))}</a><a href="#about/past">${esc(t('Past seasons'))}</a></nav>
   <section class="sec"><h2>${esc(t('How it works'))}</h2><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">${about}</div></section>
   <section class="sec" id="s-ladder"><h2>${esc(t('Tiers'))}</h2>
     <p class="lead">${esc(t('From Club up you race in groups of 30. After the season the top 5 of each group go up and the bottom 10 go down. Rookie is one big group, and the top 80 go up. If you don\'t drive all season, you go down. Free places go to the best from the tier below.'))}</p>
@@ -604,7 +602,8 @@ export function careerPage(env, now = Date.now(), on = true) {
     <p class="lead">${esc(t('Repairs cost money: by the minute at the Service Park, or in your garage between rallies. If you retire, you pay the recovery truck too. Rookies pay half price, and it goes up a bit with every tier.'))}</p>
     <div class="mtw"><table class="mt tiermoney"><tr>${moneyHeads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${moneyRows}</table></div>
     <p class="note">${esc(t('Target: safe / fair / bold sponsor. The Finale\'s prize money is {0}×.', R.econ.finalePurse))}</p>
-    <div class="box"><h4>${esc(t('If you run out of money'))}</h4><p>${esc(t('You can\'t go below zero. If you can\'t pay for a repair, the mechanics fix the part to {0} % for free. No car and no money? Your sponsor lends you one.', R.econ.patch))}</p></div></section></div>
+    <div class="box"><h4>${esc(t('If you run out of money'))}</h4><p>${esc(t('You can\'t go below zero. If you can\'t pay for a repair, the mechanics fix the part to {0} % for free. No car and no money? Your sponsor lends you one.', R.econ.patch))}</p></div></section>
+  <section class="sec" id="s-past"><h2>${esc(t('Past seasons'))}</h2><button type="button" class="xb" id="pastb">${esc(t('Show past seasons'))}</button><div class="legends" id="past" hidden><div class="note">${esc(t('Loading…'))}</div></div></section></div>
   </div>`, `
   // the tabs (the user, 21 Dec 2026: "split into tabs, clear"): one shown, its address #<tab>; without this script every
   // tab's content shows one under the other, as before
@@ -622,14 +621,21 @@ export function careerPage(env, now = Date.now(), on = true) {
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fromHash)})();   // (the tabs' widths change once the fonts are in)
   var CH=${JSON.stringify(R.champs.map((c) => ({ key: c.key, name: c.name, tier: c.tier }))).replace(/</g, '\\u003c')},TN=${JSON.stringify(tierName).replace(/</g, '\\u003c')};
   var PH=${JSON.stringify(lotPhotos).replace(/</g, '\\u003c')};
-  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,MYCH=null,PRE=null,CASH=null,LOTID=null,ME_O=null,GO=null,READY=false;
+  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,MYCH=null,CASH=null,LOTID=null,ME_O=null,GO=null,READY=false;
   function eur(n){n=Math.round(n||0);return (n<0?'-':'')+'€'+Math.abs(n).toLocaleString('en-US')}
   [].forEach.call(document.querySelectorAll('[data-t]'),function(d){d.textContent=FDATE(+d.getAttribute('data-t'))});
   function logo(name,alt){var i=el('img','logo');i.src='/career/art/'+name+'.webp';i.alt=alt||'';return i}
-  // (the Warm-Up's results: its event's page, for who is signed in and has a career; nothing led there, and a driver looked
-  // for them in the season's standings, everybody at 0 points in the order of the alphabet: Discord, 27 Dec 2026)
-  function preBtn(){if(!ME||!PRE||!PRE.eventId||PRE.status==='soon')return null;var a=el('a','btn small',${tq('Warm-Up results')});a.href='/e/'+PRE.eventId;return a}
-  function mine(o){PRE=o&&o.preseason||null;CASH=o&&o.started&&o.me?o.me.spendable:null;var pb=preBtn();if(pb&&$('pre-res')){$('pre-res').innerHTML='';$('pre-res').appendChild(pb)}var b=$('mine');b.innerHTML='';add(b,el('div','k',${tq('Your career')}));
+  // ABOUT's PAST SEASONS, behind a button (the user, 2 Jan 2027: no Warm-Up on the other tabs, "In About there can be a button to show prior seasons"):
+  // each season's World podium, and the Warm-Up of before the first one. Its results are its event's page, for who is signed in
+  function past(o){var box=$('past'),by={};if(!o)return;box.innerHTML='';
+    (o.legends||[]).forEach(function(r){(by[r.season]=by[r.season]||[]).push(r)});
+    Object.keys(by).forEach(function(k){var c=el('div','leg'),ol=el('ol');add(c,el('div','s',k),el('div','note',${tq('World podium')}));by[k].forEach(function(r){var li=el('li');driverName(li,r);ol.appendChild(li)});c.appendChild(ol);box.appendChild(c)});
+    var w=o.preseason;if(w&&w.status==='closed'){var c=el('div','leg');add(c,el('div','s',w.name),el('div','note',FDATE(w.opens)+' – '+FDATE(w.closes-1)+' · '+P(${tqp('{0} driver', '{0} drivers')},w.drivers)));
+      if(ME){var a=el('a','btn small',${tq('Results')});a.href='/e/'+w.eventId;add(c,add(el('p'),a))}box.appendChild(c)}
+    if(!box.firstChild)box.appendChild(el('div','note',${tq('No season is over yet.')}))}
+  function showPast(on){$('past').hidden=!on;$('pastb').hidden=on}
+  $('pastb').onclick=function(){showPast(true)};
+  function mine(o){CASH=o&&o.started&&o.me?o.me.spendable:null;var b=$('mine');b.innerHTML='';add(b,el('div','k',${tq('Your career')}));
     if(!ME){add(b,el('p',null,${tq('Sign in to see your championship, your money and your place.')}),steamBtn());return}
     if(!o||!o.started){add(b,el('h3',null,ME.name||''),el('p',null,${tq('Open CAREER in the game\'s menu to see it.')}));return}
     document.querySelector('.cw').classList.add('in');   // (a phone: my career in place of the words about it)
@@ -674,8 +680,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     if(!box.querySelector('table')){box.innerHTML='';add(box,el('div','note',${tq('Loading…')}))}
     api('/api/career/standings?champ='+SEL+'&group='+GRP+'&page='+PAGE+(mode==='all'?'':'&who='+mode)+(mode==='starred'?'&ids='+stars().slice(-300).join(','):'')).then(function(j){
       if(no!==ASKED)return;box.innerHTML='';PAGE=j.page;grps(j);
-      if(!j.drove){add(box,el('div','note',Date.now()<${base}?F(${tq('Nobody has points yet: the first rally opens on {0}.')},FDATE(${base})):${tq('No one has driven a rally of this season yet.')}));
-        var pb=preBtn();if(pb){var pp=el('p');pp.appendChild(pb);box.appendChild(pp)}}
+      if(!j.drove){add(box,el('div','note',Date.now()<${base}?F(${tq('Nobody has points yet: the first rally opens on {0}.')},FDATE(${base})):${tq('No one has driven a rally of this season yet.')}))}
       box.appendChild(whoBtns(j));
       if(!j.standings.length){add(box,el('div','note',mode==='team'?${tq('No drivers from your team in this group.')}:${tq('No starred drivers in this group. Use the ☆ next to a driver\'s name to add one.')}));return}
       var tb=el('table','cst'),h=el('tr');add(h,el('th',null,'#'),el('th',null,${tq('Driver')}));
@@ -960,17 +965,14 @@ ${mineJs()}${seasonJs(seasonData(rallies, sides))}  // THE GARAGE (the user, 1 J
   $('dsort').onchange=function(){DSORT=this.value;ddraw()};ddraw();dstock();wsync();
   // the views by address: #auction/<lot>, #dealer/<car>, #dealer/compare
   window.SUBR=function(k,r){if(k==='auction'&&LOTS){if(+r)openLot(+r);else closeLot()}
-    if(k==='about'&&r&&$('s-'+r))$('s-'+r).scrollIntoView();
+    if(k==='about'&&r&&$('s-'+r)){if(r==='past')showPast(true);$('s-'+r).scrollIntoView()}
     if(k==='sponsor'&&r==='interview'&&ME_O)$('myint').scrollIntoView();
     if(k==='dealer'){if(r==='compare')openCmp();else if(DCM[r])openCar(r);else closeCar()}};
   // signed in: the watched models, this season's stock and the driver's own prices (/api/career)
   function shopMe(o){if(o&&o.started){ME_O=o;if(GO&&!(o.cars||[]).some(function(c){return c.id===GO.id&&!c.listed&&(GO.k!=='fix'||(c.repair.lines||[]).length)}))GO=null}gdraw();mdraw();if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);if(o&&o.dealer&&o.dealer.new){STOCK={};o.dealer.new.forEach(function(x){STOCK[x.car]=x});dstock();buys()}}
   function route(){var h=location.hash.slice(1),k=h.split('/')[0];window.SUBR(k,decodeURIComponent(h.slice(k.length+1)))}
   route();
-  function legends(L){var box=$('legends');if(!L||!L.length)return;box.innerHTML='';var by={};
-    L.forEach(function(r){var k=r.season;(by[k]=by[k]||[]).push(r)});
-    Object.keys(by).forEach(function(k){var c=el('div','leg'),ol=el('ol');add(c,el('div','s',k));by[k].forEach(function(r){var li=el('li');driverName(li,r);ol.appendChild(li)});c.appendChild(ol);box.appendChild(c)})}
-  account().then(function(){return ON?api('/api/career'):null}).then(function(o){READY=true;mine(o);if(o)legends(o.legends);shopMe(o)},function(){READY=true;mine(null);gdraw();mdraw()})
+  account().then(function(){return ON?api('/api/career'):null}).then(function(o){READY=true;mine(o);past(o);shopMe(o)},function(){READY=true;mine(null);gdraw();mdraw()})
     .then(function(){SEL=SEL||'rookie-m';chips();table();lots();if(ON)quotes()});
   `, env);
 }

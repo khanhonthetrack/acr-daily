@@ -203,12 +203,16 @@ test('the shops (22 Dec 2026): the dealer a grid of every model with filters, pa
   assert.doesNotMatch(body, /undefined|NaN|\[object /);
 });
 
-test('/career before the first rally: everybody in the list without a place, and the way to the Warm-Up\'s results', () => {
+test('/career before the first rally: everybody in the list without a place; the Warm-Up and the past podiums only in ABOUT, behind a button', () => {
   // (a driver on Discord, 27 Dec 2026: "the participants in the table are listed in alphabetical order": then no list at all; the user, 2 Jan 2027:
   // "show standings already ... like dailies": everybody, the daily ranking's best first, a dash for the place)
   const html = careerPage({}, Date.UTC(2026, 11, 27, 20), true);
   assert.ok(html.includes(`Date.now()<${CAREER.epoch}?`), 'until the first rally opens, not the career');
-  for (const w of ['Nobody has points yet: the first rally opens on {0}.', 'Warm-Up results', "'/e/'+PRE.eventId", 'if(!j.drove)', "x.pos?String(x.pos):'–'", 'whoBtns(j)', 'return r.me&&r.rounds']) assert.ok(html.includes(w), w);
+  for (const w of ['Nobody has points yet: the first rally opens on {0}.', 'if(!j.drove)', "x.pos?String(x.pos):'–'", 'whoBtns(j)', 'return r.me&&r.rounds']) assert.ok(html.includes(w), w);
+  // (the user, 2 Jan 2027: "Is legends necessary?", "Remove connections/buttons to warm up rally ... In About there can be a button to show prior seasons")
+  const at = (id) => html.indexOf(`id="${id}"`), standings = html.slice(at('t-standings'), at('t-about'));
+  assert.doesNotMatch(standings, /Legends|Warm-Up|id="past"/);
+  assert.match(html.slice(at('t-about')), /id="s-past"[\s\S]{0,120}id="pastb">Show past seasons<\/button><div class="legends" id="past" hidden>/);
 });
 
 test('a phone: nothing of it wider than the screen by design, my career first, 72 groups in a list and not in a row', () => {
