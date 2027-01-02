@@ -194,8 +194,8 @@ export function timeTrialPage(env, opts = {}) {
     var paid=b.stats.paidPlaces;
     var mine=null;
     rows.forEach(function(x){var e=x.e,tr=el('tr',(x.pos===1?'p1 ':'')+(b.prizes&&e.rank<=paid?'paid ':'')+(b.prizes&&!CTLPICK[key]&&e.rank===paid&&b.entries.length>paid?'cut ':'')+(ME&&e.steamId===ME.steamId?'me':''));
-      tr.appendChild(el('td','pos',String(x.pos)));
-      var d=el('td','drv'),a=el('a');a.href='/d/'+e.steamId;a.style.textDecoration='none';flag(a,e.country);teamTag(a,e);if(e.look&&e.look.badge)add(a,e.look.badge+' ');
+      tr.appendChild(el('td','pos',String(x.pos)));tr._who={sid:e.steamId,tag:rowTag(e)};
+      var d=el('td','drv'),a=el('a');d.appendChild(starBtn(e.steamId,function(){if(whoMode()==='starred')sheet(tw,b,s)}));a.href='/d/'+e.steamId;a.style.textDecoration='none';flag(a,e.country);teamTag(a,e);if(e.look&&e.look.badge)add(a,e.look.badge+' ');
       // the name in its colour from the shop, a gradient across it as on the daily sheets
       var nm=el('span',null,e.name||${tq('a driver')}),lk=e.look;a.appendChild(nm);
       if(lk&&lk.grad){nm.style.backgroundImage='linear-gradient(90deg,'+lk.grad.join(',')+')';nm.style.webkitBackgroundClip='text';nm.style.backgroundClip='text';nm.style.color='transparent'}
@@ -210,7 +210,11 @@ export function timeTrialPage(env, opts = {}) {
       if(b.prizes){var pz=el('td','prize r');if(e.prize)pz.appendChild(cr(e.prize));tr.appendChild(pz)}
       body.appendChild(tr)});
     tw.appendChild(tb);
-    paginate(body,key+(CTLPICK[key]||''),tb);   // (30 a page: src/pager.js)
+    // All / My team / Starred, as on the dailies' sheets (src/stars.js): the rows not in it hidden, the places the overall ones
+    whoBar(tb,function(){sheet(tw,b,s)});
+    whoApply([].slice.call(body.children),function(m,n){
+      if(!n){var tr=el('tr');tr.setAttribute('data-nopage','');var td=el('td','empty',m==='team'?${tq('No drivers from your team on this stage.')}:${tq('No starred drivers on this stage. Use the ☆ next to a driver\'s name to add one.')});td.colSpan=hr.children.length;tr.appendChild(td);body.appendChild(tr)}
+      paginate(body,key+(CTLPICK[key]||'')+m,tb)});   // (30 a page: src/pager.js)
     // the comments are everyone's once the week is over (src/commentboard.js); until then a driver sees their own
     if(mine&&b.commentsAt&&Date.now()<b.commentsAt){var on='tt:'+b.week+'/'+b.slot;
       api('/api/comments/mine?on='+encodeURIComponent(on)).then(function(j){var t=j&&j.comments&&j.comments[on];if(!t||!mine.isConnected)return;

@@ -62,6 +62,12 @@ test('the daily\'s page and the time trial page draw the icons, and their script
   }
 });
 
+test('the time trial boards have the dailies\' All / My team / Starred', () => {
+  const h = timeTrialPage({}), sheet = h.slice(h.indexOf('function sheet('), h.indexOf('function enter('));
+  for (const x of ['starBtn(e.steamId', 'tag:rowTag(e)', 'whoBar(tb', 'whoApply(']) assert.ok(sheet.includes(x), x);
+  for (const x of ['function starBtn', 'function whoBar', 'function whoApply', '.whobar{']) assert.ok(h.includes(x), x);
+});
+
 test('the controller: a fourth character, known without the assists too, only the three there are', () => {
   for (const [c, s] of [['wheel', '10-w'], ['gamepad', '10-p'], ['keyboard', '10-k'], [null, '10-'], ['constructor', '10-'], [1, '10-']]) {
     assert.equal(packAssists({ abs: true, tc: false, cockpit: null, controller: c }), s);

@@ -4,7 +4,7 @@
 // the overall ones: rows are only hidden. My team: the signed-in driver's team tag (/api/me team), matched against each
 // row's tag (teams' tags are unique, schema.sql teams.tag_key).
 // Put into the home page's script (site.js: the daily timing sheets) and every shell() page's (leaguepages.js: an
-// event's standings; the Driver page's star by the name).
+// event's standings; timetrialpage.js: the time trial's boards; the Driver page's star by the name).
 import { tq } from './i18n.js';
 
 export const STARS_CSS = `
