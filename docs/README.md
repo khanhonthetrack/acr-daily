@@ -33,6 +33,7 @@ and the second half is for anyone working on the code or running a server.
 - [party-mode.md](party-mode.md): email sign-in, co-drivers on a phone, party rallies and hotseat dailies: how they work and
   what is still to do
 - [translations.md](translations.md): the ten languages and the translation workflow
+- [read-replicas.md](read-replicas.md): more room for the database: switching its copies on and off
 - [releasing.md](releasing.md): releases, test builds and the other things published on GitHub
 - [installer.md](installer.md): the installer, signing and antivirus false alarms
 - [admin.md](admin.md): the admin page, `admin.py` and bug reports

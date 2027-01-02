@@ -3,6 +3,7 @@
 // used until its time is up or something it is built from changes (dropCached: a run, a report, an admin action).
 
 import { MODS_KEY, modsUnknown } from './modset.js';
+import { found } from './replicas.js';
 
 const MAX_BODY = 1_500_000;   // D1 rows hold 2 MB at most; anything bigger is just built every time
 
@@ -46,7 +47,8 @@ export async function cached(env, key, ttlMs, build, nearS = 0, lastGood = 600) 
       return JSON.parse(have.body);                    // (an object of its own for each: some add to it)
     }
   }
-  const hit = await env.DB.prepare('SELECT body, expires FROM cache WHERE key = ? AND expires > ?').bind(key, now).first();
+  // (found: none in a read replica, then the primary's, and what is built now to be kept is built from there. src/replicas.js)
+  const hit = await found(env, () => env.DB.prepare('SELECT body, expires FROM cache WHERE key = ? AND expires > ?').bind(key, now).first());
   if (hit) {
     hold(env, key, hit.expires, hit.body);
     return JSON.parse(hit.body);

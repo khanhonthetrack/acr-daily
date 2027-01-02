@@ -77,6 +77,7 @@ import { remixersOut } from './remixers.js';
 import { cached, dropCached, dropExpired, dropNearby, nearby } from './cache.js';
 import { packAssists, unpackAssists } from './assists.js';
 import { metered, patienceFor, patient, shed, tells, whenBusy } from './dbmeter.js';
+import { acted, found, replicated, toPrimary } from './replicas.js';
 import { getTrace, keptTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
 import { boardMessage, dayMessage, teamsMessage, webhook } from './discord.js';
 import { eventsApi, removeEvents, syncEvents } from './discordevents.js';
@@ -1049,7 +1050,7 @@ async function playerFrom(req, env) {
   const hash = await sha256(token), cache = mayKeepMe(req) ? nearCopies() : null;
   const hit = cache && await cache.match(meCopy(hash)).catch(() => null);
   if (hit) return hit.json();
-  const me = await env.DB.prepare(
+  const me = await (env.DB.primary || env.DB).prepare(   // (never a read replica: one without a sign-in of just now would say 401. src/replicas.js)
     'SELECT p.* FROM sessions s JOIN players p ON p.steam_id = s.steam_id WHERE s.token_hash = ?')
     .bind(hash).first();
   // (nobody found is never kept: an app told 401 forgets its sign-in)
@@ -2276,8 +2277,8 @@ async function route(req, env, ctx, L) {
     if (rm) return html(inLang(L, () => viewerPage(+rm[1])));
     let m = path.match(/^\/api\/runs\/(\d+)\/trace$/);
     if (m) {
-      const r = await nearby(`run:${+m[1]}`, 60, () =>
-        env.DB.prepare("SELECT id, track, car, total_ms, resets FROM runs WHERE id = ? AND status = 'finished'").bind(+m[1]).first(), { lastGood: 600 });
+      const r = await nearby(`run:${+m[1]}`, 60, () => found(env, () =>
+        env.DB.prepare("SELECT id, track, car, total_ms, resets FROM runs WHERE id = ? AND status = 'finished'").bind(+m[1]).first()), { lastGood: 600 });
       const trace = r && await keptTrace(env, 'runs', r);
       return trace ? json({ id: r.id, track: r.track, car: r.car, totalMs: r.total_ms, trace }) : err('not found', 404);
     }
@@ -2739,10 +2740,14 @@ export default {
     let status = 500;                                    // (nothing answered: an error of ours)
     try {
       await freshMods(meter.env, ctx);   // the drivers' mods, known to what follows as the catalogue's own are (src/modset.js)
-      const res = await route(req, patient(meter.env, patienceFor(env, req.method, path)), ctx, L)
+      const who = async () => { const t = bearerToken(req) || cookieToken(req); return t && sha256(t); };
+      const asked = await replicated(patient(meter.env, patienceFor(env, req.method, path)), req, path, who);   // (REPLICA_SHARE, wrangler.toml)
+      const answer = () => route(req, asked, ctx, L)
         .catch((e) => failed(e, req, path));             // (what route gives back without waiting for it, a run, a position, presence: past its own catch)
-      const token = req.method === 'POST' && !tells(req.method, path) && (bearerToken(req) || cookieToken(req));
-      if (token) await forgetMe(await sha256(token));   // (something done, a sign-out too: who they are is read again. After it, as the app asks all the time)
+      let res = await answer();
+      if (res.status >= 400 && res.status !== 503 && toPrimary(asked)) res = await answer();   // (a read replica may not have it yet: the primary says)
+      const token = req.method === 'POST' && !tells(req.method, path) && await who();
+      if (token) { await forgetMe(token); await acted(env, token); }   // (something done, a sign-out too: who they are is read again. After it, as the app asks all the time)
       const out = await localized(res, L, req);
       status = out.status;
       return out;

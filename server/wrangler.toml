@@ -46,6 +46,10 @@ SHED = ""
 # ID). One that @everyone can't see and the bot can (see it, send messages, read its history), best one of its own. More than 2 % of the requests failed
 # for 10 minutes: one message, and one when it is over, half an hour apart at least. "" : only a line in the log every 5 minutes
 ALARM_CHANNEL = ""
+# Read replicas (src/replicas.js, docs/read-replicas.md): so many in 100 of the looks at boards, live maps, traces, mods, liveries and drivers are asked of
+# the database's copies near the asker, a little behind it. "0": none, all of it as without them. They answer only once replication is switched on
+# at Cloudflare (until then the main database does): "10" first, then "50", "100". Back to "0" and a deploy: off at once.
+REPLICA_SHARE = "0"
 # MODS_MAX_GB = "200"
 # The mods' weekly check (src/modrounds.js; the user, 31 Dec 2026): a round closes on this day (1: Monday, "deadline is monday midnight") at 23:59 in that
 # zone, its answers are out so many days later (2: Wednesday), and none closes before the first day here.

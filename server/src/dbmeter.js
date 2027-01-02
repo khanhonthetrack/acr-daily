@@ -1,6 +1,7 @@
 // What a request asks of the database, for one request in DB_METER (wrangler.toml; empty: none): one line in the log as it ends, read with
 // `wrangler tail`: db {path, calls, asks (questions: a batch has several), ms (D1's own time), waited (ours, all calls added up), kb (the answers
-// as JSON), refused, top: [[the question's first words, kb, ms]]}. Cloudflare's own figures come half an hour late and know neither the page nor
+// as JSON), refused, by: {region: questions answered there, "WEUR primary" the main database}, session: true when a copy was asked (src/replicas.js),
+// top: [[the question's first words, kb, ms]]}. Cloudflare's own figures come half an hour late and know neither the page nor
 // the size (1 Jan 2027: "D1 DB is overloaded", and two fixes made without them that were not enough). No ids, names or values in it.
 
 const cut = (sql) => String(sql).replace(/\s+/g, ' ').trim().slice(0, 90);
@@ -10,10 +11,12 @@ const bare = (path) => path.replace(/\/(?=[^/]*\d)[^/]+/g, '/*').replace(/\/[A-Z
 export function metered(env, path, rand = Math.random) {
   const every = Number(env.DB_METER) || 0;
   if (!(every >= 1) || rand() * every >= 1) return { env, done() {} };
-  const m = { calls: 0, asks: 0, ms: 0, waited: 0, kb: 0, refused: 0 }, top = [];
+  const m = { calls: 0, asks: 0, ms: 0, waited: 0, kb: 0, refused: 0, by: {} }, top = [];
   const note = (sql, r) => {
     const kb = JSON.stringify((r && r.results) ?? r ?? null).length / 1024, ms = (r && r.meta && r.meta.duration) || 0;
+    const { served_by_region: region, served_by_primary: first } = (r && r.meta) || {};   // (none in wrangler dev, nor with raw())
     m.kb += kb; m.ms += ms; m.asks += 1;
+    if (region) { const at = region + (first ? ' primary' : ''); m.by[at] = (m.by[at] || 0) + 1; }
     top.push([cut(sql), Math.round(kb), +ms.toFixed(1)]);
   };
   const timed = async (go, said) => {
@@ -36,9 +39,11 @@ export function metered(env, path, rand = Math.random) {
     real.set(x, { st, sql });
     return x;
   };
-  const DB = { of: env.DB, prepare: (sql) => statement(env.DB.prepare(sql), sql),
-    batch: (list) => timed(() => env.DB.batch(list.map((x) => real.get(x).st)), (rs) => rs.forEach((r, i) => note(real.get(list[i]).sql, r))),
-    exec: (sql) => env.DB.exec(sql) };
+  const measured = (db) => ({ of: env.DB, prepare: (sql) => statement(db.prepare(sql), sql),
+    batch: (list) => timed(() => db.batch(list.map((x) => real.get(x).st)), (rs) => rs.forEach((r, i) => note(real.get(list[i]).sql, r))),
+    exec: (sql) => env.DB.exec(sql) });
+  const DB = measured(env.DB);
+  if (env.DB.withSession) DB.withSession = (from) => { m.session = true; return measured(env.DB.withSession(from)); };
   return { env: new Proxy(env, { get: (t, k) => (k === 'DB' ? DB : t[k]) }), done() {
     top.sort((a, b) => b[1] - a[1]);
     console.log('db ' + JSON.stringify({ path: bare(path), ...m, ms: +m.ms.toFixed(1), kb: Math.round(m.kb), top: top.slice(0, 4) }));
