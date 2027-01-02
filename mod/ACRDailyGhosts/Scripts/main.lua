@@ -2738,6 +2738,38 @@ function W.free_off(pc, me)
     end
 end
 
+-- The copy of the car the in-car shots are drawn on (watch_tick): ic (nil: none yet) moved on by dt towards raw, where the
+-- car of driver id is drawn, moving at vel a second. Taken at once, at the car's own speed, for another car and when the
+-- car itself jumps (a reset, a freeze). Until 2 January 2027 it began at speed 0 and a jump was "4 m from the copy": over
+-- about 95 km/h the copy fell 4 m behind before it was up to speed, was put on the car at speed 0 again, and so on: the
+-- view snapped 3 to 10 times a second until the car slowed down (the user: "the in-car views pretty laggy").
+function W.steadied(ic, id, raw, vel, dt)
+    local v = vel or {0, 0, 0}
+    local jump = not ic or ic.car ~= id
+    if not jump then
+        local d, far = 0, 0                            -- (off where its speed takes it; off the copy)
+        for i = 1, 3 do
+            d, far = d + (raw[i] - ic.last[i] - (v[i] or 0) * dt) ^ 2, far + (raw[i] - ic.p[i]) ^ 2
+        end
+        jump = d > 400 ^ 2 or far > 400 ^ 2
+    end
+    if jump then
+        return {car = id, p = {raw[1], raw[2], raw[3], raw[4], raw[5], raw[6]}, v = {v[1] or 0, v[2] or 0, v[3] or 0},
+                last = {raw[1], raw[2], raw[3]}}
+    end
+    if dt > 0 then
+        local kv, kp, ka = math.min(1, dt * 3), math.min(1, dt * 2), math.min(1, dt * 10)
+        for i = 1, 3 do
+            ic.v[i] = ic.v[i] + ((raw[i] - ic.last[i]) / dt - ic.v[i]) * kv
+            ic.p[i] = ic.p[i] + ic.v[i] * dt
+            ic.p[i] = ic.p[i] + (raw[i] - ic.p[i]) * kp
+            ic.last[i] = raw[i]
+        end
+        for i = 4, 6 do ic.p[i] = ic.p[i] + angle(raw[i] - ic.p[i]) * ka end
+    end
+    return ic
+end
+
 function watch_tick(pc, me, t)
     if watching and watching.cam and watching.cam:sub(1, 4) == "free" then
         local okf, shown = pcall(W.free_tick, pc, me, t)
@@ -2804,21 +2836,7 @@ function watch_tick(pc, me, t)
     -- then only gently pulled to where the car is drawn. The playback's speed pulses with each batch from the app (+-20 %
     -- from one frame to the next, 26 Nov 2026), which the outside cameras' copy fp still carries; from inside the car
     -- every pulse moved the whole world.
-    local ic = W.ic
-    if not ic or ic.car ~= watching.id or (raw[1] - ic.p[1]) ^ 2 + (raw[2] - ic.p[2]) ^ 2 + (raw[3] - ic.p[3]) ^ 2 > 400 ^ 2 then
-        ic = {car = watching.id, p = {raw[1], raw[2], raw[3], raw[4], raw[5], raw[6]}, v = {0, 0, 0},
-              last = {raw[1], raw[2], raw[3]}}
-    elseif dt > 0 then
-        local kv, kp, ka = math.min(1, dt * 3), math.min(1, dt * 2), math.min(1, dt * 10)
-        for i = 1, 3 do
-            ic.v[i] = ic.v[i] + ((raw[i] - ic.last[i]) / dt - ic.v[i]) * kv
-            ic.p[i] = ic.p[i] + ic.v[i] * dt
-            ic.p[i] = ic.p[i] + (raw[i] - ic.p[i]) * kp
-            ic.last[i] = raw[i]
-        end
-        for i = 4, 6 do ic.p[i] = ic.p[i] + angle(raw[i] - ic.p[i]) * ka end
-    end
-    W.ic = ic
+    W.ic = W.steadied(W.ic, watching.id, raw, c.vel, dt)
     local p = fp
     -- (which way it goes: from how it moves, not its yaw, whose 0 isn't the model's front on every car: the camera sat
     -- beside the car, 21 Nov 2026; standing still: the last way kept)

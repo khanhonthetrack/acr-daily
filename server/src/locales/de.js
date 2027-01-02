@@ -5671,5 +5671,6 @@ export default {
  "More cars and stages, installed by the app": "Mehr Autos und Prüfungen, von der App installiert",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "Rallye du Touquet von Neyte hat jetzt acht Prüfungen. Neu sind Bimont - Embry und Aix-en-Issart - Sempy. Deine Zeiten auf den anderen sechs bleiben.",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "Mitsubishi Evo VIII von JJ SimLab: Die App installiert das Auto jetzt selbst, mit eigenen Sounds und Anti-Lag. Ein separater Installer ist nicht nötig.",
- "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: Eine Meldung sagte, für die Karriere seien Lizenzen nötig. Das war falsch: Es ist keine Lizenz nötig."
+ "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: Eine Meldung sagte, für die Karriere seien Lizenzen nötig. Das war falsch: Es ist keine Lizenz nötig.",
+ "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: Die Innenkameras springen über etwa 95 km/h nicht mehr mehrmals pro Sekunde nach vorn."
 };

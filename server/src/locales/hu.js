@@ -5634,5 +5634,6 @@ export default {
  "More cars and stages, installed by the app": "Több autó és szakasz, az alkalmazás telepíti",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "Neyte Rallye du Touquet csomagjában már nyolc szakasz van. Új a Bimont - Embry és az Aix-en-Issart - Sempy. A másik hat szakaszon elért időid megmaradnak.",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "Mitsubishi Evo VIII a JJ SimLabtól: az autót már maga az alkalmazás telepíti, saját hangokkal és anti-laggel. Külön telepítő nem szükséges.",
- "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: egy üzenet szerint a karrierhez licencek kellenek. Ez téves volt: nincs szükség licencre."
+ "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: egy üzenet szerint a karrierhez licencek kellenek. Ez téves volt: nincs szükség licencre.",
+ "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: a belső kamerák kb. 95 km/h felett már nem ugranak előre másodpercenként többször."
 };

@@ -5634,5 +5634,6 @@ export default {
  "More cars and stages, installed by the app": "更多赛车和赛段，由应用直接安装",
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "Neyte 的 Rallye du Touquet 现有八个赛段，新增 Bimont - Embry 和 Aix-en-Issart - Sempy。你在其他六个赛段的成绩保留不变。",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "JJ SimLab 的三菱 Evo VIII：应用现在可直接安装此车，包含专属声音和偏时点火，无需单独的安装程序。",
- "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro：曾有消息称生涯模式需要执照，这是错误的：不需要任何执照。"
+ "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro：曾有消息称生涯模式需要执照，这是错误的：不需要任何执照。",
+ "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH：车速超过约 95 km/h 时，车内镜头不再每秒多次向前跳动。"
 };
