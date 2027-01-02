@@ -236,6 +236,12 @@ class Watch:
             return True
         if self.kind == 'daily':
             return self._daily_ok(d, now)
+        if getattr(d, 'event_run', None) == (self.held().get('eventId'), self.slot):
+            # (this run was on the list: shown to its finish and its roll-out. The list leaves a driver out as they cross the
+            # line, TV and WATCH playing 5 s behind: the car vanished about 100 m before it, the user, 2 Jan 2027, "i dont
+            # see cars crossing the finish line"; the dailies had the same until 30 Nov 2026, _daily_ok. A new run of
+            # theirs is another LiveDriver, without the mark)
+            return True
         key = self.held().get('session')
         if key and getattr(d, 'sid', None):
             # (the same road twice in a session, the World Rally Series' SS1 and SS3: who is on the other one is not
@@ -250,7 +256,16 @@ class Watch:
         if who is None:
             return True
         sid = str(getattr(d, 'sid', '') or '')
-        if (sid and sid in who[0]) or (not sid and (getattr(d, 'name', '') or '').strip().lower() in who[1]):
+        name = (getattr(d, 'name', '') or '').strip().lower()
+        if (sid and sid in who[0]) or (not sid and name in who[1]):
+            if self.kind == 'event' and any(
+                    isinstance(x, dict) and x.get('state', 'live') == 'live' and
+                    (str(x.get('steamId') or '') == sid if sid else (x.get('name') or '').strip().lower() == name)
+                    for x in self.held().get('live') or ()):
+                try:
+                    d.event_run = (self.held().get('eventId'), self.slot)
+                except AttributeError:
+                    pass
             return True
         return now - getattr(d, 'born', now) < GRACE_S
 
@@ -446,8 +461,12 @@ class Watch:
         off = None
         if sid:
             for e in entries:
-                if str(e.get('steamId') or '') == sid and e.get('clockMs') is not None \
-                        and abs(e['clockMs'] - fin_ms) <= OFFICIAL_MATCH_MS:
+                if str(e.get('steamId') or '') != sid:
+                    continue
+                # (an event's times come without their stage clock, and a stage of it is driven once: theirs is this run's, its
+                # penalties in it, unless it is faster than what was just driven)
+                if (abs(e['clockMs'] - fin_ms) <= OFFICIAL_MATCH_MS) if e.get('clockMs') is not None else \
+                        (self.kind == 'event' and e['totalMs'] >= fin_ms - OFFICIAL_MATCH_MS):
                     off = e
                     break
         return off, [e['totalMs'] for e in entries if e is not off]

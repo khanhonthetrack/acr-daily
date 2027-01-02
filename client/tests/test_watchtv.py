@@ -16,6 +16,47 @@ def drv(sid, run=5, standing=False, pre=False, born=None):
                            born=time.monotonic() - 100 if born is None else born)
 
 
+class EventFinish(unittest.TestCase):
+    """An event's cars to their finish (the user, 2 Jan 2027: "i dont see cars crossing the finish line")."""
+
+    def watch(self, live, session=None, lr=None):
+        w = Watch(SimpleNamespace(lr_data=lr or {}))
+        w.kind, w.slot, w.on = 'event', 5, True
+        w.event = {'eventId': 1426, 'kind': 'live', 'live': live, 'live_at': time.monotonic(), 'board': None,
+                   'session': session}
+        return w
+
+    def test_shown_to_the_line_and_past_it(self):
+        a, w = drv('a'), self.watch([{'steamId': 'a', 'state': 'live'}])
+        self.assertTrue(w.in_event(a))
+        w.held()['live'] = []                        # (over the line: off the website's list, 5 s before it is on screen)
+        self.assertTrue(w.in_event(a), 'the same run, to its finish')
+        self.assertFalse(w.in_event(drv('a', run=9)), 'another run of theirs')
+        w.slot = 6
+        self.assertFalse(w.in_event(a), 'another stage watched')
+
+    def test_on_to_the_next_stage_of_a_session(self):
+        key = ('wrs', 1)
+        on = lambda no: {key: {'queues': [[{'steamId': 'a', 'state': 'driving' if no == k else 'done'}] for k in range(1, 7)]}}
+        a, w = drv('a'), self.watch([{'steamId': 'a', 'state': 'live'}], key, on(5))
+        self.assertTrue(w.in_event(a))
+        w.held()['live'], w.app.lr_data = [], on(6)
+        self.assertTrue(w.in_event(a), 'their finish of SS5 still to be shown')
+        self.assertFalse(w.in_event(drv('a', run=9)), 'driving SS6')
+
+    def test_never_on_the_list(self):
+        w = self.watch([{'steamId': 'b', 'state': 'live'}])
+        self.assertFalse(w.in_event(drv('a')))
+
+    def test_the_official_time_with_its_penalties(self):
+        w = self.watch([])
+        w.held()['board'] = {'entries': [{'steamId': 'a', 'totalMs': 305000}, {'steamId': 'b', 'totalMs': 300000}]}
+        off, others = w.official(drv('a'), 295000)
+        self.assertEqual((off['totalMs'], others), (305000, [300000]))
+        self.assertIsNone(w.official(drv('a'), 320000)[0], 'faster than what was driven: not this run')
+        self.assertIsNone(w.official(drv('c'), 295000)[0], 'not in yet')
+
+
 class DailyOnly(unittest.TestCase):
     def watch(self, live, board):
         app = SimpleNamespace(dailies={1: {'live': live, 'live_at': time.monotonic(), 'board': {'entries': board}}})

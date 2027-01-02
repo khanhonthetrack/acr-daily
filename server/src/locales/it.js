@@ -5672,5 +5672,7 @@ export default {
  "Rallye du Touquet by Neyte now has eight stages. Bimont - Embry and Aix-en-Issart - Sempy are new. Your times on the other six stay.": "Il Rallye du Touquet di Neyte ha ora otto prove. Bimont - Embry e Aix-en-Issart - Sempy sono nuove. I tuoi tempi sulle altre sei restano.",
  "Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.": "Mitsubishi Evo VIII di JJ SimLab: ora l'app installa l'auto da sola, con i suoi suoni e l'anti-lag. Non serve un installer separato.",
  "Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.": "Road to Pro: un messaggio diceva che per la carriera servono le licenze. Era sbagliato: non serve alcuna licenza.",
- "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: le telecamere interne non saltano più in avanti più volte al secondo oltre i 95 km/h circa."
+ "WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.": "WATCH: le telecamere interne non saltano più in avanti più volte al secondo oltre i 95 km/h circa.",
+ "WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.": "WATCH: i piloti di eventi, campionati e RANKED ora restano visibili fino al passaggio del traguardo.",
+ "WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.": "WATCH: nelle sessioni RANKED e World Rally Series il tempo al traguardo ora include le penalità."
 };

@@ -81,6 +81,8 @@ export const CHANGELOG = [
       NEW(N_("Mitsubishi Evo VIII by JJ SimLab: the app now installs the car itself, with its own sounds and anti-lag. No separate installer is needed.")),
       FIX(N_("Road to Pro: a message said that you need licences for the career. That was wrong: no licence is needed.")),
       FIX(N_("WATCH: the in-car cameras no longer jump forward several times a second at speeds above about 95 km/h.")),
+      FIX(N_("WATCH: drivers in events, championships and RANKED are now shown until they have crossed the finish line.")),
+      FIX(N_("WATCH: in RANKED and World Rally Series sessions, the time at the finish now includes penalties.")),
     ],
   },
   {
