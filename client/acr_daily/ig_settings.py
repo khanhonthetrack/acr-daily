@@ -325,9 +325,15 @@ def displays_panel(a):
     from . import ghostui
     rows = []
     on = a.ghost_cars_on()
-    under = None
+    cfg = ghost_cfg(a)
+    how_many = row(txt(_('Most cars at once'), 17, 'semi', SOFT, va='c', fill=1),
+                   # (together as wide as ON and OFF over them: narrower, a wheel's DOWN from ON went past them)
+                   row(*[choice('most', str(n), str(n), n == ghostui.most(cfg), p=[34, 6, 34, 6],
+                                pad=[6 if i else 0, 0, 0, 0]) for i, n in enumerate(ghostui.MOST)]),
+                   pad=[0, 8, 0, 0])
+    fewer = txt(_('The nearest ones. If your frame rate drops, fewer are shown automatically.'), 15, 'medium', MUTED, wrap=True)
+    under = col(how_many, fewer)                     # (off: still there. Drivers who had them off never found it, issue #249)
     if on:
-        cfg = ghost_cfg(a)
         status = getattr(getattr(a, 'ghostcars', None), 'status', None) or ''
         keeper = getattr(a, 'gamemod', None)
         note = keeper.note() if keeper is not None and hasattr(keeper, 'note') else ''
@@ -340,13 +346,7 @@ def displays_panel(a):
                         switch('glass', bool(cfg.get('glass', True))), pad=[0, 8, 0, 0]),
                     txt(_('Ghost cars near your car become transparent. Turn this off if it reduces your frame rate.'), 15, 'medium', MUTED,
                         wrap=True),
-                    row(txt(_('Most cars at once'), 17, 'semi', SOFT, va='c', fill=1),
-                        # (together as wide as ON and OFF over them: narrower, a wheel's DOWN from ON went past them)
-                        row(*[choice('most', str(n), str(n), n == ghostui.most(cfg), p=[34, 6, 34, 6],
-                                     pad=[6 if i else 0, 0, 0, 0]) for i, n in enumerate(ghostui.MOST)]),
-                        pad=[0, 8, 0, 0]),
-                    txt(_('The nearest ones. If your frame rate drops, fewer are shown automatically.'), 15, 'medium', MUTED,
-                        wrap=True),
+                    how_many, fewer,
                     row(size(txt(_('Live server'), 17, 'semi', SOFT), w=160, va='c'),
                         box(edit(_id('liveServer'), cfg.get('liveServer') or '', '', fill=1), bg=PANEL2,
                             p=[12, 6, 12, 6], r=2, ol=LINE2, fill=1), pad=[0, 8, 0, 0])

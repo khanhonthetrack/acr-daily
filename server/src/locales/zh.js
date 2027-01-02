@@ -5626,5 +5626,8 @@ export default {
  "the rating limits: whole numbers from {0} to {1}": "评分范围：{0} 到 {1} 之间的整数",
  "the lowest rating is above the highest": "最低评分高于最高评分",
  "this season has no fixed classes": "本赛季没有固定组别",
- "not a class of this season's rounds": "不是本赛季各轮次的组别"
+ "not a class of this season's rounds": "不是本赛季各轮次的组别",
+ "The limit for ghost cars, Most cars at once, can now be set while ghost cars are off.": "现在即使关闭幽灵车，也可以设置幽灵车的最大显示数量。",
+ "Motion seats: TEST now drives like a real stage for 10 seconds, so more seat software should respond to it.": "体感座椅：TEST 现在会像真实赛段一样行驶 10 秒，让更多座椅软件作出响应。",
+ "Licence stages: if an antivirus blocks the stage builder, the app now says so and names the file to allow.": "执照赛段：如果杀毒软件拦截了赛段生成工具，应用现在会说明原因，并指出需要允许的文件。"
 };

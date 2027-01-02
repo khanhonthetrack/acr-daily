@@ -5626,5 +5626,8 @@ export default {
  "the rating limits: whole numbers from {0} to {1}": "az értékszámhatárok: egész számok {0} és {1} között",
  "the lowest rating is above the highest": "a legalacsonyabb értékszám nagyobb a legmagasabbnál",
  "this season has no fixed classes": "ebben a szezonban nincsenek rögzített kategóriák",
- "not a class of this season's rounds": "nem a szezon fordulóinak kategóriája"
+ "not a class of this season's rounds": "nem a szezon fordulóinak kategóriája",
+ "The limit for ghost cars, Most cars at once, can now be set while ghost cars are off.": "A szellemautók számának határa most már kikapcsolt szellemautók mellett is beállítható.",
+ "Motion seats: TEST now drives like a real stage for 10 seconds, so more seat software should respond to it.": "Mozgó ülések: a TESZT most 10 másodpercig úgy vezet, mint egy valódi szakaszon, hogy több ülésprogram reagáljon rá.",
+ "Licence stages: if an antivirus blocks the stage builder, the app now says so and names the file to allow.": "Licencszakaszok: ha egy vírusirtó letiltja a szakaszkészítőt, az alkalmazás ezt most közli, és megnevezi az engedélyezendő fájlt."
 };

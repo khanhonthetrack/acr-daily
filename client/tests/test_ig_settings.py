@@ -51,6 +51,19 @@ class Tabs(unittest.TestCase):
             self.assertEqual(seen.get('settings.' + i), sub, i)
         self.assertEqual((seen.get('copilot.mic'), seen.get('copilot.talk')), ('mic', 'mic'))
 
+    def test_most_cars_at_once_with_the_ghost_cars_off(self):
+        """Issue #249: two drivers with them off never found the limit."""
+        from acr_daily import ghostui
+        a = app()
+        a.ghost_cars_on.return_value = False
+        ig = ig_for(a)
+        p = page(ig, 'displays')
+        self.assertEqual(check(p), [])
+        self.assertIn('settings.most', json.dumps(p))
+        self.assertNotIn('settings.glass', json.dumps(p))
+        ig_settings.click(ig, 'most', '3')
+        self.assertEqual(ghostui.most(ig_settings.ghost_cfg(a)), 3)
+
     def test_the_names_over_the_ghost_cars_on_until_switched_off(self):
         ig = ig_for(app(admin=True))
         ids = lambda: set(re.findall(r'"id": "settings\.(\w+)', json.dumps(page(ig, 'displays'))))

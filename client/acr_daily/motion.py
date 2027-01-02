@@ -53,7 +53,10 @@ CLOCK_SKIP_MS = 250.0                # the car's clock this far from where it sh
 TAU_PULL_S, TAU_HEAVE_S = 0.05, 0.03 # (eased: the pull of braking and cornering, the bumps)
 BUMP_LEAK_S = 0.3                    # (the bumps' rises and falls, let go of over this: the seat never drifts)
 SUSP_MM_PER_G = 25.0
-TEST_S, TEST_TILT, TEST_G, TEST_MPS = 4.0, math.radians(6), 0.25, 5.0   # (TEST: how long, how far, the pull, the speed it swells to)
+TEST_S, TEST_TILT, TEST_G, TEST_MPS = 4.0, math.radians(6), 0.25, 12.0   # (TEST: how long it tilts, how far, the pull, the speed)
+# ... a stage begun before it and ended after it, this long each: NLR's Platform Manager kept the seat parked, "Paused", while the revs and the
+# gear were 0 and the car all but stood (issue #220, 1 Jan 2027, the data itself arriving)
+TEST_ROLL_S = 3.0
 FLOATS = 66                          # (DiRT Rally 2.0's packet, extradata 3: 264 bytes)
 
 
@@ -188,12 +191,14 @@ def _turn(a, b, most):
 
 
 def test_raw(t, dist=0.0):
-    """TEST's motion t seconds in (issue #220): the car leans to one side and the other, then nose down and up, swelling from
-    still and back to it, so that no program feels a jolt."""
+    """TEST's motion t seconds in (issue #220): the car sets off and drives; then leans to one side and the other, nose down and up,
+    swelling from level and back to it, so that no program feels a jolt; then slows down."""
+    ms, v = t * 1000.0, TEST_MPS * max(0.0, min(1.0, t / TEST_ROLL_S, (TEST_S + 2 * TEST_ROLL_S - t) / TEST_ROLL_S))
+    t = max(0.0, min(TEST_S, t - TEST_ROLL_S))
     half = TEST_S / 2
     side, u = t < half, (t % half) / half
     s = math.sin(2 * math.pi * u) * math.sin(math.pi * u)
-    return {'ms': t * 1000.0, 'pos': (0.0, 0.0, dist), 'h': 0.0, 'vel': (0.0, 0.0, TEST_MPS * math.sin(math.pi * t / TEST_S) ** 2),
+    return {'ms': ms, 'pos': (0.0, 0.0, dist), 'h': 0.0, 'vel': (0.0, 0.0, v),
             'pitch': 0.0 if side else TEST_TILT * s, 'roll': TEST_TILT * s if side else 0.0,
             'lat': TEST_G * s if side else 0.0, 'lon': 0.0 if side else TEST_G * s, 'vert': 0.0, 'bumps': False}
 
@@ -226,7 +231,7 @@ class Rig:
         self._start(snap is not None or self.mode != 'stop')
 
     def test(self, o, now=None):
-        """TEST: the seat tilted gently for TEST_S. -> False while a car's motion is being sent."""
+        """TEST: a short drive, the seat tilted gently for TEST_S of it. -> False while a car's motion is being sent."""
         if self.mode not in ('stop', 'idle', 'test'):
             return False
         self.o, self.test_at = o, time.monotonic() if now is None else now
@@ -266,9 +271,10 @@ class Rig:
         key, r, dash = tgt if tgt is not None else (None, None, None)
         if self.test_at is not None:
             t = now - self.test_at
-            if r is None and t < TEST_S:
+            if r is None and t < TEST_S + 2 * TEST_ROLL_S:
                 self.mode, self.gain, self.raw = 'test', 1.0, test_raw(max(0.0, t), self.dist)
-                self.vel, self.head, self.dash = self.raw['vel'], 0.0, {}
+                self.vel, self.head = self.raw['vel'], 0.0
+                self.dash = {'gear': 3, 'rpm': 1500 + 3000 * self.vel[2] / TEST_MPS, 'gas': 0.4}   # (in second)
                 return self._packet(now, dt)
             self.test_at, self.mode, self.gain = None, 'stop', 0.0      # (over, or a car to follow: from still)
             self.vel = self.raw = self.key = self.pull = self.heave = None

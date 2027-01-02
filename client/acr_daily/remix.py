@@ -250,10 +250,22 @@ def backend(version=None):
     return None
 
 
+def _into_place(tmp, path, tries=5):
+    """The builder's file under its own name. An antivirus looking at it holds it for a moment: tried again over two seconds."""
+    for n in range(tries):
+        try:
+            return os.replace(tmp, path)
+        except PermissionError:
+            if n == tries - 1 or not os.path.isfile(tmp):
+                raise
+            time.sleep(0.5)
+
+
 def _taken(path, e=None):
     """The builder gone right after it was written, or Windows not letting it be opened (225: "contains a virus"): an antivirus
     took it for one (Bitdefender, issue #231, 30 Dec 2026: the published file, unchanged). -> the RemixError that says so, or None."""
-    if getattr(e, 'winerror', None) in (225, 226) or not os.path.isfile(path):
+    # (5, access denied, to a file of ours just written beside it: Bitdefender again, 0.3.2's "[WinError 5]")
+    if getattr(e, 'winerror', None) in (5, 225, 226) or not os.path.isfile(path):
         return RemixError('backend', _('Your antivirus removed the stage builder (%s). It is a false alarm: allow this file in the '
                                        'antivirus, then try again.') % path)
     return None
@@ -297,7 +309,10 @@ def fetch(version, progress=None):
     try:
         with open(tmp, 'wb') as f:
             f.write(exe)
-        os.replace(tmp, path)
+    except OSError as e:
+        raise (_taken(tmp, e) if getattr(e, 'winerror', None) in (225, 226) else None) or RemixError('backend', str(e)) from None
+    try:
+        _into_place(tmp, path)
     except OSError as e:
         raise _taken(tmp, e) or RemixError('backend', str(e)) from None
     if _taken(path):

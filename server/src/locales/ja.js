@@ -5626,5 +5626,8 @@ export default {
  "the rating limits: whole numbers from {0} to {1}": "レーティングの範囲: {0} から {1} までの整数",
  "the lowest rating is above the highest": "下限のレーティングが上限を超えています",
  "this season has no fixed classes": "このシーズンにはクラスの固定がありません",
- "not a class of this season's rounds": "このシーズンのラウンドにないクラスです"
+ "not a class of this season's rounds": "このシーズンのラウンドにないクラスです",
+ "The limit for ghost cars, Most cars at once, can now be set while ghost cars are off.": "ゴーストカーの表示台数の上限を、ゴーストカーがオフのときでも設定できるようになりました。",
+ "Motion seats: TEST now drives like a real stage for 10 seconds, so more seat software should respond to it.": "モーションシート: TEST は実際のステージのように 10 秒間走行し、より多くのシート用ソフトが反応するようになりました。",
+ "Licence stages: if an antivirus blocks the stage builder, the app now says so and names the file to allow.": "ライセンスのステージ: ウイルス対策ソフトがステージ作成ツールをブロックした場合、アプリがそれを伝え、許可するファイルを示します。"
 };

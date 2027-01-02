@@ -118,6 +118,31 @@ class Antivirus(Base):
             self.assertIn('antivirus', e.exception.detail)
             self.assertIn('stagegen-backend.exe', e.exception.detail)
 
+    def test_access_denied_as_it_is_put_in_place(self):
+        """0.3.2, 1 Jan 2027: "ACR Remixer couldn't be fetched: [WinError 5]". Held for a moment: tried again; for good: the antivirus named."""
+        data = b'MZ builder'
+        v = {'url': 'https://x/y', 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        real = os.replace
+        for refused in (2, 99):
+            n = []
+
+            def replace(a, b):
+                n.append(1)
+                if len(n) <= refused:
+                    raise PermissionError(13, 'Access is denied', a, 5)
+                real(a, b)
+            with mock.patch.dict(remix.VERSIONS, {'9.9': v}), mock.patch.object(remix, 'backend', return_value=None), \
+                    mock.patch('acr_daily.dlfolder.ready', return_value=None), mock.patch.object(remix, 'work_dir', return_value=self.tmp), \
+                    mock.patch('urllib.request.urlopen', return_value=io.BytesIO(data)), mock.patch.object(remix.os, 'replace', replace), \
+                    mock.patch.object(remix.time, 'sleep'):
+                if refused == 2:
+                    self.assertTrue(os.path.isfile(remix.fetch('9.9')[0]))
+                    continue
+                with self.assertRaises(remix.RemixError) as e:
+                    remix.fetch('9.9')
+            self.assertIn('antivirus', e.exception.detail)
+            self.assertNotIn('WinError', e.exception.detail)
+
     def program(self, *lines):
         """A builder that says these lines, then never ends."""
         p = os.path.join(self.tmp, 'hangs.py')

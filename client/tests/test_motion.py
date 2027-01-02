@@ -197,7 +197,11 @@ class Test(unittest.TestCase):
         while (pkt := rig.frame(now, DT)) is not None:
             out.append(floats(pkt))
             now += DT
-        self.assertAlmostEqual(len(out) * DT, motion.TEST_S, delta=0.1)
+        self.assertAlmostEqual(len(out) * DT, motion.TEST_S + 2 * motion.TEST_ROLL_S, delta=0.1)
+        # as a stage looks: the clock and the distance going on, in gear, the engine turning, at speed for as long as it tilts
+        self.assertTrue(all(b[1] > a[1] and b[2] >= a[2] for a, b in zip(out, out[1:])))
+        self.assertTrue(all(x[33] == 2.0 and x[37] >= 150.0 and x[29] > 0 for x in out))
+        self.assertTrue(all(x[7] > 10.0 for x in out if abs(x[34]) + abs(x[35]) > 0.02))
         self.assertEqual((rig.mode, rig.test_at), ('stop', None))
         self.assertGreater(max(x[34] for x in out), 0.1)             # to both sides, forward and back
         self.assertLess(min(x[34] for x in out), -0.1)
@@ -205,7 +209,8 @@ class Test(unittest.TestCase):
         for a, b in zip(out, out[1:]):                               # (never a jolt)
             self.assertLess(abs(b[34] - a[34]) + abs(b[35] - a[35]), 0.05)
             self.assertLess(abs(b[7] - a[7]) / DT, motion.SLEW_MPS2 + 0.1)
-        self.assertLess(abs(out[-1][7]) + abs(out[-1][34]) + abs(out[-1][35]), 0.02)
+        self.assertLess(abs(out[-1][34]) + abs(out[-1][35]), 0.02)
+        self.assertLess(max(out[0][7], out[-1][7]), 0.15)
 
     def test_not_over_a_car_and_gives_way_to_one(self):
         d, now = driver(straight()), time.monotonic()

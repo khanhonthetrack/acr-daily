@@ -873,6 +873,7 @@ class Lost(unittest.TestCase):
         link.feed(frame(0, 0, 0))
         self.assertEqual(len(link.others(time.monotonic() + 9)), 1)
         self.says(link, 2, '72', -7, self.POSE)
+        time.sleep(0.05)                                                   # (Windows' clock goes on every 15 ms)
         link.feed(frame(0, 0, 0, track='Wales Afon Bidno'))
         self.assertEqual(len(link.others(time.monotonic() + 4)), 1)
         self.assertEqual(link.others(time.monotonic() + 6), [])

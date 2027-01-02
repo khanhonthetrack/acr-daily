@@ -5663,5 +5663,8 @@ export default {
  "the rating limits: whole numbers from {0} to {1}": "die Ratinggrenzen: ganze Zahlen von {0} bis {1}",
  "the lowest rating is above the highest": "das niedrigste Rating liegt über dem höchsten",
  "this season has no fixed classes": "diese Saison hat keine festen Klassen",
- "not a class of this season's rounds": "keine Klasse der Runden dieser Saison"
+ "not a class of this season's rounds": "keine Klasse der Runden dieser Saison",
+ "The limit for ghost cars, Most cars at once, can now be set while ghost cars are off.": "Die Grenze für Ghost-Autos lässt sich jetzt auch einstellen, wenn Ghost-Autos ausgeschaltet sind.",
+ "Motion seats: TEST now drives like a real stage for 10 seconds, so more seat software should respond to it.": "Motion-Sitze: TEST fährt jetzt 10 Sekunden lang wie auf einer echten Prüfung, damit mehr Sitzprogramme darauf reagieren.",
+ "Licence stages: if an antivirus blocks the stage builder, the app now says so and names the file to allow.": "Lizenzprüfungen: Blockiert ein Virenschutz das Programm, das sie erstellt, sagt die App das jetzt und nennt die Datei, die erlaubt werden muss."
 };
